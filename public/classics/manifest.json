@@ -1,7 +1,7 @@
 {
   "generated_at": "2026-12-03T19:00:36+08:00",
   "license": "CC BY 4.0",
-  "source": "Tao-Shanghan-Corpus / Zenodo",
+  "source": "Tao-Shanghan-Corpus / Zenodo + TCM-Ancient-Books / GitHub",
   "source_url": "https://doi.org/10.5281/zenodo.21889089",
   "is_public_domain": true,
   "statement": "本目录收录成无己、方有执、张卿子、柯琴、尤怡、钱潢、丹波元简、黄元御八家《伤寒论》注解原著的公有领域正文，取自 Tao-Shanghan-Corpus（CC BY 4.0）。全部作者为宋至清及日本江户时代人，文本不含任何现代点校、译注或白话内容。",
@@ -18,7 +18,8 @@
       "no_punctuation": false,
       "license": "CC BY 4.0",
       "source": "Tao-Shanghan-Corpus / Zenodo",
-      "is_public_domain": true
+      "is_public_domain": true,
+      "category": "伤寒类"
     },
     {
       "source_id": "SHSRC0036",
@@ -32,7 +33,8 @@
       "no_punctuation": false,
       "license": "CC BY 4.0",
       "source": "Tao-Shanghan-Corpus / Zenodo",
-      "is_public_domain": true
+      "is_public_domain": true,
+      "category": "伤寒类"
     },
     {
       "source_id": "SHSRC0052",
@@ -46,7 +48,8 @@
       "no_punctuation": false,
       "license": "CC BY 4.0",
       "source": "Tao-Shanghan-Corpus / Zenodo",
-      "is_public_domain": true
+      "is_public_domain": true,
+      "category": "伤寒类"
     },
     {
       "source_id": "SHSRC0005",
@@ -60,7 +63,8 @@
       "no_punctuation": false,
       "license": "CC BY 4.0",
       "source": "Tao-Shanghan-Corpus / Zenodo",
-      "is_public_domain": true
+      "is_public_domain": true,
+      "category": "伤寒类"
     },
     {
       "source_id": "SHSRC0045",
@@ -74,7 +78,8 @@
       "no_punctuation": false,
       "license": "CC BY 4.0",
       "source": "Tao-Shanghan-Corpus / Zenodo",
-      "is_public_domain": true
+      "is_public_domain": true,
+      "category": "伤寒类"
     },
     {
       "source_id": "SHSRC0022",
@@ -88,7 +93,8 @@
       "no_punctuation": false,
       "license": "CC BY 4.0",
       "source": "Tao-Shanghan-Corpus / Zenodo",
-      "is_public_domain": true
+      "is_public_domain": true,
+      "category": "伤寒类"
     },
     {
       "source_id": "SHSRC0041",
@@ -102,7 +108,8 @@
       "no_punctuation": false,
       "license": "CC BY 4.0",
       "source": "Tao-Shanghan-Corpus / Zenodo",
-      "is_public_domain": true
+      "is_public_domain": true,
+      "category": "伤寒类"
     },
     {
       "source_id": "SHSRC0013",
@@ -112,16 +119,82 @@
       "paragraphs": 530,
       "characters": 68537,
       "volumes": 9,
-      "punctuation_density": 0.0,
+      "punctuation_density": 0,
       "no_punctuation": true,
       "license": "CC BY 4.0",
       "source": "Tao-Shanghan-Corpus / Zenodo",
-      "is_public_domain": true
+      "is_public_domain": true,
+      "category": "伤寒类"
+    },
+    {
+      "source_id": "TCM-001",
+      "book_name": "温病条辨",
+      "author": "吴鞠通",
+      "file": "TCM-001-温病条辨.json",
+      "paragraphs": 352,
+      "characters": 115647,
+      "volumes": 8,
+      "punctuation_density": 0.1393,
+      "no_punctuation": false,
+      "license": "Public Domain",
+      "source": "TCM-Ancient-Books (GitHub)",
+      "is_public_domain": true,
+      "category": "温病类"
+    },
+    {
+      "source_id": "TCM-002",
+      "book_name": "汤头歌诀",
+      "author": "汪昂",
+      "file": "TCM-002-汤头歌诀.json",
+      "paragraphs": 215,
+      "characters": 35554,
+      "volumes": 23,
+      "punctuation_density": 0.1686,
+      "no_punctuation": false,
+      "license": "Public Domain",
+      "source": "TCM-Ancient-Books (GitHub)",
+      "is_public_domain": true,
+      "category": "本草方剂"
+    },
+    {
+      "source_id": "TCM-003",
+      "book_name": "濒湖脉学",
+      "author": "李时珍",
+      "file": "TCM-003-濒湖脉学.json",
+      "paragraphs": 29,
+      "characters": 11839,
+      "volumes": 1,
+      "punctuation_density": 0.1061,
+      "no_punctuation": false,
+      "license": "Public Domain",
+      "source": "TCM-Ancient-Books (GitHub)",
+      "is_public_domain": true,
+      "category": "针灸脉学"
+    },
+    {
+      "source_id": "TCM-004",
+      "book_name": "针灸甲乙经",
+      "author": "皇甫谧",
+      "file": "TCM-004-针灸甲乙经.json",
+      "paragraphs": 159,
+      "characters": 135583,
+      "volumes": 14,
+      "punctuation_density": 0.1705,
+      "no_punctuation": false,
+      "license": "Public Domain",
+      "source": "TCM-Ancient-Books (GitHub)",
+      "is_public_domain": true,
+      "category": "针灸脉学"
     }
   ],
   "totals": {
-    "books": 8,
-    "paragraphs": 16505,
-    "characters": 1136108
-  }
+    "books": 12,
+    "paragraphs": 17260,
+    "characters": 1434731
+  },
+  "sources": [
+    "Tao-Shanghan-Corpus / Zenodo（CC BY 4.0）",
+    "TCM-Ancient-Books / GitHub（公有领域古籍原文）"
+  ],
+  "license_note": "伤寒八家原著取自 Tao-Shanghan-Corpus（CC BY 4.0）；温病条辨、汤头歌诀、濒湖脉学、针灸甲乙经取自 TCM-Ancient-Books 的公有领域原文。全部为古文原文，不含现代点校、译注。"
 }

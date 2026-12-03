@@ -8,6 +8,7 @@ export interface ClassicBookMeta {
   volumes: number
   punctuation_density: number
   no_punctuation: boolean
+  category?: string
   license: string
   source: string
   is_public_domain: boolean
@@ -48,6 +49,34 @@ const DYNASTY_BY_AUTHOR: Record<string, string> = {
   钱潢: '清',
   丹波元简: '日本江户',
   黄元御: '清',
+  吴鞠通: '清',
+  汪昂: '清',
+  李时珍: '明',
+  皇甫谧: '西晋',
+}
+
+export const CLASSIC_CATEGORIES = ['伤寒类', '温病类', '本草方剂', '针灸脉学'] as const
+export type ClassicCategory = (typeof CLASSIC_CATEGORIES)[number]
+
+const CATEGORY_BY_SOURCE: Record<string, ClassicCategory> = {
+  SHSRC0055: '伤寒类',
+  SHSRC0036: '伤寒类',
+  SHSRC0052: '伤寒类',
+  SHSRC0005: '伤寒类',
+  SHSRC0045: '伤寒类',
+  SHSRC0022: '伤寒类',
+  SHSRC0041: '伤寒类',
+  SHSRC0013: '伤寒类',
+  'TCM-001': '温病类',
+  'TCM-002': '本草方剂',
+  'TCM-003': '针灸脉学',
+  'TCM-004': '针灸脉学',
+}
+
+export function categoryForBook(book: ClassicBookMeta): ClassicCategory | '其他' {
+  const category = book.category as ClassicCategory | undefined
+  if (category && CLASSIC_CATEGORIES.includes(category)) return category
+  return CATEGORY_BY_SOURCE[book.source_id] ?? '其他'
 }
 
 export function dynastyForAuthor(author: string): string {

@@ -1,9 +1,12 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
+  categoryForBook,
+  CLASSIC_CATEGORIES,
   dynastyForAuthor,
   fetchClassicsManifest,
   formatCharacters,
+  type ClassicCategory,
   type ClassicsManifest,
 } from '../lib/classics'
 import { ClassicsAttribution } from './ClassicsAttribution'
@@ -11,6 +14,7 @@ import { IconArrowRight, IconChevronRight, IconInfo } from './Icons'
 
 export function ClassicsCatalog() {
   const [manifest, setManifest] = useState<ClassicsManifest | null>(null)
+  const [category, setCategory] = useState<'全部' | ClassicCategory>('全部')
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(true)
 
@@ -29,6 +33,10 @@ export function ClassicsCatalog() {
       })
     return () => controller.abort()
   }, [])
+
+  const books = manifest?.books ?? []
+  const filteredBooks =
+    category === '全部' ? books : books.filter((book) => categoryForBook(book) === category)
 
   if (loading) {
     return (
@@ -71,8 +79,35 @@ export function ClassicsCatalog() {
         <span className="rounded-full bg-jade-soft px-2 py-1 text-[9px] text-jade">公有领域</span>
       </div>
 
+      <div className="-mx-1 mt-3 flex gap-1.5 overflow-x-auto px-1 pb-1">
+        {(['全部', ...CLASSIC_CATEGORIES] as const).map((item) => {
+          const count =
+            item === '全部'
+              ? books.length
+              : books.filter((book) => categoryForBook(book) === item).length
+          return (
+            <button
+              key={item}
+              type="button"
+              onClick={() => setCategory(item)}
+              aria-pressed={category === item}
+              className={
+                category === item
+                  ? 'shrink-0 rounded-full border border-ink bg-ink px-3 py-1.5 text-[10px] font-medium text-paper-light'
+                  : 'shrink-0 rounded-full border border-paper-line/80 bg-paper-light px-3 py-1.5 text-[10px] text-ink-soft'
+              }
+            >
+              {item}
+              <span className={category === item ? 'ml-1 text-paper-light/55' : 'ml-1 text-ink-faint'}>
+                {count}
+              </span>
+            </button>
+          )
+        })}
+      </div>
+
       <div className="mt-3 space-y-2.5">
-        {manifest.books.map((book, index) => (
+        {filteredBooks.map((book, index) => (
           <Link
             key={book.source_id}
             to={`/classics/${book.source_id}`}
@@ -104,11 +139,20 @@ export function ClassicsCatalog() {
               <span className="mt-0.5 block text-[10px] text-ink-faint">
                 {book.paragraphs.toLocaleString('zh-CN')} 段 · {formatCharacters(book.characters)}
               </span>
+              <span className="mt-1 inline-flex rounded-full bg-ink/[0.04] px-1.5 py-0.5 text-[8px] text-ink-soft">
+                {categoryForBook(book)}
+              </span>
             </span>
 
             <IconChevronRight className="h-4 w-4 shrink-0 text-ink-faint" />
           </Link>
         ))}
+
+        {filteredBooks.length === 0 ? (
+          <p className="rounded-2xl border border-dashed border-paper-line bg-paper-light/60 px-4 py-8 text-center text-[11px] text-ink-faint">
+            这个分类暂时没有书。
+          </p>
+        ) : null}
       </div>
 
       <div className="mt-5 flex items-start gap-2 rounded-2xl border border-jade/15 bg-jade-soft/40 px-3.5 py-3 text-[10px] leading-relaxed text-ink-soft">

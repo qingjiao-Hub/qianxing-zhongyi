@@ -52,7 +52,7 @@ export function BooksPage() {
             书库
           </h1>
           <p className="mt-1 text-[11px] text-ink-faint">
-            {tab === 'classics' ? '八部医家原著，按需加载阅读' : '选一本书，开始今天的默背'}
+            {tab === 'classics' ? '医家原著，按需加载阅读' : '选一本书，开始今天的默背'}
           </p>
         </div>
         <SettingsButton />
