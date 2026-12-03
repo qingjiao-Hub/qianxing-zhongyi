@@ -1,4 +1,4 @@
-﻿import { describe, expect, it } from 'vitest'
+import { describe, expect, it } from 'vitest'
 import rawHuangdi from '../../data/huangdi.json'
 import rawJingui from '../../data/jingui.json'
 import rawShanghan from '../../data/shanghan.json'
@@ -65,8 +65,8 @@ describe('书库数据', () => {
 
   it('每本书的篇与条字段齐备，且与伤寒论同构', () => {
     const requiredKeys = ['id', 'number', 'original', 'keywords', 'note', 'translation']
-    // 伤寒论部分条目额外带 pinyin（读音提示），属可选字段
-    const allowedKeys = [...requiredKeys, 'pinyin']
+    // 伤寒论部分条目额外带 pinyin（读音提示）与 annotations（历代注文），均为可选字段
+    const allowedKeys = [...requiredKeys, 'pinyin', 'annotations']
 
     for (const [title, book] of books) {
       expect(book.version, `${title} version`).toBeTruthy()

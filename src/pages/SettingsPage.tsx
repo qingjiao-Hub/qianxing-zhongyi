@@ -161,14 +161,14 @@ export function SettingsPage() {
           <ol className="mt-3 list-decimal space-y-2.5 pl-4 text-[10px] leading-relaxed text-ink-faint marker:text-ink-faint/70">
             <li>
               本应用内所有古籍原文（如《伤寒论》《金匮要略》等）均属于公共领域（Public
-              Domain），仅供个人学习与背诵交流使用，不构成任何医疗诊断建议。
+              Domain），仅供学习参考与背诵交流使用，不构成任何医疗建议或诊断依据。
             </li>
             <li>
               本应用内《伤寒论》历代名家注解数据（成无己、柯琴等），来源于开源语料库
               Tao-Shanghan-Corpus，遵循 CC BY 4.0 协议。
             </li>
             <li>
-              现代标点、排版及简写提要由本应用独立整理，未经许可请勿用于商业用途。
+              现代提要、标点与排版由本应用独立整理，未经许可请勿用于商业用途。
             </li>
           </ol>
           <p className="mt-3 border-t border-paper-line/60 pt-2 text-[9px] tracking-wide text-ink-faint/80">

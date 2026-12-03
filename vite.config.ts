@@ -13,8 +13,8 @@ export default defineConfig({
   },
   build: {
     target: 'es2020',
-    // 四部经典的正文都随包发布：伤寒论 398 条、金匮 520 条、内经 293 段、神农 355 条，
-    // 合计约 1.26 MB 原始 JSON（gzip 后约 480 KB）。离线 PWA 首次安装后即缓存在本地。
-    chunkSizeWarningLimit: 1800,
+    // 四部经典正文 + 《伤寒论》历代注文（396 条、约 35 万字）都随包发布：
+    // 原始 JSON 约 2.5 MB，gzip 后约 820 KB。离线 PWA 首次安装后即缓存在本地。
+    chunkSizeWarningLimit: 2800,
   },
 })

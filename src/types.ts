@@ -48,6 +48,8 @@ export interface Clause {
   keywords: string[]
   note: string
   translation: string
+  /** 可选：历代名家注解，形如「【成无己《注解伤寒论》】……【柯琴《伤寒来苏集》】……」 */
+  annotations?: string
   /** 可选：词条 -> 拼音，例如 { "几几": "shū shū / jǐ jǐ" } */
   pinyin?: Record<string, string>
 }
