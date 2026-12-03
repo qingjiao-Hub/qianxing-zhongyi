@@ -1,5 +1,6 @@
 {
   "buildCommand": "npm run build",
+  "installCommand": "pnpm install --frozen-lockfile",
   "outputDirectory": "./dist",
   "nodeVersion": "22.12.0",
   "rewrites": [
