@@ -9,6 +9,7 @@ import { BooksPage } from './pages/BooksPage'
 import { ChallengePage } from './pages/ChallengePage'
 import { HomePage } from './pages/HomePage'
 import { LibraryPage } from './pages/LibraryPage'
+import { ReadPage } from './pages/ReadPage'
 import { RecitePage } from './pages/RecitePage'
 import { SettingsPage } from './pages/SettingsPage'
 import { StatsPage } from './pages/StatsPage'
@@ -40,6 +41,7 @@ function BookScopedApp() {
             <Route path="/books" element={<BooksPage />} />
             <Route path="/recite" element={<ReciteRoute />} />
             <Route path="/library" element={<LibraryPage />} />
+            <Route path="/read" element={<ReadPage />} />
             <Route path="/stats" element={<StatsPage />} />
             <Route path="/study" element={<StudyPage />} />
             <Route path="/challenge" element={<ChallengePage />} />

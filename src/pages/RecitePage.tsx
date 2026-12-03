@@ -31,7 +31,6 @@ import {
 } from '../lib/noteStorage'
 import { cn } from '../lib/cn'
 import { AppShell } from '../components/AppShell'
-import { AnnotationsPanel } from '../components/AnnotationsPanel'
 import { ClauseText } from '../components/ClauseText'
 import { Disclaimer } from '../components/Disclaimer'
 import { MottoDialog } from '../components/MottoDialog'
@@ -882,8 +881,6 @@ export function RecitePage() {
           ) : null}
             </>
           ) : null}
-
-          <AnnotationsPanel annotations={clause.annotations} />
 
           <div className="mt-4 flex items-center justify-between gap-2">
             <button

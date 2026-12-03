@@ -124,6 +124,24 @@ export function StudyPage() {
 
         <div className="mt-4 grid gap-2.5">
           <Link
+            to="/read"
+            className="flex items-center justify-between rounded-2xl border border-paper-line/80 bg-paper-light px-4 py-3.5 text-left shadow-card transition active:scale-[0.995]"
+          >
+            <span className="flex items-center gap-3">
+              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-amber-soft text-amber">
+                <IconBook className="h-4 w-4" />
+              </span>
+              <span>
+                <span className="block text-sm font-medium text-ink">经文阅读</span>
+                <span className="mt-0.5 block text-[10px] text-ink-faint">
+                  按篇通读原文，展开查看历代名家注解
+                </span>
+              </span>
+            </span>
+            <IconArrowRight className="h-4 w-4 text-ink-faint" />
+          </Link>
+
+          <Link
             to="/stats"
             className="flex items-center justify-between rounded-2xl border border-paper-line/80 bg-paper-light px-4 py-3.5 text-left shadow-card transition active:scale-[0.995]"
           >

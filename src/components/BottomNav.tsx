@@ -31,7 +31,10 @@ export function BottomNav() {
       to: '/study',
       label: '学习',
       icon: IconStudy,
-      active: location.pathname === '/study' || location.pathname === '/settings',
+      active:
+        location.pathname === '/study' ||
+        location.pathname === '/settings' ||
+        location.pathname === '/read',
     },
   ]
 
