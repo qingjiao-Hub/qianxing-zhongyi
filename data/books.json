@@ -1,0 +1,50 @@
+[
+  {
+    "id": "shanghan",
+    "title": "伤寒论",
+    "author": "张仲景",
+    "version": "宋本（赵开美复刻）",
+    "latinTitle": "SHANG HAN LUN",
+    "sealChar": "伤",
+    "description": "六经辨证 · 传世宋本",
+    "accent": "cinnabar",
+    "isMock": false,
+    "dataFile": "shanghan.json"
+  },
+  {
+    "id": "jingui",
+    "title": "金匮要略",
+    "author": "张仲景",
+    "version": "二十五篇本",
+    "latinTitle": "JIN GUI YAO LUE",
+    "sealChar": "金",
+    "description": "杂病辨治 · 二十五篇全本",
+    "accent": "jade",
+    "isMock": false,
+    "dataFile": "jingui.json"
+  },
+  {
+    "id": "huangdi",
+    "title": "黄帝内经",
+    "author": "佚名 · 王冰编次",
+    "version": "素问 · 灵枢白文",
+    "latinTitle": "HUANG DI NEI JING",
+    "sealChar": "黄",
+    "description": "养生诊法 · 素问灵枢各八十一篇",
+    "accent": "amber",
+    "isMock": false,
+    "dataFile": "huangdi.json"
+  },
+  {
+    "id": "shennong",
+    "title": "神农本草经",
+    "author": "佚名 · 孙星衍辑",
+    "version": "孙星衍辑本",
+    "latinTitle": "SHEN NONG BEN CAO JING",
+    "sealChar": "神",
+    "description": "三品本草 · 上中下三品全录",
+    "accent": "bronze",
+    "isMock": false,
+    "dataFile": "shennong.json"
+  }
+]

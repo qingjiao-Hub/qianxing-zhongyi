@@ -1,0 +1,64 @@
+import { useEffect } from 'react'
+import { HashRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom'
+import { BooksProvider, useBooks } from './context/BooksContext'
+import { StudyProvider } from './context/StudyContext'
+import { MottoProvider } from './context/MottoContext'
+import { PinyinProvider } from './context/PinyinContext'
+import { MottoGate } from './components/MottoDialog'
+import { BooksPage } from './pages/BooksPage'
+import { ChallengePage } from './pages/ChallengePage'
+import { HomePage } from './pages/HomePage'
+import { LibraryPage } from './pages/LibraryPage'
+import { RecitePage } from './pages/RecitePage'
+import { SettingsPage } from './pages/SettingsPage'
+import { StatsPage } from './pages/StatsPage'
+import { StudyPage } from './pages/StudyPage'
+
+function ScrollToTop() {
+  const { pathname } = useLocation()
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'auto' })
+  }, [pathname])
+  return null
+}
+
+function ReciteRoute() {
+  const location = useLocation()
+  return <RecitePage key={location.search} />
+}
+
+function BookScopedApp() {
+  const { currentBook } = useBooks()
+
+  return (
+    <StudyProvider key={currentBook.id} bookId={currentBook.id}>
+      <MottoProvider>
+        <PinyinProvider>
+          <ScrollToTop />
+          <Routes>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/books" element={<BooksPage />} />
+            <Route path="/recite" element={<ReciteRoute />} />
+            <Route path="/library" element={<LibraryPage />} />
+            <Route path="/stats" element={<StatsPage />} />
+            <Route path="/study" element={<StudyPage />} />
+            <Route path="/challenge" element={<ChallengePage />} />
+            <Route path="/settings" element={<SettingsPage />} />
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+          <MottoGate />
+        </PinyinProvider>
+      </MottoProvider>
+    </StudyProvider>
+  )
+}
+
+export default function App() {
+  return (
+    <BooksProvider>
+      <HashRouter>
+        <BookScopedApp />
+      </HashRouter>
+    </BooksProvider>
+  )
+}

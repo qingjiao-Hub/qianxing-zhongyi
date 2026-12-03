@@ -1,0 +1,8 @@
+{
+  "buildCommand": "npm run build",
+  "outputDirectory": "./dist",
+  "nodeVersion": "22.12.0",
+  "rewrites": [
+    { "source": "/*", "destination": "/index.html" }
+  ]
+}

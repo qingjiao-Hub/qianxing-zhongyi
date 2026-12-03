@@ -1,0 +1,172 @@
+import { useState, type ReactNode } from 'react'
+import { Link } from 'react-router-dom'
+import { AppShell } from '../components/AppShell'
+import { MottoDialog } from '../components/MottoDialog'
+import { PinyinDictionaryDialog } from '../components/PinyinDictionaryDialog'
+import { useBooks } from '../context/BooksContext'
+import { useMotto } from '../context/MottoContext'
+import {
+  IconArrowRight,
+  IconBook,
+  IconChevronLeft,
+  IconInfo,
+  IconSettings,
+  IconSparkle,
+  IconVolume,
+} from '../components/Icons'
+
+function SettingsRow({
+  icon,
+  title,
+  subtitle,
+  action,
+  onClick,
+}: {
+  icon: ReactNode
+  title: string
+  subtitle: string
+  action?: string
+  onClick: () => void
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      className="flex w-full items-center justify-between gap-3 rounded-2xl border border-paper-line/80 bg-paper-light px-4 py-3.5 text-left shadow-card transition active:scale-[0.995]"
+    >
+      <span className="flex min-w-0 items-center gap-3">
+        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-cinnabar-soft text-cinnabar">
+          {icon}
+        </span>
+        <span className="min-w-0">
+          <span className="block text-sm font-medium text-ink">{title}</span>
+          <span className="mt-0.5 block truncate text-[10px] text-ink-faint">{subtitle}</span>
+        </span>
+      </span>
+      <span className="flex shrink-0 items-center gap-1 text-[10px] text-ink-faint">
+        {action}
+        <IconArrowRight className="h-3.5 w-3.5" />
+      </span>
+    </button>
+  )
+}
+
+export function SettingsPage() {
+  const { currentBook } = useBooks()
+  const { motto, canEdit, daysSinceFirstUse } = useMotto()
+  const [mottoOpen, setMottoOpen] = useState(false)
+  const [pinyinOpen, setPinyinOpen] = useState(false)
+  const [error, setError] = useState('')
+
+  const editMotto = () => {
+    if (!canEdit) {
+      setError('坚持 3 天才能更换座右铭哦，继续加油！')
+      return
+    }
+    setError('')
+    setMottoOpen(true)
+  }
+
+  return (
+    <AppShell>
+      <header className="px-5 pb-3 pt-5">
+        <div className="flex items-center gap-3">
+          <Link
+            to="/study"
+            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-paper-line/80 bg-paper-light text-ink-soft transition active:scale-95"
+            aria-label="返回学习"
+          >
+            <IconChevronLeft className="h-4 w-4" />
+          </Link>
+          <div>
+            <p className="text-[9px] tracking-[0.26em] text-ink-faint">SETTINGS</p>
+            <h1 className="mt-0.5 font-serif text-[22px] font-semibold tracking-wide text-ink">
+              设置
+            </h1>
+          </div>
+          <span className="ml-auto flex h-9 w-9 items-center justify-center rounded-full bg-cinnabar-soft text-cinnabar">
+            <IconSettings className="h-4 w-4" />
+          </span>
+        </div>
+      </header>
+
+      <main className="flex-1 px-5 pb-8">
+        <section className="space-y-2.5">
+          <SettingsRow
+            icon={<IconSparkle className="h-4 w-4" />}
+            title="修改座右铭"
+            subtitle={motto?.text ?? '还没有设置座右铭'}
+            action={canEdit ? '可修改' : `还差 ${Math.max(0, 3 - daysSinceFirstUse)} 天`}
+            onClick={editMotto}
+          />
+
+          <SettingsRow
+            icon={<IconVolume className="h-4 w-4" />}
+            title="生僻字读音词典"
+            subtitle="自建词条优先于内置读音，下次遇到自动应用"
+            action="管理"
+            onClick={() => setPinyinOpen(true)}
+          />
+
+          <Link
+            to="/stats"
+            className="flex items-center justify-between gap-3 rounded-2xl border border-paper-line/80 bg-paper-light px-4 py-3.5 shadow-card transition active:scale-[0.995]"
+          >
+            <span className="flex items-center gap-3">
+              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-jade-soft text-jade">
+                <IconInfo className="h-4 w-4" />
+              </span>
+              <span>
+                <span className="block text-sm font-medium text-ink">学习统计</span>
+                <span className="mt-0.5 block text-[10px] text-ink-faint">当前书：{currentBook.title}</span>
+              </span>
+            </span>
+            <IconArrowRight className="h-3.5 w-3.5 text-ink-faint" />
+          </Link>
+
+          <Link
+            to="/library"
+            className="flex items-center justify-between gap-3 rounded-2xl border border-paper-line/80 bg-paper-light px-4 py-3.5 shadow-card transition active:scale-[0.995]"
+          >
+            <span className="flex items-center gap-3">
+              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-amber-soft text-amber">
+                <IconBook className="h-4 w-4" />
+              </span>
+              <span>
+                <span className="block text-sm font-medium text-ink">当前书经文库</span>
+                <span className="mt-0.5 block text-[10px] text-ink-faint">单条重背与批量练习</span>
+              </span>
+            </span>
+            <IconArrowRight className="h-3.5 w-3.5 text-ink-faint" />
+          </Link>
+        </section>
+
+        {error ? (
+          <p className="mt-3 rounded-xl bg-cinnabar-soft/60 px-3 py-2 text-[11px] text-cinnabar-deep">
+            {error}
+          </p>
+        ) : !canEdit ? (
+          <p className="mt-3 rounded-xl bg-amber-soft/50 px-3 py-2 text-[11px] text-amber">
+            座右铭锁定中：连续打卡满 3 天，或首次使用满 3 天后可修改。
+          </p>
+        ) : null}
+
+        <p className="mt-6 text-center text-[10px] leading-relaxed text-ink-faint">
+          词库：{currentBook.data.source}
+          <br />
+          学习进度按书籍分别保存在当前浏览器。
+        </p>
+      </main>
+
+      <MottoDialog
+        open={mottoOpen}
+        mode="edit"
+        onClose={() => {
+          setMottoOpen(false)
+          setError('')
+        }}
+      />
+      <PinyinDictionaryDialog open={pinyinOpen} onClose={() => setPinyinOpen(false)} />
+    </AppShell>
+  )
+}
