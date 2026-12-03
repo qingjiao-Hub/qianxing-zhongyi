@@ -6,13 +6,11 @@ import { findCurrentChapterIndex } from '../lib/chapterPlan'
 import { saveChallengeSession } from '../lib/challengeStorage'
 import { AppShell } from '../components/AppShell'
 import { ChallengeConfigDialog, type ChallengeOptions } from '../components/ChallengeConfigDialog'
-import { Seal } from '../components/Seal'
 import { SettingsButton } from '../components/SettingsButton'
 import {
   IconAlert,
   IconArrowRight,
   IconBook,
-  IconChart,
   IconInfo,
   IconKeyboard,
 } from '../components/Icons'
@@ -63,7 +61,7 @@ export function StudyPage() {
           <h1 className="mt-0.5 font-serif text-[24px] font-semibold tracking-wide text-ink">
             学习
           </h1>
-          <p className="mt-1 text-[11px] text-ink-faint">复习方法、统计与个人设置</p>
+          <p className="mt-1 text-[11px] text-ink-faint">沉浸阅读、历代注家与默写挑战</p>
           {isChapterBook ? (
             <p className="mt-1 text-[10px] font-medium text-cinnabar">
               当前进度：正在背 第 {currentChapterIndex || 1} 篇
@@ -111,17 +109,6 @@ export function StudyPage() {
           </div>
         </div>
 
-        <div className="mt-4 rounded-[1.75rem] border border-paper-line/80 bg-paper-light px-6 py-10 text-center shadow-card">
-          <Seal char="学" size="lg" className="mx-auto" />
-          <h2 className="mt-5 font-serif text-2xl font-semibold tracking-wide text-ink">
-            学习工具
-          </h2>
-          <p className="mt-2 text-sm text-ink-faint">默写挑战已上线</p>
-          <p className="mx-auto mt-4 max-w-[260px] text-[11px] leading-relaxed text-ink-faint">
-            先试试上方的默写挑战；更多复习方法与学习报告会陆续加入。现在也可以从底部「背诵」继续今天的任务。
-          </p>
-        </div>
-
         <div className="mt-4 grid gap-2.5">
           <Link
             to="/read"
@@ -135,42 +122,6 @@ export function StudyPage() {
                 <span className="block text-sm font-medium text-ink">经文阅读</span>
                 <span className="mt-0.5 block text-[10px] text-ink-faint">
                   按篇通读原文，展开查看历代名家注解
-                </span>
-              </span>
-            </span>
-            <IconArrowRight className="h-4 w-4 text-ink-faint" />
-          </Link>
-
-          <Link
-            to="/stats"
-            className="flex items-center justify-between rounded-2xl border border-paper-line/80 bg-paper-light px-4 py-3.5 text-left shadow-card transition active:scale-[0.995]"
-          >
-            <span className="flex items-center gap-3">
-              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-cinnabar-soft text-cinnabar">
-                <IconChart className="h-4 w-4" />
-              </span>
-              <span>
-                <span className="block text-sm font-medium text-ink">学习统计</span>
-                <span className="mt-0.5 block text-[10px] text-ink-faint">
-                  查看当前这本书的进度与打卡
-                </span>
-              </span>
-            </span>
-            <IconArrowRight className="h-4 w-4 text-ink-faint" />
-          </Link>
-
-          <Link
-            to="/library"
-            className="flex items-center justify-between rounded-2xl border border-paper-line/80 bg-paper-light px-4 py-3.5 text-left shadow-card transition active:scale-[0.995]"
-          >
-            <span className="flex items-center gap-3">
-              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-jade-soft text-jade">
-                <IconBook className="h-4 w-4" />
-              </span>
-              <span>
-                <span className="block text-sm font-medium text-ink">当前书经文库</span>
-                <span className="mt-0.5 block text-[10px] text-ink-faint">
-                  按篇章查看条文，单条重背或批量练习
                 </span>
               </span>
             </span>
