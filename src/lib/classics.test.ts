@@ -5,8 +5,10 @@ import {
   CLASSIC_MAIN_CATEGORIES,
   dynastyForAuthor,
   dynastyForBook,
+  dynastiesFor,
   formatCharacters,
   groupClassicVolumes,
+  indexBooksByAuthor,
   mainCategoriesFor,
   sortBooksByDynasty,
   subCategoriesFor,
@@ -91,6 +93,21 @@ describe('医家典籍数据', () => {
       book({ author: '李时珍', dynasty: '明' }),
     ]
     expect(authorsFor(books)).toEqual(['孙思邈', '李时珍'])
+    expect(dynastiesFor(books)).toEqual(['唐', '明'])
+  })
+
+  it('按 author 建立 RAG 检索索引', () => {
+    const books = [
+      book({ author: '黄元御', book_name: '四圣心源' }),
+      book({ author: '黄元御', book_name: '长沙药解' }),
+      book({ author: '李时珍', book_name: '本草纲目' }),
+    ]
+    const index = indexBooksByAuthor(books)
+    expect(Object.keys(index)).toEqual(['黄元御', '李时珍'])
+    expect(index['黄元御']).toHaveLength(2)
+    expect(index['黄元御'].map((entry) => entry.book_name)).toEqual(
+      expect.arrayContaining(['四圣心源', '长沙药解']),
+    )
   })
 
   it('作者朝代回退与字数格式化', () => {

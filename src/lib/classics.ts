@@ -139,6 +139,28 @@ export function authorsFor(books: ClassicBookMeta[]): string[] {
     .filter((author, index, all) => all.indexOf(author) === index)
 }
 
+export interface ClassicAuthorIndex {
+  author: string
+  books: ClassicBookMeta[]
+}
+
+/** AI/RAG 前置索引：按医家聚合著作，后续可按 author 精确过滤。 */
+export function indexBooksByAuthor(books: ClassicBookMeta[]): Record<string, ClassicBookMeta[]> {
+  const index: Record<string, ClassicBookMeta[]> = {}
+  for (const book of books) {
+    ;(index[book.author] ??= []).push(book)
+  }
+  for (const entries of Object.values(index)) {
+    entries.sort((a, b) => a.book_name.localeCompare(b.book_name, 'zh-CN'))
+  }
+  return index
+}
+
+export function dynastiesFor(books: ClassicBookMeta[]): string[] {
+  const present = new Set(books.map((book) => dynastyForBook(book)))
+  return [...present].sort((a, b) => dynastyRank(a) - dynastyRank(b))
+}
+
 export function dynastyForAuthor(author: string): string {
   return DYNASTY_BY_AUTHOR[author] ?? '古代'
 }

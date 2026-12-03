@@ -4,6 +4,7 @@ import {
   authorsFor,
   categoryForBook,
   dynastyForBook,
+  dynastiesFor,
   fetchClassicsManifest,
   formatCharacters,
   mainCategoriesFor,
@@ -22,6 +23,7 @@ export function ClassicsCatalog() {
   const [mainCategory, setMainCategory] = useState('全部')
   const [subCategory, setSubCategory] = useState('全部')
   const [author, setAuthor] = useState('全部')
+  const [dynasty, setDynasty] = useState('全部')
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(true)
 
@@ -46,8 +48,10 @@ export function ClassicsCatalog() {
   const mainCategories = mainCategoriesFor(books)
   const subCategories = mainCategory === '全部' ? [] : subCategoriesFor(books, mainCategory)
   const authors = authorsFor(books)
+  const dynasties = dynastiesFor(books)
 
   const filteredBooks = sortedBooks.filter((book) => {
+    if (dynasty !== '全部' && dynastyForBook(book) !== dynasty) return false
     if (viewMode === 'author') {
       return author === '全部' || book.author === author
     }
@@ -102,6 +106,9 @@ export function ClassicsCatalog() {
         </div>
         <span className="rounded-full bg-jade-soft px-2 py-1 text-[9px] text-jade">公有领域</span>
       </div>
+      <p className="mt-1 text-[10px] leading-relaxed text-ink-faint">
+        当前已收录 {authors.length} 位医家，共 {books.length} 部著作。支持按医家流派与朝代流派双重筛选。
+      </p>
 
       <div className="mt-3 grid grid-cols-2 gap-2">
         <button
@@ -208,11 +215,31 @@ export function ClassicsCatalog() {
         </div>
       )}
 
+      <div className="mt-2 flex items-center gap-1.5 overflow-x-auto pb-1">
+        <span className="shrink-0 text-[9px] text-ink-faint">朝代</span>
+        {['全部', ...dynasties].map((item) => (
+          <button
+            key={item}
+            type="button"
+            onClick={() => setDynasty(item)}
+            aria-pressed={dynasty === item}
+            className={
+              dynasty === item
+                ? 'shrink-0 rounded-full border border-cinnabar/30 bg-cinnabar-soft/55 px-2.5 py-1 text-[9px] text-cinnabar'
+                : 'shrink-0 rounded-full border border-paper-line/70 bg-paper-light px-2.5 py-1 text-[9px] text-ink-faint'
+            }
+          >
+            {item}
+          </button>
+        ))}
+      </div>
+
       <div className="mt-2 flex items-center justify-between text-[9px] text-ink-faint">
         <span>
           {filteredBooks.length} 部
           {viewMode === 'content' && mainCategory !== '全部' ? ` · ${mainCategory}` : ''}
           {viewMode === 'author' && author !== '全部' ? ` · ${author}` : ''}
+          {dynasty !== '全部' ? ` · ${dynasty}` : ''}
         </span>
         <span>按朝代排序</span>
       </div>
