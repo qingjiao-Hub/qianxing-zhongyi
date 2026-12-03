@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import {
-  dynastyForAuthor,
+  dynastyForBook,
   fetchClassicBook,
   fetchClassicsManifest,
   formatCharacters,
@@ -14,6 +14,46 @@ import { cn } from '../lib/cn'
 import { AppShell } from '../components/AppShell'
 import { ClassicsAttribution } from '../components/ClassicsAttribution'
 import { IconAlert, IconChevronLeft, IconChevronRight, IconList } from '../components/Icons'
+
+function VolumeOverview({
+  volumes,
+  onSelectVolume,
+}: {
+  volumes: ClassicVolume[]
+  onSelectVolume: (volume: ClassicVolume) => void
+}) {
+  return (
+    <div className="rounded-2xl border border-paper-line/70 bg-paper-light px-4 py-4 shadow-card">
+      <div className="flex items-end justify-between gap-3 border-b border-paper-line/60 pb-2.5">
+        <div>
+          <h2 className="font-serif text-lg font-semibold text-ink">目录</h2>
+          <p className="mt-0.5 text-[10px] text-ink-faint">选择一卷开始阅读，仅渲染所选卷内容</p>
+        </div>
+        <span className="shrink-0 text-[9px] text-ink-faint">{volumes.length} 卷</span>
+      </div>
+      <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
+        {volumes.map((volume) => (
+          <button
+            key={volume.id}
+            type="button"
+            onClick={() => onSelectVolume(volume)}
+            className="flex items-center justify-between gap-2 rounded-xl border border-paper-line/60 bg-paper px-3 py-2.5 text-left transition hover:border-cinnabar/30"
+          >
+            <span className="min-w-0">
+              <span className="block truncate font-serif text-[13px] font-medium text-ink">
+                {volume.title}
+              </span>
+              <span className="mt-0.5 block text-[9px] text-ink-faint">
+                {volume.sections.length} 节 · {volume.paragraphCount} 段
+              </span>
+            </span>
+            <IconChevronRight className="h-3.5 w-3.5 shrink-0 text-ink-faint" />
+          </button>
+        ))}
+      </div>
+    </div>
+  )
+}
 
 function VolumeDirectory({
   volumes,
@@ -116,12 +156,11 @@ export function ClassicReaderPage() {
   }, [sourceId])
 
   const volumes = useMemo(() => groupClassicVolumes(paragraphs), [paragraphs])
-  const volume = volumes.find((entry) => entry.id === selectedVolumeId) ?? volumes[0]
-  const expandedVolume = volumes.find((entry) => entry.id === expandedVolumeId) ?? volume
+  const volume = volumes.find((entry) => entry.id === selectedVolumeId)
+  const expandedVolume = volumes.find((entry) => entry.id === expandedVolumeId) ?? volumes[0]
 
   useEffect(() => {
     if (volumes.length === 0) return
-    setSelectedVolumeId((current) => current || volumes[0].id)
     setExpandedVolumeId((current) => current || volumes[0].id)
   }, [volumes])
 
@@ -134,6 +173,9 @@ export function ClassicReaderPage() {
 
   const scrollToSection = (sectionId: string) => {
     setDirectoryOpen(false)
+    if (!volume && expandedVolume) {
+      setSelectedVolumeId(expandedVolume.id)
+    }
     window.setTimeout(() => {
       document.getElementById(sectionId)?.scrollIntoView({ block: 'start', behavior: 'smooth' })
     }, 80)
@@ -150,7 +192,7 @@ export function ClassicReaderPage() {
     )
   }
 
-  if (error || !book || !volume) {
+  if (error || !book || volumes.length === 0) {
     return (
       <AppShell showNav={false}>
         <header className="px-5 pt-5">
@@ -195,7 +237,7 @@ export function ClassicReaderPage() {
               {book.book_name}
             </h1>
             <p className="mt-0.5 truncate text-[10px] text-ink-faint">
-              {book.author} · {dynastyForAuthor(book.author)}
+              {book.author} · {dynastyForBook(book)}
             </p>
           </div>
           <span className="h-10 w-10" />
@@ -218,8 +260,8 @@ export function ClassicReaderPage() {
             </p>
             <VolumeDirectory
               volumes={volumes}
-              selectedId={volume.id}
-              expandedId={expandedVolume?.id ?? volume.id}
+              selectedId={volume?.id ?? ''}
+              expandedId={expandedVolume?.id ?? ''}
               onSelectVolume={chooseVolume}
               onSelectSection={scrollToSection}
             />
@@ -233,7 +275,7 @@ export function ClassicReaderPage() {
             >
               <span className="flex min-w-0 items-center gap-2 text-[11px] text-ink-soft">
                 <IconList className="h-4 w-4 shrink-0 text-cinnabar" />
-                <span className="truncate">目录 · {volume.title}</span>
+                <span className="truncate">目录 · {volume?.title ?? '选择卷目'}</span>
               </span>
               <IconChevronRight
                 className={cn('h-4 w-4 shrink-0 text-ink-faint transition-transform', directoryOpen && 'rotate-90')}
@@ -244,15 +286,16 @@ export function ClassicReaderPage() {
               <div className="mb-3 max-h-[45dvh] overflow-y-auto rounded-2xl border border-paper-line/70 bg-paper-light p-2.5 shadow-card lg:hidden">
                 <VolumeDirectory
                   volumes={volumes}
-                  selectedId={volume.id}
-                  expandedId={expandedVolume?.id ?? volume.id}
+                  selectedId={volume?.id ?? ''}
+                  expandedId={expandedVolume?.id ?? ''}
                   onSelectVolume={chooseVolume}
                   onSelectSection={scrollToSection}
                 />
               </div>
             ) : null}
 
-            <div className="rounded-2xl border border-paper-line/70 bg-paper-light px-4 py-4 shadow-card">
+            {volume ? (
+              <div className="rounded-2xl border border-paper-line/70 bg-paper-light px-4 py-4 shadow-card">
               <div className="flex items-end justify-between gap-3 border-b border-paper-line/60 pb-2.5">
                 <h2 className="font-serif text-lg font-semibold text-ink">{volume.title}</h2>
                 <span className="shrink-0 text-[9px] text-ink-faint">
@@ -289,6 +332,9 @@ export function ClassicReaderPage() {
                 ))}
               </div>
             </div>
+            ) : (
+              <VolumeOverview volumes={volumes} onSelectVolume={chooseVolume} />
+            )}
           </div>
         </div>
       </main>

@@ -1,20 +1,27 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
+  authorsFor,
   categoryForBook,
-  CLASSIC_CATEGORIES,
-  dynastyForAuthor,
+  dynastyForBook,
   fetchClassicsManifest,
   formatCharacters,
-  type ClassicCategory,
+  mainCategoriesFor,
+  sortBooksByDynasty,
+  subCategoriesFor,
   type ClassicsManifest,
 } from '../lib/classics'
 import { ClassicsAttribution } from './ClassicsAttribution'
 import { IconArrowRight, IconChevronRight, IconInfo } from './Icons'
 
+type ViewMode = 'content' | 'author'
+
 export function ClassicsCatalog() {
   const [manifest, setManifest] = useState<ClassicsManifest | null>(null)
-  const [category, setCategory] = useState<'全部' | ClassicCategory>('全部')
+  const [viewMode, setViewMode] = useState<ViewMode>('content')
+  const [mainCategory, setMainCategory] = useState('全部')
+  const [subCategory, setSubCategory] = useState('全部')
+  const [author, setAuthor] = useState('全部')
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(true)
 
@@ -35,8 +42,25 @@ export function ClassicsCatalog() {
   }, [])
 
   const books = manifest?.books ?? []
-  const filteredBooks =
-    category === '全部' ? books : books.filter((book) => categoryForBook(book) === category)
+  const sortedBooks = sortBooksByDynasty(books)
+  const mainCategories = mainCategoriesFor(books)
+  const subCategories = mainCategory === '全部' ? [] : subCategoriesFor(books, mainCategory)
+  const authors = authorsFor(books)
+
+  const filteredBooks = sortedBooks.filter((book) => {
+    if (viewMode === 'author') {
+      return author === '全部' || book.author === author
+    }
+    return (
+      (mainCategory === '全部' || categoryForBook(book) === mainCategory) &&
+      (mainCategory === '全部' || subCategory === '全部' || book.sub_category === subCategory)
+    )
+  })
+
+  const chooseMainCategory = (category: string) => {
+    setMainCategory(category)
+    setSubCategory('全部')
+  }
 
   if (loading) {
     return (
@@ -79,34 +103,121 @@ export function ClassicsCatalog() {
         <span className="rounded-full bg-jade-soft px-2 py-1 text-[9px] text-jade">公有领域</span>
       </div>
 
-      <div className="-mx-1 mt-3 flex gap-1.5 overflow-x-auto px-1 pb-1">
-        {(['全部', ...CLASSIC_CATEGORIES] as const).map((item) => {
-          const count =
-            item === '全部'
-              ? books.length
-              : books.filter((book) => categoryForBook(book) === item).length
-          return (
-            <button
-              key={item}
-              type="button"
-              onClick={() => setCategory(item)}
-              aria-pressed={category === item}
-              className={
-                category === item
-                  ? 'shrink-0 rounded-full border border-ink bg-ink px-3 py-1.5 text-[10px] font-medium text-paper-light'
-                  : 'shrink-0 rounded-full border border-paper-line/80 bg-paper-light px-3 py-1.5 text-[10px] text-ink-soft'
-              }
-            >
-              {item}
-              <span className={category === item ? 'ml-1 text-paper-light/55' : 'ml-1 text-ink-faint'}>
-                {count}
-              </span>
-            </button>
-          )
-        })}
+      <div className="mt-3 grid grid-cols-2 gap-2">
+        <button
+          type="button"
+          onClick={() => setViewMode('content')}
+          aria-pressed={viewMode === 'content'}
+          className={
+            viewMode === 'content'
+              ? 'rounded-xl border border-cinnabar/30 bg-cinnabar-soft/55 px-3 py-2 text-xs font-medium text-cinnabar'
+              : 'rounded-xl border border-paper-line/80 bg-paper-light px-3 py-2 text-xs text-ink-faint'
+          }
+        >
+          按内容分类
+        </button>
+        <button
+          type="button"
+          onClick={() => setViewMode('author')}
+          aria-pressed={viewMode === 'author'}
+          className={
+            viewMode === 'author'
+              ? 'rounded-xl border border-cinnabar/30 bg-cinnabar-soft/55 px-3 py-2 text-xs font-medium text-cinnabar'
+              : 'rounded-xl border border-paper-line/80 bg-paper-light px-3 py-2 text-xs text-ink-faint'
+          }
+        >
+          按医家流派
+        </button>
       </div>
 
-      <div className="mt-3 space-y-2.5">
+      {viewMode === 'content' ? (
+        <div className="mt-3 space-y-1.5">
+          <div className="-mx-1 flex gap-1.5 overflow-x-auto px-1 pb-1">
+            {['全部', ...mainCategories].map((item) => {
+              const count =
+                item === '全部'
+                  ? books.length
+                  : books.filter((book) => categoryForBook(book) === item).length
+              return (
+                <button
+                  key={item}
+                  type="button"
+                  onClick={() => chooseMainCategory(item)}
+                  aria-pressed={mainCategory === item}
+                  className={
+                    mainCategory === item
+                      ? 'shrink-0 rounded-full border border-ink bg-ink px-3 py-1.5 text-[10px] font-medium text-paper-light'
+                      : 'shrink-0 rounded-full border border-paper-line/80 bg-paper-light px-3 py-1.5 text-[10px] text-ink-soft'
+                  }
+                >
+                  {item}
+                  <span className={mainCategory === item ? 'ml-1 text-paper-light/55' : 'ml-1 text-ink-faint'}>
+                    {count}
+                  </span>
+                </button>
+              )
+            })}
+          </div>
+
+          {mainCategory !== '全部' && subCategories.length > 0 ? (
+            <div className="-mx-1 flex gap-1.5 overflow-x-auto px-1 pb-1">
+              {['全部', ...subCategories].map((item) => (
+                <button
+                  key={item}
+                  type="button"
+                  onClick={() => setSubCategory(item)}
+                  aria-pressed={subCategory === item}
+                  className={
+                    subCategory === item
+                      ? 'shrink-0 rounded-full border border-cinnabar/30 bg-cinnabar-soft/55 px-2.5 py-1 text-[9px] text-cinnabar'
+                      : 'shrink-0 rounded-full border border-paper-line/70 bg-paper-light px-2.5 py-1 text-[9px] text-ink-faint'
+                  }
+                >
+                  {item}
+                </button>
+              ))}
+            </div>
+          ) : null}
+        </div>
+      ) : (
+        <div className="-mx-1 mt-3 flex gap-1.5 overflow-x-auto px-1 pb-1">
+          {['全部', ...authors].map((item) => {
+            const count =
+              item === '全部'
+                ? books.length
+                : books.filter((book) => book.author === item).length
+            return (
+              <button
+                key={item}
+                type="button"
+                onClick={() => setAuthor(item)}
+                aria-pressed={author === item}
+                className={
+                  author === item
+                    ? 'shrink-0 rounded-full border border-ink bg-ink px-3 py-1.5 text-[10px] font-medium text-paper-light'
+                    : 'shrink-0 rounded-full border border-paper-line/80 bg-paper-light px-3 py-1.5 text-[10px] text-ink-soft'
+                }
+              >
+                {item}
+                <span className={author === item ? 'ml-1 text-paper-light/55' : 'ml-1 text-ink-faint'}>
+                  {count}
+                </span>
+              </button>
+            )
+          })}
+        </div>
+      )}
+
+      <div className="mt-2 flex items-center justify-between text-[9px] text-ink-faint">
+        <span>
+          {filteredBooks.length} 部
+          {viewMode === 'content' && mainCategory !== '全部' ? ` · ${mainCategory}` : ''}
+          {viewMode === 'author' && author !== '全部' ? ` · ${author}` : ''}
+        </span>
+        <span>按朝代排序</span>
+      </div>
+
+      <div className="mt-2 space-y-2.5">
         {filteredBooks.map((book, index) => (
           <Link
             key={book.source_id}
@@ -134,13 +245,20 @@ export function ClassicsCatalog() {
                 ) : null}
               </span>
               <span className="mt-1 block text-[10px] text-ink-faint">
-                {book.author} · {dynastyForAuthor(book.author)} · {book.volumes} 卷
+                {book.author} · {dynastyForBook(book)} · {book.volumes} 卷
               </span>
               <span className="mt-0.5 block text-[10px] text-ink-faint">
                 {book.paragraphs.toLocaleString('zh-CN')} 段 · {formatCharacters(book.characters)}
               </span>
-              <span className="mt-1 inline-flex rounded-full bg-ink/[0.04] px-1.5 py-0.5 text-[8px] text-ink-soft">
-                {categoryForBook(book)}
+              <span className="mt-1 flex flex-wrap gap-1">
+                <span className="rounded-full bg-ink/[0.04] px-1.5 py-0.5 text-[8px] text-ink-soft">
+                  {categoryForBook(book)}
+                </span>
+                {book.sub_category ? (
+                  <span className="rounded-full bg-cinnabar-soft/50 px-1.5 py-0.5 text-[8px] text-cinnabar">
+                    {book.sub_category}
+                  </span>
+                ) : null}
               </span>
             </span>
 
@@ -150,7 +268,7 @@ export function ClassicsCatalog() {
 
         {filteredBooks.length === 0 ? (
           <p className="rounded-2xl border border-dashed border-paper-line bg-paper-light/60 px-4 py-8 text-center text-[11px] text-ink-faint">
-            这个分类暂时没有书。
+            这个筛选组合下暂时没有书。
           </p>
         ) : null}
       </div>
@@ -158,7 +276,7 @@ export function ClassicsCatalog() {
       <div className="mt-5 flex items-start gap-2 rounded-2xl border border-jade/15 bg-jade-soft/40 px-3.5 py-3 text-[10px] leading-relaxed text-ink-soft">
         <IconInfo className="mt-0.5 h-4 w-4 shrink-0 text-jade" />
         <p>
-          点击书目后按需加载正文，不占用背诵主包体积。原文保持古籍原貌，现代标点、排版与提要由本应用独立整理。
+          点击书目后按需加载正文，不占用背诵主包体积。大体积书籍默认先显示卷目，选择卷后再渲染该卷内容。
         </p>
       </div>
 

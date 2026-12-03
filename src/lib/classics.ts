@@ -2,6 +2,9 @@ export interface ClassicBookMeta {
   source_id: string
   book_name: string
   author: string
+  dynasty?: string
+  main_category?: string
+  sub_category?: string
   file: string
   paragraphs: number
   characters: number
@@ -55,28 +58,85 @@ const DYNASTY_BY_AUTHOR: Record<string, string> = {
   皇甫谧: '西晋',
 }
 
-export const CLASSIC_CATEGORIES = ['伤寒类', '温病类', '本草方剂', '针灸脉学'] as const
-export type ClassicCategory = (typeof CLASSIC_CATEGORIES)[number]
+export const CLASSIC_MAIN_CATEGORIES = ['医理类', '临证类', '本草方剂', '针灸脉学'] as const
+export type ClassicMainCategory = (typeof CLASSIC_MAIN_CATEGORIES)[number]
 
-const CATEGORY_BY_SOURCE: Record<string, ClassicCategory> = {
-  SHSRC0055: '伤寒类',
-  SHSRC0036: '伤寒类',
-  SHSRC0052: '伤寒类',
-  SHSRC0005: '伤寒类',
-  SHSRC0045: '伤寒类',
-  SHSRC0022: '伤寒类',
-  SHSRC0041: '伤寒类',
-  SHSRC0013: '伤寒类',
-  'TCM-001': '温病类',
+const CATEGORY_BY_SOURCE: Record<string, ClassicMainCategory> = {
+  SHSRC0055: '医理类',
+  SHSRC0036: '医理类',
+  SHSRC0052: '医理类',
+  SHSRC0005: '医理类',
+  SHSRC0045: '医理类',
+  SHSRC0022: '医理类',
+  SHSRC0041: '医理类',
+  SHSRC0013: '医理类',
+  'TCM-001': '医理类',
   'TCM-002': '本草方剂',
   'TCM-003': '针灸脉学',
   'TCM-004': '针灸脉学',
 }
 
-export function categoryForBook(book: ClassicBookMeta): ClassicCategory | '其他' {
-  const category = book.category as ClassicCategory | undefined
-  if (category && CLASSIC_CATEGORIES.includes(category)) return category
-  return CATEGORY_BY_SOURCE[book.source_id] ?? '其他'
+export function categoryForBook(book: ClassicBookMeta): string {
+  return book.main_category || CATEGORY_BY_SOURCE[book.source_id] || '其他'
+}
+
+export const DYNASTY_ORDER = [
+  '先秦',
+  '汉',
+  '晋',
+  '南北朝',
+  '隋',
+  '唐',
+  '宋',
+  '金',
+  '金元',
+  '元',
+  '明',
+  '明末清初',
+  '清',
+  '日本江户',
+  '民国',
+  '近现代',
+] as const
+
+export function dynastyForBook(book: ClassicBookMeta): string {
+  return book.dynasty || dynastyForAuthor(book.author)
+}
+
+export function dynastyRank(dynasty: string): number {
+  const index = DYNASTY_ORDER.indexOf(dynasty as (typeof DYNASTY_ORDER)[number])
+  return index === -1 ? DYNASTY_ORDER.length : index
+}
+
+export function sortBooksByDynasty(books: ClassicBookMeta[]): ClassicBookMeta[] {
+  return [...books].sort((a, b) => {
+    const rank = dynastyRank(dynastyForBook(a)) - dynastyRank(dynastyForBook(b))
+    return rank !== 0 ? rank : a.book_name.localeCompare(b.book_name, 'zh-CN')
+  })
+}
+
+export function mainCategoriesFor(books: ClassicBookMeta[]): string[] {
+  const present = new Set(books.map((book) => categoryForBook(book)))
+  return [
+    ...CLASSIC_MAIN_CATEGORIES.filter((category) => present.has(category)),
+    ...[...present].filter(
+      (category) =>
+        !CLASSIC_MAIN_CATEGORIES.includes(category as ClassicMainCategory) && category !== '其他',
+    ),
+  ]
+}
+
+export function subCategoriesFor(books: ClassicBookMeta[], mainCategory: string): string[] {
+  const scoped = mainCategory === '全部' ? books : books.filter((book) => categoryForBook(book) === mainCategory)
+  return [...new Set(scoped.map((book) => book.sub_category).filter((value): value is string => Boolean(value)))].sort(
+    (a, b) => a.localeCompare(b, 'zh-CN'),
+  )
+}
+
+export function authorsFor(books: ClassicBookMeta[]): string[] {
+  return sortBooksByDynasty(books)
+    .map((book) => book.author)
+    .filter((author, index, all) => all.indexOf(author) === index)
 }
 
 export function dynastyForAuthor(author: string): string {
