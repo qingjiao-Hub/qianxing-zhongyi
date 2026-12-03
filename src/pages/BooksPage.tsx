@@ -1,4 +1,4 @@
-﻿import { useNavigate } from 'react-router-dom'
+import { useNavigate, useSearchParams } from 'react-router-dom'
 import type { BookRuntime } from '../data/books'
 import { useBooks } from '../context/BooksContext'
 import { useStudy } from '../context/StudyContext'
@@ -6,6 +6,7 @@ import { getLearnedCount } from '../lib/scheduler'
 import { loadProgress } from '../lib/storage'
 import { cn } from '../lib/cn'
 import { AppShell } from '../components/AppShell'
+import { ClassicsCatalog } from '../components/ClassicsCatalog'
 import { ProgressBar } from '../components/ProgressBar'
 import { Seal } from '../components/Seal'
 import { SettingsButton } from '../components/SettingsButton'
@@ -27,8 +28,15 @@ const ACCENT_TEXT: Record<BookRuntime['accent'], string> = {
 
 export function BooksPage() {
   const navigate = useNavigate()
+  const [searchParams, setSearchParams] = useSearchParams()
   const { books, currentBook, selectBook } = useBooks()
   const { progress } = useStudy()
+  const tab = searchParams.get('tab') === 'classics' ? 'classics' : 'books'
+
+  const switchTab = (next: 'books' | 'classics') => {
+    setSearchParams(next === 'classics' ? { tab: 'classics' } : {}, { replace: true })
+    window.scrollTo({ top: 0, behavior: 'auto' })
+  }
 
   const openBook = (book: BookRuntime) => {
     selectBook(book.id)
@@ -44,13 +52,46 @@ export function BooksPage() {
             书库
           </h1>
           <p className="mt-1 text-[11px] text-ink-faint">
-            选一本书，开始今天的默背
+            {tab === 'classics' ? '八部医家原著，按需加载阅读' : '选一本书，开始今天的默背'}
           </p>
         </div>
         <SettingsButton />
       </header>
 
+      <div className="mt-3 grid grid-cols-2 gap-2 px-5">
+        <button
+          type="button"
+          onClick={() => switchTab('books')}
+          aria-pressed={tab === 'books'}
+          className={cn(
+            'min-h-10 rounded-xl border text-xs font-medium transition',
+            tab === 'books'
+              ? 'border-cinnabar/30 bg-cinnabar-soft/55 text-cinnabar'
+              : 'border-paper-line/80 bg-paper-light text-ink-faint',
+          )}
+        >
+          背诵书目
+        </button>
+        <button
+          type="button"
+          onClick={() => switchTab('classics')}
+          aria-pressed={tab === 'classics'}
+          className={cn(
+            'min-h-10 rounded-xl border text-xs font-medium transition',
+            tab === 'classics'
+              ? 'border-cinnabar/30 bg-cinnabar-soft/55 text-cinnabar'
+              : 'border-paper-line/80 bg-paper-light text-ink-faint',
+          )}
+        >
+          医家典籍
+        </button>
+      </div>
+
       <main className="flex-1 px-5 pb-6">
+        {tab === 'classics' ? (
+          <ClassicsCatalog />
+        ) : (
+          <>
         <div className="mt-3 flex items-center gap-2 rounded-2xl border border-cinnabar/15 bg-cinnabar-soft/35 px-3.5 py-2.5">
           <span className="h-1.5 w-1.5 rounded-full bg-cinnabar" />
           <p className="text-[11px] text-ink-soft">
@@ -184,6 +225,8 @@ export function BooksPage() {
         <p className="mt-2 text-center text-[9px] leading-relaxed text-ink-faint/70">
           古籍原文属于公有领域，现代注解与翻译版权归原作者所有。
         </p>
+          </>
+        )}
       </main>
     </AppShell>
   )

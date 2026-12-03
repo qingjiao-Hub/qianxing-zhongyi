@@ -1,0 +1,299 @@
+import { useEffect, useMemo, useState } from 'react'
+import { Link, useParams } from 'react-router-dom'
+import {
+  dynastyForAuthor,
+  fetchClassicBook,
+  fetchClassicsManifest,
+  formatCharacters,
+  groupClassicVolumes,
+  type ClassicBookMeta,
+  type ClassicParagraph,
+  type ClassicVolume,
+} from '../lib/classics'
+import { cn } from '../lib/cn'
+import { AppShell } from '../components/AppShell'
+import { ClassicsAttribution } from '../components/ClassicsAttribution'
+import { IconAlert, IconChevronLeft, IconChevronRight, IconList } from '../components/Icons'
+
+function VolumeDirectory({
+  volumes,
+  selectedId,
+  expandedId,
+  onSelectVolume,
+  onSelectSection,
+}: {
+  volumes: ClassicVolume[]
+  selectedId: string
+  expandedId: string
+  onSelectVolume: (volume: ClassicVolume) => void
+  onSelectSection: (sectionId: string) => void
+}) {
+  return (
+    <div className="space-y-1">
+      {volumes.map((volume) => {
+        const selected = volume.id === selectedId
+        const expanded = volume.id === expandedId
+        return (
+          <div key={volume.id}>
+            <button
+              type="button"
+              onClick={() => onSelectVolume(volume)}
+              className={cn(
+                'flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-left text-[11px] transition',
+                selected
+                  ? 'bg-cinnabar-soft/60 font-medium text-cinnabar'
+                  : 'text-ink-soft hover:bg-ink/[0.04]',
+              )}
+            >
+              <span className="min-w-0 truncate">{volume.title}</span>
+              <span className="flex shrink-0 items-center gap-1 text-[9px] text-ink-faint">
+                {volume.paragraphCount}
+                <IconChevronRight
+                  className={cn('h-3 w-3 transition-transform', expanded && 'rotate-90')}
+                />
+              </span>
+            </button>
+            {expanded ? (
+              <div className="mb-1 ml-2 space-y-0.5 border-l border-paper-line/70 pl-2">
+                {volume.sections.map((section) => (
+                  <button
+                    key={section.id}
+                    type="button"
+                    onClick={() => onSelectSection(section.id)}
+                    className="block w-full truncate rounded px-2 py-1 text-left text-[10px] text-ink-faint transition hover:bg-ink/[0.04] hover:text-ink-soft"
+                  >
+                    {section.title}
+                  </button>
+                ))}
+              </div>
+            ) : null}
+          </div>
+        )
+      })}
+    </div>
+  )
+}
+
+export function ClassicReaderPage() {
+  const { sourceId } = useParams()
+  const [book, setBook] = useState<ClassicBookMeta | null>(null)
+  const [paragraphs, setParagraphs] = useState<ClassicParagraph[]>([])
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState('')
+  const [selectedVolumeId, setSelectedVolumeId] = useState('')
+  const [expandedVolumeId, setExpandedVolumeId] = useState('')
+  const [directoryOpen, setDirectoryOpen] = useState(false)
+
+  useEffect(() => {
+    const controller = new AbortController()
+    setLoading(true)
+    setError('')
+    setBook(null)
+    setParagraphs([])
+    setSelectedVolumeId('')
+    setExpandedVolumeId('')
+    setDirectoryOpen(false)
+
+    async function load() {
+      const manifest = await fetchClassicsManifest(controller.signal)
+      const meta = manifest.books.find((entry) => entry.source_id === sourceId)
+      if (!meta) throw new Error('没有找到这本典籍')
+      const data = await fetchClassicBook(meta.file, controller.signal)
+      setBook(meta)
+      setParagraphs(data)
+    }
+
+    load()
+      .catch((reason: unknown) => {
+        if (controller.signal.aborted) return
+        setError(reason instanceof Error ? reason.message : '典籍加载失败')
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) setLoading(false)
+      })
+
+    return () => controller.abort()
+  }, [sourceId])
+
+  const volumes = useMemo(() => groupClassicVolumes(paragraphs), [paragraphs])
+  const volume = volumes.find((entry) => entry.id === selectedVolumeId) ?? volumes[0]
+  const expandedVolume = volumes.find((entry) => entry.id === expandedVolumeId) ?? volume
+
+  useEffect(() => {
+    if (volumes.length === 0) return
+    setSelectedVolumeId((current) => current || volumes[0].id)
+    setExpandedVolumeId((current) => current || volumes[0].id)
+  }, [volumes])
+
+  const chooseVolume = (next: ClassicVolume) => {
+    setSelectedVolumeId(next.id)
+    setExpandedVolumeId(next.id)
+    setDirectoryOpen(false)
+    window.scrollTo({ top: 0, behavior: 'auto' })
+  }
+
+  const scrollToSection = (sectionId: string) => {
+    setDirectoryOpen(false)
+    window.setTimeout(() => {
+      document.getElementById(sectionId)?.scrollIntoView({ block: 'start', behavior: 'smooth' })
+    }, 80)
+  }
+
+  if (loading) {
+    return (
+      <AppShell showNav={false}>
+        <div className="flex flex-1 items-center justify-center">
+          <span className="h-7 w-7 animate-spin rounded-full border-2 border-paper-line border-t-cinnabar" />
+        </div>
+        <ClassicsAttribution />
+      </AppShell>
+    )
+  }
+
+  if (error || !book || !volume) {
+    return (
+      <AppShell showNav={false}>
+        <header className="px-5 pt-5">
+          <Link
+            to="/books?tab=classics"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-paper-line/80 bg-paper-light text-ink-soft"
+            aria-label="返回医家典籍"
+          >
+            <IconChevronLeft className="h-4 w-4" />
+          </Link>
+        </header>
+        <main className="flex flex-1 flex-col items-center justify-center px-6 text-center">
+          <IconAlert className="h-8 w-8 text-cinnabar/60" />
+          <h1 className="mt-4 font-serif text-xl font-semibold text-ink">典籍暂时无法打开</h1>
+          <p className="mt-2 max-w-[260px] text-[11px] leading-relaxed text-ink-faint">{error}</p>
+          <Link
+            to="/books?tab=classics"
+            className="mt-5 rounded-full bg-cinnabar px-5 py-2.5 text-xs text-paper-light"
+          >
+            返回医家典籍
+          </Link>
+        </main>
+        <ClassicsAttribution />
+      </AppShell>
+    )
+  }
+
+  return (
+    <AppShell showNav={false}>
+      <header className="px-5 pb-3 pt-5">
+        <div className="flex items-center justify-between gap-3">
+          <Link
+            to="/books?tab=classics"
+            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-paper-line/80 bg-paper-light text-ink-soft"
+            aria-label="返回医家典籍"
+          >
+            <IconChevronLeft className="h-4 w-4" />
+          </Link>
+          <div className="min-w-0 text-center">
+            <p className="text-[9px] tracking-[0.24em] text-ink-faint">医家典籍</p>
+            <h1 className="mt-0.5 truncate font-serif text-lg font-semibold text-ink">
+              {book.book_name}
+            </h1>
+            <p className="mt-0.5 truncate text-[10px] text-ink-faint">
+              {book.author} · {dynastyForAuthor(book.author)}
+            </p>
+          </div>
+          <span className="h-10 w-10" />
+        </div>
+      </header>
+
+      <main className="flex-1 px-5 pb-16">
+        {book.no_punctuation ? (
+          <div className="mb-3 flex items-start gap-2 rounded-xl border border-amber/25 bg-amber-soft/60 px-3 py-2.5 text-[10px] leading-relaxed text-amber">
+            <IconAlert className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+            古籍原貌无标点，建议配合诵读
+          </div>
+        ) : null}
+
+        <div className="flex items-start gap-4">
+          <aside className="sticky top-4 hidden max-h-[calc(100dvh-160px)] w-48 shrink-0 overflow-y-auto rounded-2xl border border-paper-line/70 bg-paper-light p-2.5 shadow-card lg:block">
+            <p className="mb-1.5 flex items-center gap-1.5 px-1.5 text-[9px] tracking-[0.18em] text-ink-faint">
+              <IconList className="h-3.5 w-3.5" />
+              目录
+            </p>
+            <VolumeDirectory
+              volumes={volumes}
+              selectedId={volume.id}
+              expandedId={expandedVolume?.id ?? volume.id}
+              onSelectVolume={chooseVolume}
+              onSelectSection={scrollToSection}
+            />
+          </aside>
+
+          <div className="min-w-0 flex-1">
+            <button
+              type="button"
+              onClick={() => setDirectoryOpen((open) => !open)}
+              className="mb-3 flex w-full items-center justify-between gap-2 rounded-xl border border-paper-line/80 bg-paper-light px-3 py-2.5 text-left lg:hidden"
+            >
+              <span className="flex min-w-0 items-center gap-2 text-[11px] text-ink-soft">
+                <IconList className="h-4 w-4 shrink-0 text-cinnabar" />
+                <span className="truncate">目录 · {volume.title}</span>
+              </span>
+              <IconChevronRight
+                className={cn('h-4 w-4 shrink-0 text-ink-faint transition-transform', directoryOpen && 'rotate-90')}
+              />
+            </button>
+
+            {directoryOpen ? (
+              <div className="mb-3 max-h-[45dvh] overflow-y-auto rounded-2xl border border-paper-line/70 bg-paper-light p-2.5 shadow-card lg:hidden">
+                <VolumeDirectory
+                  volumes={volumes}
+                  selectedId={volume.id}
+                  expandedId={expandedVolume?.id ?? volume.id}
+                  onSelectVolume={chooseVolume}
+                  onSelectSection={scrollToSection}
+                />
+              </div>
+            ) : null}
+
+            <div className="rounded-2xl border border-paper-line/70 bg-paper-light px-4 py-4 shadow-card">
+              <div className="flex items-end justify-between gap-3 border-b border-paper-line/60 pb-2.5">
+                <h2 className="font-serif text-lg font-semibold text-ink">{volume.title}</h2>
+                <span className="shrink-0 text-[9px] text-ink-faint">
+                  {volume.paragraphCount} 段 · {formatCharacters(
+                    paragraphs
+                      .filter((item) => (item.volume?.trim() || '正文') === volume.title)
+                      .reduce((sum, item) => sum + item.paragraph.length, 0),
+                  )}
+                </span>
+              </div>
+
+              <div className="mt-3 space-y-5">
+                {volume.sections.map((section) => (
+                  <section key={section.id} id={section.id} className="scroll-mt-4">
+                    {section.title !== '正文' || volume.sections.length > 1 ? (
+                      <h3 className="mb-1.5 font-serif text-sm font-semibold text-cinnabar">
+                        {section.title}
+                      </h3>
+                    ) : null}
+                    <div className="space-y-2.5">
+                      {section.paragraphs.map((paragraph, index) => (
+                        <p
+                          key={`${section.id}-${index}`}
+                          className={cn(
+                            'whitespace-pre-wrap font-serif text-[15px] leading-[1.95] text-ink',
+                            book.no_punctuation ? 'tracking-wide' : 'text-justify',
+                          )}
+                        >
+                          {paragraph}
+                        </p>
+                      ))}
+                    </div>
+                  </section>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <ClassicsAttribution />
+    </AppShell>
+  )
+}

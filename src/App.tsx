@@ -7,6 +7,7 @@ import { PinyinProvider } from './context/PinyinContext'
 import { MottoGate } from './components/MottoDialog'
 import { BooksPage } from './pages/BooksPage'
 import { ChallengePage } from './pages/ChallengePage'
+import { ClassicReaderPage } from './pages/ClassicReaderPage'
 import { HomePage } from './pages/HomePage'
 import { LibraryPage } from './pages/LibraryPage'
 import { ReadPage } from './pages/ReadPage'
@@ -39,6 +40,7 @@ function BookScopedApp() {
           <Routes>
             <Route path="/" element={<HomePage />} />
             <Route path="/books" element={<BooksPage />} />
+            <Route path="/classics/:sourceId" element={<ClassicReaderPage />} />
             <Route path="/recite" element={<ReciteRoute />} />
             <Route path="/library" element={<LibraryPage />} />
             <Route path="/read" element={<ReadPage />} />

@@ -18,7 +18,7 @@ export function BottomNav() {
       to: '/books',
       label: '书库',
       icon: IconBooks,
-      active: location.pathname === '/books',
+      active: location.pathname === '/books' || location.pathname.startsWith('/classics'),
     },
     {
       to: '/',
