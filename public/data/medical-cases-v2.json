@@ -28,7 +28,10 @@
       "shanghan#15"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "阴虚风湿。",
+    "pulse": "救逆则有复脉建中之类",
+    "low_info": true
   },
   {
     "case_id": "LZZN-0002",
@@ -57,7 +60,10 @@
       "shanghan#397"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "春温身热，六日不解，邪陷劫津，舌绛，骨节痛，以甘寒熄邪。",
+    "pulse": "原文未载",
+    "low_info": false
   },
   {
     "case_id": "LZZN-0003",
@@ -86,7 +92,10 @@
       "shanghan#303"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "温热病，已伤少阴之阴，少壮阴未易复者，恰当夏令发泄，百益酒酿造有灰，辛热劫阴泄气，致形体颓然，药难见效，每日饵鸡距子生。",
+    "pulse": "复脉法",
+    "low_info": false
   },
   {
     "case_id": "LZZN-0004",
@@ -117,7 +126,10 @@
       "shanghan#219"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "中恶暑厥，苍术。",
+    "pulse": "原文未载",
+    "low_info": false
   },
   {
     "case_id": "LZZN-0005",
@@ -148,7 +160,10 @@
       "shanghan#73"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "痞结胸满，仲景列于太阴篇中，概可推求其理矣。",
+    "pulse": "色脉非是有余",
+    "low_info": false
   },
   {
     "case_id": "LZZN-0006",
@@ -178,7 +193,10 @@
       "shanghan#307"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "口鼻受寒暄不正之气，过募原，扰胃系，寒热已罢，犹不饱不饥，舌边赤，中心黄。",
+    "pulse": "诊脉右搏数，诊脉，辰刻诊脉濡小，又 脉左沉数",
+    "low_info": false
   },
   {
     "case_id": "LZZN-0007",
@@ -207,7 +225,10 @@
       "shanghan#149"
     ],
     "confidence": "B",
-    "confidence_note": "六经按方测证推定，原文未明言"
+    "confidence_note": "六经按方测证推定，原文未明言",
+    "symptoms_text": "暑热，头胀，咳喉痛，鲜荷叶杏仁。",
+    "pulse": "脉虚",
+    "low_info": false
   },
   {
     "case_id": "LZZN-0008",
@@ -238,7 +259,10 @@
       "shanghan#219"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "风温阳疟，杏仁。",
+    "pulse": "脉如平人，经言暑脉自虚",
+    "low_info": false
   },
   {
     "case_id": "LZZN-0009",
@@ -267,7 +291,10 @@
       "shanghan#149"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "当年久痢。",
+    "pulse": "又 脉左细，诊得脉弦，诊脉坚劲不和，冲脉气震高突，络脉结涩而痛者",
+    "low_info": true
   },
   {
     "case_id": "LZZN-0010",
@@ -298,7 +325,10 @@
       "shanghan#219"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "阴疟后，内热。",
+    "pulse": "原文未载",
+    "low_info": true
   },
   {
     "case_id": "LZZN-0011",
@@ -329,7 +359,10 @@
       "shanghan#219"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "嗽，寒从背起，此属肺疟，桂枝。",
+    "pulse": "范 脉寸大",
+    "low_info": false
   },
   {
     "case_id": "LZZN-0012",
@@ -360,7 +393,10 @@
       "shanghan#97"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "三疟皆邪入阴络，故汗下为忌，经年疟罢，瘕疟母，仍聚季胁，邪攻血气之结，攻逐瘀聚，升降以通阴阳。",
+    "pulse": "但诊脉细微，其脉色自有阳胜之候，其脉色，有滋阴之复脉汤",
+    "low_info": false
   },
   {
     "case_id": "LZZN-0013",
@@ -390,7 +426,10 @@
       "shanghan#373"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "热渐入里，胸痞便泄。",
+    "pulse": "脉左小右大",
+    "low_info": false
   },
   {
     "case_id": "LZZN-0014",
@@ -421,7 +460,10 @@
       "shanghan#15"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "背寒，舌白粉胎，知饥食无味，此为无阳，温中下以托邪，生白术。",
+    "pulse": "八脉以和补，脉络未充，脉络中空乏，鹿茸自督脉以煦提，阳维脉为病发寒热也",
+    "low_info": false
   },
   {
     "case_id": "LZZN-0015",
@@ -452,7 +494,10 @@
       "shanghan#73"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "疟邪由四末以扰中，皆阳明厥阴界域，阳明衰，则厥阴来乘，津液少，斯内风必动，昔贤以麻属气虚，木是湿痰败血，今戊亥频热，行走淋汗，显然液虚，阳动风生，脂液不得灌溉肢末，非湿痰气分之恙。",
+    "pulse": "诊脉细涩，诊脉两手俱数",
+    "low_info": false
   },
   {
     "case_id": "LZZN-0016",
@@ -482,7 +527,10 @@
       "shanghan#307"
     ],
     "confidence": "B",
-    "confidence_note": "六经按方测证推定，原文未明言"
+    "confidence_note": "六经按方测证推定，原文未明言",
+    "symptoms_text": "厥，下痢无度。",
+    "pulse": "某 脉微细",
+    "low_info": true
   },
   {
     "case_id": "LZZN-0017",
@@ -511,7 +559,10 @@
       "shanghan#149"
     ],
     "confidence": "B",
-    "confidence_note": "原文作通称「泻心汤」，需按证细分，暂归「半夏泻心汤」"
+    "confidence_note": "原文作通称「泻心汤」，需按证细分，暂归「半夏泻心汤」",
+    "symptoms_text": "未尽，大便粘稀，最防转痢，较七八日前，势减一二，但去疾务尽，苦辛寒逐其蕴伏，而通利小便，亦不可少，草果。",
+    "pulse": "某 脉右弦左弱，诊脉濡小",
+    "low_info": false
   },
   {
     "case_id": "LZZN-0018",
@@ -542,7 +593,10 @@
       "shanghan#73"
     ],
     "confidence": "B",
-    "confidence_note": "六经按方测证推定，原文未明言"
+    "confidence_note": "六经按方测证推定，原文未明言",
+    "symptoms_text": "湿温下痢，脱肛。",
+    "pulse": "原文未载",
+    "low_info": false
   },
   {
     "case_id": "LZZN-0019",
@@ -572,7 +626,10 @@
       "shanghan#355"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "热甚而厥，其热邪必在阴分，古称热深厥深，病中遗泄，阴伤邪陷，发表攻里，断难施用，和正托邪，是为正法，草果。",
+    "pulse": "及复脉减辛味",
+    "low_info": false
   },
   {
     "case_id": "LZZN-0020",
@@ -603,7 +660,10 @@
       "shanghan#219"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "伏邪经旬，发热不解，唇焦舌渴，暮夜神识不清，虑其邪陷心胞，有痉厥之变。",
+    "pulse": "原文未载",
+    "low_info": false
   },
   {
     "case_id": "LZZN-0021",
@@ -633,7 +693,10 @@
       "shanghan#102"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "食，腰酸无力，咳烦劳，营虚所致，背微寒，肢微冷，痰多微呕，食减不甘，此胃阳已弱，卫气不得拥护，时作微寒微热之状，小便短赤，大便微溏，非实邪矣，当创建中气以维营卫。",
+    "pulse": "某（三十）脉，脉来小弱",
+    "low_info": false
   },
   {
     "case_id": "LZZN-0022",
@@ -663,7 +726,10 @@
       "shanghan#102"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "无力。",
+    "pulse": "复脉等汤，男子脉大为劳，夫脉大为气分泄越，脉极虚亦为劳，当治下而兼治八脉，故其脉浮大芤迟，脉皆细数",
+    "low_info": true
   },
   {
     "case_id": "LZZN-0023",
@@ -693,7 +759,10 @@
       "shanghan#102"
     ],
     "confidence": "B",
-    "confidence_note": "六经按方测证推定，原文未明言"
+    "confidence_note": "六经按方测证推定，原文未明言",
+    "symptoms_text": "损至食减，腹痛，便溏，中宫后天为急，不必泥乎痰嗽缕治。",
+    "pulse": "原文未载",
+    "low_info": false
   },
   {
     "case_id": "LZZN-0024",
@@ -723,7 +792,10 @@
       "shanghan#102"
     ],
     "confidence": "B",
-    "confidence_note": "六经按方测证推定，原文未明言"
+    "confidence_note": "六经按方测证推定，原文未明言",
+    "symptoms_text": "食减，便溏，欲呕，腹痛，二气交伤，然后天为急，舍仲景建中法，都是盲医矣。",
+    "pulse": "原文未载",
+    "low_info": false
   },
   {
     "case_id": "LZZN-0025",
@@ -754,7 +826,10 @@
       "shanghan#219"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "脘痞，即病形篇中，诸呕喘满，皆属于肺，不明口鼻受侵阻气之理，清中疏导。",
+    "pulse": "脉右数",
+    "low_info": false
   },
   {
     "case_id": "LZZN-0026",
@@ -785,7 +860,10 @@
       "shanghan#219"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "上受，咳嗽无痰，是为清邪中上，从暑风法。",
+    "pulse": "倪（二三）两寸脉皆大，必冲脉之伤，夫诊脉右弦数",
+    "low_info": false
   },
   {
     "case_id": "LZZN-0027",
@@ -815,7 +893,10 @@
       "shanghan#41"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "色痿腠疏，阳虚体质。",
+    "pulse": "此病细诊色脉",
+    "low_info": false
   },
   {
     "case_id": "LZZN-0028",
@@ -845,7 +926,10 @@
       "shanghan#41"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "劳力喘甚，肩背恶寒，饮泛上逆，皆系下元虚损，莫以喘用泻肺等药。",
+    "pulse": "又 脉弦，顷诊脉来濡弱无神",
+    "low_info": false
   },
   {
     "case_id": "LZZN-0029",
@@ -875,7 +959,10 @@
       "shanghan#316"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "呛咳，甚至夜不得卧，谷味皆变，大便或溏或秘。",
+    "pulse": "诊脉右大而弦",
+    "low_info": false
   },
   {
     "case_id": "LZZN-0030",
@@ -905,7 +992,10 @@
       "shanghan#102"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "嗽经年，背寒足跗常冷，汗多，色白，嗽甚不得卧，此阳微卫薄，外邪易触。",
+    "pulse": "原文未载",
+    "low_info": false
   },
   {
     "case_id": "LZZN-0031",
@@ -934,7 +1024,10 @@
       "shanghan#311"
     ],
     "confidence": "B",
-    "confidence_note": "六经按方测证推定，原文未明言"
+    "confidence_note": "六经按方测证推定，原文未明言",
+    "symptoms_text": "咳神衰，气促汗出，此属肺痿，黄。",
+    "pulse": "原文未载",
+    "low_info": false
   },
   {
     "case_id": "LZZN-0032",
@@ -964,7 +1057,10 @@
       "shanghan#316"
     ],
     "confidence": "B",
-    "confidence_note": "六经按方测证推定，原文未明言"
+    "confidence_note": "六经按方测证推定，原文未明言",
+    "symptoms_text": "咳矣，今医见嗽，辄以清肺降气消痰，久而不效，更与滋阴。",
+    "pulse": "脉沉而弦",
+    "low_info": false
   },
   {
     "case_id": "LZZN-0033",
@@ -993,7 +1089,10 @@
       "shanghan#311"
     ],
     "confidence": "B",
-    "confidence_note": "六经按方测证推定，原文未明言"
+    "confidence_note": "六经按方测证推定，原文未明言",
+    "symptoms_text": "变痰上泛，冬藏失职，此病为甚，不可以肺咳消痰。",
+    "pulse": "原文未载",
+    "low_info": false
   },
   {
     "case_id": "LZZN-0034",
@@ -1023,7 +1122,10 @@
       "shanghan#316"
     ],
     "confidence": "B",
-    "confidence_note": "六经按方测证推定，原文未明言"
+    "confidence_note": "六经按方测证推定，原文未明言",
+    "symptoms_text": "咳缓，痰少，脘中不爽，肌腠瘙痒，皆湿邪未尽。",
+    "pulse": "原文未载",
+    "low_info": false
   },
   {
     "case_id": "LZZN-0035",
@@ -1053,7 +1155,10 @@
       "shanghan#102"
     ],
     "confidence": "B",
-    "confidence_note": "六经按方测证推定，原文未明言"
+    "confidence_note": "六经按方测证推定，原文未明言",
+    "symptoms_text": "减食，当世治咳。",
+    "pulse": "吕 脉左细",
+    "low_info": false
   },
   {
     "case_id": "LZZN-0036",
@@ -1084,7 +1189,10 @@
       "shanghan#15"
     ],
     "confidence": "B",
-    "confidence_note": "六经按方测证推定，原文未明言"
+    "confidence_note": "六经按方测证推定，原文未明言",
+    "symptoms_text": "遇风则咳。",
+    "pulse": "宜和经脉之气",
+    "low_info": true
   },
   {
     "case_id": "LZZN-0037",
@@ -1114,7 +1222,10 @@
       "shanghan#102"
     ],
     "confidence": "B",
-    "confidence_note": "六经按方测证推定，原文未明言"
+    "confidence_note": "六经按方测证推定，原文未明言",
+    "symptoms_text": "气逆咳呛喘急，淡。",
+    "pulse": "原文未载",
+    "low_info": false
   },
   {
     "case_id": "LZZN-0038",
@@ -1144,7 +1255,10 @@
       "shanghan#162"
     ],
     "confidence": "B",
-    "confidence_note": "六经按方测证推定，原文未明言"
+    "confidence_note": "六经按方测证推定，原文未明言",
+    "symptoms_text": "嗽，声音渐窒，此寒热客气，包裹肺俞，郁则热，先以。",
+    "pulse": "诊脉右寸独坚",
+    "low_info": false
   },
   {
     "case_id": "LZZN-0039",
@@ -1174,7 +1288,10 @@
       "shanghan#102"
     ],
     "confidence": "B",
-    "confidence_note": "六经按方测证推定，原文未明言"
+    "confidence_note": "六经按方测证推定，原文未明言",
+    "symptoms_text": "上受而咳，病固轻浅，无如羌防辛温，膏知沉寒，药重已过病所，阳伤背寒，胃伤减谷，病恙仍若，身体先惫，问谁之过欤。",
+    "pulse": "原文未载",
+    "low_info": false
   },
   {
     "case_id": "LZZN-0040",
@@ -1204,7 +1321,10 @@
       "shanghan#102"
     ],
     "confidence": "B",
-    "confidence_note": "原文辨证语句简略，病机为归纳"
+    "confidence_note": "原文辨证语句简略，病机为归纳",
+    "symptoms_text": "不复，色消夺，畏风怯冷，营卫二气已乏，纳谷不肯充长肌肉。",
+    "pulse": "原文未载",
+    "low_info": false
   },
   {
     "case_id": "LZZN-0041",
@@ -1234,7 +1354,10 @@
       "shanghan#41"
     ],
     "confidence": "B",
-    "confidence_note": "六经按方测证推定，原文未明言"
+    "confidence_note": "六经按方测证推定，原文未明言",
+    "symptoms_text": "外受，热气内蒸。",
+    "pulse": "络脉之中",
+    "low_info": false
   },
   {
     "case_id": "LZZN-0042",
@@ -1264,7 +1387,10 @@
       "shanghan#102"
     ],
     "confidence": "B",
-    "confidence_note": "六经按方测证推定，原文未明言"
+    "confidence_note": "六经按方测证推定，原文未明言",
+    "symptoms_text": "气急，不是外寒束肺，内热迫肺之喘急矣。",
+    "pulse": "脉得虚数",
+    "low_info": false
   },
   {
     "case_id": "LZZN-0043",
@@ -1295,7 +1421,10 @@
       "shanghan#15"
     ],
     "confidence": "B",
-    "confidence_note": "六经按方测证推定，原文未明言"
+    "confidence_note": "六经按方测证推定，原文未明言",
+    "symptoms_text": "身居沿海，氛瘴雾露客邪，侵入清阳，阳伤畏寒。",
+    "pulse": "原文未载",
+    "low_info": false
   },
   {
     "case_id": "LZZN-0044",
@@ -1326,7 +1455,10 @@
       "shanghan#15"
     ],
     "confidence": "B",
-    "confidence_note": "六经按方测证推定，原文未明言"
+    "confidence_note": "六经按方测证推定，原文未明言",
+    "symptoms_text": "喘缓，可见苦寒沉降之谬，素多呕逆下血，中焦必虚。",
+    "pulse": "原文未载",
+    "low_info": false
   },
   {
     "case_id": "LZZN-0045",
@@ -1356,7 +1488,10 @@
       "shanghan#102"
     ],
     "confidence": "B",
-    "confidence_note": "六经按方测证推定，原文未明言"
+    "confidence_note": "六经按方测证推定，原文未明言",
+    "symptoms_text": "神羸不食，岂是嗽药可医，内经有劳者温之之训。",
+    "pulse": "原文未载",
+    "low_info": false
   },
   {
     "case_id": "LZZN-0046",
@@ -1386,7 +1521,10 @@
       "shanghan#102"
     ],
     "confidence": "B",
-    "confidence_note": "六经按方测证推定，原文未明言"
+    "confidence_note": "六经按方测证推定，原文未明言",
+    "symptoms_text": "嗽，形瘦食减，汗出吸短，久虚不复谓之损，宗内经形不足，温养其气，黄。",
+    "pulse": "郑（二七）脉来虚弱",
+    "low_info": false
   },
   {
     "case_id": "LZZN-0047",
@@ -1416,7 +1554,10 @@
       "shanghan#396"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "瘀血必结在络。",
+    "pulse": "古有肠风脏毒脉痔之分",
+    "low_info": true
   },
   {
     "case_id": "LZZN-0048",
@@ -1446,7 +1587,10 @@
       "shanghan#102"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "年形瘦，腹胀食减便溏，自上秋失血以来，日加孱弱，虽阴虚起见，而中焦为急。",
+    "pulse": "脉左坚右涩，诊右脉长大透寸部，脉缓大长，金匮谓男子脉大为劳，夫脉大为气分泄越，若脉细欲寐",
+    "low_info": false
   },
   {
     "case_id": "LZZN-0049",
@@ -1476,7 +1620,10 @@
       "shanghan#164"
     ],
     "confidence": "B",
-    "confidence_note": "六经按方测证推定，原文未明言"
+    "confidence_note": "六经按方测证推定，原文未明言",
+    "symptoms_text": "失血，致咳，右坚者，治在气分，系震动胃络所致。",
+    "pulse": "顾（二八）脉左坚，复脉去参桂姜加白芍，凡咳血之脉，脉弦",
+    "low_info": false
   },
   {
     "case_id": "LZZN-0050",
@@ -1506,7 +1653,10 @@
       "shanghan#102"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "血上溢，必因嗔怒努力劳烦，致络中气阻所致。",
+    "pulse": "吕（二九）脉数上出，如复脉汤加减之类，仲景用之以治上气咳逆肺脉不合之症",
+    "low_info": false
   },
   {
     "case_id": "LZZN-0051",
@@ -1535,7 +1685,10 @@
       "shanghan#117"
     ],
     "confidence": "B",
-    "confidence_note": "六经按方测证推定，原文未明言"
+    "confidence_note": "六经按方测证推定，原文未明言",
+    "symptoms_text": "下血，是操持损营，治在心脾。",
+    "pulse": "原文未载",
+    "low_info": false
   },
   {
     "case_id": "LZZN-0052",
@@ -1565,7 +1718,10 @@
       "shanghan#102"
     ],
     "confidence": "B",
-    "confidence_note": "六经按方测证推定，原文未明言"
+    "confidence_note": "六经按方测证推定，原文未明言",
+    "symptoms_text": "失血，久病秋季再发。",
+    "pulse": "色脉胃减，则络脉皆空，今诊脉弱濡涩，人参 茯神 新会皮 山药 炙草 炒白芍又 脉右濡，人参 茯神 熟术 广皮 南枣又 左脉静而虚，人参 茯神 熟术 广皮 南枣 炒白芍 炙草陈 脉如数",
+    "low_info": false
   },
   {
     "case_id": "LZZN-0053",
@@ -1595,7 +1751,10 @@
       "shanghan#102"
     ],
     "confidence": "B",
-    "confidence_note": "六经按方测证推定，原文未明言"
+    "confidence_note": "六经按方测证推定，原文未明言",
+    "symptoms_text": "失血，食减喘促，由气分阳分之伤，非酒色成劳之比，黄。",
+    "pulse": "陆 脉细形瘦",
+    "low_info": false
   },
   {
     "case_id": "LZZN-0054",
@@ -1625,7 +1784,10 @@
       "shanghan#102"
     ],
     "confidence": "B",
-    "confidence_note": "原文辨证语句简略，病机为归纳"
+    "confidence_note": "原文辨证语句简略，病机为归纳",
+    "symptoms_text": "刺痛，大便不爽，药难骤功。",
+    "pulse": "络脉空乏为痛，诊脉右空大",
+    "low_info": false
   },
   {
     "case_id": "LZZN-0055",
@@ -1655,7 +1817,10 @@
       "shanghan#396"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "经漏十二年，五液皆涸，冲任不用，冬令稍安，夏季病加，心摇动，腹中热，腰膝跗骨皆热，此皆枯槁日着。",
+    "pulse": "夫冲脉隶于阳明，阳明脉空",
+    "low_info": false
   },
   {
     "case_id": "LZZN-0056",
@@ -1686,7 +1851,10 @@
       "shanghan#15"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "三次两月胎漏而下，是厥阴失养，腹痛恶露未尽，柏子仁炒楂肉丹皮泽兰叶细生地调入琥珀末倪小产半月颇安，忽然腰腹大痛，或攒膝跗足底，或引胁肋肩胛。",
+    "pulse": "脉数右大，筋脉失养，脉紧数洪大有力，脉洪滑，脉弦滑，医者惟辨乎脉候，至于奇经八脉，盖八脉丽于下，而八脉自失所司，如冲脉为病，任脉为病，督脉为病，带脉为病",
+    "low_info": false
   },
   {
     "case_id": "LZZN-0057",
@@ -1716,7 +1884,10 @@
       "shanghan#396"
     ],
     "confidence": "B",
-    "confidence_note": "六经按方测证推定，原文未明言"
+    "confidence_note": "六经按方测证推定，原文未明言",
+    "symptoms_text": "致气血不和。",
+    "pulse": "钱 脉涩",
+    "low_info": true
   },
   {
     "case_id": "LZZN-0058",
@@ -1747,7 +1918,10 @@
       "shanghan#15"
     ],
     "confidence": "B",
-    "confidence_note": "六经按方测证推定，原文未明言"
+    "confidence_note": "六经按方测证推定，原文未明言",
+    "symptoms_text": "两月，胸痹咽阻，冷汗，周身刺痛，寒栗，此属内损，有经闭成劳之事。",
+    "pulse": "王（二十） 脉右虚",
+    "low_info": false
   },
   {
     "case_id": "LZZN-0059",
@@ -1777,7 +1951,10 @@
       "shanghan#396"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "经漏三年，面浮跗肿，肌乏华色，纳谷日减，便坚不爽，自脊膂腰髀酸楚如堕，入夏以来，形神日羸，思经水必诸路之血，贮于血海而下，其不致崩决淋漓者，症固是虚，日饵补阳不应，未达奇经之理耳，考内经于胸胁支满妨食，时时前后血，特制乌丸，咸味就下，通以济涩，更以秽浊气味为之导引，同气相需，后贤谓暴崩暴漏。",
+    "pulse": "诊色脉俱夺，任脉为之担任，带脉为之约束，刚维跷脉之拥护，督脉以总督其统摄，今者但以冲脉之动而血下，诸脉皆失其司，不能入奇脉，（奇脉阴虚风阳动）早上汤药议以通阴潜阳方法，入督脉，走任脉，乃治八脉之大意，此奇脉内乏，议进固脉实下，今午诊脉，连次候脉，盖冲脉，隶于阳明胃脉，生脉散送，久漏奇脉少固，诊脉，午后另煎生脉散微温服一次，冲任之脉伤损，经脉得之以行",
+    "low_info": false
   },
   {
     "case_id": "LZZN-0060",
@@ -1807,7 +1984,10 @@
       "shanghan#102"
     ],
     "confidence": "B",
-    "confidence_note": "六经按方测证推定，原文未明言"
+    "confidence_note": "六经按方测证推定，原文未明言",
+    "symptoms_text": "先因经阻，继以五心烦热，咳吐涎沫，食减微呕，面肿色瘁。",
+    "pulse": "脉来细促",
+    "low_info": false
   },
   {
     "case_id": "LZZN-0061",
@@ -1838,7 +2018,10 @@
       "shanghan#15"
     ],
     "confidence": "B",
-    "confidence_note": "原文辨证语句简略，病机为归纳"
+    "confidence_note": "原文辨证语句简略，病机为归纳",
+    "symptoms_text": "身痛。",
+    "pulse": "原文未载",
+    "low_info": true
   },
   {
     "case_id": "LZZN-0062",
@@ -1868,7 +2051,10 @@
       "shanghan#102"
     ],
     "confidence": "B",
-    "confidence_note": "原文辨证语句简略，病机为归纳"
+    "confidence_note": "原文辨证语句简略，病机为归纳",
+    "symptoms_text": "经后即背寒不热，逾月不愈，嗽痰有血，自秋令产蓐，屡屡若伤风咳嗽，正月至谷减，思产后不复是下虚，形寒减食，先调脾胃，即和营卫法，人参。",
+    "pulse": "原文未载",
+    "low_info": false
   },
   {
     "case_id": "LZZN-0063",
@@ -1898,7 +2084,10 @@
       "shanghan#373"
     ],
     "confidence": "B",
-    "confidence_note": "六经按方测证推定，原文未明言"
+    "confidence_note": "六经按方测证推定，原文未明言",
+    "symptoms_text": "半月，胃阴既亏，阳气上逆，咽中阻，饮水欲哕，舌尖红赤，津液已耗，燥补燥劫，恐阴愈伤，而胎元不保。",
+    "pulse": "原文未载",
+    "low_info": false
   },
   {
     "case_id": "LZZN-0064",
@@ -1928,7 +2117,10 @@
       "shanghan#102"
     ],
     "confidence": "B",
-    "confidence_note": "六经按方测证推定，原文未明言"
+    "confidence_note": "六经按方测证推定，原文未明言",
+    "symptoms_text": "腹痛，先用当。",
+    "pulse": "孙（二九） 奇脉下损，续商八脉治法，（奇脉虚寒滞） 归建中汤",
+    "low_info": true
   },
   {
     "case_id": "LZZN-0065",
@@ -1958,7 +2150,10 @@
       "shanghan#396"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "溃疡半月。",
+    "pulse": "顾（五八） 脉微小，按色脉以推其理耳",
+    "low_info": true
   },
   {
     "case_id": "LZZN-0066",
@@ -1987,7 +2182,10 @@
       "shanghan#310"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "经甘缓一法。",
+    "pulse": "心之脉气也，三焦之脉气也，夫二经之脉，桂枝解肌由经脉而出肌表，阴亏脉数而为咽痛者",
+    "low_info": true
   },
   {
     "case_id": "LZZN-0067",
@@ -2016,7 +2214,10 @@
       "shanghan#310"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "咽痛拒纳，寒凉清咽，反加泄泻，则知龙相上腾，若电光火灼，虽倾盆豪雨，不能扑灭。",
+    "pulse": "原文未载",
+    "low_info": false
   },
   {
     "case_id": "LZZN-0068",
@@ -2045,7 +2246,10 @@
       "shanghan#310"
     ],
     "confidence": "B",
-    "confidence_note": "原文辨证语句简略，病机为归纳"
+    "confidence_note": "原文辨证语句简略，病机为归纳",
+    "symptoms_text": "冷忽热，周身骸骨皆痛，秋半天气已降，身中气反泄越，汗出喉痹，阳不入于阴，致自为动搏耳。",
+    "pulse": "百脉皆损",
+    "low_info": false
   },
   {
     "case_id": "LZZN-0069",
@@ -2074,7 +2278,10 @@
       "shanghan#233"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "瘅疟肺病，未经清理，致热邪透入营中，遂有瘀血暴下，今诊舌白不渴，不能纳食，大便九日不通。",
+    "pulse": "原文未载",
+    "low_info": false
   },
   {
     "case_id": "LZZN-0070",
@@ -2103,7 +2310,10 @@
       "shanghan#88"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "杨味过辛酸。",
+    "pulse": "在脉络在皮肤",
+    "low_info": true
   },
   {
     "case_id": "LZZN-0071",
@@ -2134,7 +2344,10 @@
       "shanghan#92"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "夏热泄气，脾液外越为黄，非湿热之疸，继而不欲食便溏。",
+    "pulse": "于是脉弦",
+    "low_info": false
   },
   {
     "case_id": "LZZN-0072",
@@ -2165,7 +2378,10 @@
       "shanghan#73"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "疟母十年，沉痼宿，药不能效。",
+    "pulse": "结聚络脉，任脉为病，又督脉生病，以肝脉络于阴器，足太阳之脉，脉弦而紧，此皆肝经脉络之现症",
+    "low_info": false
   },
   {
     "case_id": "HX-0001",
@@ -2196,7 +2412,10 @@
       "shanghan#212"
     ],
     "confidence": "B",
-    "confidence_note": "六经按方测证推定，原文未明言"
+    "confidence_note": "六经按方测证推定，原文未明言",
+    "symptoms_text": "伤寒失下。",
+    "pulse": "原文未载",
+    "low_info": true
   },
   {
     "case_id": "HX-0002",
@@ -2225,7 +2444,10 @@
       "shanghan#149"
     ],
     "confidence": "B",
-    "confidence_note": "原文作通称「泻心汤」，需按证细分，暂归「半夏泻心汤」"
+    "confidence_note": "原文作通称「泻心汤」，需按证细分，暂归「半夏泻心汤」",
+    "symptoms_text": "不食不寝。",
+    "pulse": "神昏脉数",
+    "low_info": true
   },
   {
     "case_id": "HX-0003",
@@ -2254,7 +2476,10 @@
       "shanghan#397"
     ],
     "confidence": "B",
-    "confidence_note": "六经按方测证推定，原文未明言"
+    "confidence_note": "六经按方测证推定，原文未明言",
+    "symptoms_text": "热之证，服药既误，而楼小向西，楼下又香燥之气，薰烁津液。",
+    "pulse": "原文未载",
+    "low_info": false
   },
   {
     "case_id": "HX-0004",
@@ -2284,7 +2509,10 @@
       "shanghan#396"
     ],
     "confidence": "B",
-    "confidence_note": "六经按方测证推定，原文未明言"
+    "confidence_note": "六经按方测证推定，原文未明言",
+    "symptoms_text": "患暑毒血痢。",
+    "pulse": "原文未载",
+    "low_info": true
   },
   {
     "case_id": "HX-0005",
@@ -2315,7 +2543,10 @@
       "shanghan#237"
     ],
     "confidence": "B",
-    "confidence_note": "六经按方测证推定，原文未明言"
+    "confidence_note": "六经按方测证推定，原文未明言",
+    "symptoms_text": "遂成血臌。",
+    "pulse": "原文未载",
+    "low_info": true
   },
   {
     "case_id": "HX-0006",
@@ -2345,7 +2576,10 @@
       "shanghan#333"
     ],
     "confidence": "B",
-    "confidence_note": "六经按方测证推定，原文未明言"
+    "confidence_note": "六经按方测证推定，原文未明言",
+    "symptoms_text": "潘开于表弟。",
+    "pulse": "原文未载",
+    "low_info": true
   },
   {
     "case_id": "HX-0007",
@@ -2374,7 +2608,10 @@
       "shanghan#149"
     ],
     "confidence": "B",
-    "confidence_note": "原文作通称「泻心汤」，需按证细分，暂归「半夏泻心汤」"
+    "confidence_note": "原文作通称「泻心汤」，需按证细分，暂归「半夏泻心汤」",
+    "symptoms_text": "逆，不过偶尔胃中不和，挟痰挟气，世俗所谓冷呃也，不治自愈，非若病后呃逆，有虚实寒热之殊，关于生死也。",
+    "pulse": "脉洪且数，脉静身凉",
+    "low_info": false
   },
   {
     "case_id": "HX-0008",
@@ -2403,7 +2640,10 @@
       "shanghan#149"
     ],
     "confidence": "B",
-    "confidence_note": "六经按方测证推定，原文未明言"
+    "confidence_note": "六经按方测证推定，原文未明言",
+    "symptoms_text": "呕吐，时发时愈，是时吐不止，粒米不下者三日，医以膈证回绝，其友人来邀诊。",
+    "pulse": "原文未载",
+    "low_info": false
   },
   {
     "case_id": "XMY-0001",
@@ -2434,7 +2674,10 @@
       "shanghan#97"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "患伤寒，得汗数日，忽身热自汗，心不得宁，真劳复也。",
+    "pulse": "脉弦数，阴脉也，脉渐生，脉退",
+    "low_info": false
   },
   {
     "case_id": "XMY-0002",
@@ -2465,7 +2708,10 @@
       "shanghan#37"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "冒寒入浴，重感风寒，遂病不起。",
+    "pulse": "原文未载",
+    "low_info": false
   },
   {
     "case_id": "XMY-0003",
@@ -2496,7 +2742,10 @@
       "shanghan#165"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "头痛，口渴，大便秘结三日未行。",
+    "pulse": "脉洪大，以生脉散加",
+    "low_info": false
   },
   {
     "case_id": "XMY-0004",
@@ -2527,7 +2776,10 @@
       "shanghan#97"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "发热，憎寒身痛，发渴谵语，日久不出汗，以大梨一枚，生姜一块，同捣取汁，入童便一碗。",
+    "pulse": "六脉浮大无力，（合脉与症",
+    "low_info": false
   },
   {
     "case_id": "XMY-0005",
@@ -2558,7 +2810,10 @@
       "shanghan#219"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "伤寒，第二日头痛发热。",
+    "pulse": "原文未载",
+    "low_info": false
   },
   {
     "case_id": "XMY-0006",
@@ -2587,7 +2842,10 @@
       "shanghan#138"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "三四日，头痛发热，胸痛不可忍。",
+    "pulse": "切其脉全无，到脉脱之时，次早脉出身热",
+    "low_info": false
   },
   {
     "case_id": "XMY-0007",
@@ -2618,7 +2876,10 @@
       "shanghan#94"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "人素有虚弱之症，后患伤寒，一医以为阴虚发热，用滋阴之药，命食鸡子火肉，而病更甚，所用皆玉竹，骨皮，丹皮，归，芍之类。",
+    "pulse": "而脉尚在且带滑",
+    "low_info": false
   },
   {
     "case_id": "XMY-0008",
@@ -2647,7 +2908,10 @@
       "shanghan#177"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "发热，非阳明症。",
+    "pulse": "脉无伦次，诊得脉来细急，乃少阴脉象也，则脉急，其脉细而短涩，经脉不通之候也，宣通经脉，遂脉缓而愈",
+    "low_info": false
   },
   {
     "case_id": "XMY-0009",
@@ -2678,7 +2942,10 @@
       "shanghan#97"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "仆头痛，遍身骨节痛，面色黑，发热口渴，胸膈膨胀，饮食七日不进，复感寒，右洪大，以。",
+    "pulse": "脉左弦数，喜其色脉相合，右寸脉绝不应指，右寸脉亦起",
+    "low_info": false
   },
   {
     "case_id": "XMY-0010",
@@ -2709,7 +2976,10 @@
       "shanghan#73"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "间患伤寒。",
+    "pulse": "万脉之，邀诊其脉，支饮脉弦急",
+    "low_info": true
   },
   {
     "case_id": "XMY-0011",
@@ -2738,7 +3008,10 @@
       "shanghan#397"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "淳治姚平子伤寒，头疼身热，舌上黄胎，胸膈饱闷，三四日热不解，奄奄气似不属者，一医以其体素弱，病久虚，其意欲投参少许。",
+    "pulse": "）六脉微弱，百脉一齐致病，（以色脉断，）脉之，但前者按脉，岂不数日而脉顿变耶",
+    "low_info": false
   },
   {
     "case_id": "XMY-0012",
@@ -2767,7 +3040,10 @@
       "shanghan#318"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "言治黄长人犯房劳，病伤寒，守不服药之戒，身热渐退。",
+    "pulse": "脉数细弱，脉出洪大而痊，察其脉未大坏，但筋脉牵掣不停，正可领诸药深入血分而通经脉，筋脉不为牵掣，但阳明胃脉洪大反加，喻诊其脉",
+    "low_info": false
   },
   {
     "case_id": "XMY-0013",
@@ -2796,7 +3072,10 @@
       "shanghan#149"
     ],
     "confidence": "B",
-    "confidence_note": "原文作通称「泻心汤」，需按证细分，暂归「半夏泻心汤」"
+    "confidence_note": "原文作通称「泻心汤」，需按证细分，暂归「半夏泻心汤」",
+    "symptoms_text": "患伤寒，经吴门，泊舟求治，询之，自渡淮，露卧受寒。",
+    "pulse": "按久六脉皆虚，脉静神安，其脉初按绷急",
+    "low_info": false
   },
   {
     "case_id": "XMY-0014",
@@ -2826,7 +3105,10 @@
       "shanghan#396"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "发热，医以为阴症。",
+    "pulse": "张诊其脉，按∶发热脉缓而长",
+    "low_info": false
   },
   {
     "case_id": "XMY-0015",
@@ -2856,7 +3138,10 @@
       "shanghan#373"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "身热，又舟行遇风，几覆，比至家，胁大痛，耳聋，烦渴谵语，医来诊，忽吐血盘许。",
+    "pulse": "弦乃阴脉，据症脉不可为矣，脉之，陆脉之，今脉浮之而数，今寸脉浮数而无力，尺脉沉弱而涩，盖以脉浮数故也，左脉微浮略数，右脉少沉微数无力",
+    "low_info": false
   },
   {
     "case_id": "XMY-0016",
@@ -2887,7 +3172,10 @@
       "shanghan#219"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "寒，发热鼻燥，口干呕恶，胸胁痛满，小水短赤，大便泻利。",
+    "pulse": "脉之，脉沉有力，其脉左弦右洪，脉仍洪大",
+    "low_info": false
   },
   {
     "case_id": "XMY-0017",
@@ -2917,7 +3205,10 @@
       "shanghan#315"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "七月，神昏谵语，中州结块高突，拒按作痛。",
+    "pulse": "右脉虚微，症实脉虚，脉稍起，右脉已透，两脉有神，诊其脉",
+    "low_info": false
   },
   {
     "case_id": "XMY-0018",
@@ -2944,7 +3235,10 @@
     "original_text": "一人伤寒六日，两脉微弱不起，面垢遗尿，自汗谵语，身重不能转侧。此三阳合病，汗、下两不可用。仲景云∶腹满身重，口不仁而面垢，谵语遗尿，自汗者，白虎汤主之。盖三阳合邪，至遗尿谵语，其中州扰乱，真气与津液并伤可知。故仲景复云∶发汗则谵语，下之则额上生汗，手足逆冷。以汗则偏于阳，而津液益伤；下则偏于阴，而真气复损。惟白虎一法，解热而不碍表里。但三阳病，其脉当浮大，而反微弱不起者，以邪热郁遏不得外达，非阳衰脉微之比，但清其壅热，而脉自起矣。用大剂白虎，一服便得大睡，再剂神清脉起。与补虚清热而痊。张氏子伤寒四五日，两脉虚微，神气昏乱，烦躁不宁，时欲得水，复置不饮，弃衣而走，勇力倍常，言语狂妄，不避亲疏。此阴盛格阳欲脱，外假热内真寒也，欲与理中汤。咸谓火热有余之症，欲行寒下。曰∶岂有大热症而不引水自救者？况两脉微弱，明属阴盛阳微，若不急与温补，大汗一至，不可为矣。前方加人参至四两，煎成冷服。一二时许，狂乱顿止，反见寒栗，欲覆重被，再与前药一剂，神清热退而安。周禹九伤寒五日，发热，中痛呕逆，须三四人摇扇取凉，与药随吐。脉之，寸空大，关尺虚小。曰∶两寸空大，阳欲从上越也；关尺虚小，阴欲从下脱也。若大汁一至，阴阳两绝，不可为矣。以白通汤加人尿、猪胆，服后，呕逆随已，寸脉平，关脉起。后见口燥，中痛，脉实，乃以承气汤下之。周身发斑疹，两颐发肿，转用黄连解毒汤而愈。张氏仆病经五日，发热，脉沉微，口燥，烦躁不眠。曰∶发热为阳，脉沉微为阴，少阴症似太阳也。口燥烦躁，乃邪气内扰，当用麻黄附子细辛汤，以温少阴之经，而驱内陷之邪。或以子身安得阴症？别商栝蒌滋解之法，症益甚。再脉之，沉微转为虚散，已犯条款，不得已，惟四逆汤一法，或亦可挽回。遂连进二服，是夜得睡，明日热退脉起而安。",
     "clause_refs": [],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "伤寒六日，面垢遗尿，自汗谵语，身重不能转侧，此三阳合病，汗，下两不可。",
+    "pulse": "两脉微弱不起，其脉当浮大，非阳衰脉微之比，而脉自起矣，再剂神清脉起，两脉虚微，况两脉微弱，脉之，寸脉平，关脉起，脉实，脉沉微，脉沉微为阴，再脉之，明日热退脉起而安",
+    "low_info": false
   },
   {
     "case_id": "XMY-0019",
@@ -2973,7 +3267,10 @@
       "shanghan#155"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "得纯黑舌。",
+    "pulse": "六脉弦紧而数，而血脉之邪始去，脉亦平顺无患，血脉久闭，脉洪大而热不止，遂身凉脉静，其脉左手弦细，因见脉弦，阳气不行于脉，至于右脉迟滑，中温血脉，左脉紧细，右脉浮缓",
+    "low_info": true
   },
   {
     "case_id": "XMY-0020",
@@ -3004,7 +3301,10 @@
       "shanghan#92"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "患厥阴直中，四肢厥冷，爪甲青紫，但不吐利。",
+    "pulse": "脉细欲绝，脉转实数有力，）按∶肢冷脉伏，左右脉弦紧，脉转疾数，脉反渐脱，六脉俱脱，幸太溪脉尚在，犹防脉之暴出也，少阴脉循喉咙",
+    "low_info": false
   },
   {
     "case_id": "XMY-0021",
@@ -3034,7 +3334,10 @@
       "shanghan#396"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "厥逆，面青唇青，呃逆不止，此少阴真阳素亏，寒邪直中之候也，阴寒横发，上乾清道，旁逆四末，甚为危厉，兼以自汗不止，虚阳将脱。",
+    "pulse": "两脉虚微，脉渐起",
+    "low_info": false
   },
   {
     "case_id": "XMY-0022",
@@ -3064,7 +3367,10 @@
       "shanghan#32"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "咳嗽，未尝发热，自觉急迫欲死，呼吸不能相续。",
+    "pulse": "脉大而空，余偶诊高石泉之脉，脉似蛛丝欲绝，而脉先虚促难寻也，脉反沉弱，（伤风脉当浮，卢脉之，脉势欲浮，今热转盛而脉势欲浮，脉弦而长实有力",
+    "low_info": false
   },
   {
     "case_id": "XMY-0023",
@@ -3094,7 +3400,10 @@
       "shanghan#102"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "咳，春间感冒风邪，咳逆愈甚，以。",
+    "pulse": "六脉浮滑应指",
+    "low_info": false
   },
   {
     "case_id": "XMY-0024",
@@ -3125,7 +3434,10 @@
       "shanghan#97"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "恶寒，虽重茵浓被不除，屡补不效，将行桂，附矣。",
+    "pulse": "两手脉沉伏，将谓脉伏恶寒为阳虚之候耶，两脉沉涩兼结，脉已稍舒，以脉气浮大有力故也，右寸脉大而软，弦肝脉也，是脉本属阴虚，合脉与症，脉虽弦紧，按脉弦滑，热即退而脉不减，余谓脉甚不佳，左脉如丝，右脉沉细，六脉和缓",
+    "low_info": false
   },
   {
     "case_id": "XMY-0025",
@@ -3156,7 +3468,10 @@
       "shanghan#97"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "口渴，胸腹闷痛。",
+    "pulse": "原文未载",
+    "low_info": false
   },
   {
     "case_id": "XMY-0026",
@@ -3186,7 +3501,10 @@
       "shanghan#396"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "头疼，幼科已用葛根加羌，防解表矣，后复寒热不减，气喘腹胀。",
+    "pulse": "脉数无力",
+    "low_info": false
   },
   {
     "case_id": "XMY-0027",
@@ -3217,7 +3535,10 @@
       "shanghan#213"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "病伤寒下利，神昏多困，谵语，不得眠。",
+    "pulse": "原文未载",
+    "low_info": false
   },
   {
     "case_id": "XMY-0028",
@@ -3248,7 +3569,10 @@
       "shanghan#97"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "寒，服药头疼骨痛已除，身热烦躁，兼发赤斑而狂。",
+    "pulse": "六脉沉数有力，脉尚有神，脉之，亦少阳不和之脉，诣华佗视脉，血脉未和，脉沉细",
+    "low_info": false
   },
   {
     "case_id": "XMY-0029",
@@ -3277,7 +3601,10 @@
       "shanghan#397"
     ],
     "confidence": "B",
-    "confidence_note": "六经按方测证推定，原文未明言"
+    "confidence_note": "六经按方测证推定，原文未明言",
+    "symptoms_text": "伤寒七八日，服凉药太过，遂变身凉，手足厥冷，通身黑斑，惟心头温暖。",
+    "pulse": "六脉沉细",
+    "low_info": false
   },
   {
     "case_id": "XMY-0030",
@@ -3308,7 +3635,10 @@
       "shanghan#97"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "十一日，舌心色若沉香，口渴甚干燥，额上及两胁极热，耳微聋，已下二次，热不退，小便少，神昏足冷。",
+    "pulse": "左脉中按数而有力，右脉软弱，服后脉稍缓，寸关脉将和，六脉洪滑，左脉和，右脉亦稍收敛，六脉弦数，左脉不弦数矣，两寸脉如故，脉右滑大，少阳脉症具在，右脉滑",
+    "low_info": false
   },
   {
     "case_id": "XMY-0031",
@@ -3337,7 +3667,10 @@
       "shanghan#67"
     ],
     "confidence": "B",
-    "confidence_note": "六经按方测证推定，原文未明言"
+    "confidence_note": "六经按方测证推定，原文未明言",
+    "symptoms_text": "热咳嗽，无痰，灼热自汗，而怀妊七月。",
+    "pulse": "六脉皆濡大无力",
+    "low_info": false
   },
   {
     "case_id": "XMY-0032",
@@ -3366,7 +3699,10 @@
       "shanghan#397"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "寒阳明症，头痛壮热，渴甚，舌上黑苔有刺，势甚危，缪投。",
+    "pulse": "原文未载",
+    "low_info": false
   },
   {
     "case_id": "XMY-0033",
@@ -3397,7 +3733,10 @@
       "shanghan#15"
     ],
     "confidence": "B",
-    "confidence_note": "六经按方测证推定，原文未明言"
+    "confidence_note": "六经按方测证推定，原文未明言",
+    "symptoms_text": "左腿发内痈，溃后起坐。",
+    "pulse": "原文未载",
+    "low_info": false
   },
   {
     "case_id": "XMY-0034",
@@ -3428,7 +3767,10 @@
       "shanghan#169"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "身热，心烦燥渴，大而虚，授以。",
+    "pulse": "诊其脉，则气消而脉虚弱，皆虚脉也，其脉关前濡",
+    "low_info": false
   },
   {
     "case_id": "XMY-0035",
@@ -3459,7 +3801,10 @@
       "shanghan#169"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "胁多汗，两足逆冷，谵语。",
+    "pulse": "脉关前濡",
+    "low_info": false
   },
   {
     "case_id": "XMY-0036",
@@ -3490,7 +3835,10 @@
       "shanghan#15"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "患热病，治半月未愈，鼻衄三四日一作，左胁痛不能侧卧，先以炒山栀一个，妇人发同烧存性，吹入鼻中而衄止。",
+    "pulse": "脉弦数，再诊其脉，诊其脉弦大而虚",
+    "low_info": false
   },
   {
     "case_id": "XMY-0037",
@@ -3520,7 +3868,10 @@
       "shanghan#32"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "淳治辛衡阳铨部热病，病在阳明，头痛壮热，渴甚且呕，鼻干燥，不能眠，洪大而实，仲淳故问医师。",
+    "pulse": "诊其脉",
+    "low_info": false
   },
   {
     "case_id": "XMY-0038",
@@ -3551,7 +3902,10 @@
       "shanghan#237"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "暑热，因而昼夜发热。",
+    "pulse": "脉之，脉至沉微，脉反沉微者，则脉流转疾",
+    "low_info": false
   },
   {
     "case_id": "XMY-0039",
@@ -3582,7 +3936,10 @@
       "shanghan#213"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "发热，骨痛，而体极倦怠，气难布息，左弦右缓。",
+    "pulse": "脉之，六脉细数，（气口脉盛，脉则两寸关空虚，而尺脉渐觉有神，六脉鼓击而大，六脉 游，诊得六脉涩数，尺脉空虚，此阳症见阴脉也",
+    "low_info": false
   },
   {
     "case_id": "XMY-0040",
@@ -3611,7 +3968,10 @@
       "shanghan#397"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "发热，口干便秘，不眠。",
+    "pulse": "诊得内伤之脉，而得少阴之脉，脉几微欲绝，脉微续，至汗出脉复，察其脉弦，脉弦数且长，脉虚细而弦，脉之弦大而涩，脉已圆滑，脉躁数，脉数而弦，脉既和平，脉如沸羹，脉亦圆稳",
+    "low_info": false
   },
   {
     "case_id": "XMY-0041",
@@ -3640,7 +4000,10 @@
       "shanghan#303"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "患头项痛，腰脊强，身如被杖，脐腹亦痛，口渴不寐，医以为阴虚，为之滋阴降火，三投而三剧，反加呕恶，又与疏通，热不退，下午烦乱。",
+    "pulse": "六脉浮数，六脉浮弦鼓指，方脉良是，左脉浮弦而数，以生脉汤加，脉左弦数，张脉之，脉较平时觉小弱而数",
+    "low_info": false
   },
   {
     "case_id": "XMY-0042",
@@ -3669,7 +4032,10 @@
       "shanghan#149"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "中患胸痞颅胀，气口独显滑象，此湿热泛滥于膈上也，与清暑益气二剂，颅胀止而胸痞不除。",
+    "pulse": "脉得虚大而濡，六脉弦细芤迟，脉弦细而芤，与生脉合保元，两脉沉伏，六脉俱现洪大，后又以两脉鼓指，脉无死象",
+    "low_info": false
   },
   {
     "case_id": "XMY-0043",
@@ -3700,7 +4066,10 @@
       "shanghan#219"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "发汗，津液大泄，热邪内陷，又兼少年多欲。",
+    "pulse": "脉空数无根，脉稍转，脉稍有神而加数，脉渐好，左关脉独滞且沉",
+    "low_info": false
   },
   {
     "case_id": "XMY-0044",
@@ -3730,7 +4099,10 @@
       "shanghan#39"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "痛发热，用清解药二剂，大约柴，葛，栀，芩之类，一医谓头痛身热。",
+    "pulse": "脉洪数见于气口，诊之则脉已散乱，脉已接续分明，脉始敛而圆",
+    "low_info": false
   },
   {
     "case_id": "XMY-0045",
@@ -3761,7 +4133,10 @@
       "shanghan#165"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "病，肢体不甚热，时或扬手掷足，如躁扰状。",
+    "pulse": "脉微细如欲绝，王谓∶是阳病见阴脉，脉已出，脉须疾数，而脉道不利，致脉沉细欲绝，以致身冷脉微，脉渐以生，以致身冷脉微而昏冒欲绝也",
+    "low_info": false
   },
   {
     "case_id": "XMY-0046",
@@ -3792,7 +4167,10 @@
       "shanghan#97"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "患头痛身热，口渴，水泻不止，身重不能反侧，日渐昏沉，耳聋眼合谵语，诸医有主补中益气者，有主附子理中者，煎成未。",
+    "pulse": "六脉洪大，六脉弦而数，左脉弦数，六脉沉弦而数，与生脉汤加",
+    "low_info": false
   },
   {
     "case_id": "XMY-0047",
@@ -3823,7 +4201,10 @@
       "shanghan#219"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "人发热头痛。",
+    "pulse": "脉细如蛛丝，合生脉，六脉渐见，生脉，脉七八至，（脉躁多凶，六脉俱无，（脉双伏或单伏，脉近六至，左脉弦大，兹当舍症从脉也，次日脉之，脉洪长坚硬，六脉皆缓弱",
+    "low_info": true
   },
   {
     "case_id": "XMY-0048",
@@ -3853,7 +4234,10 @@
       "shanghan#305"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "头疼，服表汗药，疼止热不清，口干唇裂，因而下之，遍身红斑，神昏谵语。",
+    "pulse": "脉见紧小而急，脉和食进，诊其脉沉而散，而脉有神理，脉随脱，脉复，脉八至，审色与脉，而脉体须浮，浮脉象火，诊得脉尚有神，六脉如丝，全在脉之有力无力中分，今已脉微欲绝，阴症而得至阴之脉，以脉证相参，六脉如无者，脉至厥回，脉症俱平",
+    "low_info": false
   },
   {
     "case_id": "XMY-0049",
@@ -3883,7 +4267,10 @@
       "shanghan#355"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "身热，口渴气喘，下午热潮更甚。",
+    "pulse": "脉之浮数而微，脉仍前，其脉微细如丝，脉之，脉始平复",
+    "low_info": false
   },
   {
     "case_id": "XMY-0050",
@@ -3913,7 +4300,10 @@
       "shanghan#396"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "其主僧病。",
+    "pulse": "脉伏无溺，脉甚弦驶",
+    "low_info": true
   },
   {
     "case_id": "XMY-0051",
@@ -3944,7 +4334,10 @@
       "shanghan#165"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "热，胸膈饱闷，头疼眩晕，恶心。",
+    "pulse": "脉数而洪，脉弦而数，脉空数无根，脉已如水上萍，脉症殆甚，往诊其脉，脉虽少异，脉滑而数，脉已弦紧而数，脉之，曾视其脉",
+    "low_info": false
   },
   {
     "case_id": "XMY-0052",
@@ -3974,7 +4367,10 @@
       "shanghan#396"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "面饼，时师不察，竟以参，术投之，即大热谵语，口渴，汗出如洗，气喘，泄泻，泻皆黄水，无屎，日夜无度，小水短少，饮食不进，症甚危恶，时六月初旬，女科见热不退。",
+    "pulse": "产后脉洪，六脉乱而无绪，脉始有绪",
+    "low_info": false
   },
   {
     "case_id": "XMY-0053",
@@ -4004,7 +4400,10 @@
       "shanghan#316"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "疟，寒则战栗，热则躁烦，两关尺空大，按之豁然。",
+    "pulse": "脉之，两脉空大，两脉浮弦滑实，脉证有余",
+    "low_info": false
   },
   {
     "case_id": "XMY-0054",
@@ -4035,7 +4434,10 @@
       "shanghan#219"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "间患疟，日一发，治疗十日不愈。",
+    "pulse": "其脉洪数无伦，（疟发时脉亦难凭，且脉较前更弱，生脉之半投之，（按∶面戴阳而脉无伦次，脉洪数无伦，脉洪数而沉，视其脉，无刺浑浑之脉，而脉似未减，随以前汤方加生脉散",
+    "low_info": false
   },
   {
     "case_id": "XMY-0055",
@@ -4065,7 +4467,10 @@
       "shanghan#39"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "月病疟，发则头重腰痛，寒从背起，顷之，壮热烙手，汗出不止。",
+    "pulse": "原文未载",
+    "low_info": false
   },
   {
     "case_id": "XMY-0056",
@@ -4096,7 +4501,10 @@
       "shanghan#219"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "为疟所苦。",
+    "pulse": "脉洪数而实，复追想前脉，待按脉加斟酌焉，其脉洪数如初，诊脉有方，脉之",
+    "low_info": true
   },
   {
     "case_id": "XMY-0057",
@@ -4126,7 +4534,10 @@
       "shanghan#396"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "言治陈汝明病痢，发热如蒸，昏沉不食，尺倍洪盛，此内有湿热，与时令外热相合，欲成痢症，尚不自觉，又犯房劳，而为骤寒所乘，以故发热身重，不食昏沉，皆少阴肾经外感，少阴受邪，原要下利清白，此因肠中湿热，已蒸成败浊之形，故色虽变，而下利则同也。",
+    "pulse": "脉数，关脉尺脉俱上涌而无根",
+    "low_info": false
   },
   {
     "case_id": "XMY-0058",
@@ -4156,7 +4567,10 @@
       "shanghan#396"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "时，面疮溃肿，脓水浸淫，泄下脓血，后重不食，或作噤口痢治，不效。",
+    "pulse": "原文未载",
+    "low_info": false
   },
   {
     "case_id": "XMY-0059",
@@ -4187,7 +4601,10 @@
       "shanghan#97"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "病疟，一日一发。",
+    "pulse": "原文未载",
+    "low_info": false
   },
   {
     "case_id": "XMY-0060",
@@ -4217,7 +4634,10 @@
       "shanghan#396"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "发，两发后，苦不可支，且不能忌口，便求截之。",
+    "pulse": "关脉见弦紧，脉浮而大，六脉沉细，其脉浮之则濡",
+    "low_info": false
   },
   {
     "case_id": "XMY-0061",
@@ -4248,7 +4668,10 @@
       "shanghan#169"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "病疟，误进常山截疟一剂，遂人事不省，按之则二至一止，举之则三五至一止，惟在寒热之际。",
+    "pulse": "六脉止歇，不能贯通于脉，经脉反得开通，脉止如前，脉微续而安，（雄按∶谈脉有理，诊其脉如丝，或问今岁疟脉不弦之故，其脉当弦，其脉如平，当知脉既不弦",
+    "low_info": false
   },
   {
     "case_id": "XMY-0062",
@@ -4278,7 +4701,10 @@
       "shanghan#396"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "动怒，复受风邪，恶寒发热，连日委顿，咸谓停食感冒耳。",
+    "pulse": "脉弦且数，六脉弦长，脉沉弦而数，脉则芤数，脉形渐静，脉虚数而弦，脉则枯涩已极，而灌输百脉",
+    "low_info": false
   },
   {
     "case_id": "XMY-0063",
@@ -4308,7 +4734,10 @@
       "shanghan#396"
     ],
     "confidence": "B",
-    "confidence_note": "六经按方测证推定，原文未明言"
+    "confidence_note": "六经按方测证推定，原文未明言",
+    "symptoms_text": "发热三日，变成疟疾，豁大空虚，且寒不成寒，热不成热，气急神扬，知为元阳衰脱之候，因谓来日疟发，虑大汗不止，难于救药防危，不以为意，次日五鼓时，病患精神更觉恍惚，扣门请救，及觅参至，疟已先发矣，又恐人参补住疟邪，虽急救无益也。",
+    "pulse": "脉之",
+    "low_info": false
   },
   {
     "case_id": "XMY-0064",
@@ -4337,7 +4766,10 @@
       "shanghan#397"
     ],
     "confidence": "B",
-    "confidence_note": "六经按方测证推定，原文未明言"
+    "confidence_note": "六经按方测证推定，原文未明言",
+    "symptoms_text": "着扇风则腹痛，且不时作泻，此肾脏本寒，闭藏不密，易于招风也，下寒则虚火上，与六味去。",
+    "pulse": "六脉俱微数，故脉数，六脉弦细而数",
+    "low_info": false
   },
   {
     "case_id": "XMY-0065",
@@ -4368,7 +4800,10 @@
       "shanghan#212"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "足冷至膝。",
+    "pulse": "六脉若无，脉之",
+    "low_info": true
   },
   {
     "case_id": "XMY-0066",
@@ -4397,7 +4832,10 @@
       "shanghan#173"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "气虚，涩为血伤，得忧思劳郁，阳明损甚也。",
+    "pulse": "两脉浮虚兼涩，则筋脉失养，犹足扰动经脉，以滋养筋经筋脉，诊其脉果数，其脉愈大",
+    "low_info": false
   },
   {
     "case_id": "XMY-0067",
@@ -4428,7 +4866,10 @@
       "shanghan#97"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "恶寒发热。",
+    "pulse": "其脉洪大，左三部脉弦",
+    "low_info": true
   },
   {
     "case_id": "XMY-0068",
@@ -4459,7 +4900,10 @@
       "shanghan#212"
     ],
     "confidence": "B",
-    "confidence_note": "原文作通称「承气汤」，需按证细分，暂归「大承气汤」"
+    "confidence_note": "原文作通称「承气汤」，需按证细分，暂归「大承气汤」",
+    "symptoms_text": "涎潮闭塞，左右共灸十二穴得气通，十二穴者，谓听会，颊车，地仓，百会，肩，曲池，风市，足三里，绝骨，发际，大椎，风池也，根据而用之，无不效，高评事中风颇缓，张令涌之。",
+    "pulse": "脉其两手急数",
+    "low_info": false
   },
   {
     "case_id": "XMY-0069",
@@ -4489,7 +4933,10 @@
       "shanghan#396"
     ],
     "confidence": "B",
-    "confidence_note": "六经按方测证推定，原文未明言"
+    "confidence_note": "六经按方测证推定，原文未明言",
+    "symptoms_text": "不语，状如中风，已半月，右虚微无力。",
+    "pulse": "脉之",
+    "low_info": false
   },
   {
     "case_id": "XMY-0070",
@@ -4519,7 +4966,10 @@
       "shanghan#396"
     ],
     "confidence": "B",
-    "confidence_note": "六经按方测证推定，原文未明言"
+    "confidence_note": "六经按方测证推定，原文未明言",
+    "symptoms_text": "喘急壮热，手足厥逆，拟用附子。",
+    "pulse": "或以六脉沉微，脉伏",
+    "low_info": false
   },
   {
     "case_id": "XMY-0071",
@@ -4549,7 +4999,10 @@
       "shanghan#396"
     ],
     "confidence": "B",
-    "confidence_note": "六经按方测证推定，原文未明言"
+    "confidence_note": "六经按方测证推定，原文未明言",
+    "symptoms_text": "光治一儿痘，四日，溏泄无度，四肢厥冷，痘点隐隐，其泻已旬日，此脾虚也，以附子。",
+    "pulse": "原文未载",
+    "low_info": false
   },
   {
     "case_id": "XMY-0072",
@@ -4579,7 +5032,10 @@
       "shanghan#396"
     ],
     "confidence": "B",
-    "confidence_note": "六经按方测证推定，原文未明言"
+    "confidence_note": "六经按方测证推定，原文未明言",
+    "symptoms_text": "风，经岁不痊。",
+    "pulse": "平时六脉微弱，又为三阳经满溢入阳维之脉，脉之数大，六脉皆虚濡无力，脉之，其六脉平和",
+    "low_info": true
   },
   {
     "case_id": "XMY-0073",
@@ -4609,7 +5065,10 @@
       "shanghan#396"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "气粗，手足厥冷，身体强硬，牙关紧闭，有以为中风者，有以为中气中痰者。",
+    "pulse": "六脉沉细紧滑，贵在认得脉体形症，脉症相应，夫脉之六部俱沉细紧滑，《脉诀》以濡为湿，若虚脉之症，风脉当浮，痰气之脉不紧，今脉紧而体强直",
+    "low_info": false
   },
   {
     "case_id": "XMY-0074",
@@ -4640,7 +5099,10 @@
       "shanghan#97"
     ],
     "confidence": "B",
-    "confidence_note": "六经按方测证推定，原文未明言"
+    "confidence_note": "六经按方测证推定，原文未明言",
+    "symptoms_text": "经事淋沥。",
+    "pulse": "原文未载",
+    "low_info": true
   },
   {
     "case_id": "XMY-0075",
@@ -4670,7 +5132,10 @@
       "shanghan#396"
     ],
     "confidence": "B",
-    "confidence_note": "六经按方测证推定，原文未明言"
+    "confidence_note": "六经按方测证推定，原文未明言",
+    "symptoms_text": "痘四五日，毒已尽，形色无神，二便自利，四肢厥冷，腹胀发哕，里气虚弱也，稍迟则胃气脱矣，急以。",
+    "pulse": "原文未载",
+    "low_info": false
   },
   {
     "case_id": "XMY-0076",
@@ -4701,7 +5166,10 @@
       "shanghan#97"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "人患臂腕肿大，已三月，手臂日细，肌瘦恶寒，食少短气，属形病俱虚也，遂投补中益气加肉桂，引诸药以行至臂，再加贝母，香附以解久病之郁。",
+    "pulse": "脉息细微，脉息洪大",
+    "low_info": false
   },
   {
     "case_id": "XMY-0077",
@@ -4731,7 +5199,10 @@
       "shanghan#39"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "忿怒，饮食不思，已数月矣，初春，患左胁痛，不能向左眠，又感冒，遂咳嗽喘促，汗出恶风。",
+    "pulse": "脉之，况涩脉见于春时，谓脉极浮数，脉浮数而微细如蛛丝，第恐此脉不相应耳，生脉酌而用之，生脉合投之",
+    "low_info": false
   },
   {
     "case_id": "XMY-0078",
@@ -4762,7 +5233,10 @@
       "shanghan#97"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "医谓少阳阳明热症。",
+    "pulse": "脉之",
+    "low_info": false
   },
   {
     "case_id": "XMY-0079",
@@ -4791,7 +5265,10 @@
       "shanghan#318"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "遗精盗汗，瘦骨柴立，已濒于危，简其所服，以四物，知，柏为主，芩，连，二冬为加减，大而数，按重极软。",
+    "pulse": "诊其脉，脉至无根，（据脉症，左三部脉惟隐隐见，十帖脉方起，左脉更不如秋，今秋左脉不起",
+    "low_info": false
   },
   {
     "case_id": "XMY-0080",
@@ -4822,7 +5299,10 @@
       "shanghan#97"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "人胸胁膨满，小腹闷坠，内热晡热，饮食不甘，体倦面黄，日晡则赤，洒淅恶寒，此脾肺气虚，先用六君加川芎，当归，诸症渐愈，又用补中益气加茯苓，半夏，诸症全愈。",
+    "pulse": "原文未载",
+    "low_info": false
   },
   {
     "case_id": "XMY-0081",
@@ -4853,7 +5333,10 @@
       "shanghan#219"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "吐血痰嗽。",
+    "pulse": "贼脉见矣，六脉沉数而弦",
+    "low_info": true
   },
   {
     "case_id": "XMY-0082",
@@ -4884,7 +5367,10 @@
       "shanghan#97"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "斋治黄学仪子，病热不退，其父治之，已八日不效，全叩之。",
+    "pulse": "原文未载",
+    "low_info": false
   },
   {
     "case_id": "XMY-0083",
@@ -4915,7 +5401,10 @@
       "shanghan#165"
     ],
     "confidence": "B",
-    "confidence_note": "六经按方测证推定，原文未明言"
+    "confidence_note": "六经按方测证推定，原文未明言",
+    "symptoms_text": "寒头痛，但身热口渴，四肢倦怠。",
+    "pulse": "诊其脉浮大无力，察脉症不可下",
+    "low_info": false
   },
   {
     "case_id": "XMY-0084",
@@ -4946,7 +5435,10 @@
       "shanghan#97"
     ],
     "confidence": "B",
-    "confidence_note": "六经按方测证推定，原文未明言"
+    "confidence_note": "六经按方测证推定，原文未明言",
+    "symptoms_text": "倦发热，医以。",
+    "pulse": "六脉洪数七八至",
+    "low_info": true
   },
   {
     "case_id": "XMY-0085",
@@ -4976,7 +5468,10 @@
       "shanghan#32"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "热，口干。",
+    "pulse": "六脉浮大无力，此从脉不从症之治也",
+    "low_info": true
   },
   {
     "case_id": "XMY-0086",
@@ -5007,7 +5502,10 @@
       "shanghan#212"
     ],
     "confidence": "B",
-    "confidence_note": "原文作通称「承气汤」，需按证细分，暂归「大承气汤」"
+    "confidence_note": "原文作通称「承气汤」，需按证细分，暂归「大承气汤」",
+    "symptoms_text": "饱满，疼痛直至脐下皆板，两胁空松不可言，腹寒即欲就火，火至稍睡痛止，大便不通，小便短缩似宿茶，日夜不卧，至五周时，饮食渐加，时常举发，大约性嗜酒善怒，劳碌所致。",
+    "pulse": "右手脉大而软，头痛发渴而脉大，则右手脉大于左手，则左手脉大于右手，左脉强硬而数，右脉寸尺浮而关沉滞，合症与脉，脉气弦软",
+    "low_info": false
   },
   {
     "case_id": "XMY-0087",
@@ -5037,7 +5535,10 @@
       "shanghan#396"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "症经年，诸治不效，两寸浮大而虚，关尺虚小，咳嗽梦泄，面色枯白，不任风寒。",
+    "pulse": "诊其脉，两脉虚微，况两脉虚微，两脉空大，脉稍敛，脉虚而身热自汗之比，两脉转为洪数，此脉症无可虑矣",
+    "low_info": false
   },
   {
     "case_id": "XMY-0088",
@@ -5067,7 +5568,10 @@
       "shanghan#102"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "妇产后发疹，细而成粒，不稀不密，用荆芥，蝉蜕，鼠粘等药，一剂头面俱透，越一日，渐有回意，忽大便溏泄数次，觉神气不宁，问其所苦。",
+    "pulse": "脉虚细数，六脉洪大而虚，身凉脉静",
+    "low_info": false
   },
   {
     "case_id": "XMY-0089",
@@ -5098,7 +5602,10 @@
       "shanghan#73"
     ],
     "confidence": "B",
-    "confidence_note": "六经按方测证推定，原文未明言"
+    "confidence_note": "六经按方测证推定，原文未明言",
+    "symptoms_text": "倦怠，发热晡热，口干作渴，吐痰如涌，小便淋漓，或面目赤色，身不欲衣，此亦禀赋不足也。",
+    "pulse": "原文未载",
+    "low_info": false
   },
   {
     "case_id": "XMY-0090",
@@ -5127,7 +5634,10 @@
       "shanghan#138"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "久则倦怠。",
+    "pulse": "其脉或两至一歇，脉气稍转，其脉大而无力",
+    "low_info": true
   },
   {
     "case_id": "XMY-0091",
@@ -5156,7 +5666,10 @@
       "shanghan#163"
     ],
     "confidence": "B",
-    "confidence_note": "六经按方测证推定，原文未明言"
+    "confidence_note": "六经按方测证推定，原文未明言",
+    "symptoms_text": "寒热，腹痛里急。",
+    "pulse": "脉之，壅正三年初冬来求诊脉，其脉或二动一止，此心绝脉也，脉之歇止参差，六脉如常矣",
+    "low_info": false
   },
   {
     "case_id": "XMY-0092",
@@ -5186,7 +5699,10 @@
       "shanghan#396"
     ],
     "confidence": "B",
-    "confidence_note": "六经按方测证推定，原文未明言"
+    "confidence_note": "六经按方测证推定，原文未明言",
+    "symptoms_text": "时热不退。",
+    "pulse": "原文未载",
+    "low_info": true
   },
   {
     "case_id": "XMY-0093",
@@ -5216,7 +5732,10 @@
       "shanghan#102"
     ],
     "confidence": "B",
-    "confidence_note": "六经按方测证推定，原文未明言"
+    "confidence_note": "六经按方测证推定，原文未明言",
+    "symptoms_text": "嗽，发热咯血，减食，先灸脐下百壮。",
+    "pulse": "原文未载",
+    "low_info": false
   },
   {
     "case_id": "XMY-0094",
@@ -5247,7 +5766,10 @@
       "shanghan#212"
     ],
     "confidence": "B",
-    "confidence_note": "原文作通称「承气汤」，需按证细分，暂归「大承气汤」"
+    "confidence_note": "原文作通称「承气汤」，需按证细分，暂归「大承气汤」",
+    "symptoms_text": "峰治吕用晦病热症，造榻与语，察其神气。",
+    "pulse": "脉细数而沉，请以滋肾饮子合生脉散与之何如",
+    "low_info": false
   },
   {
     "case_id": "XMY-0095",
@@ -5278,7 +5800,10 @@
       "shanghan#73"
     ],
     "confidence": "B",
-    "confidence_note": "六经按方测证推定，原文未明言"
+    "confidence_note": "六经按方测证推定，原文未明言",
+    "symptoms_text": "寝汗，面有青黄色，自膝以下冷痛无汗，腹中燥热，医以姜附补之。",
+    "pulse": "原文未载",
+    "low_info": false
   },
   {
     "case_id": "XMY-0096",
@@ -5309,7 +5834,10 @@
       "shanghan#213"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "玉治叶某停食感冒，两寸关俱涩数模糊，两尺皆沉，按之益坚，虽其人尚能行走，此必向有陈气在少腹，询之，果患寒疝数年，因婉辞不用药，是夜腹满而逝矣，或问此人小恙，何以知其必死。",
+    "pulse": "而脉少冲和，六脉模糊，而脉息模糊，脉虽虚而症则大热，其脉往往如此，脉亦顿起，诊得人迎脉缓",
+    "low_info": false
   },
   {
     "case_id": "XMY-0097",
@@ -5339,7 +5867,10 @@
       "shanghan#396"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "人患咳嗽，胁痛发热，日晡益甚。",
+    "pulse": "原文未载",
+    "low_info": false
   },
   {
     "case_id": "XMY-0098",
@@ -5370,7 +5901,10 @@
       "shanghan#94"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "血，近一年身黄如橘，昏愦发作，数日不醒，浆粥不下，强直如厥。",
+    "pulse": "两手脉皆沉细",
+    "low_info": false
   },
   {
     "case_id": "XMY-0099",
@@ -5401,7 +5935,10 @@
       "shanghan#97"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "大腹作痛，谵语如狂，寅，卯，辰三时稍轻，午后及夜痛甚。",
+    "pulse": "脉之，）脉左弦数",
+    "low_info": false
   },
   {
     "case_id": "XMY-0100",
@@ -5430,7 +5967,10 @@
       "shanghan#303"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "气养胎时，患冬温咳嗽，咽痛如刺，下血如崩，此热伤手太阴血分也。",
+    "pulse": "脉较平时反觉小弱而数，诊其六脉如常，脉之",
+    "low_info": false
   },
   {
     "case_id": "XMY-0101",
@@ -5461,7 +6001,10 @@
       "shanghan#97"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "光治一痘，发热，时衄血。",
+    "pulse": "原文未载",
+    "low_info": false
   },
   {
     "case_id": "XMY-0102",
@@ -5492,7 +6035,10 @@
       "shanghan#212"
     ],
     "confidence": "B",
-    "confidence_note": "原文作通称「承气汤」，需按证细分，暂归「大承气汤」"
+    "confidence_note": "原文作通称「承气汤」，需按证细分，暂归「大承气汤」",
+    "symptoms_text": "血不已，重按无神，面赤烦躁，口干发热，心悸恍惚，群作阳明火热阴虚内动之症治，旬日转盛，此因忧思悒郁，致伤阳气，阳气既伤，阴血无主，上逆则衄，下夺则便，当作中虚挟寒治，用附子。",
+    "pulse": "两脉浮大而数，脉象散失，其脉实而数，诊其脉",
+    "low_info": false
   },
   {
     "case_id": "XMY-0103",
@@ -5523,7 +6069,10 @@
       "shanghan#212"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "盈斗，一月后衄止，复患囊痈，精神困惫。",
+    "pulse": "六脉如丝，据脉与症，如丝之脉，孰谓从脉可以舍症",
+    "low_info": false
   },
   {
     "case_id": "XMY-0104",
@@ -5552,7 +6101,10 @@
       "shanghan#138"
     ],
     "confidence": "B",
-    "confidence_note": "六经按方测证推定，原文未明言"
+    "confidence_note": "六经按方测证推定，原文未明言",
+    "symptoms_text": "忽吐血七八碗，身热气喘，腹胀满，终夜不寐，饮食不进，自用滋阴止血药而愈甚，六部俱如弹石，将及七至，右关更劲，腹上一搽，血即喷出。",
+    "pulse": "脉之，六脉虚数",
+    "low_info": false
   },
   {
     "case_id": "XMY-0105",
@@ -5582,7 +6134,10 @@
       "shanghan#102"
     ],
     "confidence": "B",
-    "confidence_note": "六经按方测证推定，原文未明言"
+    "confidence_note": "六经按方测证推定，原文未明言",
+    "symptoms_text": "月得寒病，时吐三两口血，一日，食减中痞。",
+    "pulse": "六脉紧涩",
+    "low_info": false
   },
   {
     "case_id": "XMY-0106",
@@ -5613,7 +6168,10 @@
       "shanghan#97"
     ],
     "confidence": "B",
-    "confidence_note": "六经按方测证推定，原文未明言"
+    "confidence_note": "六经按方测证推定，原文未明言",
+    "symptoms_text": "怒吐血，唇口牵紧，小便频数，或时自遗，此肝火旺而血妄行。",
+    "pulse": "原文未载",
+    "low_info": false
   },
   {
     "case_id": "XMY-0107",
@@ -5644,7 +6202,10 @@
       "shanghan#97"
     ],
     "confidence": "B",
-    "confidence_note": "六经按方测证推定，原文未明言"
+    "confidence_note": "六经按方测证推定，原文未明言",
+    "symptoms_text": "血，头汗，内热作渴，短气烦躁，不时昏愦，按之微弱，此阴血虚于下，孤阳炎于上，故发厥而头出汗也，以四物合。",
+    "pulse": "其脉洪大",
+    "low_info": false
   },
   {
     "case_id": "XMY-0108",
@@ -5675,7 +6236,10 @@
       "shanghan#97"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "寒少，谵语夜甚，经水来三日，病发而止，本家亦知热入血室。",
+    "pulse": "脉象弱而不大，因思弱脉多火，左关脉弦硬鼓指",
+    "low_info": false
   },
   {
     "case_id": "XMY-0109",
@@ -5706,7 +6270,10 @@
       "shanghan#212"
     ],
     "confidence": "B",
-    "confidence_note": "原文作通称「承气汤」，需按证细分，暂归「大承气汤」"
+    "confidence_note": "原文作通称「承气汤」，需按证细分，暂归「大承气汤」",
+    "symptoms_text": "期胎产之疾不同，且多瘕之疾，其所以多瘕之故，亦以经带胎产之血易于凝滞，故较之男子为多，故古人名妇科谓之带下医，以其病总属于带下也，凡治妇人。",
+    "pulse": "先明冲任之脉，冲脉起于气街，任脉起于中极之下，为经脉之海，六脉弦细而滑，其脉细而滑者，痰脉也",
+    "low_info": false
   },
   {
     "case_id": "XMY-0110",
@@ -5737,7 +6304,10 @@
       "shanghan#97"
     ],
     "confidence": "B",
-    "confidence_note": "六经按方测证推定，原文未明言"
+    "confidence_note": "六经按方测证推定，原文未明言",
+    "symptoms_text": "后胎动，心神不安，肢体殊倦。",
+    "pulse": "原文未载",
+    "low_info": false
   },
   {
     "case_id": "XMY-0111",
@@ -5768,7 +6338,10 @@
       "shanghan#97"
     ],
     "confidence": "B",
-    "confidence_note": "六经按方测证推定，原文未明言"
+    "confidence_note": "六经按方测证推定，原文未明言",
+    "symptoms_text": "经事淋沥。",
+    "pulse": "原文未载",
+    "low_info": true
   },
   {
     "case_id": "XMY-0112",
@@ -5799,7 +6372,10 @@
       "shanghan#73"
     ],
     "confidence": "B",
-    "confidence_note": "六经按方测证推定，原文未明言"
+    "confidence_note": "六经按方测证推定，原文未明言",
+    "symptoms_text": "及胸，饮食不进，大便艰燥，小便不利，左胯间与小腹掣痛如锥刺，日夜坐不能寐。",
+    "pulse": "左脉弦强，今脉象如是，服两剂脉稍和，不敢执意凭脉",
+    "low_info": false
   },
   {
     "case_id": "XMY-0113",
@@ -5829,7 +6405,10 @@
       "shanghan#32"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "痘出数颗而夹疹，遍身圆朗红活，两日尽没。",
+    "pulse": "原文未载",
+    "low_info": false
   },
   {
     "case_id": "XMY-0114",
@@ -5860,7 +6439,10 @@
       "shanghan#37"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "全大补加木香，治之而愈，一痘收痂，浓而干黑，身热咳嗽。",
+    "pulse": "合生脉散加枣仁",
+    "low_info": false
   },
   {
     "case_id": "XMY-0115",
@@ -5891,7 +6473,10 @@
       "shanghan#97"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "甚密，亦不十分光壮饱满，素畏药，不肯服，收靥时，一片薄壳。",
+    "pulse": "原文未载",
+    "low_info": false
   },
   {
     "case_id": "XMY-0116",
@@ -5921,7 +6506,10 @@
       "shanghan#396"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "寒月出疹不透，喘胀闷乱，躁烦，用去节麻黄，蜜和酒拌炒一钱。",
+    "pulse": "原文未载",
+    "low_info": false
   },
   {
     "case_id": "XMY-0117",
@@ -5952,7 +6540,10 @@
       "shanghan#219"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "风寒，六腑五脏气弱，乳汁难化，内外二因之病自多，然有非风寒，竟敢外感，不停滞，已属内伤，其故何与，尝思人在气交之中，春夏地气之升，秋冬天令之降，呼去吸入，当时消息，间有秽浊吸入，即是三焦受邪，过暮原直行中道，必发热烦躁，倘幼医但执前药。",
+    "pulse": "或筋脉牵系而直视，小儿筋骨血脉未成而多哭",
+    "low_info": false
   },
   {
     "case_id": "XMY-0118",
@@ -5982,7 +6573,10 @@
       "shanghan#396"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "邪由外入，痘子热从内起，但时邪引动而出，与伤寒两途，周岁小儿，初热即现惊搐昏迷之状最多，世俗谓惊痘最好，此言未必尽然。",
+    "pulse": "脉懈不束筋骨",
+    "low_info": false
   },
   {
     "case_id": "XMY-0119",
@@ -6013,7 +6607,10 @@
       "shanghan#97"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "中书郎二十岁痘。",
+    "pulse": "原文未载",
+    "low_info": false
   },
   {
     "case_id": "XMY-0120",
@@ -6043,7 +6640,10 @@
       "shanghan#32"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "先两颊赤燥。",
+    "pulse": "原文未载",
+    "low_info": true
   },
   {
     "case_id": "XMY-0121",
@@ -6072,7 +6672,10 @@
       "shanghan#311"
     ],
     "confidence": "B",
-    "confidence_note": "六经按方测证推定，原文未明言"
+    "confidence_note": "六经按方测证推定，原文未明言",
+    "symptoms_text": "见点发搐，此心血虚而客邪。",
+    "pulse": "原文未载",
+    "low_info": false
   },
   {
     "case_id": "XMY-0122",
@@ -6103,7 +6706,10 @@
       "shanghan#219"
     ],
     "confidence": "B",
-    "confidence_note": "六经按方测证推定，原文未明言"
+    "confidence_note": "六经按方测证推定，原文未明言",
+    "symptoms_text": "九岁出痘，匀朗绽突，九日浆足，能食便溏。",
+    "pulse": "原文未载",
+    "low_info": false
   },
   {
     "case_id": "XMY-0123",
@@ -6134,7 +6740,10 @@
       "shanghan#97"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "出痘发热。",
+    "pulse": "原文未载",
+    "low_info": true
   },
   {
     "case_id": "XMY-0124",
@@ -6165,7 +6774,10 @@
       "shanghan#15"
     ],
     "confidence": "B",
-    "confidence_note": "六经按方测证推定，原文未明言"
+    "confidence_note": "六经按方测证推定，原文未明言",
+    "symptoms_text": "疹不易透，知为风寒所遏。",
+    "pulse": "原文未载",
+    "low_info": false
   },
   {
     "case_id": "XMY-0125",
@@ -6196,7 +6808,10 @@
       "shanghan#97"
     ],
     "confidence": "B",
-    "confidence_note": "六经按方测证推定，原文未明言"
+    "confidence_note": "六经按方测证推定，原文未明言",
+    "symptoms_text": "抽搐，口噤痰涌，此肝胆经实火之症，即急惊风。",
+    "pulse": "原文未载",
+    "low_info": false
   },
   {
     "case_id": "XMY-0126",
@@ -6226,7 +6841,10 @@
       "shanghan#396"
     ],
     "confidence": "B",
-    "confidence_note": "六经按方测证推定，原文未明言"
+    "confidence_note": "六经按方测证推定，原文未明言",
+    "symptoms_text": "素弱，病泻，以。",
+    "pulse": "原文未载",
+    "low_info": false
   },
   {
     "case_id": "XMY-0127",
@@ -6257,7 +6875,10 @@
       "shanghan#97"
     ],
     "confidence": "B",
-    "confidence_note": "六经按方测证推定，原文未明言"
+    "confidence_note": "六经按方测证推定，原文未明言",
+    "symptoms_text": "不消，一男子溃而肿痛，发热，小便秘涩，日晡或热，一小儿肿痛，诸药不应，俱以。",
+    "pulse": "原文未载",
+    "low_info": false
   },
   {
     "case_id": "XMY-0128",
@@ -6288,7 +6909,10 @@
       "shanghan#97"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "医家疗不瘥，蚀处作两疮，深半寸。",
+    "pulse": "少阴脉滑，诊其脉左关弦数",
+    "low_info": false
   },
   {
     "case_id": "XMY-0129",
@@ -6318,7 +6942,10 @@
       "shanghan#396"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "咳嗽，肌体日瘦，胸膈不利，颈肿一块，日久不消，亦服前药，热退肿消，经行而愈，宋琰年逾三十，臂患痈，溃而不痛，脓稀。",
+    "pulse": "脉弱，参之脉症虚弱",
+    "low_info": false
   },
   {
     "case_id": "XMY-0130",
@@ -6349,7 +6976,10 @@
       "shanghan#97"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "寒热，肝肺弦长，而出寸口。",
+    "pulse": "每见此脉，脉浮大而涩，脉数口干",
+    "low_info": false
   },
   {
     "case_id": "XMY-0131",
@@ -6380,7 +7010,10 @@
       "shanghan#97"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "体倦，此肝脾亏损而虚热。",
+    "pulse": "原文未载",
+    "low_info": false
   },
   {
     "case_id": "XMY-0132",
@@ -6409,7 +7042,10 @@
       "shanghan#173"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "即作渴，色紫面赤。",
+    "pulse": "脉数肿高，脉浮大，脉有力，左关脉洪缓而强，是邪客于血脉之上，冬月脉浮紧，脉浮数，脉已脱，脉沉实，况浮数涩三脉，气弱脉细，脉弱少食，脉先弱，脉遽脱，胃脉弦紧，今胃脉弦紧，必喜温而脉弱，必喜凉而脉数，脉洪数",
+    "low_info": false
   },
   {
     "case_id": "XMY-0133",
@@ -6440,7 +7076,10 @@
       "shanghan#97"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "不止，发热，昼安静而夜谵语，此血分有热。",
+    "pulse": "肝脉弦数",
+    "low_info": false
   },
   {
     "case_id": "XMY-0134",
@@ -6471,7 +7110,10 @@
       "shanghan#97"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "热，夜间谵语，此血分有热，以。",
+    "pulse": "原文未载",
+    "low_info": false
   },
   {
     "case_id": "XMY-0135",
@@ -6500,7 +7142,10 @@
       "shanghan#173"
     ],
     "confidence": "B",
-    "confidence_note": "六经按方测证推定，原文未明言"
+    "confidence_note": "六经按方测证推定，原文未明言",
+    "symptoms_text": "人阴器半边肿痛，身发寒热，口干便秘，以内疏。",
+    "pulse": "脉实有力",
+    "low_info": false
   },
   {
     "case_id": "XMY-0136",
@@ -6531,7 +7176,10 @@
       "shanghan#97"
     ],
     "confidence": "B",
-    "confidence_note": "六经按方测证推定，原文未明言"
+    "confidence_note": "六经按方测证推定，原文未明言",
+    "symptoms_text": "子赤晕作痒，寒热发搐，服风药身发疙瘩，搔破出水，此肝血风热症，先用加味。",
+    "pulse": "脾肺脉洪数而实",
+    "low_info": false
   },
   {
     "case_id": "XMY-0137",
@@ -6562,7 +7210,10 @@
       "shanghan#97"
     ],
     "confidence": "B",
-    "confidence_note": "六经按方测证推定，原文未明言"
+    "confidence_note": "六经按方测证推定，原文未明言",
+    "symptoms_text": "子耳后漫肿作痛，肉色不变，以。",
+    "pulse": "脉微数，脉滑数",
+    "low_info": false
   },
   {
     "case_id": "XMY-0138",
@@ -6593,7 +7244,10 @@
       "shanghan#97"
     ],
     "confidence": "B",
-    "confidence_note": "六经按方测证推定，原文未明言"
+    "confidence_note": "六经按方测证推定，原文未明言",
+    "symptoms_text": "痛甚，发寒热。",
+    "pulse": "脉数而实，喜冷脉实，身热脉大，便秘脉实，脉紧数",
+    "low_info": true
   },
   {
     "case_id": "XMY-0139",
@@ -6622,7 +7276,10 @@
       "shanghan#173"
     ],
     "confidence": "B",
-    "confidence_note": "六经按方测证推定，原文未明言"
+    "confidence_note": "六经按方测证推定，原文未明言",
+    "symptoms_text": "疡赤甚则紫，即火极似水也。",
+    "pulse": "原文未载",
+    "low_info": false
   },
   {
     "case_id": "XMY-0140",
@@ -6651,7 +7308,10 @@
       "shanghan#173"
     ],
     "confidence": "B",
-    "confidence_note": "六经按方测证推定，原文未明言"
+    "confidence_note": "六经按方测证推定，原文未明言",
+    "symptoms_text": "内消，谓当助胃壮气，兼行经活血药佐之可消。",
+    "pulse": "脉弱微痛，诊其脉愈弱，脉实，若脉沉实者，脉沉而实，今作呕脉实",
+    "low_info": false
   },
   {
     "case_id": "XMY-0141",
@@ -6682,7 +7342,10 @@
       "shanghan#97"
     ],
     "confidence": "B",
-    "confidence_note": "六经按方测证推定，原文未明言"
+    "confidence_note": "六经按方测证推定，原文未明言",
+    "symptoms_text": "子悬痈，脓熟不溃，此气血俱虚也。",
+    "pulse": "脉数无力，而脉有力者",
+    "low_info": false
   },
   {
     "case_id": "XMY-0142",
@@ -6713,7 +7376,10 @@
       "shanghan#97"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "人肝经积热，患瘰作痛。",
+    "pulse": "脉沉数，肝脉弦长，诊其脉，独肝脉弦出寸口，（雄按∶此脉有由阴虚火动所致",
+    "low_info": false
   },
   {
     "case_id": "XMY-0143",
@@ -6744,7 +7410,10 @@
       "shanghan#97"
     ],
     "confidence": "B",
-    "confidence_note": "六经按方测证推定，原文未明言"
+    "confidence_note": "六经按方测证推定，原文未明言",
+    "symptoms_text": "肿，头痛寒热。",
+    "pulse": "原文未载",
+    "low_info": true
   },
   {
     "case_id": "XMY-0144",
@@ -6775,7 +7444,10 @@
       "shanghan#97"
     ],
     "confidence": "B",
-    "confidence_note": "六经按方测证推定，原文未明言"
+    "confidence_note": "六经按方测证推定，原文未明言",
+    "symptoms_text": "发热，以。",
+    "pulse": "脉见浮弦",
+    "low_info": true
   },
   {
     "case_id": "XMY-0145",
@@ -6806,7 +7478,10 @@
       "shanghan#219"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "额间痛，或麻痹不仁，如是数年，忽一日连唇，口，颊车，发际皆痛，不开口，难言语，饮食亦妨，在额与颊上常如糊，手触之则痛作，足阳明经络受风毒传入，血凝滞而不行，故有此症。",
+    "pulse": "原文未载",
+    "low_info": false
   },
   {
     "case_id": "XMY-0146",
@@ -6836,7 +7511,10 @@
       "shanghan#355"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "暴盲不见物，此相火也，太阳，阳明血气俱盛。",
+    "pulse": "原文未载",
+    "low_info": false
   },
   {
     "case_id": "XMY-0147",
@@ -6867,7 +7545,10 @@
       "shanghan#97"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "人耳内外肿痛，胸胁不利，寒热往来，小便不调，此肝火伤血。",
+    "pulse": "原文未载",
+    "low_info": false
   },
   {
     "case_id": "XMY-0148",
@@ -6898,7 +7579,10 @@
       "shanghan#212"
     ],
     "confidence": "B",
-    "confidence_note": "原文作通称「承气汤」，需按证细分，暂归「大承气汤」"
+    "confidence_note": "原文作通称「承气汤」，需按证细分，暂归「大承气汤」",
+    "symptoms_text": "子晡热内热，牙痛龈溃，常取小虫，此足三阴虚火，足阳明经湿热，先用桃仁。",
+    "pulse": "原文未载",
+    "low_info": false
   },
   {
     "case_id": "XMY-0149",
@@ -6927,7 +7611,10 @@
       "shanghan#126"
     ],
     "confidence": "B",
-    "confidence_note": "六经按方测证推定，原文未明言"
+    "confidence_note": "六经按方测证推定，原文未明言",
+    "symptoms_text": "或痛或痒。",
+    "pulse": "二人脉皆关弦寸鼓",
+    "low_info": true
   },
   {
     "case_id": "XMY-0150",
@@ -6958,7 +7645,10 @@
       "shanghan#97"
     ],
     "confidence": "B",
-    "confidence_note": "六经按方测证推定，原文未明言"
+    "confidence_note": "六经按方测证推定，原文未明言",
+    "symptoms_text": "人耳内不时胀痛，内热口干，劳则头晕，吐痰，下带，此肝脾气虚也，朝用补中益气。",
+    "pulse": "脉上鱼际",
+    "low_info": false
   },
   {
     "case_id": "XMY-0151",
@@ -6988,7 +7678,10 @@
       "shanghan#396"
     ],
     "confidence": "B",
-    "confidence_note": "六经按方测证推定，原文未明言"
+    "confidence_note": "六经按方测证推定，原文未明言",
+    "symptoms_text": "文父病口疮，师文治之不愈，心讶之。",
+    "pulse": "脉浮细急数，脉尺弱而无力",
+    "low_info": false
   },
   {
     "case_id": "XMY-0152",
@@ -7018,7 +7711,10 @@
       "shanghan#396"
     ],
     "confidence": "B",
-    "confidence_note": "六经按方测证推定，原文未明言"
+    "confidence_note": "六经按方测证推定，原文未明言",
+    "symptoms_text": "独其热甚。",
+    "pulse": "原文未载",
+    "low_info": true
   },
   {
     "case_id": "XMY-0153",
@@ -7049,7 +7745,10 @@
       "shanghan#212"
     ],
     "confidence": "B",
-    "confidence_note": "原文作通称「承气汤」，需按证细分，暂归「大承气汤」"
+    "confidence_note": "原文作通称「承气汤」，需按证细分，暂归「大承气汤」",
+    "symptoms_text": "斋治毛宗伯齿痛，用补中益气加生地，丹皮，治之而愈，杨考功齿动作渴，属脾胃虚弱，阴火炽甚，用补中益气加炒黑黄柏，四剂。",
+    "pulse": "胃脉无力",
+    "low_info": false
   },
   {
     "case_id": "XMY-0154",
@@ -7078,7 +7777,10 @@
       "shanghan#311"
     ],
     "confidence": "B",
-    "confidence_note": "六经按方测证推定，原文未明言"
+    "confidence_note": "六经按方测证推定，原文未明言",
+    "symptoms_text": "膈不利，肚腹膨胀，饮食少思，睡卧不安。",
+    "pulse": "原文未载",
+    "low_info": false
   },
   {
     "case_id": "XMY-0155",
@@ -7108,7 +7810,10 @@
       "shanghan#396"
     ],
     "confidence": "B",
-    "confidence_note": "六经按方测证推定，原文未明言"
+    "confidence_note": "六经按方测证推定，原文未明言",
+    "symptoms_text": "痘四朝，稠密未起胀而口唇先黄熟。",
+    "pulse": "原文未载",
+    "low_info": false
   },
   {
     "case_id": "XMY-0156",
@@ -7137,7 +7842,10 @@
       "shanghan#310"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "一月，口燥咽干，胸满。",
+    "pulse": "诊其脉，少阴之脉循喉咙",
+    "low_info": false
   },
   {
     "case_id": "XMY-0157",
@@ -7166,7 +7874,10 @@
       "shanghan#351"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "血膜，中包黄水。",
+    "pulse": "脉见浮濡沉细，脉得左大右涩",
+    "low_info": false
   },
   {
     "case_id": "XMY-0158",
@@ -7197,7 +7908,10 @@
       "shanghan#94"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "和治一狂人。",
+    "pulse": "则脉流薄厥",
+    "low_info": true
   },
   {
     "case_id": "XMY-0159",
@@ -7228,7 +7942,10 @@
       "shanghan#97"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "疟非疟，医以。",
+    "pulse": "诊视脉无寒邪，但厥阴脉弦长而出鱼际",
+    "low_info": true
   },
   {
     "case_id": "XMY-0160",
@@ -7259,7 +7976,10 @@
       "shanghan#97"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "所谓常贵后贱。",
+    "pulse": "六脉弦细而涩，脉气渐充有神，脉细数甚，诊其脉，脉数渐退",
+    "low_info": true
   },
   {
     "case_id": "XMY-0161",
@@ -7290,7 +8010,10 @@
       "shanghan#212"
     ],
     "confidence": "B",
-    "confidence_note": "原文作通称「承气汤」，需按证细分，暂归「大承气汤」"
+    "confidence_note": "原文作通称「承气汤」，需按证细分，暂归「大承气汤」",
+    "symptoms_text": "痿废，屡治无功。",
+    "pulse": "六脉有力，症名脉痿，诊其脉大而无力，诊之脉皆冲和，以药对脉",
+    "low_info": false
   },
   {
     "case_id": "XMY-0162",
@@ -7319,7 +8042,10 @@
       "shanghan#155"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "言治张令施弟伤寒坏症，两腰偻废，彻夜痛叫，百治不效，其痛则比前大减。",
+    "pulse": "脉亦平顺无患，血脉久闭",
+    "low_info": false
   },
   {
     "case_id": "XMY-0163",
@@ -7350,7 +8076,10 @@
       "shanghan#73"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "用冷水灌汗，坐卧当风，新秋病疟，三五发后，用药截住，遂觉胸腹胀满，不旬日外，腹大胸高，上气喘急，二便全无。",
+    "pulse": "原文未载",
+    "low_info": false
   },
   {
     "case_id": "XMY-0164",
@@ -7381,7 +8110,10 @@
       "shanghan#73"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "呃逆，两足微冷，或以痢治之转剧。",
+    "pulse": "两脉虚微，其脉必实，两脉沉微，脉之，脉渐起，余脉虚微，明日两脉向和，夫脉来迟滞",
+    "low_info": false
   },
   {
     "case_id": "XMY-0165",
@@ -7412,7 +8144,10 @@
       "shanghan#219"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "衰弱，阴气益着，实实虚虚之祸，其能免乎，今君相二火俱亏。",
+    "pulse": "切其脉虚而数，胃脉倍盛而数，（文田按∶此脉真合用白虎汤矣，脉之弦小急，诊其脉则弦数而促，凡生脉饮，脉但虚数，脉洪数有力，两手脉上入溢掌心，脉之",
+    "low_info": false
   },
   {
     "case_id": "XMY-0166",
@@ -7441,7 +8176,10 @@
       "shanghan#138"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "发热，直至天明，夜热更甚，右胁胀痛，咳嗽则疼痛，坐卧俱疼，医以疟治罔效。",
+    "pulse": "据脉肝胆之火，左寸关脉洪滑，六脉皆近七至",
+    "low_info": false
   },
   {
     "case_id": "XMY-0167",
@@ -7472,7 +8210,10 @@
       "shanghan#212"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "尻脊胯俱痛，数载不愈，昼静夜躁，大痛往来，痛作必令人以手捶击，至五更鸡鸣则渐减，向曙则痛止，左右及病者皆作鬼神阴谴。",
+    "pulse": "张诊其两手脉沉滞坚劲",
+    "low_info": false
   },
   {
     "case_id": "XMY-0168",
@@ -7503,7 +8244,10 @@
       "shanghan#92"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "热聚于太阳，忽病腰痛不可忍，至求自尽，且小水不通，而膀胱胀急。",
+    "pulse": "诊六脉皆甚洪滑，诊其脉浮细缓涩，知为风寒入于血脉耳，脉沉而涩，其脉寸关浮大，脉之弦硬",
+    "low_info": false
   },
   {
     "case_id": "XMY-0169",
@@ -7534,7 +8278,10 @@
       "shanghan#73"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "留之食，时春寒犹峭，归途即觉肌寒懔懔，次早复当窗梳栉，重感于邪，无热恶寒，胸膈闷，一医见其肌表无热，竟作食伤太阴主治，遽用大黄下之，不特不更衣，反致水道闭涩，尤可异者。",
+    "pulse": "脉沉而涩",
+    "low_info": false
   },
   {
     "case_id": "XMY-0170",
@@ -7565,7 +8312,10 @@
       "shanghan#219"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "光治一痘，八日浆半足。",
+    "pulse": "原文未载",
+    "low_info": false
   },
   {
     "case_id": "XMY-0171",
@@ -7594,7 +8344,10 @@
       "shanghan#310"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "脾约便血症，十月间患冬温，发热咽痛，里医用麻，杏，橘，半，枳实之属，遂喘逆倚息不得卧，声飒如哑，头面赤热，手足逆冷，右手寸关虚大微数，此热伤手太阴气分也，与葳蕤，甘草等药不应，为制。",
+    "pulse": "原文未载",
+    "low_info": false
   },
   {
     "case_id": "XMY-0172",
@@ -7625,7 +8378,10 @@
       "shanghan#97"
     ],
     "confidence": "B",
-    "confidence_note": "六经按方测证推定，原文未明言"
+    "confidence_note": "六经按方测证推定，原文未明言",
+    "symptoms_text": "斋治一妇人。",
+    "pulse": "原文未载",
+    "low_info": true
   },
   {
     "case_id": "XMY-0173",
@@ -7656,7 +8412,10 @@
       "shanghan#212"
     ],
     "confidence": "B",
-    "confidence_note": "六经按方测证推定，原文未明言"
+    "confidence_note": "六经按方测证推定，原文未明言",
+    "symptoms_text": "几至绝粒。",
+    "pulse": "脉得虚大而数，渐无脉息，脉渐生",
+    "low_info": true
   },
   {
     "case_id": "XMY-0174",
@@ -7687,7 +8446,10 @@
       "shanghan#73"
     ],
     "confidence": "B",
-    "confidence_note": "六经按方测证推定，原文未明言"
+    "confidence_note": "六经按方测证推定，原文未明言",
+    "symptoms_text": "子食少胸满，手足逆冷，饮食畏寒，发热吐痰，时欲作呕，自用清气化痰之剂，脐腹愈胀，呼吸不利，吐痰呕食，小便淋沥，又。",
+    "pulse": "原文未载",
+    "low_info": false
   },
   {
     "case_id": "XMY-0175",
@@ -7717,7 +8479,10 @@
       "shanghan#355"
     ],
     "confidence": "B",
-    "confidence_note": "六经按方测证推定，原文未明言"
+    "confidence_note": "六经按方测证推定，原文未明言",
+    "symptoms_text": "病泄泻数年。",
+    "pulse": "张诊两手脉沉而有力，脉浮大者无瘥",
+    "low_info": true
   },
   {
     "case_id": "XMY-0176",
@@ -7748,7 +8513,10 @@
       "shanghan#97"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "寒凉之药，中年后，肠风幸愈，致伤脾胃，因成泄泻之证，初时。",
+    "pulse": "左脉沉缓而迟，右脉沉弱而弦，脉色与证患相应",
+    "low_info": false
   },
   {
     "case_id": "XMY-0177",
@@ -7777,7 +8545,10 @@
       "shanghan#149"
     ],
     "confidence": "B",
-    "confidence_note": "六经按方测证推定，原文未明言"
+    "confidence_note": "六经按方测证推定，原文未明言",
+    "symptoms_text": "玉治陈总戎泄泻，腹胀作痛，服黄芩，白芍之类，胀急愈更甚，按之则濡，气口大三倍于人迎，此湿热伤。",
+    "pulse": "其脉洪盛而数，不必诊脉，而脉又如此，脉洪数",
+    "low_info": false
   },
   {
     "case_id": "XMY-0178",
@@ -7808,7 +8579,10 @@
       "shanghan#169"
     ],
     "confidence": "B",
-    "confidence_note": "六经按方测证推定，原文未明言"
+    "confidence_note": "六经按方测证推定，原文未明言",
+    "symptoms_text": "人冬月口舌生疮作渴。",
+    "pulse": "心脉洪大而实，尺脉大而虚",
+    "low_info": false
   },
   {
     "case_id": "XMY-0179",
@@ -7839,7 +8613,10 @@
       "shanghan#73"
     ],
     "confidence": "A",
-    "confidence_note": ""
+    "confidence_note": "",
+    "symptoms_text": "黄如金色，夜发热，天明则退，腹痛，手不可近，医拟进草药。",
+    "pulse": "右寸脉滑大有力，其脉右手关尺命门弦细，脉洪大者，六脉按之但空虚者，兼退其洪大之脉",
+    "low_info": false
   },
   {
     "case_id": "XMY-0180",
@@ -7870,7 +8647,10 @@
       "shanghan#237"
     ],
     "confidence": "B",
-    "confidence_note": "六经按方测证推定，原文未明言"
+    "confidence_note": "六经按方测证推定，原文未明言",
+    "symptoms_text": "患黄胆。",
+    "pulse": "原文未载",
+    "low_info": true
   },
   {
     "case_id": "XMY-0181",
@@ -7901,7 +8681,10 @@
       "shanghan#73"
     ],
     "confidence": "B",
-    "confidence_note": "六经按方测证推定，原文未明言"
+    "confidence_note": "六经按方测证推定，原文未明言",
+    "symptoms_text": "肿，寅至午上半身肿，午至戌下半身肿，亥子丑三时肿尽消，惟阴肿溺不得出，诸医莫识其病。",
+    "pulse": "肝经之脉环阴器",
+    "low_info": false
   },
   {
     "case_id": "XMY-0182",
@@ -7930,7 +8713,10 @@
       "shanghan#311"
     ],
     "confidence": "B",
-    "confidence_note": "六经按方测证推定，原文未明言"
+    "confidence_note": "六经按方测证推定，原文未明言",
+    "symptoms_text": "治一女子心腹肿痛，色不变。",
+    "pulse": "原文未载",
+    "low_info": false
   },
   {
     "case_id": "XMY-0183",
@@ -7960,6 +8746,9 @@
       "shanghan#373"
     ],
     "confidence": "B",
-    "confidence_note": "六经按方测证推定，原文未明言"
+    "confidence_note": "六经按方测证推定，原文未明言",
+    "symptoms_text": "肢体浮肿，大便溏多，腹胀肠鸣时痛，饮食减少。",
+    "pulse": "脉得弦细而缓，则五脏脉不和平，其脉独见，脉果弦细沉兼数",
+    "low_info": false
   }
 ]

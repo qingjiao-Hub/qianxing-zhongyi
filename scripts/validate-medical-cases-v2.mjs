@@ -41,7 +41,7 @@ const REQUIRED = [
   'case_id', 'source_book', 'source_volume', 'source_chapter', 'category_l1',
   'source_locator', 'physician', 'dynasty', 'six_channel', 'chief_complaint',
   'pattern', 'formula', 'formula_primary', 'outcome', 'pitfall', 'original_text',
-  'confidence',
+  'confidence', 'symptoms_text', 'pulse',
 ]
 const FOUR = ['inspection', 'auscultation_olfaction', 'inquiry', 'palpation']
 const SIX = new Set(['太阳', '阳明', '少阳', '太阴', '少阴', '厥阴', '未归'])
@@ -122,6 +122,23 @@ for (const c of cases) {
   }
 }
 
+// 5.5 症状/脉象字段
+const formulaList = formulas.map((f) => f.formula_name)
+let lowInfo = 0
+for (const c of cases) {
+  const s = c.symptoms_text
+  if (typeof s !== 'string' || !s.trim()) fail(`${c.case_id} symptoms_text 为空`)
+  for (const name of formulaList) {
+    if (s.includes(name)) {
+      fail(`${c.case_id} symptoms_text 含方名：${name}`)
+      break
+    }
+  }
+  if (s.includes('脉')) fail(`${c.case_id} symptoms_text 含「脉」`)
+  if (s.includes('（') || s.includes('(')) fail(`${c.case_id} symptoms_text 含括号（姓名/年龄/剂量）`)
+  if (s.length < 8) lowInfo += 1
+}
+
 // 6. 未归比例
 const unassigned = cases.filter((c) => c.six_channel === '未归').length
 const ratio = unassigned / cases.length
@@ -177,7 +194,10 @@ for (const c of cases) {
 const conf = { A: 0, B: 0 }
 for (const c of cases) conf[c.confidence] += 1
 
+const avgSym = (cases.reduce((n, c) => n + c.symptoms_text.length, 0) / cases.length).toFixed(1)
+const pulseOk = cases.filter((c) => c.pulse && c.pulse !== '原文未载').length
 console.log(`医案 ${cases.length} 条 | A=${conf.A} B=${conf.B} | 未归 ${unassigned} (${(ratio * 100).toFixed(1)}%) | 原文复核 ${checked} 条通`)
+console.log(`症状均长 ${avgSym} 字 | low_info ${lowInfo} | pulse 非未载 ${pulseOk}`)
 if (warns.length) {
   console.log(`提示 ${warns.length} 条：`)
   for (const w of warns.slice(0, 5)) console.log('  -', w)
