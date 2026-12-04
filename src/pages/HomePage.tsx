@@ -18,6 +18,8 @@ import { CustomQueueDrawer } from '../components/CustomQueueDrawer'
 import { Disclaimer } from '../components/Disclaimer'
 import { ImportCorpusDialog } from '../components/ImportCorpusDialog'
 import { Modal } from '../components/Modal'
+import { StorageNoticeDialog } from '../components/StorageNoticeDialog'
+import { hasSeenStorageNotice, markStorageNoticeSeen } from '../lib/backup'
 import { RangeSelector } from '../components/RangeSelector'
 import { StartSelector } from '../components/StartSelector'
 import { ChapterPlanSelector } from '../components/ChapterPlanSelector'
@@ -53,6 +55,7 @@ export function HomePage() {
   const [importNotice, setImportNotice] = useState('')
   const [reviewPrompt, setReviewPrompt] = useState<string[] | null>(null)
   const [drawerOpen, setDrawerOpen] = useState(false)
+  const [storageNoticeOpen, setStorageNoticeOpen] = useState(() => !hasSeenStorageNotice())
   const [startMode, setStartMode] = useState<StartMode>(
     () => loadStartPreference(currentBook.id).mode,
   )
@@ -541,6 +544,14 @@ export function HomePage() {
       />
 
       <ImportCorpusDialog open={importOpen} onClose={() => setImportOpen(false)} />
+
+      <StorageNoticeDialog
+        open={storageNoticeOpen}
+        onClose={() => {
+          markStorageNoticeSeen()
+          setStorageNoticeOpen(false)
+        }}
+      />
 
       <Modal
         open={reviewPrompt !== null}

@@ -25,6 +25,7 @@ export function Disclaimer({ compact = false }: { compact?: boolean }) {
         <p className="mt-2">
           本应用仅用于《{title}》学习背诵，不构成医疗建议。请勿依据本应用自行用药或诊断。
         </p>
+        <p className="mt-2 text-ink-faint/80">公开背诵版 · 进度仅存本机，建议每周导出备份</p>
         <div className="mt-3 flex items-center justify-between gap-3">
           <span>内容版本：{data.version}</span>
           <button
