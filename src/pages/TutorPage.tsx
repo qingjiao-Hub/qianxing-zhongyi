@@ -6,7 +6,7 @@ import {
   TUTOR_PERSPECTIVES,
   type TutorPerspective,
 } from '../config/aiPrompt'
-import { buildMockTutorAnswer } from '../lib/tutorMock'
+import { streamTutorChat } from '../lib/tutorApi'
 import { AppShell } from '../components/AppShell'
 import { MarkdownText } from '../components/MarkdownText'
 import {
@@ -30,8 +30,9 @@ export function TutorPage() {
   const [messages, setMessages] = useState<ChatMessage[]>([])
   const [input, setInput] = useState('')
   const [thinking, setThinking] = useState(false)
+  const [streamingId, setStreamingId] = useState<number | null>(null)
   const messageId = useRef(0)
-  const timer = useRef<number | null>(null)
+  const abortRef = useRef<AbortController | null>(null)
   const bottomRef = useRef<HTMLDivElement>(null)
   const textareaRef = useRef<HTMLTextAreaElement>(null)
 
@@ -57,7 +58,7 @@ export function TutorPage() {
 
   useEffect(
     () => () => {
-      if (timer.current !== null) window.clearTimeout(timer.current)
+      abortRef.current?.abort()
     },
     [],
   )
@@ -71,31 +72,76 @@ export function TutorPage() {
       role: 'user',
       content,
     }
+    const history = [...messages, userMessage]
+      .filter((message) => message.content.trim())
+      .map((message) => ({ role: message.role, content: message.content }))
+
     setMessages((previous) => [...previous, userMessage])
     setInput('')
     setThinking(true)
+    setStreamingId(null)
 
-    // 预留给未来真实 API 的请求结构；当前使用同格式 Mock 回答。
-    const request = {
-      system: buildTutorSystemPrompt(perspective),
-      question: content,
+    const assistantId = messageId.current++
+    let answer = ''
+    let started = false
+    const controller = new AbortController()
+    abortRef.current = controller
+
+    const appendDelta = (delta: string) => {
+      answer += delta
+      if (!started) {
+        started = true
+        setThinking(false)
+        setMessages((previous) => [
+          ...previous,
+          { id: assistantId, role: 'assistant', content: answer },
+        ])
+        setStreamingId(assistantId)
+        return
+      }
+      setMessages((previous) =>
+        previous.map((message) =>
+          message.id === assistantId ? { ...message, content: answer } : message,
+        ),
+      )
     }
-    const sampleClause = currentBook.clauses.find((item) => item.number === '12') ?? currentBook.clauses[0]
 
-    timer.current = window.setTimeout(() => {
-      const answer = buildMockTutorAnswer({
-        question: request.question,
-        perspective,
-        bookTitle: currentBook.title,
-        clause: sampleClause,
+    streamTutorChat({
+      messages: history,
+      systemPrompt: buildTutorSystemPrompt(perspective),
+      signal: controller.signal,
+      onDelta: appendDelta,
+    })
+      .then(() => {
+        if (controller.signal.aborted) return
+        if (!started && answer) appendDelta(answer)
+        setThinking(false)
+        setStreamingId(null)
       })
-      setMessages((previous) => [
-        ...previous,
-        { id: messageId.current++, role: 'assistant', content: answer },
-      ])
-      setThinking(false)
-      timer.current = null
-    }, 1500)
+      .catch((reason: unknown) => {
+        if (controller.signal.aborted) return
+        const message = reason instanceof Error ? reason.message : '请求失败，请稍后重试。'
+        if (!started) {
+          setMessages((previous) => [
+            ...previous,
+            {
+              id: assistantId,
+              role: 'assistant',
+              content: `> 请求失败：${message}`,
+            },
+          ])
+        } else {
+          setMessages((previous) =>
+            previous.map((item) =>
+              item.id === assistantId
+                ? { ...item, content: `${item.content}\n\n> 回答中断：${message}` }
+                : item,
+            ),
+          )
+        }
+        setThinking(false)
+        setStreamingId(null)
+      })
   }
 
   const onKeyDown = (event: React.KeyboardEvent<HTMLTextAreaElement>) => {
@@ -186,6 +232,9 @@ export function TutorPage() {
                   </span>
                   <div className="min-w-0 flex-1 rounded-2xl rounded-tl-md border border-paper-line/70 bg-paper-light px-3.5 py-3 shadow-card">
                     <MarkdownText text={message.content} />
+                    {streamingId === message.id ? (
+                      <span className="ml-0.5 inline-block h-3.5 w-1 animate-pulse bg-cinnabar align-middle" />
+                    ) : null}
                   </div>
                 </div>
               ),

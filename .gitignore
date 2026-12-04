@@ -6,6 +6,8 @@ netlify-single/
 .env
 .env.*
 !.env.example
+.dev.vars
+.dev.vars.*
 .DS_Store
 .vite/
 coverage/
@@ -13,6 +15,7 @@ shots/
 tmp/
 .vercel/
 .netlify/
+.wrangler/
 *.log
 *.bak
 伤寒论-2014.doc

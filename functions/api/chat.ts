@@ -1,0 +1,113 @@
+interface Env {
+  DEEPSEEK_API_KEY?: string
+}
+
+interface ChatMessage {
+  role: 'user' | 'assistant'
+  content: string
+}
+
+interface ChatRequestBody {
+  messages?: unknown
+  systemPrompt?: unknown
+}
+
+const DEEPSEEK_ENDPOINT = 'https://api.deepseek.com/chat/completions'
+const MAX_MESSAGES = 24
+const MAX_MESSAGE_CHARS = 12000
+const MAX_SYSTEM_CHARS = 20000
+
+function jsonError(message: string, status: number): Response {
+  return new Response(JSON.stringify({ error: message }), {
+    status,
+    headers: {
+      'Content-Type': 'application/json; charset=utf-8',
+      'Cache-Control': 'no-store',
+    },
+  })
+}
+
+function normalizeMessages(value: unknown): ChatMessage[] {
+  if (!Array.isArray(value)) return []
+  return value
+    .filter(
+      (item): item is ChatMessage =>
+        Boolean(item) &&
+        typeof item === 'object' &&
+        ((item as ChatMessage).role === 'user' || (item as ChatMessage).role === 'assistant') &&
+        typeof (item as ChatMessage).content === 'string',
+    )
+    .map((item) => ({
+      role: item.role,
+      content: item.content.slice(0, MAX_MESSAGE_CHARS),
+    }))
+    .filter((item) => item.content.trim().length > 0)
+    .slice(-MAX_MESSAGES)
+}
+
+export async function onRequestPost(context: {
+  request: Request
+  env: Env
+}): Promise<Response> {
+  const nodeEnv = (globalThis as { process?: { env?: Record<string, string | undefined> } }).process?.env
+  const apiKey = context.env.DEEPSEEK_API_KEY || nodeEnv?.DEEPSEEK_API_KEY
+
+  if (!apiKey) {
+    return jsonError('服务端未配置 DEEPSEEK_API_KEY，请检查环境变量。', 500)
+  }
+
+  let body: ChatRequestBody
+  try {
+    body = (await context.request.json()) as ChatRequestBody
+  } catch {
+    return jsonError('请求体不是合法 JSON。', 400)
+  }
+
+  const messages = normalizeMessages(body.messages)
+  if (messages.length === 0 || messages[messages.length - 1].role !== 'user') {
+    return jsonError('messages 必须包含至少一条用户消息。', 400)
+  }
+
+  const systemPrompt =
+    typeof body.systemPrompt === 'string' && body.systemPrompt.trim()
+      ? body.systemPrompt.slice(0, MAX_SYSTEM_CHARS)
+      : ''
+
+  if (!systemPrompt) {
+    return jsonError('缺少 systemPrompt。', 400)
+  }
+
+  const upstream = await fetch(DEEPSEEK_ENDPOINT, {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${apiKey}`,
+      'Content-Type': 'application/json',
+      Accept: 'text/event-stream',
+    },
+    body: JSON.stringify({
+      model: 'deepseek-chat',
+      messages: [{ role: 'system', content: systemPrompt }, ...messages],
+      temperature: 0.4,
+      max_tokens: 1800,
+      stream: true,
+    }),
+  })
+
+  if (!upstream.ok) {
+    // 不把上游响应体原样返回给浏览器，避免泄露服务端细节。
+    return jsonError(`AI 服务暂时不可用（上游状态 ${upstream.status}）。`, 502)
+  }
+
+  if (!upstream.body) {
+    return jsonError('AI 服务没有返回可读取的数据流。', 502)
+  }
+
+  return new Response(upstream.body, {
+    status: 200,
+    headers: {
+      'Content-Type': 'text/event-stream; charset=utf-8',
+      'Cache-Control': 'no-store, no-transform',
+      'X-Accel-Buffering': 'no',
+    },
+  })
+}
