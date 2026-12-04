@@ -1,4 +1,4 @@
-const CACHE_NAME = 'shanghan-v2'
+const CACHE_NAME = 'shanghan-v3'
 const APP_SHELL = [
   './',
   './index.html',
@@ -49,6 +49,32 @@ self.addEventListener('fetch', (event) => {
             (await caches.match('./index.html')) ||
             (await caches.match('./')) ||
             new Response('离线缓存尚未准备好，请联网后再打开一次。', {
+              status: 503,
+              headers: { 'Content-Type': 'text/plain; charset=utf-8' },
+            })
+          )
+        }),
+    )
+    return
+  }
+
+  // 题库与 JSON 数据必须优先拿新版本，避免旧 SW 把旧医案永久缓存。
+  const isDataRequest =
+    url.pathname.includes('/data/') || url.pathname.endsWith('.json')
+  if (isDataRequest) {
+    event.respondWith(
+      fetch(request)
+        .then((response) => {
+          if (response.ok) {
+            const copy = response.clone()
+            caches.open(CACHE_NAME).then((cache) => cache.put(request, copy))
+          }
+          return response
+        })
+        .catch(async () => {
+          return (
+            (await caches.match(request)) ||
+            new Response('数据暂时无法加载，请联网后重试。', {
               status: 503,
               headers: { 'Content-Type': 'text/plain; charset=utf-8' },
             })

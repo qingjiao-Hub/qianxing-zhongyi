@@ -159,6 +159,30 @@ describe('训练题库与筛选', () => {
     expect(table.rows.find((row) => row.category === '中风')?.cells['未归']).toBe(1)
   })
 
+  it('数据请求带版本参数，重试请求 cache no-store', async () => {
+    const calls: Array<{ url: string; cache?: string }> = []
+    const fetcher = (async (url: string, init?: RequestInit) => {
+      calls.push({ url, cache: init?.cache })
+      if (url.includes('medical-cases-v2')) {
+        return { ok: true, status: 200, json: async () => [rawCase()] }
+      }
+      if (url.includes('category-map')) {
+        return { ok: true, status: 200, json: async () => ({ 中风: '中风' }) }
+      }
+      if (url.includes('formulas')) {
+        return { ok: true, status: 200, json: async () => [] }
+      }
+      return { ok: true, status: 200, json: async () => [] }
+    }) as unknown as typeof fetch
+    await loadTrainingData(fetcher)
+    expect(calls.some((call) => call.url.includes('medical-cases-v2.json?v='))).toBe(true)
+
+    resetTrainingDataCache()
+    calls.length = 0
+    await loadTrainingData(fetcher, { noStore: true })
+    expect(calls.every((call) => call.cache === 'no-store')).toBe(true)
+  })
+
   it('必填校验与原文症状引用', () => {
     const item = makeCase()
     const empty = { 位置: '', 病性: '', 病机: '', 方药: '', 思路: '' }

@@ -1,9 +1,14 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
+const DATA_VERSION = String(Date.now())
+
 export default defineConfig({
   base: './',
   plugins: [react()],
+  define: {
+    __DATA_VERSION__: JSON.stringify(DATA_VERSION),
+  },
   server: {
     // 允许通过 localtunnel 的临时域名访问开发服务器，便于手机测试录音。
     allowedHosts: ['.loca.lt'],

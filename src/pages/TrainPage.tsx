@@ -62,7 +62,7 @@ function ScopeNote({ count, includeB }: { count: number; includeB: boolean }) {
 }
 
 export function TrainPage() {
-  const { data, error, records } = useTrainingData()
+  const { data, error, records, retry } = useTrainingData()
   const [params, setParams] = useSearchParams()
   const navigate = useNavigate()
   const includeB = params.get('b') === '1'
@@ -117,8 +117,17 @@ export function TrainPage() {
       <AppShell>
         <TrainingHeader title="训练" eyebrow="TRAIN" />
         <main className="px-5">
-          <div className="mt-4 rounded-2xl border border-cinnabar/25 bg-cinnabar-soft/40 px-4 py-3 text-[11px] leading-relaxed text-ink-soft">
-            {error}
+          <div className="mt-4 rounded-2xl border border-cinnabar/25 bg-cinnabar-soft/40 px-4 py-3">
+            <p className="text-[11px] leading-relaxed text-ink-soft">
+              数据加载失败，请下拉刷新或关闭本页重新打开
+            </p>
+            <button
+              type="button"
+              onClick={retry}
+              className="mt-2 min-h-9 rounded-full bg-cinnabar px-4 text-[12px] font-medium text-paper-light"
+            >
+              重试
+            </button>
           </div>
           <Link to="/study" className="mt-4 inline-block text-[11px] text-cinnabar">返回学习</Link>
         </main>

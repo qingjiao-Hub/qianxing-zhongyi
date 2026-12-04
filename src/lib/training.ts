@@ -197,8 +197,12 @@ export function normalizeFallbackCases(
   })
 }
 
-async function fetchJson(fetcher: typeof fetch, url: string): Promise<unknown> {
-  const response = await fetcher(url)
+async function fetchJson(
+  fetcher: typeof fetch,
+  url: string,
+  noStore = false,
+): Promise<unknown> {
+  const response = noStore ? await fetcher(url, { cache: 'no-store' }) : await fetcher(url)
   if (!response.ok) throw new Error(`HTTP ${response.status}`)
   return response.json()
 }
@@ -245,17 +249,26 @@ export function stepOneView(item: TrainingCase, lexicon: FormulaLexicon | null) 
 
 let trainingCache: Promise<TrainingData> | null = null
 
+export const TRAINING_DATA_VERSION =
+  typeof __DATA_VERSION__ === 'string' ? __DATA_VERSION__ : 'dev'
+
 export function resetTrainingDataCache(): void {
   trainingCache = null
 }
 
-export async function loadTrainingData(fetcher: typeof fetch = fetch): Promise<TrainingData> {
+export async function loadTrainingData(
+  fetcher: typeof fetch = fetch,
+  options: { noStore?: boolean } = {},
+): Promise<TrainingData> {
   if (trainingCache) return trainingCache
   trainingCache = (async () => {
     const base = import.meta.env.BASE_URL
+    const version = encodeURIComponent(TRAINING_DATA_VERSION)
+    const dataUrl = (file: string) => `${base}data/${file}?v=${version}`
+    const noStore = options.noStore ?? false
     let categoryMap: Record<string, string> | null = null
     try {
-      const map = await fetchJson(fetcher, `${base}data/category-map.json`)
+      const map = await fetchJson(fetcher, dataUrl('category-map.json'), noStore)
       if (map && typeof map === 'object' && !Array.isArray(map)) {
         categoryMap = map as Record<string, string>
       }
@@ -265,16 +278,16 @@ export async function loadTrainingData(fetcher: typeof fetch = fetch): Promise<T
 
     let lexicon: FormulaLexicon | null = null
     try {
-      lexicon = buildFormulaLexicon(await fetchJson(fetcher, `${base}data/formulas.json`))
+      lexicon = buildFormulaLexicon(await fetchJson(fetcher, dataUrl('formulas.json'), noStore))
     } catch {
       lexicon = null
     }
 
     try {
-      const raw = await fetchJson(fetcher, `${base}data/medical-cases-v2.json`)
+      const raw = await fetchJson(fetcher, dataUrl('medical-cases-v2.json'), noStore)
       return { cases: normalizeV2Cases(raw).cases, categoryMap, lexicon, source: 'v2' as const }
     } catch {
-      const raw = await fetchJson(fetcher, `${base}data/classic-cases.json`)
+      const raw = await fetchJson(fetcher, dataUrl('classic-cases.json'), noStore)
       return {
         cases: normalizeFallbackCases(raw, categoryMap),
         categoryMap,
