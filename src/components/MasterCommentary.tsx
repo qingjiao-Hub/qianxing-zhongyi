@@ -1,7 +1,12 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { citationHref } from '../lib/citationTargets'
-import { loadMasters, type Master } from '../lib/masters'
+import {
+  extraMastersByGroup,
+  loadMasters,
+  selectMainCommentators,
+  type Master,
+} from '../lib/masters'
 import {
   loadAuthorIndex,
   masterNoMentionText,
@@ -18,6 +23,7 @@ export function MasterCommentary({ formulaName }: { formulaName: string }) {
   const [loading, setLoading] = useState(false)
   const [progress, setProgress] = useState<{ loaded: number; total: number } | null>(null)
   const [error, setError] = useState('')
+  const [moreOpen, setMoreOpen] = useState(false)
 
   useEffect(() => {
     let active = true
@@ -34,13 +40,16 @@ export function MasterCommentary({ formulaName }: { formulaName: string }) {
     setHits(null)
     setProgress(null)
     setError('')
+    setMoreOpen(false)
   }, [formulaName])
 
-  const commentators = useMemo(
-    () => masters.filter((master) => master.group === '伤寒注家').slice(0, 8),
-    [masters],
+  const commentators = useMemo(() => selectMainCommentators(masters), [masters])
+  const extraGroups = useMemo(
+    () => extraMastersByGroup(masters, commentators),
+    [masters, commentators],
   )
-  const selected = commentators.find((master) => master.id === selectedId) ?? null
+  const extraCount = extraGroups.reduce((sum, group) => sum + group.authors.length, 0)
+  const selected = masters.find((master) => master.id === selectedId) ?? null
 
   const choose = async (master: Master) => {
     setSelectedId(master.id)
@@ -74,23 +83,67 @@ export function MasterCommentary({ formulaName }: { formulaName: string }) {
         <h2 className="font-serif text-[15px] font-semibold text-ink">各家怎么说</h2>
         <span className="text-[9px] text-ink-faint">按需加载单家索引</span>
       </div>
-      <div className="-mx-1 mt-2 flex gap-1.5 overflow-x-auto px-1 pb-1">
+      <div className="-mx-1 mt-2 flex flex-nowrap gap-1.5 overflow-x-auto px-1 pb-1">
         {commentators.map((master) => (
           <button
             key={master.id}
             type="button"
+            disabled={loading}
             onClick={() => void choose(master)}
             aria-pressed={selectedId === master.id}
             className={
               selectedId === master.id
-                ? 'shrink-0 rounded-full border border-ink bg-ink px-3 py-1.5 text-[10px] font-medium text-paper-light'
-                : 'shrink-0 rounded-full border border-paper-line/80 bg-paper px-3 py-1.5 text-[10px] text-ink-soft'
+                ? 'shrink-0 whitespace-nowrap rounded-full border border-ink bg-ink px-3 py-1.5 text-[10px] font-medium text-paper-light disabled:opacity-50'
+                : 'shrink-0 whitespace-nowrap rounded-full border border-paper-line/80 bg-paper px-3 py-1.5 text-[10px] text-ink-soft disabled:opacity-50'
             }
           >
             {master.name}
           </button>
         ))}
       </div>
+
+      {extraCount > 0 ? (
+        <div className="mt-2">
+          <button
+            type="button"
+            onClick={() => setMoreOpen((value) => !value)}
+            aria-expanded={moreOpen}
+            className="flex w-full items-center justify-between rounded-xl border border-paper-line/70 bg-paper px-3 py-2 text-left text-[10px] text-ink-soft"
+          >
+            <span>{moreOpen ? '收起更多医家' : `更多医家（${extraCount} 位）`}</span>
+            <span className="text-ink-faint">{moreOpen ? '−' : '+'}</span>
+          </button>
+          {moreOpen ? (
+            <div className="mt-2 space-y-2">
+              {extraGroups.map((group) => (
+                <div key={group.group}>
+                  <p className="text-[9px] text-ink-faint">
+                    {group.group} · {group.authors.length} 位
+                  </p>
+                  <div className="mt-1 flex flex-wrap gap-1.5">
+                    {group.authors.map((master) => (
+                      <button
+                        key={master.id}
+                        type="button"
+                        disabled={loading}
+                        onClick={() => void choose(master)}
+                        aria-pressed={selectedId === master.id}
+                        className={
+                          selectedId === master.id
+                            ? 'rounded-full border border-ink bg-ink px-2.5 py-1 text-[9px] text-paper-light disabled:opacity-50'
+                            : 'rounded-full border border-paper-line/80 bg-paper px-2.5 py-1 text-[9px] text-ink-soft disabled:opacity-50'
+                        }
+                      >
+                        {master.name}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          ) : null}
+        </div>
+      ) : null}
 
       {selected ? (
         <div className="mt-2">
@@ -141,7 +194,7 @@ export function MasterCommentary({ formulaName }: { formulaName: string }) {
         </div>
       ) : null}
       <p className="mt-2 text-[8px] text-ink-faint">
-        {commentators.length} 位伤寒注家 · 论及原文按需加载
+        {commentators.length} 位经方注家 · 另有 {extraCount} 位按需加载
       </p>
     </section>
   )

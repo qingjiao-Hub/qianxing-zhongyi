@@ -15,6 +15,7 @@ export interface Master {
   name: string
   dynasty: string
   group: MasterGroup
+  tags: string[]
   positioning: string | null
   works: MasterWork[]
   bookCount: number
@@ -113,11 +114,16 @@ function normalizeMaster(raw: unknown, index: number): Master | null {
   }))
   const allWorks = works.length > 0 ? works : fallbackWorks
   const rawPositioning = record.positioning ?? record.position ?? record.description
+  const rawTags = record.tags
+  const tags = Array.isArray(rawTags)
+    ? rawTags.filter((tag): tag is string => typeof tag === 'string' && tag.trim().length > 0)
+    : []
   return {
     id,
     name,
     dynasty: asText(record.dynasty) || asText(record.era) || '未详',
     group: normalizeGroup(record.group ?? record.category ?? record.group_name),
+    tags,
     positioning: typeof rawPositioning === 'string' && rawPositioning.trim() ? rawPositioning.trim() : null,
     works: allWorks,
     bookCount: asNumber(record.book_count) || asNumber(record.bookCount) || allWorks.length,
@@ -181,4 +187,51 @@ export function masterIndexUrl(work: MasterWork, file = work.file): string {
 
 export function masterWorkHref(work: MasterWork): string {
   return `/classics/${encodeURIComponent(work.id)}`
+}
+
+export const MAIN_COMMENTATOR_NAMES = [
+  '成无己',
+  '方有执',
+  '张卿子',
+  '柯琴',
+  '尤怡',
+  '钱潢',
+  '丹波元简',
+  '黄元御',
+  '陈修园',
+  '徐灵胎',
+  '郑钦安',
+  '唐容川',
+  '王好古',
+] as const
+
+/** tags 缺失或没有任何「经方注家」时，按固定名单兜底。 */
+export function selectMainCommentators(masters: Master[]): Master[] {
+  const tagged = masters.filter((master) => master.tags.includes('经方注家'))
+  const pool = tagged.length > 0 ? tagged : masters
+  return MAIN_COMMENTATOR_NAMES
+    .map((name) => pool.find((master) => master.name === name))
+    .filter((master): master is Master => Boolean(master))
+}
+
+export const EXTRA_MASTER_GROUPS = ['本草', '温病', '杂病', '脾胃', '其他'] as const
+
+function extraGroupFor(master: Master): (typeof EXTRA_MASTER_GROUPS)[number] {
+  if (master.tags.includes('脾胃')) return '脾胃'
+  if (master.group === '本草') return '本草'
+  if (master.group === '温病') return '温病'
+  if (master.group === '杂病') return '杂病'
+  return '其他'
+}
+
+export function extraMastersByGroup(
+  masters: Master[],
+  main: Master[],
+): Array<{ group: (typeof EXTRA_MASTER_GROUPS)[number]; authors: Master[] }> {
+  const mainIds = new Set(main.map((master) => master.id))
+  const remaining = masters.filter((master) => !mainIds.has(master.id))
+  return EXTRA_MASTER_GROUPS.map((group) => ({
+    group,
+    authors: remaining.filter((master) => extraGroupFor(master) === group),
+  })).filter((entry) => entry.authors.length > 0)
 }

@@ -1,5 +1,13 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { clearMastersCache, loadMasters } from './masters'
+import {
+  clearMastersCache,
+  extraMastersByGroup,
+  loadMasters,
+  MAIN_COMMENTATOR_NAMES,
+  selectMainCommentators,
+  type Master,
+  type MasterGroup,
+} from './masters'
 import {
   clearMasterSearchCache,
   loadAuthorIndex,
@@ -73,6 +81,85 @@ afterEach(() => {
 })
 
 describe('医家目录', () => {
+  it('主 chip 数量与顺序符合固定名单', () => {
+    const main = [...MAIN_COMMENTATOR_NAMES]
+      .reverse()
+      .map((name, index): Master => ({
+        id: `main-${index}`,
+        name,
+        dynasty: '古',
+        group: '伤寒注家',
+        tags: ['经方注家'],
+        positioning: null,
+        works: [],
+        bookCount: 0,
+        characters: 0,
+      }))
+    expect(selectMainCommentators(main).map((master) => master.name)).toEqual([
+      ...MAIN_COMMENTATOR_NAMES,
+    ])
+  })
+
+  it('tags 缺失时走固定名单兜底，不报错', () => {
+    const masters = MAIN_COMMENTATOR_NAMES.map((name, index): Master => ({
+      id: `fallback-${index}`,
+      name,
+      dynasty: '古',
+      group: '其他',
+      tags: [],
+      positioning: null,
+      works: [],
+      bookCount: 0,
+      characters: 0,
+    }))
+    expect(selectMainCommentators(masters)).toHaveLength(13)
+    expect(selectMainCommentators(masters)[0].name).toBe('成无己')
+  })
+
+  it('折叠区默认不包含主名单，展开后剩余为13位', () => {
+    const main = MAIN_COMMENTATOR_NAMES.map((name, index): Master => ({
+      id: `main-${index}`,
+      name,
+      dynasty: '古',
+      group: '伤寒注家',
+      tags: ['经方注家'],
+      positioning: null,
+      works: [],
+      bookCount: 0,
+      characters: 0,
+    }))
+    const groups: Array<[string, MasterGroup, string[]]> = [
+      ['李时珍', '本草', ['本草']],
+      ['邹澍', '本草', ['本草']],
+      ['叶天士', '温病', ['温病']],
+      ['吴鞠通', '温病', ['温病']],
+      ['魏之琇', '杂病', ['杂病']],
+      ['沈金鳌', '杂病', ['杂病']],
+      ['巢元方', '杂病', ['杂病']],
+      ['李东垣', '金元', ['脾胃']],
+      ['孙思邈', '其他', []],
+      ['陈士铎', '其他', []],
+      ['张锡纯', '其他', []],
+      ['皇甫谧', '其他', []],
+      ['汪昂', '其他', []],
+    ]
+    const extra = groups.map(([name, group, tags], index): Master => ({
+      id: `extra-${index}`,
+      name,
+      dynasty: '古',
+      group,
+      tags,
+      positioning: null,
+      works: [],
+      bookCount: 0,
+      characters: 0,
+    }))
+    const result = extraMastersByGroup([...main, ...extra], main)
+    expect(result.reduce((sum, entry) => sum + entry.authors.length, 0)).toBe(13)
+    expect(result.map((entry) => entry.group)).toContain('脾胃')
+    expect(result.flatMap((entry) => entry.authors).some((master) => master.name === '柯琴')).toBe(false)
+  })
+
   it('authors.json 缺失时返回空列表，不抛错', async () => {
     const missing = (() => Promise.resolve(new Response('', { status: 404 }))) as typeof fetch
     clearMastersCache()
