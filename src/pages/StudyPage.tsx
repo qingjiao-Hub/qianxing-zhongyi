@@ -13,6 +13,7 @@ import {
   IconBook,
   IconInfo,
   IconKeyboard,
+  IconSparkle,
 } from '../components/Icons'
 
 function shuffle<T>(items: T[]): T[] {
@@ -92,6 +93,24 @@ export function StudyPage() {
           </span>
           <IconArrowRight className="h-4 w-4 shrink-0 text-cinnabar" />
         </button>
+
+        <Link
+          to="/tutor"
+          className="mt-3 flex items-center justify-between gap-3 rounded-2xl border border-jade/20 bg-jade-soft/45 px-4 py-3.5 text-left shadow-card transition active:scale-[0.995]"
+        >
+          <span className="flex min-w-0 items-center gap-3">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-jade text-paper-light">
+              <IconSparkle className="h-4 w-4" />
+            </span>
+            <span className="min-w-0">
+              <span className="block font-serif text-[15px] font-semibold text-ink">AI 导师</span>
+              <span className="mt-0.5 block truncate text-[10px] text-ink-faint">
+                以经典为根，按一气周流与历代医家视角答疑
+              </span>
+            </span>
+          </span>
+          <IconArrowRight className="h-4 w-4 shrink-0 text-jade" />
+        </Link>
 
         <div className="mt-4 rounded-2xl border border-amber/25 bg-amber-soft/55 p-4">
           <div className="flex items-start gap-3">

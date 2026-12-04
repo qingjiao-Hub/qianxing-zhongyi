@@ -1,0 +1,264 @@
+import { useEffect, useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
+import { useBooks } from '../context/BooksContext'
+import {
+  buildTutorSystemPrompt,
+  TUTOR_PERSPECTIVES,
+  type TutorPerspective,
+} from '../config/aiPrompt'
+import { buildMockTutorAnswer } from '../lib/tutorMock'
+import { AppShell } from '../components/AppShell'
+import { MarkdownText } from '../components/MarkdownText'
+import {
+  IconArrowRight,
+  IconChevronLeft,
+  IconInfo,
+  IconSparkle,
+} from '../components/Icons'
+
+interface ChatMessage {
+  id: number
+  role: 'user' | 'assistant'
+  content: string
+}
+
+const QUICK_QUESTIONS = ['解释本条', '历代医家争议', '系统论打比方']
+
+export function TutorPage() {
+  const { currentBook } = useBooks()
+  const [perspective, setPerspective] = useState<TutorPerspective>('integrated')
+  const [messages, setMessages] = useState<ChatMessage[]>([])
+  const [input, setInput] = useState('')
+  const [thinking, setThinking] = useState(false)
+  const messageId = useRef(0)
+  const timer = useRef<number | null>(null)
+  const bottomRef = useRef<HTMLDivElement>(null)
+  const textareaRef = useRef<HTMLTextAreaElement>(null)
+
+  const scrollToBottom = () => {
+    window.setTimeout(() => {
+      bottomRef.current?.scrollIntoView({ block: 'end', behavior: 'smooth' })
+    }, 50)
+  }
+
+  useEffect(() => {
+    scrollToBottom()
+  }, [messages, thinking])
+
+  useEffect(() => {
+    const viewport = window.visualViewport
+    if (!viewport) return
+    const onResize = () => {
+      window.setTimeout(() => textareaRef.current?.scrollIntoView({ block: 'nearest' }), 80)
+    }
+    viewport.addEventListener('resize', onResize)
+    return () => viewport.removeEventListener('resize', onResize)
+  }, [])
+
+  useEffect(
+    () => () => {
+      if (timer.current !== null) window.clearTimeout(timer.current)
+    },
+    [],
+  )
+
+  const send = (raw?: string) => {
+    const content = (raw ?? input).trim()
+    if (!content || thinking) return
+
+    const userMessage: ChatMessage = {
+      id: messageId.current++,
+      role: 'user',
+      content,
+    }
+    setMessages((previous) => [...previous, userMessage])
+    setInput('')
+    setThinking(true)
+
+    // 预留给未来真实 API 的请求结构；当前使用同格式 Mock 回答。
+    const request = {
+      system: buildTutorSystemPrompt(perspective),
+      question: content,
+    }
+    const sampleClause = currentBook.clauses.find((item) => item.number === '12') ?? currentBook.clauses[0]
+
+    timer.current = window.setTimeout(() => {
+      const answer = buildMockTutorAnswer({
+        question: request.question,
+        perspective,
+        bookTitle: currentBook.title,
+        clause: sampleClause,
+      })
+      setMessages((previous) => [
+        ...previous,
+        { id: messageId.current++, role: 'assistant', content: answer },
+      ])
+      setThinking(false)
+      timer.current = null
+    }, 1500)
+  }
+
+  const onKeyDown = (event: React.KeyboardEvent<HTMLTextAreaElement>) => {
+    if (event.key === 'Enter' && !event.shiftKey) {
+      event.preventDefault()
+      send()
+    }
+  }
+
+  return (
+    <AppShell showNav={false}>
+      <div className="flex h-[100dvh] min-h-0 flex-col">
+        <header className="shrink-0 border-b border-paper-line/60 px-4 pb-3 pt-4">
+          <div className="flex items-center gap-2">
+            <Link
+              to="/study"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-paper-line/80 bg-paper-light text-ink-soft"
+              aria-label="返回学习"
+            >
+              <IconChevronLeft className="h-4 w-4" />
+            </Link>
+            <div className="min-w-0 flex-1 text-center">
+              <p className="font-serif text-[17px] font-semibold tracking-wide text-ink">AI 导师</p>
+              <p className="mt-0.5 truncate text-[9px] text-ink-faint">
+                《{currentBook.title}》 · 经典辨证陪练
+              </p>
+            </div>
+            <IconSparkle className="h-4 w-4 shrink-0 text-cinnabar" />
+          </div>
+          <div className="mt-2 flex items-center justify-between gap-2 rounded-xl border border-paper-line/70 bg-paper-light px-3 py-2">
+            <span className="flex items-center gap-1.5 text-[10px] text-ink-faint">
+              <IconInfo className="h-3.5 w-3.5" />
+              当前视角
+            </span>
+            <select
+              value={perspective}
+              onChange={(event) => setPerspective(event.target.value as TutorPerspective)}
+              aria-label="导师视角"
+              className="min-w-0 flex-1 bg-transparent text-right text-[11px] font-medium text-cinnabar outline-none"
+            >
+              {TUTOR_PERSPECTIVES.map((item) => (
+                <option key={item.id} value={item.id}>
+                  {item.label}
+                </option>
+              ))}
+            </select>
+          </div>
+        </header>
+
+        <main className="min-h-0 flex-1 overflow-y-auto px-4 py-4">
+          {messages.length === 0 && !thinking ? (
+            <div className="flex flex-col items-center px-2 pt-8 text-center">
+              <span className="flex h-14 w-14 items-center justify-center rounded-full bg-cinnabar-soft text-cinnabar">
+                <IconSparkle className="h-7 w-7" />
+              </span>
+              <h1 className="mt-4 font-serif text-xl font-semibold text-ink">向经典提问</h1>
+              <p className="mt-2 max-w-[270px] text-[11px] leading-relaxed text-ink-faint">
+                以《黄帝内经》《伤寒论》《神农本草经》《四圣心源》为根，兼看历代医家如何争鸣。
+              </p>
+              <div className="mt-5 grid w-full max-w-[310px] gap-2">
+                {QUICK_QUESTIONS.map((question) => (
+                  <button
+                    key={question}
+                    type="button"
+                    onClick={() => send(question)}
+                    className="flex items-center justify-between rounded-xl border border-paper-line/80 bg-paper-light px-3.5 py-2.5 text-left text-[11px] text-ink-soft shadow-card transition active:scale-[0.99]"
+                  >
+                    {question}
+                    <IconArrowRight className="h-3.5 w-3.5 text-cinnabar" />
+                  </button>
+                ))}
+              </div>
+            </div>
+          ) : null}
+
+          <div className="space-y-3">
+            {messages.map((message) =>
+              message.role === 'user' ? (
+                <div key={message.id} className="flex justify-end">
+                  <div className="max-w-[84%] rounded-2xl rounded-br-md bg-cinnabar px-3.5 py-2.5 text-[12px] leading-relaxed text-paper-light">
+                    {message.content}
+                  </div>
+                </div>
+              ) : (
+                <div key={message.id} className="flex items-start gap-2">
+                  <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-cinnabar-soft text-cinnabar">
+                    <IconSparkle className="h-3.5 w-3.5" />
+                  </span>
+                  <div className="min-w-0 flex-1 rounded-2xl rounded-tl-md border border-paper-line/70 bg-paper-light px-3.5 py-3 shadow-card">
+                    <MarkdownText text={message.content} />
+                  </div>
+                </div>
+              ),
+            )}
+
+            {thinking ? (
+              <div className="flex items-start gap-2" aria-live="polite">
+                <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-cinnabar-soft text-cinnabar">
+                  <IconSparkle className="h-3.5 w-3.5" />
+                </span>
+                <div className="rounded-2xl rounded-tl-md border border-paper-line/70 bg-paper-light px-3.5 py-3 shadow-card">
+                  <span className="flex items-center gap-1.5 text-[11px] text-ink-faint">
+                    思考中
+                    <span className="flex gap-0.5">
+                      {[0, 1, 2].map((index) => (
+                        <span
+                          key={index}
+                          className="h-1 w-1 animate-bounce rounded-full bg-cinnabar/60"
+                          style={{ animationDelay: `${index * 120}ms` }}
+                        />
+                      ))}
+                    </span>
+                  </span>
+                </div>
+              </div>
+            ) : null}
+            <div ref={bottomRef} />
+          </div>
+        </main>
+
+        <div className="shrink-0 border-t border-paper-line/60 bg-paper/95 px-3 pb-[calc(10px+env(safe-area-inset-bottom))] pt-2.5 backdrop-blur-md">
+          <div className="-mx-1 mb-2 flex gap-1.5 overflow-x-auto px-1">
+            {QUICK_QUESTIONS.map((question) => (
+              <button
+                key={question}
+                type="button"
+                onClick={() => send(question)}
+                disabled={thinking}
+                className="shrink-0 rounded-full border border-paper-line/80 bg-paper-light px-2.5 py-1 text-[9px] text-ink-soft disabled:opacity-40"
+              >
+                {question}
+              </button>
+            ))}
+          </div>
+          <div className="flex items-end gap-2 rounded-2xl border border-paper-line/80 bg-paper-light p-2 shadow-card">
+            <textarea
+              ref={textareaRef}
+              value={input}
+              onChange={(event) => setInput(event.target.value)}
+              onKeyDown={onKeyDown}
+              onFocus={scrollToBottom}
+              rows={1}
+              maxLength={1000}
+              enterKeyHint="send"
+              placeholder="向导师提问…"
+              aria-label="向 AI 导师提问"
+              className="max-h-28 min-h-9 flex-1 resize-none bg-transparent px-1.5 py-1.5 text-[13px] leading-relaxed text-ink outline-none placeholder:text-ink-faint/60"
+            />
+            <button
+              type="button"
+              onClick={() => send()}
+              disabled={!input.trim() || thinking}
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-cinnabar text-paper-light shadow-seal transition disabled:cursor-not-allowed disabled:opacity-35"
+              aria-label="发送"
+            >
+              <IconArrowRight className="h-4 w-4 -rotate-45" />
+            </button>
+          </div>
+          <p className="mt-1.5 text-center text-[9px] text-ink-faint">
+            当前为 Mock 演示，仅作学习参考，不构成医疗建议
+          </p>
+        </div>
+      </div>
+    </AppShell>
+  )
+}

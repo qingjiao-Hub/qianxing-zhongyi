@@ -15,6 +15,7 @@ import { RecitePage } from './pages/RecitePage'
 import { SettingsPage } from './pages/SettingsPage'
 import { StatsPage } from './pages/StatsPage'
 import { StudyPage } from './pages/StudyPage'
+import { TutorPage } from './pages/TutorPage'
 
 function ScrollToTop() {
   const { pathname } = useLocation()
@@ -46,6 +47,7 @@ function BookScopedApp() {
             <Route path="/read" element={<ReadPage />} />
             <Route path="/stats" element={<StatsPage />} />
             <Route path="/study" element={<StudyPage />} />
+            <Route path="/tutor" element={<TutorPage />} />
             <Route path="/challenge" element={<ChallengePage />} />
             <Route path="/settings" element={<SettingsPage />} />
             <Route path="*" element={<Navigate to="/" replace />} />
