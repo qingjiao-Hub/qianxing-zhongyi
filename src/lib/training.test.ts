@@ -1,0 +1,169 @@
+import { beforeEach, describe, expect, it } from 'vitest'
+import {
+  buildCrossTable,
+  citedOriginalSymptom,
+  filterTrainingCases,
+  loadTrainingData,
+  normalizeFallbackCases,
+  normalizeV2Cases,
+  resetTrainingDataCache,
+  validateAnswers,
+  visibleCases,
+  type TrainingCase,
+} from './training'
+
+function makeCase(overrides: Partial<TrainingCase> = {}): TrainingCase {
+  return {
+    case_id: 'case-1',
+    source_book: '临证指南医案',
+    source_volume: '卷一',
+    source_chapter: '中风',
+    category_l1: '中风',
+    source_locator: 'x#1',
+    six_channel: '太阳',
+    chief_complaint: '头痛，发热，汗出',
+    four_diagnoses: {
+      inspection: '面赤',
+      auscultation_olfaction: '语声低微',
+      inquiry: '恶风',
+      palpation: '脉浮缓',
+    },
+    pattern: '营卫不和',
+    formula_primary: '桂枝汤',
+    original_text: '太阳中风，头痛发热汗出恶风。',
+    clause_refs: ['shanghan#12'],
+    confidence: 'A',
+    ...overrides,
+  }
+}
+
+function rawCase(overrides: Record<string, unknown> = {}) {
+  return { ...makeCase(), ...overrides }
+}
+
+beforeEach(() => {
+  resetTrainingDataCache()
+})
+
+describe('训练题库与筛选', () => {
+  it('v2 缺任一字段直接报错，不用默认值', () => {
+    const raw = rawCase({ source_locator: undefined })
+    expect(() => normalizeV2Cases([raw])).toThrow(/source_locator/)
+  })
+
+  it('classic-cases 降级映射保留旧字段', () => {
+    const cases = normalizeFallbackCases(
+      [
+        {
+          case_id: 'old-1',
+          source_book: '名医类案',
+          source_chapter: '伤寒',
+          six_channel: '太阳',
+          chief_complaint: '发热恶风',
+          four_diagnoses: {
+            inspection: '',
+            auscultation_olfaction: '',
+            inquiry: '发热',
+            palpation: '',
+          },
+          pattern: '营卫不和',
+          formula: '桂枝汤',
+          outcome: '愈',
+          source_excerpt: '原文',
+        },
+      ],
+      { 伤寒: '伤寒' },
+    )
+    expect(cases[0].case_id).toBe('old-1')
+    expect(cases[0].category_l1).toBe('伤寒')
+    expect(cases[0].clause_refs).toEqual([])
+    expect(cases[0].formula_primary).toBe('桂枝汤')
+  })
+
+  it('v2 不存在时回退 classic-cases；门类表缺失时 categoryMap 为 null', async () => {
+    const fetal = await (async () => {
+      const fetcher = (async (url: string) => {
+        if (url.includes('medical-cases-v2')) return { ok: false, status: 404, json: async () => ({}) }
+        if (url.includes('category-map')) return { ok: false, status: 404, json: async () => ({}) }
+        return {
+          ok: true,
+          status: 200,
+          json: async () => [
+            {
+              case_id: 'old-1',
+              source_book: '名医类案',
+              source_chapter: '伤寒',
+              six_channel: '太阳',
+              chief_complaint: '发热恶风',
+              four_diagnoses: {},
+              pattern: '营卫不和',
+              formula: '桂枝汤',
+              outcome: '愈',
+              source_excerpt: '原文',
+            },
+          ],
+        }
+      }) as unknown as typeof fetch
+      return loadTrainingData(fetcher)
+    })()
+    expect(fetal.source).toBe('fallback')
+    expect(fetal.categoryMap).toBeNull()
+    expect(fetal.cases[0].original_text).toBe('原文')
+  })
+
+  it('默认只算 A 级，打开开关算全部', () => {
+    const cases = [makeCase(), makeCase({ case_id: 'case-2', confidence: 'B' })]
+    expect(visibleCases(cases, false)).toHaveLength(1)
+    expect(visibleCases(cases, true)).toHaveLength(2)
+  })
+
+  it('六经「未归」可以筛选与统计', () => {
+    const cases = [
+      makeCase({ case_id: 'a', six_channel: '未归' }),
+      makeCase({ case_id: 'b', six_channel: '太阳' }),
+    ]
+    const filtered = filterTrainingCases(cases, { channel: '未归', includeB: false })
+    expect(filtered.cases.map((item) => item.case_id)).toEqual(['a'])
+    const table = buildCrossTable(filtered.cases)
+    expect(table.totals['未归']).toBe(1)
+  })
+
+  it('空结果自动放宽一个条件并给出提示', () => {
+    const cases = [makeCase({ category_l1: '中风' })]
+    const result = filterTrainingCases(cases, {
+      category: '伤寒',
+      channel: '太阳',
+      includeB: false,
+    })
+    expect(result.relaxed).toContain('放宽')
+    expect(result.cases.length).toBeGreaterThan(0)
+  })
+
+  it('交叉表默认只算 A，单元格和合计正确', () => {
+    const cases = [
+      makeCase({ case_id: 'a', category_l1: '中风', six_channel: '太阳', confidence: 'A' }),
+      makeCase({ case_id: 'b', category_l1: '中风', six_channel: '未归', confidence: 'A' }),
+      makeCase({ case_id: 'c', category_l1: '温病', six_channel: '阳明', confidence: 'B' }),
+    ]
+    const table = buildCrossTable(visibleCases(cases, false))
+    expect(table.grandTotal).toBe(2)
+    expect(table.channels).toEqual(['太阳', '阳明', '少阳', '太阴', '少阴', '厥阴', '未归'])
+    expect(table.rows.find((row) => row.category === '中风')?.cells['未归']).toBe(1)
+  })
+
+  it('必填校验与原文症状引用', () => {
+    const item = makeCase()
+    const empty = { 位置: '', 病性: '', 病机: '', 方药: '', 思路: '' }
+    expect(validateAnswers(empty)).not.toBeNull()
+    const full = {
+      位置: '太阳',
+      病性: '发热汗出',
+      病机: '营卫不和',
+      方药: '桂枝 9',
+      思路: '先解表',
+    }
+    expect(validateAnswers(full)).toBeNull()
+    expect(citedOriginalSymptom('发热汗出', item)).toBe(true)
+    expect(citedOriginalSymptom('我觉得是虚', item)).toBe(false)
+  })
+})

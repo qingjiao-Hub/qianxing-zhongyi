@@ -11,9 +11,9 @@ import {
   IconAlert,
   IconArrowRight,
   IconBook,
+  IconBooks,
   IconInfo,
   IconKeyboard,
-  IconScroll,
   IconSparkle,
 } from '../components/Icons'
 
@@ -114,17 +114,17 @@ export function StudyPage() {
         </Link>
 
         <Link
-          to="/cases"
+          to="/train"
           className="mt-3 flex items-center justify-between gap-3 rounded-2xl border border-amber/25 bg-amber-soft/55 px-4 py-3.5 text-left shadow-card transition active:scale-[0.995]"
         >
           <span className="flex min-w-0 items-center gap-3">
             <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-amber text-paper-light">
-              <IconScroll className="h-4 w-4" />
+              <IconBooks className="h-4 w-4" />
             </span>
             <span className="min-w-0">
-              <span className="block font-serif text-[15px] font-semibold text-ink">医案还原</span>
+              <span className="block font-serif text-[15px] font-semibold text-ink">训练</span>
               <span className="mt-0.5 block truncate text-[10px] text-ink-faint">
-                只给主诉与四诊，自己走完六经 → 病机 → 方证，最后对原文
+                按书读或按病练，六步走完症状、辨证、原案与 AI 点评
               </span>
             </span>
           </span>
