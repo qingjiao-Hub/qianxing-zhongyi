@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import type { StatusKey } from '../types'
+import type { BookId } from '../data/books'
 import { useStudy } from '../context/StudyContext'
 import { useBooks } from '../context/BooksContext'
 import { getLearnedCount, getStatusKey } from '../lib/scheduler'
@@ -32,7 +33,10 @@ const FILTERS: Array<{ key: FilterKey; label: string }> = [
 ]
 
 export function LibraryPage() {
-  const { currentBook, chapters, clauses } = useBooks()
+  const { currentBook, chapters, clauses, books, selectBook } = useBooks()
+  const [searchParams] = useSearchParams()
+  const bookParam = searchParams.get('book')
+  const clauseParam = searchParams.get('clause')
   const { data: shanghanData, isCustomCorpus, totalClauses: TOTAL_CLAUSES } = currentBook
   const { progress } = useStudy()
   const navigate = useNavigate()
@@ -40,6 +44,7 @@ export function LibraryPage() {
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set())
   const [pinyinDictOpen, setPinyinDictOpen] = useState(false)
   const [activeChapterId, setActiveChapterId] = useState<string | null>(null)
+  const [highlightClause, setHighlightClause] = useState('')
   const [savedQueue, setSavedQueue] = useState<SavedCustomQueue | null>(() =>
     loadCustomQueue(currentBook.id),
   )
@@ -54,6 +59,25 @@ export function LibraryPage() {
     const timer = window.setTimeout(() => setExitNotice(false), 3500)
     return () => window.clearTimeout(timer)
   }, [])
+
+  useEffect(() => {
+    if (!bookParam || bookParam === currentBook.id) return
+    if (books.some((book) => book.id === bookParam)) {
+      selectBook(bookParam as BookId)
+    }
+  }, [bookParam, books, currentBook.id, selectBook])
+
+  useEffect(() => {
+    if (!clauseParam) return
+    const timer = window.setTimeout(() => {
+      const element = document.getElementById(`clause-${clauseParam}`)
+      if (!element) return
+      element.scrollIntoView({ block: 'center', behavior: 'smooth' })
+      setHighlightClause(clauseParam)
+      window.setTimeout(() => setHighlightClause(''), 2600)
+    }, 280)
+    return () => window.clearTimeout(timer)
+  }, [clauseParam, currentBook.id])
 
   const itemIds = useMemo(() => clauses.map((item) => item.id), [])
   const learned = getLearnedCount(progress, itemIds)
@@ -336,9 +360,11 @@ export function LibraryPage() {
                     return (
                       <div
                         key={item.id}
+                        id={`clause-${item.id}`}
                         className={cn(
                           'flex items-start gap-2 px-3 py-3.5 transition-colors',
                           selected && 'bg-cinnabar-soft/25',
+                          highlightClause === item.id && 'bg-amber-soft/60 ring-1 ring-amber/35',
                         )}
                       >
                         <input

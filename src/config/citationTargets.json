@@ -1,0 +1,10 @@
+{
+  "shanghan": { "kind": "owned", "target": "shanghan", "clausePrefix": "sh" },
+  "jingui": { "kind": "owned", "target": "jingui", "clausePrefix": "jg" },
+  "shennong": { "kind": "owned", "target": "shennong", "clausePrefix": "sn" },
+  "sishengxinyuan": { "kind": "classic", "target": "TCM-014" },
+  "changshayaojie": { "kind": "classic", "target": "TCM-015" },
+  "benjingshuzheng": { "kind": "classic", "target": "TCM-050" },
+  "zhubingyuanhou": { "kind": "classic", "target": "TCM-048" },
+  "suwenxuanjie": { "kind": "classic", "target": "TCM-021" }
+}

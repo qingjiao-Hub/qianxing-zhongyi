@@ -11,13 +11,13 @@ import {
   type ClassicVolume,
 } from '../lib/classics'
 import {
-  classicSourceIdsFor,
   loadClassicBookIndex,
   locateClassicAnchor,
   parseClassicAnchor,
   type ClassicAnchorLocation,
   type ClassicSegment,
 } from '../lib/classicSearch'
+import { classicSourceIdsFor } from '../lib/citationTargets'
 import { cn } from '../lib/cn'
 import { AppShell } from '../components/AppShell'
 import { ClassicsAttribution } from '../components/ClassicsAttribution'

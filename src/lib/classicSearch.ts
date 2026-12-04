@@ -33,33 +33,6 @@ export interface ClassicAnchorLocation {
   paragraphIndex: number
 }
 
-/**
- * 索引 manifest 的书 id → 阅读器已收录的典籍 source_id。
- * 索引按内容切书（shanghan 等），阅读器按原书 source_id 归档，两边需要这层对照表。
- * 找不到时调用方会退回直接用 bookId 匹配，不会因为这张表而报错。
- */
-export const CLASSIC_SOURCE_BY_BOOK: Record<string, string> = {
-  // 注解伤寒论（成无己注本，含宋本白文）
-  shanghan: 'SHSRC0055',
-  // 金匮要略浅注（陈修园注本，含金匮白文）
-  jingui: 'TCM-030',
-  // 神农本草经百种录（上品 / 中品 / 下品，卷次与数据线一致）
-  shennong: 'TCM-042',
-  sishengxinyuan: 'TCM-014',
-  changshayaojie: 'TCM-015',
-  benjingshuzheng: 'TCM-050',
-  zhubingyuanhou: 'TCM-048',
-  suwenxuanjie: 'TCM-021',
-}
-
-/** 阅读器解析路由参数时依次尝试的 source_id。 */
-export function classicSourceIdsFor(bookId: string): string[] {
-  const key = (bookId ?? '').trim()
-  if (!key) return []
-  const mapped = CLASSIC_SOURCE_BY_BOOK[key]
-  return mapped && mapped !== key ? [key, mapped] : [key]
-}
-
 const INDEX_BASE = `${import.meta.env.BASE_URL}data/index`
 const DEFAULT_LIMIT = 5
 const MAX_CONTEXT_CHARS = 4000
@@ -128,10 +101,23 @@ export function searchClassics(
   if (normalizedQuery.length < 2) return []
   const grams = collectGrams(normalizedQuery)
   if (grams.length === 0) return []
+  const formulaTerm =
+    normalizedQuery.match(/[\u4e00-\u9fff]{2,6}(?:汤|丸|散|饮|煎)/)?.[0] ?? ''
+  const herbAliases: Record<string, string[]> = {
+    桂枝: ['牡桂'],
+    生姜: ['干姜'],
+    杏仁: ['杏核仁'],
+  }
+  const queryAliases = Object.entries(herbAliases).flatMap(([name, aliases]) =>
+    normalizedQuery.includes(name) ? aliases : [],
+  )
 
   const hits: ClassicHit[] = []
   for (const book of index.books) {
     if (!book || !Array.isArray(book.segments)) continue
+    const normalizedTitle = normalize(book.title)
+    const titleBoost =
+      normalizedTitle.length >= 2 && normalizedQuery.includes(normalizedTitle) ? 220 : 0
     for (const segment of book.segments) {
       if (!segment || typeof segment.text !== 'string') continue
       const text = normalize(segment.text)
@@ -147,9 +133,41 @@ export function searchClassics(
         matched += 1
         if (gram.length > longest) longest = gram.length
       }
-      if (matched < MIN_MATCHED_GRAMS || longest < 2) continue
-      if (score < MIN_SCORE) continue
-      // 最长命中额外加分，让整句原文片段排在同词散命中之前。
+      const metadata = normalize(`${segment.ref ?? ''}${segment.volume ?? ''}${segment.section ?? ''}`)
+      const metadataMatches = grams.filter(
+        (gram) =>
+          gram.length >= 3 && !normalizedTitle.includes(gram) && metadata.includes(gram),
+      )
+      const metadataTopic =
+        titleBoost > 0 &&
+        grams.some(
+          (gram) =>
+            gram.length >= 2 && !normalizedTitle.includes(gram) && metadata.includes(gram),
+        )
+      const sectionText = normalize(segment.section ?? '').replace(/^[一二三四五六七八九十百]+/, '')
+      const sectionExact =
+        titleBoost > 0 &&
+        grams.some(
+          (gram) =>
+            gram.length >= 3 && !normalizedTitle.includes(gram) && sectionText === gram,
+        )
+      if ((matched < MIN_MATCHED_GRAMS || longest < 2) && !metadataTopic) continue
+      if (score < MIN_SCORE) score = MIN_SCORE
+      if (metadataTopic) score += 80
+      if (sectionExact) score += 120
+      // 完整方名、书名和长片段权重：避免长注文压过经典原文。
+      if (formulaTerm) {
+        if (text.includes(formulaTerm)) score += formulaTerm.length * 12
+        if (book.id === 'shanghan' || book.id === 'jingui') score += 90
+      }
+      if (titleBoost) score += titleBoost
+      if (metadataMatches.length > 0) {
+        score += Math.min(60, metadataMatches.reduce((sum, gram) => sum + gram.length * 2, 0))
+      }
+      for (const alias of queryAliases) {
+        if (text.includes(alias)) score += 30
+      }
+      score -= Math.min(12, Math.floor(text.length / 100))
       score += longest * 2
       hits.push({ bookId: book.id, bookTitle: book.title, segment, score })
     }
