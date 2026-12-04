@@ -5,6 +5,11 @@ import { extractKeywords, retrieveFormulaContext, type FormulaRecord } from './r
 const formulas = formulasJson as FormulaRecord[]
 
 describe('方剂 RAG 匹配', () => {
+  it('方剂表为完整的 113 首', () => {
+    expect(formulas).toHaveLength(113)
+    expect(new Set(formulas.map((formula) => formula.formula_id)).size).toBe(113)
+  })
+
   it('“我出汗怕风”匹配桂枝汤', () => {
     const result = retrieveFormulaContext('我出汗怕风', formulas)
     expect(result.formulas.length).toBeGreaterThan(0)

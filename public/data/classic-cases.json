@@ -1,0 +1,172 @@
+[
+  {
+    "case_id": "MY-001",
+    "source_book": "名医类案",
+    "source_chapter": "卷一·伤寒",
+    "source_excerpt": "许学士叔微云：一乡人伤寒身热，大便不通，烦渴郁冒，医者用巴豆药下之，顷得溏利，宛然如旧。予视之，阳明结热在里，非大柴胡、承气等不可，巴豆止去积，不能荡涤邪热蕴毒，亟进大柴胡等，三服得汗而解。",
+    "chief_complaint": "伤寒身热，大便不通，烦渴郁冒",
+    "four_diagnoses": {
+      "inspection": "原文未载",
+      "auscultation_olfaction": "原文未载",
+      "inquiry": "身热、大便不通、烦渴郁冒；前医误用巴豆后曾得溏利",
+      "palpation": "原文未载"
+    },
+    "pattern": "阳明结热在里，腑气不通（误下后邪热未去）",
+    "formula": "大柴胡汤、承气汤（原案先被巴豆误下）",
+    "outcome": "亟进大柴胡等，三服得汗而解",
+    "six_channel": "阳明"
+  },
+  {
+    "case_id": "MY-002",
+    "source_book": "名医类案",
+    "source_chapter": "卷一·伤寒",
+    "source_excerpt": "《南史》记：范云初为陈武帝属官，武帝有九锡之命，云忽感伤寒……文伯于是先以火煅地，布桃柏叶，设席，置云其上，顷刻汗出，以温粉之，翌日遂愈。……后二年果卒。",
+    "chief_complaint": "忽感伤寒，需速愈以预庆事",
+    "four_diagnoses": {
+      "inspection": "原文未载",
+      "auscultation_olfaction": "原文未载",
+      "inquiry": "感伤寒，具体症状原文未详",
+      "palpation": "原文未载"
+    },
+    "pattern": "伤寒表闭，当先取汗解表",
+    "formula": "火煅地、桃柏叶外治取汗，温粉扑身",
+    "outcome": "翌日遂愈；原文并记二年后卒",
+    "six_channel": "太阳"
+  },
+  {
+    "case_id": "MY-003",
+    "source_book": "名医类案",
+    "source_chapter": "卷五·恶热",
+    "source_excerpt": "李东垣治一人，目赤，烦渴引饮，脉七八至，按之则散，此无根之脉，用姜、附加人参服之，愈。",
+    "chief_complaint": "目赤，烦渴引饮",
+    "four_diagnoses": {
+      "inspection": "目赤",
+      "auscultation_olfaction": "原文未载",
+      "inquiry": "烦渴引饮",
+      "palpation": "脉七八至，按之则散（无根之脉）"
+    },
+    "pattern": "阴盛格阳，虚阳外越（无根之脉）",
+    "formula": "干姜、附子、人参",
+    "outcome": "服之而愈",
+    "six_channel": "少阴"
+  },
+  {
+    "case_id": "LZ-001",
+    "source_book": "临证指南医案",
+    "source_chapter": "卷五·寒",
+    "source_excerpt": "某（五二）复受寒邪。背寒。头痛。鼻塞。（风寒伤卫） 桂枝汤加杏仁。",
+    "chief_complaint": "背寒、头痛、鼻塞",
+    "four_diagnoses": {
+      "inspection": "原文未载",
+      "auscultation_olfaction": "原文未载",
+      "inquiry": "复受寒邪，背寒、头痛、鼻塞",
+      "palpation": "原文未载"
+    },
+    "pattern": "风寒伤卫，太阳表证",
+    "formula": "桂枝汤加杏仁",
+    "outcome": "原文未载",
+    "six_channel": "太阳"
+  },
+  {
+    "case_id": "LZ-002",
+    "source_book": "临证指南医案",
+    "source_chapter": "卷五·寒",
+    "source_excerpt": "杨（四二）太阳脉行。由背抵腰。外来风寒。先伤阳经……致呕痰涎头痛。小溲数行病解。膀胱气通。斯逆者转顺矣。当通太阳之里。用五苓散。",
+    "chief_complaint": "呕痰涎、头痛、小便不利",
+    "four_diagnoses": {
+      "inspection": "原文未载",
+      "auscultation_olfaction": "原文未载",
+      "inquiry": "外来风寒先伤阳经，呕痰涎、头痛，小溲数行",
+      "palpation": "原文未载"
+    },
+    "pattern": "寒客太阳膀胱经，经气上逆，气化不利",
+    "formula": "五苓散",
+    "outcome": "小溲数行病解，膀胱气通",
+    "six_channel": "太阳"
+  },
+  {
+    "case_id": "LZ-003",
+    "source_book": "临证指南医案",
+    "source_chapter": "卷五·寒",
+    "source_excerpt": "某（二八）劳伤阳气。形寒身热。头疼脘闷。身痛。（劳倦阳虚感寒） 杏仁（三钱） 川桂枝（八分） 生姜（一钱） 浓朴（一钱） 广皮（一钱） 茯苓皮（三钱）",
+    "chief_complaint": "形寒身热、头痛、脘闷、身痛",
+    "four_diagnoses": {
+      "inspection": "形寒",
+      "auscultation_olfaction": "原文未载",
+      "inquiry": "劳伤阳气，形寒身热、头痛、脘闷、身痛",
+      "palpation": "原文未载"
+    },
+    "pattern": "劳倦阳虚，复感寒邪，营卫不和",
+    "formula": "杏仁、桂枝、生姜、厚朴、陈皮、茯苓皮",
+    "outcome": "原文未载",
+    "six_channel": "太阳"
+  },
+  {
+    "case_id": "LZ-004",
+    "source_book": "临证指南医案",
+    "source_chapter": "卷五·寒",
+    "source_excerpt": "某（二二）客邪外侵。头胀。当用辛散。（寒邪客肺） 苏梗 杏仁 桔梗 桑皮 橘红 连翘",
+    "chief_complaint": "头胀，客邪外侵",
+    "four_diagnoses": {
+      "inspection": "原文未载",
+      "auscultation_olfaction": "原文未载",
+      "inquiry": "客邪外侵，头胀",
+      "palpation": "原文未载"
+    },
+    "pattern": "寒邪客肺，肺卫失宣",
+    "formula": "苏梗、杏仁、桔梗、桑皮、橘红、连翘",
+    "outcome": "原文未载",
+    "six_channel": "太阳"
+  },
+  {
+    "case_id": "LZ-005",
+    "source_book": "临证指南医案",
+    "source_chapter": "卷五·寒",
+    "source_excerpt": "某（十九）时邪外袭。卫痹发热。头痛。先散表邪。（寒邪兼湿） 淡豆豉 苏梗 杏仁 浓朴 木防己 茯苓皮",
+    "chief_complaint": "发热、头痛、卫痹",
+    "four_diagnoses": {
+      "inspection": "原文未载",
+      "auscultation_olfaction": "原文未载",
+      "inquiry": "时邪外袭，卫痹发热、头痛",
+      "palpation": "原文未载"
+    },
+    "pattern": "寒邪兼湿，外袭卫表",
+    "formula": "淡豆豉、苏梗、杏仁、厚朴、木防己、茯苓皮",
+    "outcome": "原文未载",
+    "six_channel": "太阳"
+  },
+  {
+    "case_id": "LZ-006",
+    "source_book": "临证指南医案",
+    "source_chapter": "卷七·痉厥",
+    "source_excerpt": "某（二九）肾厥。由背脊而升。发时手足逆冷。口吐涎沫。喉如刀刺。盖足少阴经脉。上循喉咙。挟舌本。阴浊自下上犯。必循经而至。仿许学士椒附意。通阳以泄浊阴耳。（肾厥） 炮附子 淡干姜 川椒 胡芦巴 半夏 茯苓 姜汁泛丸。",
+    "chief_complaint": "肾厥，发时手足逆冷、口吐涎沫、喉如刀刺",
+    "four_diagnoses": {
+      "inspection": "口吐涎沫",
+      "auscultation_olfaction": "原文未载",
+      "inquiry": "气由背脊而升，手足逆冷，喉如刀刺",
+      "palpation": "原文未载"
+    },
+    "pattern": "少阴肾阳不足，阴浊自下上犯",
+    "formula": "炮附子、干姜、川椒、胡芦巴、半夏、茯苓（姜汁泛丸）",
+    "outcome": "原文未载",
+    "six_channel": "少阴"
+  },
+  {
+    "case_id": "LZ-007",
+    "source_book": "临证指南医案",
+    "source_chapter": "卷三·汗",
+    "source_excerpt": "孙（五八）肉 筋惕。心悸汗出。头痛愈。畏风怕冷。阳虚失护。用真武汤。",
+    "chief_complaint": "筋惕、心悸、汗出、畏风怕冷",
+    "four_diagnoses": {
+      "inspection": "肉筋惕、畏风怕冷",
+      "auscultation_olfaction": "原文未载",
+      "inquiry": "心悸汗出，头痛愈后仍畏风怕冷",
+      "palpation": "原文未载"
+    },
+    "pattern": "少阴阳虚，卫阳失护，水气内动",
+    "formula": "真武汤",
+    "outcome": "原文未载",
+    "six_channel": "少阴"
+  }
+]

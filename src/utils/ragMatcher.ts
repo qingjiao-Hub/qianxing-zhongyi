@@ -143,7 +143,11 @@ export function retrieveFormulaContext(question: string, formulas: FormulaRecord
     }
   }
 
-  matches.sort((a, b) => b.score - a.score || a.formula.formula_name.localeCompare(b.formula.formula_name, 'zh-CN'))
+  matches.sort(
+    (a, b) =>
+      b.score - a.score ||
+      a.formula.formula_id.localeCompare(b.formula.formula_id, 'zh-CN'),
+  )
   const selected = matches.slice(0, 3)
   const selectedFormulas = selected.map((item) => item.formula)
 
