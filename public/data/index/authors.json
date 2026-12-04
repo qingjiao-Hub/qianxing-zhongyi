@@ -1,0 +1,756 @@
+{
+  "version": 1,
+  "authors": [
+    {
+      "id": "lishizhen",
+      "name": "李时珍",
+      "dynasty": "明",
+      "group": "bencao",
+      "characters": 1820261,
+      "positioning": null,
+      "books": [
+        {
+          "bookId": "TCM-013",
+          "title": "本草纲目",
+          "parts": [
+            "TCM-013-01-本草纲目",
+            "TCM-013-02-石部第十一卷",
+            "TCM-013-03-草部第十八卷",
+            "TCM-013-04-木部第三十五卷",
+            "TCM-013-05-人部第五十二卷"
+          ],
+          "characters": 1791024
+        },
+        {
+          "bookId": "TCM-040",
+          "title": "奇经八脉考",
+          "parts": [
+            "TCM-040"
+          ],
+          "characters": 14836
+        },
+        {
+          "bookId": "TCM-003",
+          "title": "濒湖脉学",
+          "parts": [
+            "TCM-003"
+          ],
+          "characters": 11839
+        },
+        {
+          "bookId": "TCM-041",
+          "title": "脉诀考证",
+          "parts": [
+            "TCM-041"
+          ],
+          "characters": 2562
+        }
+      ]
+    },
+    {
+      "id": "weizhixiu",
+      "name": "魏之琇",
+      "dynasty": "清",
+      "group": "zabing",
+      "characters": 922305,
+      "positioning": null,
+      "books": [
+        {
+          "bookId": "TCM-052",
+          "title": "续名医类案",
+          "parts": [
+            "TCM-052-01-续名医类案",
+            "TCM-052-02-卷十八",
+            "TCM-052-03-卷三十六"
+          ],
+          "characters": 922305
+        }
+      ]
+    },
+    {
+      "id": "sunsimiao",
+      "name": "孙思邈",
+      "dynasty": "唐",
+      "group": "other",
+      "characters": 919157,
+      "positioning": null,
+      "books": [
+        {
+          "bookId": "TCM-039",
+          "title": "千金宝要",
+          "parts": [
+            "TCM-039"
+          ],
+          "characters": 36793
+        },
+        {
+          "bookId": "TCM-038",
+          "title": "千金翼方",
+          "parts": [
+            "TCM-038"
+          ],
+          "characters": 369192
+        },
+        {
+          "bookId": "TCM-012",
+          "title": "备急千金要方",
+          "parts": [
+            "TCM-012-01-备急千金要方",
+            "TCM-012-02-卷二十三痔漏方"
+          ],
+          "characters": 513172
+        }
+      ]
+    },
+    {
+      "id": "huangyuanyu",
+      "name": "黄元御",
+      "dynasty": "清",
+      "group": "shanghan-annotator",
+      "characters": 866189,
+      "positioning": null,
+      "books": [
+        {
+          "bookId": "SHSRC0013",
+          "title": "伤寒悬解",
+          "parts": [
+            "SHSRC0013"
+          ],
+          "characters": 68537
+        },
+        {
+          "bookId": "TCM-018",
+          "title": "伤寒说意",
+          "parts": [
+            "TCM-018"
+          ],
+          "characters": 46154
+        },
+        {
+          "bookId": "TCM-014",
+          "title": "四圣心源",
+          "parts": [
+            "TCM-014"
+          ],
+          "characters": 79725
+        },
+        {
+          "bookId": "TCM-017",
+          "title": "四圣悬枢",
+          "parts": [
+            "TCM-017"
+          ],
+          "characters": 39992
+        },
+        {
+          "bookId": "TCM-022",
+          "title": "灵枢悬解",
+          "parts": [
+            "TCM-022"
+          ],
+          "characters": 126592
+        },
+        {
+          "bookId": "TCM-021",
+          "title": "素问悬解",
+          "parts": [
+            "TCM-021"
+          ],
+          "characters": 268291
+        },
+        {
+          "bookId": "TCM-020",
+          "title": "金匮悬解",
+          "parts": [
+            "TCM-020"
+          ],
+          "characters": 101310
+        },
+        {
+          "bookId": "TCM-023",
+          "title": "难经悬解",
+          "parts": [
+            "TCM-023"
+          ],
+          "characters": 26486
+        },
+        {
+          "bookId": "TCM-019",
+          "title": "玉楸药解",
+          "parts": [
+            "TCM-019"
+          ],
+          "characters": 28726
+        },
+        {
+          "bookId": "TCM-015",
+          "title": "长沙药解",
+          "parts": [
+            "TCM-015"
+          ],
+          "characters": 80376
+        }
+      ]
+    },
+    {
+      "id": "chenshiduo",
+      "name": "陈士铎",
+      "dynasty": "清",
+      "group": "other",
+      "characters": 801741,
+      "positioning": null,
+      "books": [
+        {
+          "bookId": "TCM-047",
+          "title": "外经微言",
+          "parts": [
+            "TCM-047"
+          ],
+          "characters": 56943
+        },
+        {
+          "bookId": "TCM-045",
+          "title": "石室秘录",
+          "parts": [
+            "TCM-045"
+          ],
+          "characters": 180863
+        },
+        {
+          "bookId": "TCM-007",
+          "title": "辨证录",
+          "parts": [
+            "TCM-007"
+          ],
+          "characters": 368016
+        },
+        {
+          "bookId": "TCM-046",
+          "title": "本草新编",
+          "parts": [
+            "TCM-046"
+          ],
+          "characters": 195919
+        }
+      ]
+    },
+    {
+      "id": "shenjinao",
+      "name": "沈金鳌",
+      "dynasty": "清",
+      "group": "zabing",
+      "characters": 641520,
+      "positioning": null,
+      "books": [
+        {
+          "bookId": "TCM-049",
+          "title": "杂病源流犀烛",
+          "parts": [
+            "TCM-049-01-序跋",
+            "TCM-049-02-卷十五",
+            "TCM-049-03-卷二十八"
+          ],
+          "characters": 641520
+        }
+      ]
+    },
+    {
+      "id": "zhangxichun",
+      "name": "张锡纯",
+      "dynasty": "民国",
+      "group": "other",
+      "characters": 540614,
+      "positioning": null,
+      "books": [
+        {
+          "bookId": "TCM-005",
+          "title": "医学衷中参西录",
+          "parts": [
+            "TCM-005-01-一医方",
+            "TCM-005-02-三医论"
+          ],
+          "characters": 540614
+        }
+      ]
+    },
+    {
+      "id": "chenxiuyuan",
+      "name": "陈修园",
+      "dynasty": "清",
+      "group": "general",
+      "characters": 507519,
+      "positioning": null,
+      "books": [
+        {
+          "bookId": "TCM-008",
+          "title": "医学三字经",
+          "parts": [
+            "TCM-008"
+          ],
+          "characters": 48216
+        },
+        {
+          "bookId": "TCM-029",
+          "title": "医学实在易",
+          "parts": [
+            "TCM-029"
+          ],
+          "characters": 93345
+        },
+        {
+          "bookId": "TCM-030",
+          "title": "金匮要略浅注",
+          "parts": [
+            "TCM-030"
+          ],
+          "characters": 127407
+        },
+        {
+          "bookId": "TCM-034",
+          "title": "医学从众录",
+          "parts": [
+            "TCM-034"
+          ],
+          "characters": 74309
+        },
+        {
+          "bookId": "TCM-032",
+          "title": "时方歌括",
+          "parts": [
+            "TCM-032"
+          ],
+          "characters": 33090
+        },
+        {
+          "bookId": "TCM-035",
+          "title": "神农本草经读",
+          "parts": [
+            "TCM-035"
+          ],
+          "characters": 41638
+        },
+        {
+          "bookId": "TCM-033",
+          "title": "金匮方歌括",
+          "parts": [
+            "TCM-033"
+          ],
+          "characters": 42208
+        },
+        {
+          "bookId": "TCM-031",
+          "title": "长沙方歌括",
+          "parts": [
+            "TCM-031"
+          ],
+          "characters": 47306
+        }
+      ]
+    },
+    {
+      "id": "zoushu",
+      "name": "邹澍",
+      "dynasty": "清",
+      "group": "bencao",
+      "characters": 481111,
+      "positioning": null,
+      "books": [
+        {
+          "bookId": "TCM-050",
+          "title": "本经疏证",
+          "parts": [
+            "TCM-050-01-本经疏证序",
+            "TCM-050-02-本经序疏要卷之二"
+          ],
+          "characters": 481111
+        }
+      ]
+    },
+    {
+      "id": "yetianshi",
+      "name": "叶天士",
+      "dynasty": "清",
+      "group": "wenbing",
+      "characters": 326866,
+      "positioning": null,
+      "books": [
+        {
+          "bookId": "TCM-010",
+          "title": "温热论",
+          "parts": [
+            "TCM-010"
+          ],
+          "characters": 4596
+        },
+        {
+          "bookId": "TCM-026",
+          "title": "临证指南医案",
+          "parts": [
+            "TCM-026"
+          ],
+          "characters": 322270
+        }
+      ]
+    },
+    {
+      "id": "danboyuanjian",
+      "name": "丹波元简",
+      "dynasty": "日本江户",
+      "group": "shanghan-annotator",
+      "characters": 247587,
+      "positioning": null,
+      "books": [
+        {
+          "bookId": "SHSRC0041",
+          "title": "伤寒论辑义",
+          "parts": [
+            "SHSRC0041"
+          ],
+          "characters": 247587
+        }
+      ]
+    },
+    {
+      "id": "qianhuang",
+      "name": "钱潢",
+      "dynasty": "清",
+      "group": "shanghan-annotator",
+      "characters": 246601,
+      "positioning": null,
+      "books": [
+        {
+          "bookId": "SHSRC0022",
+          "title": "伤寒溯源集",
+          "parts": [
+            "SHSRC0022"
+          ],
+          "characters": 246601
+        }
+      ]
+    },
+    {
+      "id": "tangrongchuan",
+      "name": "唐容川",
+      "dynasty": "清",
+      "group": "other",
+      "characters": 210048,
+      "positioning": null,
+      "books": [
+        {
+          "bookId": "TCM-036",
+          "title": "中西汇通医经精义",
+          "parts": [
+            "TCM-036"
+          ],
+          "characters": 59711
+        },
+        {
+          "bookId": "TCM-009",
+          "title": "血证论",
+          "parts": [
+            "TCM-009"
+          ],
+          "characters": 111748
+        },
+        {
+          "bookId": "TCM-037",
+          "title": "本草问答",
+          "parts": [
+            "TCM-037"
+          ],
+          "characters": 38589
+        }
+      ]
+    },
+    {
+      "id": "zhengqinan",
+      "name": "郑钦安",
+      "dynasty": "清",
+      "group": "other",
+      "characters": 207829,
+      "positioning": null,
+      "books": [
+        {
+          "bookId": "TCM-051",
+          "title": "伤寒恒论",
+          "parts": [
+            "TCM-051"
+          ],
+          "characters": 55877
+        },
+        {
+          "bookId": "TCM-024",
+          "title": "医法圆通",
+          "parts": [
+            "TCM-024"
+          ],
+          "characters": 83397
+        },
+        {
+          "bookId": "TCM-016",
+          "title": "医理真传",
+          "parts": [
+            "TCM-016"
+          ],
+          "characters": 68555
+        }
+      ]
+    },
+    {
+      "id": "chaoyuanfang",
+      "name": "巢元方",
+      "dynasty": "隋",
+      "group": "zabing",
+      "characters": 200885,
+      "positioning": null,
+      "books": [
+        {
+          "bookId": "TCM-048",
+          "title": "诸病源候论",
+          "parts": [
+            "TCM-048"
+          ],
+          "characters": 200885
+        }
+      ]
+    },
+    {
+      "id": "fangyouzhi",
+      "name": "方有执",
+      "dynasty": "明",
+      "group": "shanghan-annotator",
+      "characters": 144570,
+      "positioning": null,
+      "books": [
+        {
+          "bookId": "SHSRC0036",
+          "title": "伤寒论条辨",
+          "parts": [
+            "SHSRC0036"
+          ],
+          "characters": 144570
+        }
+      ]
+    },
+    {
+      "id": "huangfumi",
+      "name": "皇甫谧",
+      "dynasty": "晋",
+      "group": "other",
+      "characters": 135583,
+      "positioning": null,
+      "books": [
+        {
+          "bookId": "TCM-004",
+          "title": "针灸甲乙经",
+          "parts": [
+            "TCM-004"
+          ],
+          "characters": 135583
+        }
+      ]
+    },
+    {
+      "id": "zhangqingzi",
+      "name": "张卿子",
+      "dynasty": "明",
+      "group": "shanghan-annotator",
+      "characters": 123668,
+      "positioning": null,
+      "books": [
+        {
+          "bookId": "SHSRC0052",
+          "title": "张卿子伤寒论",
+          "parts": [
+            "SHSRC0052"
+          ],
+          "characters": 123668
+        }
+      ]
+    },
+    {
+      "id": "lidongyuan",
+      "name": "李东垣",
+      "dynasty": "金元",
+      "group": "jinjuan",
+      "characters": 117242,
+      "positioning": null,
+      "books": [
+        {
+          "bookId": "TCM-027",
+          "title": "内外伤辨惑论",
+          "parts": [
+            "TCM-027"
+          ],
+          "characters": 23227
+        },
+        {
+          "bookId": "TCM-006",
+          "title": "脾胃论",
+          "parts": [
+            "TCM-006"
+          ],
+          "characters": 42416
+        },
+        {
+          "bookId": "TCM-028",
+          "title": "兰室秘藏",
+          "parts": [
+            "TCM-028"
+          ],
+          "characters": 51599
+        }
+      ]
+    },
+    {
+      "id": "chengwuji",
+      "name": "成无己",
+      "dynasty": "金",
+      "group": "shanghan-annotator",
+      "characters": 115825,
+      "positioning": null,
+      "books": [
+        {
+          "bookId": "SHSRC0055",
+          "title": "注解伤寒论",
+          "parts": [
+            "SHSRC0055"
+          ],
+          "characters": 115825
+        }
+      ]
+    },
+    {
+      "id": "wujutong",
+      "name": "吴鞠通",
+      "dynasty": "清",
+      "group": "wenbing",
+      "characters": 115647,
+      "positioning": null,
+      "books": [
+        {
+          "bookId": "TCM-001",
+          "title": "温病条辨",
+          "parts": [
+            "TCM-001"
+          ],
+          "characters": 115647
+        }
+      ]
+    },
+    {
+      "id": "xulingtai",
+      "name": "徐灵胎",
+      "dynasty": "清",
+      "group": "general",
+      "characters": 108396,
+      "positioning": null,
+      "books": [
+        {
+          "bookId": "TCM-011",
+          "title": "医学源流论",
+          "parts": [
+            "TCM-011"
+          ],
+          "characters": 47885
+        },
+        {
+          "bookId": "TCM-043",
+          "title": "慎疾刍言",
+          "parts": [
+            "TCM-043"
+          ],
+          "characters": 11229
+        },
+        {
+          "bookId": "TCM-044",
+          "title": "洄溪医案",
+          "parts": [
+            "TCM-044"
+          ],
+          "characters": 27466
+        },
+        {
+          "bookId": "TCM-042",
+          "title": "神农本草经百种录",
+          "parts": [
+            "TCM-042"
+          ],
+          "characters": 21816
+        }
+      ]
+    },
+    {
+      "id": "keqin",
+      "name": "柯琴",
+      "dynasty": "清",
+      "group": "shanghan-annotator",
+      "characters": 103468,
+      "positioning": null,
+      "books": [
+        {
+          "bookId": "SHSRC0005",
+          "title": "伤寒来苏集",
+          "parts": [
+            "SHSRC0005"
+          ],
+          "characters": 103468
+        }
+      ]
+    },
+    {
+      "id": "youyi",
+      "name": "尤怡",
+      "dynasty": "清",
+      "group": "shanghan-annotator",
+      "characters": 85852,
+      "positioning": null,
+      "books": [
+        {
+          "bookId": "SHSRC0045",
+          "title": "伤寒贯珠集",
+          "parts": [
+            "SHSRC0045"
+          ],
+          "characters": 85852
+        }
+      ]
+    },
+    {
+      "id": "wangang",
+      "name": "汪昂",
+      "dynasty": "清",
+      "group": "general",
+      "characters": 35554,
+      "positioning": null,
+      "books": [
+        {
+          "bookId": "TCM-002",
+          "title": "汤头歌诀",
+          "parts": [
+            "TCM-002"
+          ],
+          "characters": 35554
+        }
+      ]
+    },
+    {
+      "id": "wanghaogu",
+      "name": "王好古",
+      "dynasty": "元",
+      "group": "general",
+      "characters": 31906,
+      "positioning": null,
+      "books": [
+        {
+          "bookId": "TCM-053",
+          "title": "此事难知",
+          "parts": [
+            "TCM-053"
+          ],
+          "characters": 31906
+        }
+      ]
+    }
+  ]
+}

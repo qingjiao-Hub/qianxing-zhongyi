@@ -2,11 +2,803 @@
   "version": 1,
   "generated_at": "2026-12-04",
   "totals": {
-    "books": 8,
-    "segments": 11292,
-    "bytes": 4749404
+    "books": 63,
+    "authors": 26,
+    "segments": 60968,
+    "bytes": 39824282
   },
   "books": [
+    {
+      "id": "TCM-053",
+      "title": "此事难知",
+      "author": "王好古",
+      "dynasty": "元",
+      "source": "TCM-Ancient-Books (GitHub)",
+      "file": "TCM-053.json",
+      "files": [
+        "TCM-053.json"
+      ],
+      "segments": 177,
+      "bytes": 119509
+    },
+    {
+      "id": "SHSRC0041",
+      "title": "伤寒论辑义",
+      "author": "丹波元简",
+      "dynasty": "日本江户",
+      "source": "Tao-Shanghan-Corpus / Zenodo",
+      "file": "SHSRC0041.json",
+      "files": [
+        "SHSRC0041.json"
+      ],
+      "segments": 3520,
+      "bytes": 1349012
+    },
+    {
+      "id": "SHSRC0036",
+      "title": "伤寒论条辨",
+      "author": "方有执",
+      "dynasty": "明",
+      "source": "Tao-Shanghan-Corpus / Zenodo",
+      "file": "SHSRC0036.json",
+      "files": [
+        "SHSRC0036.json"
+      ],
+      "segments": 2559,
+      "bytes": 890739
+    },
+    {
+      "id": "SHSRC0052",
+      "title": "张卿子伤寒论",
+      "author": "张卿子",
+      "dynasty": "明",
+      "source": "Tao-Shanghan-Corpus / Zenodo",
+      "file": "SHSRC0052.json",
+      "files": [
+        "SHSRC0052.json"
+      ],
+      "segments": 2635,
+      "bytes": 822413
+    },
+    {
+      "id": "TCM-005",
+      "title": "医学衷中参西录",
+      "author": "张锡纯",
+      "dynasty": "民国",
+      "source": "笈成 jicheng.tw（公有领域影校本）",
+      "file": "TCM-005-01-一医方.json",
+      "files": [
+        "TCM-005-01-一医方.json",
+        "TCM-005-02-三医论.json"
+      ],
+      "segments": 4354,
+      "bytes": 2429314
+    },
+    {
+      "id": "TCM-036",
+      "title": "中西汇通医经精义",
+      "author": "唐容川",
+      "dynasty": "清",
+      "source": "TCM-Ancient-Books (GitHub)",
+      "file": "TCM-036.json",
+      "files": [
+        "TCM-036.json"
+      ],
+      "segments": 91,
+      "bytes": 189392
+    },
+    {
+      "id": "TCM-051",
+      "title": "伤寒恒论",
+      "author": "郑钦安",
+      "dynasty": "清",
+      "source": "TCM-Ancient-Books (GitHub)",
+      "file": "TCM-051.json",
+      "files": [
+        "TCM-051.json"
+      ],
+      "segments": 749,
+      "bytes": 288228
+    },
+    {
+      "id": "SHSRC0013",
+      "title": "伤寒悬解",
+      "author": "黄元御",
+      "dynasty": "清",
+      "source": "Tao-Shanghan-Corpus / Zenodo",
+      "file": "SHSRC0013.json",
+      "files": [
+        "SHSRC0013.json"
+      ],
+      "segments": 533,
+      "bytes": 305025
+    },
+    {
+      "id": "SHSRC0005",
+      "title": "伤寒来苏集",
+      "author": "柯琴",
+      "dynasty": "清",
+      "source": "Tao-Shanghan-Corpus / Zenodo",
+      "file": "SHSRC0005.json",
+      "files": [
+        "SHSRC0005.json"
+      ],
+      "segments": 537,
+      "bytes": 382000
+    },
+    {
+      "id": "SHSRC0022",
+      "title": "伤寒溯源集",
+      "author": "钱潢",
+      "dynasty": "清",
+      "source": "Tao-Shanghan-Corpus / Zenodo",
+      "file": "SHSRC0022.json",
+      "files": [
+        "SHSRC0022.json"
+      ],
+      "segments": 3382,
+      "bytes": 1318308
+    },
+    {
+      "id": "TCM-018",
+      "title": "伤寒说意",
+      "author": "黄元御",
+      "dynasty": "清",
+      "source": "笈成 jicheng.tw（公有领域影校本）",
+      "file": "TCM-018.json",
+      "files": [
+        "TCM-018.json"
+      ],
+      "segments": 597,
+      "bytes": 216017
+    },
+    {
+      "id": "SHSRC0045",
+      "title": "伤寒贯珠集",
+      "author": "尤怡",
+      "dynasty": "清",
+      "source": "Tao-Shanghan-Corpus / Zenodo",
+      "file": "SHSRC0045.json",
+      "files": [
+        "SHSRC0045.json"
+      ],
+      "segments": 1481,
+      "bytes": 555843
+    },
+    {
+      "id": "TCM-008",
+      "title": "医学三字经",
+      "author": "陈修园",
+      "dynasty": "清",
+      "source": "TCM-Ancient-Books (GitHub)",
+      "file": "TCM-008.json",
+      "files": [
+        "TCM-008.json"
+      ],
+      "segments": 108,
+      "bytes": 155231
+    },
+    {
+      "id": "TCM-029",
+      "title": "医学实在易",
+      "author": "陈修园",
+      "dynasty": "清",
+      "source": "TCM-Ancient-Books (GitHub)",
+      "file": "TCM-029.json",
+      "files": [
+        "TCM-029.json"
+      ],
+      "segments": 263,
+      "bytes": 309287
+    },
+    {
+      "id": "TCM-011",
+      "title": "医学源流论",
+      "author": "徐灵胎",
+      "dynasty": "清",
+      "source": "TCM-Ancient-Books (GitHub)",
+      "file": "TCM-011.json",
+      "files": [
+        "TCM-011.json"
+      ],
+      "segments": 106,
+      "bytes": 158180
+    },
+    {
+      "id": "TCM-024",
+      "title": "医法圆通",
+      "author": "郑钦安",
+      "dynasty": "清",
+      "source": "TCM-Ancient-Books (GitHub)",
+      "file": "TCM-024.json",
+      "files": [
+        "TCM-024.json"
+      ],
+      "segments": 1015,
+      "bytes": 355151
+    },
+    {
+      "id": "TCM-016",
+      "title": "医理真传",
+      "author": "郑钦安",
+      "dynasty": "清",
+      "source": "TCM-Ancient-Books (GitHub)",
+      "file": "TCM-016.json",
+      "files": [
+        "TCM-016.json"
+      ],
+      "segments": 484,
+      "bytes": 285659
+    },
+    {
+      "id": "TCM-014",
+      "title": "四圣心源",
+      "author": "黄元御",
+      "dynasty": "清",
+      "source": "笈成 jicheng.tw（公有领域影校本）",
+      "file": "TCM-014.json",
+      "files": [
+        "TCM-014.json"
+      ],
+      "segments": 1148,
+      "bytes": 379441
+    },
+    {
+      "id": "TCM-017",
+      "title": "四圣悬枢",
+      "author": "黄元御",
+      "dynasty": "清",
+      "source": "笈成 jicheng.tw（公有领域影校本）",
+      "file": "TCM-017.json",
+      "files": [
+        "TCM-017.json"
+      ],
+      "segments": 693,
+      "bytes": 214915
+    },
+    {
+      "id": "TCM-047",
+      "title": "外经微言",
+      "author": "陈士铎",
+      "dynasty": "清",
+      "source": "TCM-Ancient-Books (GitHub)",
+      "file": "TCM-047.json",
+      "files": [
+        "TCM-047.json"
+      ],
+      "segments": 335,
+      "bytes": 205551
+    },
+    {
+      "id": "TCM-043",
+      "title": "慎疾刍言",
+      "author": "徐灵胎",
+      "dynasty": "清",
+      "source": "TCM-Ancient-Books (GitHub)",
+      "file": "TCM-043.json",
+      "files": [
+        "TCM-043.json"
+      ],
+      "segments": 25,
+      "bytes": 36876
+    },
+    {
+      "id": "TCM-010",
+      "title": "温热论",
+      "author": "叶天士",
+      "dynasty": "清",
+      "source": "TCM-Ancient-Books (GitHub)",
+      "file": "TCM-010.json",
+      "files": [
+        "TCM-010.json"
+      ],
+      "segments": 18,
+      "bytes": 16901
+    },
+    {
+      "id": "TCM-001",
+      "title": "温病条辨",
+      "author": "吴鞠通",
+      "dynasty": "清",
+      "source": "TCM-Ancient-Books (GitHub)",
+      "file": "TCM-001.json",
+      "files": [
+        "TCM-001.json"
+      ],
+      "segments": 386,
+      "bytes": 414808
+    },
+    {
+      "id": "TCM-022",
+      "title": "灵枢悬解",
+      "author": "黄元御",
+      "dynasty": "清",
+      "source": "笈成 jicheng.tw（公有领域影校本）",
+      "file": "TCM-022.json",
+      "files": [
+        "TCM-022.json"
+      ],
+      "segments": 1126,
+      "bytes": 509137
+    },
+    {
+      "id": "TCM-021",
+      "title": "素问悬解",
+      "author": "黄元御",
+      "dynasty": "清",
+      "source": "笈成 jicheng.tw（公有领域影校本）",
+      "file": "TCM-021.json",
+      "files": [
+        "TCM-021.json"
+      ],
+      "segments": 2998,
+      "bytes": 1161201
+    },
+    {
+      "id": "TCM-020",
+      "title": "金匮悬解",
+      "author": "黄元御",
+      "dynasty": "清",
+      "source": "笈成 jicheng.tw（公有领域影校本）",
+      "file": "TCM-020.json",
+      "files": [
+        "TCM-020.json"
+      ],
+      "segments": 1635,
+      "bytes": 518201
+    },
+    {
+      "id": "TCM-030",
+      "title": "金匮要略浅注",
+      "author": "陈修园",
+      "dynasty": "清",
+      "source": "TCM-Ancient-Books (GitHub)",
+      "file": "TCM-030.json",
+      "files": [
+        "TCM-030.json"
+      ],
+      "segments": 174,
+      "bytes": 412589
+    },
+    {
+      "id": "TCM-023",
+      "title": "难经悬解",
+      "author": "黄元御",
+      "dynasty": "清",
+      "source": "笈成 jicheng.tw（公有领域影校本）",
+      "file": "TCM-023.json",
+      "files": [
+        "TCM-023.json"
+      ],
+      "segments": 324,
+      "bytes": 119422
+    },
+    {
+      "id": "SHSRC0055",
+      "title": "注解伤寒论",
+      "author": "成无己",
+      "dynasty": "金",
+      "source": "Tao-Shanghan-Corpus / Zenodo",
+      "file": "SHSRC0055.json",
+      "files": [
+        "SHSRC0055.json"
+      ],
+      "segments": 1864,
+      "bytes": 691654
+    },
+    {
+      "id": "TCM-027",
+      "title": "内外伤辨惑论",
+      "author": "李东垣",
+      "dynasty": "金元",
+      "source": "TCM-Ancient-Books (GitHub)",
+      "file": "TCM-027.json",
+      "files": [
+        "TCM-027.json"
+      ],
+      "segments": 80,
+      "bytes": 80102
+    },
+    {
+      "id": "TCM-006",
+      "title": "脾胃论",
+      "author": "李东垣",
+      "dynasty": "金元",
+      "source": "TCM-Ancient-Books (GitHub)",
+      "file": "TCM-006.json",
+      "files": [
+        "TCM-006.json"
+      ],
+      "segments": 123,
+      "bytes": 143819
+    },
+    {
+      "id": "TCM-049",
+      "title": "杂病源流犀烛",
+      "author": "沈金鳌",
+      "dynasty": "清",
+      "source": "笈成 jicheng.tw（公有领域影校本）",
+      "file": "TCM-049-01-序跋.json",
+      "files": [
+        "TCM-049-01-序跋.json",
+        "TCM-049-02-卷十五.json",
+        "TCM-049-03-卷二十八.json"
+      ],
+      "segments": 6542,
+      "bytes": 3097431
+    },
+    {
+      "id": "TCM-048",
+      "title": "诸病源候论",
+      "author": "巢元方",
+      "dynasty": "隋",
+      "source": "TCM-Ancient-Books (GitHub)",
+      "file": "TCM-048.json",
+      "files": [
+        "TCM-048.json"
+      ],
+      "segments": 1773,
+      "bytes": 1126437
+    },
+    {
+      "id": "TCM-026",
+      "title": "临证指南医案",
+      "author": "叶天士",
+      "dynasty": "清",
+      "source": "TCM-Ancient-Books (GitHub)",
+      "file": "TCM-026.json",
+      "files": [
+        "TCM-026.json"
+      ],
+      "segments": 467,
+      "bytes": 970937
+    },
+    {
+      "id": "TCM-034",
+      "title": "医学从众录",
+      "author": "陈修园",
+      "dynasty": "清",
+      "source": "TCM-Ancient-Books (GitHub)",
+      "file": "TCM-034.json",
+      "files": [
+        "TCM-034.json"
+      ],
+      "segments": 150,
+      "bytes": 238109
+    },
+    {
+      "id": "TCM-044",
+      "title": "洄溪医案",
+      "author": "徐灵胎",
+      "dynasty": "清",
+      "source": "TCM-Ancient-Books (GitHub)",
+      "file": "TCM-044.json",
+      "files": [
+        "TCM-044.json"
+      ],
+      "segments": 160,
+      "bytes": 98896
+    },
+    {
+      "id": "TCM-045",
+      "title": "石室秘录",
+      "author": "陈士铎",
+      "dynasty": "清",
+      "source": "TCM-Ancient-Books (GitHub)",
+      "file": "TCM-045.json",
+      "files": [
+        "TCM-045.json"
+      ],
+      "segments": 329,
+      "bytes": 593246
+    },
+    {
+      "id": "TCM-052",
+      "title": "续名医类案",
+      "author": "魏之琇",
+      "dynasty": "清",
+      "source": "TCM-Ancient-Books (GitHub)",
+      "file": "TCM-052-01-续名医类案.json",
+      "files": [
+        "TCM-052-01-续名医类案.json",
+        "TCM-052-02-卷十八.json",
+        "TCM-052-03-卷三十六.json"
+      ],
+      "segments": 1350,
+      "bytes": 2928401
+    },
+    {
+      "id": "TCM-009",
+      "title": "血证论",
+      "author": "唐容川",
+      "dynasty": "清",
+      "source": "TCM-Ancient-Books (GitHub)",
+      "file": "TCM-009.json",
+      "files": [
+        "TCM-009.json"
+      ],
+      "segments": 185,
+      "bytes": 353091
+    },
+    {
+      "id": "TCM-007",
+      "title": "辨证录",
+      "author": "陈士铎",
+      "dynasty": "清",
+      "source": "TCM-Ancient-Books (GitHub)",
+      "file": "TCM-007.json",
+      "files": [
+        "TCM-007.json"
+      ],
+      "segments": 541,
+      "bytes": 1173872
+    },
+    {
+      "id": "TCM-028",
+      "title": "兰室秘藏",
+      "author": "李东垣",
+      "dynasty": "金元",
+      "source": "TCM-Ancient-Books (GitHub)",
+      "file": "TCM-028.json",
+      "files": [
+        "TCM-028.json"
+      ],
+      "segments": 304,
+      "bytes": 180840
+    },
+    {
+      "id": "TCM-039",
+      "title": "千金宝要",
+      "author": "孙思邈",
+      "dynasty": "唐",
+      "source": "TCM-Ancient-Books (GitHub)",
+      "file": "TCM-039.json",
+      "files": [
+        "TCM-039.json"
+      ],
+      "segments": 58,
+      "bytes": 118809
+    },
+    {
+      "id": "TCM-038",
+      "title": "千金翼方",
+      "author": "孙思邈",
+      "dynasty": "唐",
+      "source": "TCM-Ancient-Books (GitHub)",
+      "file": "TCM-038.json",
+      "files": [
+        "TCM-038.json"
+      ],
+      "segments": 2154,
+      "bytes": 1369314
+    },
+    {
+      "id": "TCM-012",
+      "title": "备急千金要方",
+      "author": "孙思邈",
+      "dynasty": "唐",
+      "source": "TCM-Ancient-Books (GitHub)",
+      "file": "TCM-012-01-备急千金要方.json",
+      "files": [
+        "TCM-012-01-备急千金要方.json",
+        "TCM-012-02-卷二十三痔漏方.json"
+      ],
+      "segments": 2007,
+      "bytes": 1823782
+    },
+    {
+      "id": "TCM-013",
+      "title": "本草纲目",
+      "author": "李时珍",
+      "dynasty": "明",
+      "source": "TCM-Ancient-Books (GitHub)",
+      "file": "TCM-013-01-本草纲目.json",
+      "files": [
+        "TCM-013-01-本草纲目.json",
+        "TCM-013-02-石部第十一卷.json",
+        "TCM-013-03-草部第十八卷.json",
+        "TCM-013-04-木部第三十五卷.json",
+        "TCM-013-05-人部第五十二卷.json"
+      ],
+      "segments": 3419,
+      "bytes": 5814117
+    },
+    {
+      "id": "TCM-032",
+      "title": "时方歌括",
+      "author": "陈修园",
+      "dynasty": "清",
+      "source": "TCM-Ancient-Books (GitHub)",
+      "file": "TCM-032.json",
+      "files": [
+        "TCM-032.json"
+      ],
+      "segments": 113,
+      "bytes": 113275
+    },
+    {
+      "id": "TCM-050",
+      "title": "本经疏证",
+      "author": "邹澍",
+      "dynasty": "清",
+      "source": "笈成 jicheng.tw（公有领域影校本）",
+      "file": "TCM-050-01-本经疏证序.json",
+      "files": [
+        "TCM-050-01-本经疏证序.json",
+        "TCM-050-02-本经序疏要卷之二.json"
+      ],
+      "segments": 3359,
+      "bytes": 1938146
+    },
+    {
+      "id": "TCM-046",
+      "title": "本草新编",
+      "author": "陈士铎",
+      "dynasty": "清",
+      "source": "TCM-Ancient-Books (GitHub)",
+      "file": "TCM-046.json",
+      "files": [
+        "TCM-046.json"
+      ],
+      "segments": 405,
+      "bytes": 650919
+    },
+    {
+      "id": "TCM-037",
+      "title": "本草问答",
+      "author": "唐容川",
+      "dynasty": "清",
+      "source": "TCM-Ancient-Books (GitHub)",
+      "file": "TCM-037.json",
+      "files": [
+        "TCM-037.json"
+      ],
+      "segments": 56,
+      "bytes": 122226
+    },
+    {
+      "id": "TCM-002",
+      "title": "汤头歌诀",
+      "author": "汪昂",
+      "dynasty": "清",
+      "source": "TCM-Ancient-Books (GitHub)",
+      "file": "TCM-002.json",
+      "files": [
+        "TCM-002.json"
+      ],
+      "segments": 215,
+      "bytes": 137018
+    },
+    {
+      "id": "TCM-019",
+      "title": "玉楸药解",
+      "author": "黄元御",
+      "dynasty": "清",
+      "source": "笈成 jicheng.tw（公有领域影校本）",
+      "file": "TCM-019.json",
+      "files": [
+        "TCM-019.json"
+      ],
+      "segments": 769,
+      "bytes": 175372
+    },
+    {
+      "id": "TCM-042",
+      "title": "神农本草经百种录",
+      "author": "徐灵胎",
+      "dynasty": "清",
+      "source": "TCM-Ancient-Books (GitHub)",
+      "file": "TCM-042.json",
+      "files": [
+        "TCM-042.json"
+      ],
+      "segments": 101,
+      "bytes": 76715
+    },
+    {
+      "id": "TCM-035",
+      "title": "神农本草经读",
+      "author": "陈修园",
+      "dynasty": "清",
+      "source": "TCM-Ancient-Books (GitHub)",
+      "file": "TCM-035.json",
+      "files": [
+        "TCM-035.json"
+      ],
+      "segments": 176,
+      "bytes": 152438
+    },
+    {
+      "id": "TCM-033",
+      "title": "金匮方歌括",
+      "author": "陈修园",
+      "dynasty": "清",
+      "source": "TCM-Ancient-Books (GitHub)",
+      "file": "TCM-033.json",
+      "files": [
+        "TCM-033.json"
+      ],
+      "segments": 247,
+      "bytes": 156999
+    },
+    {
+      "id": "TCM-031",
+      "title": "长沙方歌括",
+      "author": "陈修园",
+      "dynasty": "清",
+      "source": "TCM-Ancient-Books (GitHub)",
+      "file": "TCM-031.json",
+      "files": [
+        "TCM-031.json"
+      ],
+      "segments": 133,
+      "bytes": 158266
+    },
+    {
+      "id": "TCM-015",
+      "title": "长沙药解",
+      "author": "黄元御",
+      "dynasty": "清",
+      "source": "笈成 jicheng.tw（公有领域影校本）",
+      "file": "TCM-015.json",
+      "files": [
+        "TCM-015.json"
+      ],
+      "segments": 847,
+      "bytes": 316408
+    },
+    {
+      "id": "TCM-040",
+      "title": "奇经八脉考",
+      "author": "李时珍",
+      "dynasty": "明",
+      "source": "TCM-Ancient-Books (GitHub)",
+      "file": "TCM-040.json",
+      "files": [
+        "TCM-040.json"
+      ],
+      "segments": 28,
+      "bytes": 47864
+    },
+    {
+      "id": "TCM-003",
+      "title": "濒湖脉学",
+      "author": "李时珍",
+      "dynasty": "明",
+      "source": "TCM-Ancient-Books (GitHub)",
+      "file": "TCM-003.json",
+      "files": [
+        "TCM-003.json"
+      ],
+      "segments": 33,
+      "bytes": 39025
+    },
+    {
+      "id": "TCM-041",
+      "title": "脉诀考证",
+      "author": "李时珍",
+      "dynasty": "明",
+      "source": "TCM-Ancient-Books (GitHub)",
+      "file": "TCM-041.json",
+      "files": [
+        "TCM-041.json"
+      ],
+      "segments": 4,
+      "bytes": 8364
+    },
+    {
+      "id": "TCM-004",
+      "title": "针灸甲乙经",
+      "author": "皇甫谧",
+      "dynasty": "晋",
+      "source": "TCM-Ancient-Books (GitHub)",
+      "file": "TCM-004.json",
+      "files": [
+        "TCM-004.json"
+      ],
+      "segments": 250,
+      "bytes": 455408
+    },
     {
       "id": "shanghan",
       "title": "伤寒论",
@@ -14,6 +806,9 @@
       "dynasty": "汉",
       "source": "项目 data/shanghan.json（宋本 398 条）",
       "file": "shanghan.json",
+      "files": [
+        "shanghan.json"
+      ],
       "segments": 398,
       "bytes": 92106
     },
@@ -24,6 +819,9 @@
       "dynasty": "汉",
       "source": "项目 data/jingui.json（二十五篇 520 条）",
       "file": "jingui.json",
+      "files": [
+        "jingui.json"
+      ],
       "segments": 520,
       "bytes": 181195
     },
@@ -34,58 +832,307 @@
       "dynasty": "汉",
       "source": "项目 data/shennong.json（孙星衍辑本 355 条）",
       "file": "shennong.json",
+      "files": [
+        "shennong.json"
+      ],
       "segments": 355,
       "bytes": 81331
+    }
+  ],
+  "authors": [
+    {
+      "id": "lishizhen",
+      "name": "李时珍",
+      "dynasty": "明",
+      "group": "bencao",
+      "characters": 1820261,
+      "books": [
+        "TCM-013",
+        "TCM-040",
+        "TCM-003",
+        "TCM-041"
+      ]
     },
     {
-      "id": "sishengxinyuan",
-      "title": "四圣心源",
-      "author": "黄元御",
+      "id": "weizhixiu",
+      "name": "魏之琇",
       "dynasty": "清",
-      "source": "D:\\中医古籍数据处理\\classics\\TCM-014-四圣心源.json",
-      "file": "sishengxinyuan.json",
-      "segments": 1148,
-      "bytes": 379454
+      "group": "zabing",
+      "characters": 922305,
+      "books": [
+        "TCM-052"
+      ]
     },
     {
-      "id": "changshayaojie",
-      "title": "长沙药解",
-      "author": "黄元御",
+      "id": "sunsimiao",
+      "name": "孙思邈",
+      "dynasty": "唐",
+      "group": "other",
+      "characters": 919157,
+      "books": [
+        "TCM-039",
+        "TCM-038",
+        "TCM-012"
+      ]
+    },
+    {
+      "id": "huangyuanyu",
+      "name": "黄元御",
       "dynasty": "清",
-      "source": "D:\\中医古籍数据处理\\classics\\TCM-015-长沙药解.json",
-      "file": "changshayaojie.json",
-      "segments": 847,
-      "bytes": 326366
+      "group": "shanghan-annotator",
+      "characters": 866189,
+      "books": [
+        "SHSRC0013",
+        "TCM-018",
+        "TCM-014",
+        "TCM-017",
+        "TCM-022",
+        "TCM-021",
+        "TCM-020",
+        "TCM-023",
+        "TCM-019",
+        "TCM-015"
+      ]
     },
     {
-      "id": "benjingshuzheng",
-      "title": "本经疏证",
-      "author": "邹澍",
+      "id": "chenshiduo",
+      "name": "陈士铎",
       "dynasty": "清",
-      "source": "D:\\中医古籍数据处理\\classics\\TCM-050-本经疏证.json",
-      "file": "benjingshuzheng.json",
-      "segments": 3273,
-      "bytes": 1509243
+      "group": "other",
+      "characters": 801741,
+      "books": [
+        "TCM-047",
+        "TCM-045",
+        "TCM-007",
+        "TCM-046"
+      ]
     },
     {
-      "id": "zhubingyuanhou",
-      "title": "诸病源候论",
-      "author": "巢元方",
+      "id": "shenjinao",
+      "name": "沈金鳌",
+      "dynasty": "清",
+      "group": "zabing",
+      "characters": 641520,
+      "books": [
+        "TCM-049"
+      ]
+    },
+    {
+      "id": "zhangxichun",
+      "name": "张锡纯",
+      "dynasty": "民国",
+      "group": "other",
+      "characters": 540614,
+      "books": [
+        "TCM-005"
+      ]
+    },
+    {
+      "id": "chenxiuyuan",
+      "name": "陈修园",
+      "dynasty": "清",
+      "group": "general",
+      "characters": 507519,
+      "books": [
+        "TCM-008",
+        "TCM-029",
+        "TCM-030",
+        "TCM-034",
+        "TCM-032",
+        "TCM-035",
+        "TCM-033",
+        "TCM-031"
+      ]
+    },
+    {
+      "id": "zoushu",
+      "name": "邹澍",
+      "dynasty": "清",
+      "group": "bencao",
+      "characters": 481111,
+      "books": [
+        "TCM-050"
+      ]
+    },
+    {
+      "id": "yetianshi",
+      "name": "叶天士",
+      "dynasty": "清",
+      "group": "wenbing",
+      "characters": 326866,
+      "books": [
+        "TCM-010",
+        "TCM-026"
+      ]
+    },
+    {
+      "id": "danboyuanjian",
+      "name": "丹波元简",
+      "dynasty": "日本江户",
+      "group": "shanghan-annotator",
+      "characters": 247587,
+      "books": [
+        "SHSRC0041"
+      ]
+    },
+    {
+      "id": "qianhuang",
+      "name": "钱潢",
+      "dynasty": "清",
+      "group": "shanghan-annotator",
+      "characters": 246601,
+      "books": [
+        "SHSRC0022"
+      ]
+    },
+    {
+      "id": "tangrongchuan",
+      "name": "唐容川",
+      "dynasty": "清",
+      "group": "other",
+      "characters": 210048,
+      "books": [
+        "TCM-036",
+        "TCM-009",
+        "TCM-037"
+      ]
+    },
+    {
+      "id": "zhengqinan",
+      "name": "郑钦安",
+      "dynasty": "清",
+      "group": "other",
+      "characters": 207829,
+      "books": [
+        "TCM-051",
+        "TCM-024",
+        "TCM-016"
+      ]
+    },
+    {
+      "id": "chaoyuanfang",
+      "name": "巢元方",
       "dynasty": "隋",
-      "source": "D:\\中医古籍数据处理\\classics\\TCM-048-诸病源候论.json",
-      "file": "zhubingyuanhou.json",
-      "segments": 1753,
-      "bytes": 1019121
+      "group": "zabing",
+      "characters": 200885,
+      "books": [
+        "TCM-048"
+      ]
     },
     {
-      "id": "suwenxuanjie",
-      "title": "素问悬解",
-      "author": "黄元御",
+      "id": "fangyouzhi",
+      "name": "方有执",
+      "dynasty": "明",
+      "group": "shanghan-annotator",
+      "characters": 144570,
+      "books": [
+        "SHSRC0036"
+      ]
+    },
+    {
+      "id": "huangfumi",
+      "name": "皇甫谧",
+      "dynasty": "晋",
+      "group": "other",
+      "characters": 135583,
+      "books": [
+        "TCM-004"
+      ]
+    },
+    {
+      "id": "zhangqingzi",
+      "name": "张卿子",
+      "dynasty": "明",
+      "group": "shanghan-annotator",
+      "characters": 123668,
+      "books": [
+        "SHSRC0052"
+      ]
+    },
+    {
+      "id": "lidongyuan",
+      "name": "李东垣",
+      "dynasty": "金元",
+      "group": "jinjuan",
+      "characters": 117242,
+      "books": [
+        "TCM-027",
+        "TCM-006",
+        "TCM-028"
+      ]
+    },
+    {
+      "id": "chengwuji",
+      "name": "成无己",
+      "dynasty": "金",
+      "group": "shanghan-annotator",
+      "characters": 115825,
+      "books": [
+        "SHSRC0055"
+      ]
+    },
+    {
+      "id": "wujutong",
+      "name": "吴鞠通",
       "dynasty": "清",
-      "source": "D:\\中医古籍数据处理\\classics\\TCM-021-素问悬解.json",
-      "file": "suwenxuanjie.json",
-      "segments": 2998,
-      "bytes": 1160588
+      "group": "wenbing",
+      "characters": 115647,
+      "books": [
+        "TCM-001"
+      ]
+    },
+    {
+      "id": "xulingtai",
+      "name": "徐灵胎",
+      "dynasty": "清",
+      "group": "general",
+      "characters": 108396,
+      "books": [
+        "TCM-011",
+        "TCM-043",
+        "TCM-044",
+        "TCM-042"
+      ]
+    },
+    {
+      "id": "keqin",
+      "name": "柯琴",
+      "dynasty": "清",
+      "group": "shanghan-annotator",
+      "characters": 103468,
+      "books": [
+        "SHSRC0005"
+      ]
+    },
+    {
+      "id": "youyi",
+      "name": "尤怡",
+      "dynasty": "清",
+      "group": "shanghan-annotator",
+      "characters": 85852,
+      "books": [
+        "SHSRC0045"
+      ]
+    },
+    {
+      "id": "wangang",
+      "name": "汪昂",
+      "dynasty": "清",
+      "group": "general",
+      "characters": 35554,
+      "books": [
+        "TCM-002"
+      ]
+    },
+    {
+      "id": "wanghaogu",
+      "name": "王好古",
+      "dynasty": "元",
+      "group": "general",
+      "characters": 31906,
+      "books": [
+        "TCM-053"
+      ]
     }
   ]
 }
