@@ -7,6 +7,23 @@
   "statement": "本目录收录成无己、方有执、张卿子、柯琴、尤怡、钱潢、丹波元简、黄元御八家《伤寒论》注解原著的公有领域正文，取自 Tao-Shanghan-Corpus（CC BY 4.0）。全部作者为宋至清及日本江户时代人，文本不含任何现代点校、译注或白话内容。",
   "books": [
     {
+      "source_id": "TCM-053",
+      "book_name": "此事难知",
+      "author": "王好古",
+      "dynasty": "元",
+      "main_category": "医理类",
+      "sub_category": "伤寒",
+      "file": "TCM-053-此事难知.json",
+      "paragraphs": 173,
+      "characters": 31906,
+      "volumes": 3,
+      "punctuation_density": 0.1215,
+      "no_punctuation": false,
+      "license": "Public Domain",
+      "source": "TCM-Ancient-Books (GitHub)",
+      "is_public_domain": true
+    },
+    {
       "source_id": "SHSRC0041",
       "book_name": "伤寒论辑义",
       "author": "丹波元简",
@@ -89,6 +106,23 @@
       "characters": 59711,
       "volumes": 3,
       "punctuation_density": 0.1374,
+      "no_punctuation": false,
+      "license": "Public Domain",
+      "source": "TCM-Ancient-Books (GitHub)",
+      "is_public_domain": true
+    },
+    {
+      "source_id": "TCM-051",
+      "book_name": "伤寒恒论",
+      "author": "郑钦安",
+      "dynasty": "清",
+      "main_category": "医理类",
+      "sub_category": "伤寒",
+      "file": "TCM-051-伤寒恒论.json",
+      "paragraphs": 749,
+      "characters": 55877,
+      "volumes": 8,
+      "punctuation_density": 0.1552,
       "no_punctuation": false,
       "license": "Public Domain",
       "source": "TCM-Ancient-Books (GitHub)",
@@ -611,6 +645,23 @@
       "is_public_domain": true
     },
     {
+      "source_id": "TCM-052",
+      "book_name": "续名医类案",
+      "author": "魏之琇",
+      "dynasty": "清",
+      "main_category": "临证类",
+      "sub_category": "医案",
+      "file": "TCM-052-续名医类案.json",
+      "paragraphs": 359,
+      "characters": 922305,
+      "volumes": 37,
+      "punctuation_density": 0.1687,
+      "no_punctuation": false,
+      "license": "Public Domain",
+      "source": "TCM-Ancient-Books (GitHub)",
+      "is_public_domain": true
+    },
+    {
       "source_id": "TCM-009",
       "book_name": "血证论",
       "author": "唐容川",
@@ -989,10 +1040,10 @@
     }
   ],
   "totals": {
-    "books": 57,
-    "paragraphs": 53380,
-    "characters": 9047856,
-    "bytes": 36830397
+    "books": 60,
+    "paragraphs": 54661,
+    "characters": 10057944,
+    "bytes": 40083118
   },
   "sources": [
     "Tao-Shanghan-Corpus / Zenodo（CC BY 4.0）",
@@ -1045,11 +1096,14 @@
     "柯琴",
     "汪昂",
     "沈金鳌",
+    "王好古",
     "皇甫谧",
+    "邹澍",
     "郑钦安",
     "钱潢",
     "陈修园",
     "陈士铎",
+    "魏之琇",
     "黄元御"
   ]
 }
