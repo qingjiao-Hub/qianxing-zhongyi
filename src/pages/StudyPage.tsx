@@ -1,9 +1,10 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useBooks } from '../context/BooksContext'
 import { useStudy } from '../context/StudyContext'
 import { findCurrentChapterIndex } from '../lib/chapterPlan'
 import { saveChallengeSession } from '../lib/challengeStorage'
+import { loadMasters } from '../lib/masters'
 import { AppShell } from '../components/AppShell'
 import { ChallengeConfigDialog, type ChallengeOptions } from '../components/ChallengeConfigDialog'
 import { SettingsButton } from '../components/SettingsButton'
@@ -31,6 +32,21 @@ export function StudyPage() {
   const { progress } = useStudy()
   const navigate = useNavigate()
   const [challengeOpen, setChallengeOpen] = useState(false)
+  const [masterCount, setMasterCount] = useState<number | null>(null)
+
+  useEffect(() => {
+    let active = true
+    loadMasters()
+      .then((masters) => {
+        if (active) setMasterCount(masters.length)
+      })
+      .catch(() => {
+        if (active) setMasterCount(0)
+      })
+    return () => {
+      active = false
+    }
+  }, [])
   const isChapterBook = currentBook.planUnit === 'chapter'
   const currentChapterIndex = findCurrentChapterIndex(chapters, progress) + 1
   const eligible = currentBook.clauses.filter((clause) => {
@@ -111,6 +127,24 @@ export function StudyPage() {
             </span>
           </span>
           <IconArrowRight className="h-4 w-4 shrink-0 text-jade" />
+        </Link>
+
+        <Link
+          to="/masters"
+          className="mt-3 flex items-center justify-between gap-3 rounded-2xl border border-paper-line/80 bg-paper-light px-4 py-3.5 text-left shadow-card transition active:scale-[0.995]"
+        >
+          <span className="flex min-w-0 items-center gap-3">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-paper-deep text-ink-soft">
+              <IconBooks className="h-4 w-4" />
+            </span>
+            <span className="min-w-0">
+              <span className="block font-serif text-[15px] font-semibold text-ink">医家</span>
+              <span className="mt-0.5 block truncate text-[10px] text-ink-faint">
+                {masterCount === null ? '正在载入医家目录' : `${masterCount} 位 · 按流派看著作与原典`}
+              </span>
+            </span>
+          </span>
+          <IconArrowRight className="h-4 w-4 shrink-0 text-ink-faint" />
         </Link>
 
         <Link

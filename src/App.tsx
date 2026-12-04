@@ -17,6 +17,7 @@ import { RecitePage } from './pages/RecitePage'
 import { SettingsPage } from './pages/SettingsPage'
 import { StatsPage } from './pages/StatsPage'
 import { StudyPage } from './pages/StudyPage'
+import { MastersPage } from './pages/MastersPage'
 import { TutorPage } from './pages/TutorPage'
 import { TrainPage } from './pages/TrainPage'
 import { TrainCasePage } from './pages/TrainCasePage'
@@ -56,6 +57,7 @@ function BookScopedApp() {
             <Route path="/read" element={<ReadPage />} />
             <Route path="/stats" element={<StatsPage />} />
             <Route path="/study" element={<StudyPage />} />
+            <Route path="/masters" element={<MastersPage />} />
             <Route path="/tutor" element={<TutorPage />} />
             <Route path="/challenge" element={<ChallengePage />} />
             <Route path="/cases" element={<CasesPage />} />

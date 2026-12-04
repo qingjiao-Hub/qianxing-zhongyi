@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { AppShell } from '../components/AppShell'
+import { MasterCommentary } from '../components/MasterCommentary'
 import { IconChevronLeft, IconSearch } from '../components/Icons'
 import { UnverifiedBadge } from '../components/TrainingUI'
 import { useTrainingData } from '../hooks/useTrainingData'
@@ -105,6 +106,7 @@ function FormulaDetail({ formula }: { formula: FormulaRecord }) {
           </div>
         </div>
       ) : null}
+      <MasterCommentary formulaName={formula.formula_name} />
     </div>
   )
 }

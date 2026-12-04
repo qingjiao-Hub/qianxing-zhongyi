@@ -1,11 +1,14 @@
 export interface ClassicBookMeta {
   source_id: string
+  id?: string
+  title?: string
   book_name: string
   author: string
   dynasty?: string
   main_category?: string
   sub_category?: string
   file: string
+  files?: string[]
   paragraphs: number
   characters: number
   volumes: number
@@ -172,7 +175,53 @@ export function formatCharacters(count: number): string {
 export async function fetchClassicsManifest(signal?: AbortSignal): Promise<ClassicsManifest> {
   const response = await fetch(`${CLASSICS_BASE}/manifest.json`, { signal })
   if (!response.ok) throw new Error(`典籍目录加载失败（${response.status}）`)
-  return (await response.json()) as ClassicsManifest
+  const raw = (await response.json()) as {
+    generated_at?: string
+    books?: Array<Record<string, unknown>>
+    totals?: Record<string, unknown>
+    [key: string]: unknown
+  }
+  const books: ClassicBookMeta[] = (raw.books ?? [])
+    .filter((entry) => typeof entry.id === 'string' || typeof entry.source_id === 'string')
+    .map((entry) => {
+      const id = String(entry.source_id ?? entry.id)
+      return {
+        source_id: id,
+        id,
+        book_name: String(entry.book_name ?? entry.title ?? id),
+        title: String(entry.title ?? entry.book_name ?? id),
+        author: String(entry.author ?? '佚名'),
+        dynasty: typeof entry.dynasty === 'string' ? entry.dynasty : undefined,
+        main_category: typeof entry.main_category === 'string' ? entry.main_category : undefined,
+        sub_category: typeof entry.sub_category === 'string' ? entry.sub_category : undefined,
+        file: String(entry.file ?? `${id}.json`),
+        files: Array.isArray(entry.files)
+          ? entry.files.filter((file): file is string => typeof file === 'string')
+          : undefined,
+        paragraphs: Number(entry.paragraphs ?? entry.segments ?? 0) || 0,
+        characters: Number(entry.characters ?? 0) || 0,
+        volumes: Number(entry.volumes ?? 0) || 0,
+        punctuation_density: Number(entry.punctuation_density ?? 0) || 0,
+        no_punctuation: Boolean(entry.no_punctuation),
+        license: String(entry.license ?? 'public-domain'),
+        source: String(entry.source ?? ''),
+        is_public_domain: entry.is_public_domain !== false,
+      }
+    })
+  return {
+    generated_at: String(raw.generated_at ?? ''),
+    license: String(raw.license ?? 'public-domain'),
+    source: String(raw.source ?? ''),
+    source_url: String(raw.source_url ?? ''),
+    is_public_domain: raw.is_public_domain !== false,
+    statement: String(raw.statement ?? '仅供学习使用。'),
+    books,
+    totals: {
+      books: Number(raw.totals?.books ?? books.length) || books.length,
+      paragraphs: Number(raw.totals?.paragraphs ?? raw.totals?.segments ?? 0) || 0,
+      characters: Number(raw.totals?.characters ?? 0) || 0,
+    },
+  }
 }
 
 export async function fetchClassicBook(

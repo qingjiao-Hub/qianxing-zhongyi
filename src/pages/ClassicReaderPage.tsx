@@ -158,13 +158,16 @@ export function ClassicReaderPage() {
       const candidates = classicSourceIdsFor(sourceId ?? '')
       let meta: ClassicBookMeta | undefined
       for (const candidate of candidates) {
-        meta = manifest.books.find((entry) => entry.source_id === candidate)
+        meta = manifest.books.find(
+          (entry) => entry.source_id === candidate || entry.id === candidate,
+        )
         if (meta) break
       }
       if (!meta) throw new Error('没有找到这本典籍')
-      const data = await fetchClassicBook(meta.file, controller.signal)
+      const files = meta.files && meta.files.length > 0 ? meta.files : [meta.file]
+      const chunks = await Promise.all(files.map((file) => fetchClassicBook(file, controller.signal)))
       setBook(meta)
-      setParagraphs(data)
+      setParagraphs(chunks.flat())
     }
 
     load()
