@@ -509,6 +509,40 @@
       "is_public_domain": true
     },
     {
+      "source_id": "TCM-049",
+      "book_name": "杂病源流犀烛",
+      "author": "沈金鳌",
+      "dynasty": "清",
+      "main_category": "医理源流类",
+      "sub_category": "杂病源流",
+      "file": "TCM-049-杂病源流犀烛.json",
+      "paragraphs": 6277,
+      "characters": 641520,
+      "volumes": 33,
+      "punctuation_density": 0.1256,
+      "no_punctuation": false,
+      "license": "Public Domain",
+      "source": "笈成 jicheng.tw（公有领域影校本）",
+      "is_public_domain": true
+    },
+    {
+      "source_id": "TCM-048",
+      "book_name": "诸病源候论",
+      "author": "巢元方",
+      "dynasty": "隋",
+      "main_category": "医理源流类",
+      "sub_category": "病源证候",
+      "file": "TCM-048-诸病源候论.json",
+      "paragraphs": 1738,
+      "characters": 200885,
+      "volumes": 87,
+      "punctuation_density": 0.1734,
+      "no_punctuation": false,
+      "license": "Public Domain",
+      "source": "TCM-Ancient-Books (GitHub)",
+      "is_public_domain": true
+    },
+    {
       "source_id": "TCM-026",
       "book_name": "临证指南医案",
       "author": "叶天士",
@@ -710,6 +744,23 @@
       "no_punctuation": false,
       "license": "Public Domain",
       "source": "TCM-Ancient-Books (GitHub)",
+      "is_public_domain": true
+    },
+    {
+      "source_id": "TCM-050",
+      "book_name": "本经疏证",
+      "author": "邹澍",
+      "dynasty": "清",
+      "main_category": "本草方剂",
+      "sub_category": "本草",
+      "file": "TCM-050-本经疏证.json",
+      "paragraphs": 3255,
+      "characters": 481111,
+      "volumes": 30,
+      "punctuation_density": 0.1699,
+      "no_punctuation": false,
+      "license": "Public Domain",
+      "source": "笈成 jicheng.tw（公有领域影校本）",
       "is_public_domain": true
     },
     {
@@ -938,10 +989,10 @@
     }
   ],
   "totals": {
-    "books": 54,
-    "paragraphs": 42110,
-    "characters": 7724340,
-    "bytes": 30648236
+    "books": 57,
+    "paragraphs": 53380,
+    "characters": 9047856,
+    "bytes": 36830397
   },
   "sources": [
     "Tao-Shanghan-Corpus / Zenodo（CC BY 4.0）",
@@ -951,6 +1002,7 @@
   "categories": {
     "main": [
       "医理类",
+      "医理源流类",
       "临证类",
       "本草方剂",
       "针灸脉学"
@@ -963,7 +1015,9 @@
       "方书",
       "方剂歌诀",
       "本草",
+      "杂病源流",
       "温病",
+      "病源证候",
       "经典注释",
       "经络",
       "综合医理",
@@ -980,6 +1034,7 @@
     "唐容川",
     "孙思邈",
     "尤怡",
+    "巢元方",
     "张卿子",
     "张锡纯",
     "徐灵胎",
@@ -989,6 +1044,7 @@
     "李时珍",
     "柯琴",
     "汪昂",
+    "沈金鳌",
     "皇甫谧",
     "郑钦安",
     "钱潢",
