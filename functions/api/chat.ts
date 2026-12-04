@@ -11,6 +11,8 @@ interface ChatRequestBody {
   messages?: unknown
   systemPrompt?: unknown
   context?: unknown
+  temperature?: unknown
+  stream?: unknown
 }
 
 const DEEPSEEK_ENDPOINT = 'https://api.deepseek.com/chat/completions'
@@ -84,6 +86,12 @@ export async function onRequestPost(context: {
       ? body.context.slice(0, MAX_CONTEXT_CHARS)
       : ''
 
+  const temperature =
+    typeof body.temperature === 'number' && Number.isFinite(body.temperature)
+      ? Math.min(1, Math.max(0, body.temperature))
+      : 0.4
+  const wantStream = body.stream !== false
+
   const finalSystemPrompt = ragContext
     ? `${systemPrompt}\n\n【检索上下文】\n以下是系统从方剂库、本草库与典籍原文中检索到的真实信息：${ragContext}。你必须结合这些真实的病机、症状、条文和原文回答，严禁瞎编。`
     : systemPrompt
@@ -93,20 +101,31 @@ export async function onRequestPost(context: {
     headers: {
       Authorization: `Bearer ${apiKey}`,
       'Content-Type': 'application/json',
-      Accept: 'text/event-stream',
+      Accept: wantStream ? 'text/event-stream' : 'application/json',
     },
     body: JSON.stringify({
       model: 'deepseek-chat',
       messages: [{ role: 'system', content: finalSystemPrompt }, ...messages],
-      temperature: 0.4,
+      temperature,
       max_tokens: 1800,
-      stream: true,
+      stream: wantStream,
     }),
   })
 
   if (!upstream.ok) {
     // 不把上游响应体原样返回给浏览器，避免泄露服务端细节。
     return jsonError(`AI 服务暂时不可用（上游状态 ${upstream.status}）。`, 502)
+  }
+
+  if (!wantStream) {
+    const payload = await upstream.json()
+    return new Response(JSON.stringify(payload), {
+      status: 200,
+      headers: {
+        'Content-Type': 'application/json; charset=utf-8',
+        'Cache-Control': 'no-store',
+      },
+    })
   }
 
   if (!upstream.body) {

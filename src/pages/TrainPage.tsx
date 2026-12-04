@@ -33,6 +33,7 @@ import {
 } from '../lib/training'
 import { loadTrainingRecords } from '../lib/trainingRecords'
 import { buildFormulaPairs } from '../lib/pairTraining'
+import { buildSymptomDrills } from '../lib/drills'
 import { loadFormulas } from '../utils/ragMatcher'
 import { cn } from '../lib/cn'
 
@@ -69,6 +70,7 @@ export function TrainPage() {
   const [params, setParams] = useSearchParams()
   const navigate = useNavigate()
   const [pairCount, setPairCount] = useState(0)
+  const [symptomCount, setSymptomCount] = useState(0)
   const includeB = params.get('b') === '1'
   const includeLowInfo = params.get('low') === '1'
   const view = params.get('view') ?? ''
@@ -79,9 +81,15 @@ export function TrainPage() {
 
   useEffect(() => {
     loadFormulas()
-      .then((items) => setPairCount(buildFormulaPairs(items).length))
-      .catch(() => setPairCount(0))
-  }, [])
+      .then((items) => {
+        setPairCount(buildFormulaPairs(items).length)
+        setSymptomCount(buildSymptomDrills(items).length)
+      })
+      .catch(() => {
+        setPairCount(0)
+        setSymptomCount(0)
+      })
+  }, [data])
 
   const visible = useMemo(
     () => (data ? visibleCases(data.cases, includeB, includeLowInfo) : []),
@@ -302,6 +310,24 @@ export function TrainPage() {
                 </span>
               </span>
               <IconChevronRight className="h-4 w-4 text-cinnabar" />
+            </Link>
+
+            <Link
+              to="/train/one-symptom"
+              className="mt-2 flex items-center justify-between gap-3 rounded-2xl border border-jade/20 bg-jade-soft/35 px-4 py-3.5 shadow-card"
+            >
+              <span className="flex items-center gap-3">
+                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-jade text-paper-light">
+                  <IconSparkle className="h-4 w-4" />
+                </span>
+                <span>
+                  <span className="block font-serif text-[15px] font-semibold text-ink">一症多机</span>
+                  <span className="mt-0.5 block text-[10px] text-ink-faint">
+                    {symptomCount || '…'} 个症状 · 同一症状能牵出哪些病机
+                  </span>
+                </span>
+              </span>
+              <IconChevronRight className="h-4 w-4 text-jade" />
             </Link>
 
             <div className="mt-4 grid grid-cols-2 gap-2.5">

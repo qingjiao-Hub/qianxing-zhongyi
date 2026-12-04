@@ -7,6 +7,8 @@ interface StreamTutorOptions {
   messages: TutorChatMessage[]
   systemPrompt: string
   context?: string
+  temperature?: number
+  stream?: boolean
   signal?: AbortSignal
   onDelta?: (delta: string) => void
 }
@@ -25,13 +27,15 @@ export async function streamTutorChat({
   messages,
   systemPrompt,
   context,
+  temperature,
+  stream,
   signal,
   onDelta,
 }: StreamTutorOptions): Promise<string> {
   const response = await fetch('/api/chat', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ messages, systemPrompt, context }),
+    body: JSON.stringify({ messages, systemPrompt, context, temperature, stream }),
     signal,
   })
 

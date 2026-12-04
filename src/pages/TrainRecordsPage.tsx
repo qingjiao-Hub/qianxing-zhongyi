@@ -5,6 +5,7 @@ import { IconChevronLeft, IconInfo, IconSparkle } from '../components/Icons'
 import { useTrainingData } from '../hooks/useTrainingData'
 import { TRAINING_CHANNELS, firstSentence, type TrainingCase } from '../lib/training'
 import type { TrainingRecord } from '../lib/trainingRecords'
+import { loadDrillRecords } from '../lib/drillRecords'
 import { cn } from '../lib/cn'
 
 const DIMENSIONS = ['位置', '病性', '病机', '方药', '思路'] as const
@@ -124,6 +125,8 @@ function RecordDetail({ record, item }: { record: TrainingRecord; item?: Trainin
 export function TrainRecordsPage() {
   const { data, records, error } = useTrainingData()
   const [expanded, setExpanded] = useState<string | null>(null)
+  const [drillExpanded, setDrillExpanded] = useState<string | null>(null)
+  const drillRecords = loadDrillRecords()
   const caseById = useMemo(
     () => new Map((data?.cases ?? []).map((item) => [item.case_id, item])),
     [data],
@@ -206,6 +209,49 @@ export function TrainRecordsPage() {
           <IconInfo className="mt-0.5 h-3.5 w-3.5 shrink-0" />
           记录保存在本机；开卷、提示和未完成均单独标记。
         </div>
+
+        {drillRecords.length > 0 ? (
+          <section className="mt-3 rounded-2xl border border-paper-line/80 bg-paper-light px-4 py-4 shadow-card">
+            <h2 className="font-serif text-[15px] font-semibold text-ink">鉴别训练判定</h2>
+            <p className="mt-1 text-[9px] text-ink-faint">一症多机 / 一机多症 · 可回看答案与判定</p>
+            <div className="mt-2 space-y-2">
+              {drillRecords.slice(0, 20).map((record) => {
+                const key = `${record.mode}-${record.drillId}-${record.at}`
+                const open = drillExpanded === key
+                return (
+                  <article key={key} className="rounded-xl bg-paper px-3 py-2">
+                    <button
+                      type="button"
+                      onClick={() => setDrillExpanded(open ? null : key)}
+                      className="flex w-full items-start justify-between gap-2 text-left"
+                    >
+                      <span className="min-w-0">
+                        <span className="text-[9px] text-cinnabar">
+                          {record.mode === 'one-symptom' ? '一症多机' : '一机多症'}
+                        </span>
+                        <span className="mt-0.5 block truncate text-[11px] text-ink-soft">
+                          {record.question}
+                        </span>
+                      </span>
+                      <span className="shrink-0 text-[9px] text-ink-faint">
+                        {new Date(record.at).toLocaleDateString('zh-CN')}
+                      </span>
+                    </button>
+                    {open ? (
+                      <div className="mt-2 space-y-1.5 border-t border-paper-line/50 pt-2 text-[10px] leading-relaxed text-ink-soft">
+                        <p><span className="text-ink-faint">你的答案：</span>{record.answer || '（留空）'}</p>
+                        <p><span className="text-ink-faint">判定：</span>{record.judgement || '判定暂不可用'}</p>
+                        <p className="text-[9px] text-ink-faint">
+                          {record.viewedAnswer ? '已看经典答案' : '未看经典答案'}
+                        </p>
+                      </div>
+                    ) : null}
+                  </article>
+                )
+              })}
+            </div>
+          </section>
+        ) : null}
 
         <div className="mt-3 space-y-2">
           {records.length === 0 ? (
