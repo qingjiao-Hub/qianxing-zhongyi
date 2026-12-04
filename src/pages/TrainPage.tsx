@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { AppShell } from '../components/AppShell'
 import {
@@ -32,6 +32,8 @@ import {
   type TrainingCase,
 } from '../lib/training'
 import { loadTrainingRecords } from '../lib/trainingRecords'
+import { buildFormulaPairs } from '../lib/pairTraining'
+import { loadFormulas } from '../utils/ragMatcher'
 import { cn } from '../lib/cn'
 
 function queryWith(params: URLSearchParams, updates: Record<string, string | null>): URLSearchParams {
@@ -66,6 +68,7 @@ export function TrainPage() {
   const { data, error, records, retry } = useTrainingData()
   const [params, setParams] = useSearchParams()
   const navigate = useNavigate()
+  const [pairCount, setPairCount] = useState(0)
   const includeB = params.get('b') === '1'
   const includeLowInfo = params.get('low') === '1'
   const view = params.get('view') ?? ''
@@ -73,6 +76,12 @@ export function TrainPage() {
   const category = params.get('category') ?? ''
   const chapter = params.get('chapter') ?? ''
   const channel = params.get('channel') ?? ''
+
+  useEffect(() => {
+    loadFormulas()
+      .then((items) => setPairCount(buildFormulaPairs(items).length))
+      .catch(() => setPairCount(0))
+  }, [])
 
   const visible = useMemo(
     () => (data ? visibleCases(data.cases, includeB, includeLowInfo) : []),
@@ -274,6 +283,26 @@ export function TrainPage() {
                 门类归一表未载，按病练入口暂隐藏；按书读仍可使用。
               </p>
             )}
+
+            <Link
+              to="/train/pair"
+              className="mt-3 flex items-center justify-between gap-3 rounded-2xl border border-cinnabar/20 bg-cinnabar-soft/35 px-4 py-3.5 shadow-card"
+            >
+              <span className="flex items-center gap-3">
+                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-cinnabar text-paper-light">
+                  <IconSparkle className="h-4 w-4" />
+                </span>
+                <span>
+                  <span className="block font-serif text-[15px] font-semibold text-ink">
+                    辨一对
+                  </span>
+                  <span className="mt-0.5 block text-[10px] text-ink-faint">
+                    {pairCount > 0 ? `${pairCount} 组` : '正在载入…'} · 只给症状，辨两方分水岭
+                  </span>
+                </span>
+              </span>
+              <IconChevronRight className="h-4 w-4 text-cinnabar" />
+            </Link>
 
             <div className="mt-4 grid grid-cols-2 gap-2.5">
               <Link
