@@ -6,7 +6,6 @@ import {
   type ChangeEvent,
 } from 'react'
 import type { Clause, RecordingDoc, RecordingTag } from '../types'
-import { getRecording, saveRecording, saveRecordingMeta, deleteRecording } from '../lib/recordings'
 import { cn } from '../lib/cn'
 import { Modal } from './Modal'
 import {
@@ -55,9 +54,8 @@ export function RecordingSheet({
   open: boolean
   onClose: () => void
   clause: Clause
-  onSaved?: () => void
+  onSaved?: (hasRecording: boolean) => void
 }) {
-  const [loading, setLoading] = useState(true)
   const [status, setStatus] = useState<RecorderStatus>('idle')
   const [recording, setRecording] = useState<RecordingDoc | undefined>()
   const [audioUrl, setAudioUrl] = useState<string | undefined>()
@@ -65,8 +63,6 @@ export function RecordingSheet({
   const [error, setError] = useState('')
   const [tags, setTags] = useState<RecordingTag[]>([])
   const [note, setNote] = useState('')
-  const [metaDirty, setMetaDirty] = useState(false)
-  const [metaStatus, setMetaStatus] = useState<'idle' | 'saving' | 'saved'>('idle')
   const [isPlaying, setIsPlaying] = useState(false)
   const [currentTime, setCurrentTime] = useState(0)
   const [audioDuration, setAudioDuration] = useState(0)
@@ -79,7 +75,6 @@ export function RecordingSheet({
   const elapsedRef = useRef(0)
   const tagsRef = useRef<RecordingTag[]>([])
   const noteRef = useRef('')
-  const recordingRef = useRef<RecordingDoc | undefined>(undefined)
   const urlRef = useRef<string | null>(null)
   const audioRef = useRef<HTMLAudioElement>(null)
   const mountedRef = useRef(true)
@@ -98,10 +93,6 @@ export function RecordingSheet({
   useEffect(() => {
     noteRef.current = note
   }, [note])
-
-  useEffect(() => {
-    recordingRef.current = recording
-  }, [recording])
 
   const stopStream = useCallback(() => {
     streamRef.current?.getTracks().forEach((track) => track.stop())
@@ -173,18 +164,8 @@ export function RecordingSheet({
       attachAudio(blob, duration)
       setRecording(doc)
       setStatus('idle')
-      setMetaDirty(false)
-      setMetaStatus('saved')
       setError('')
-
-      try {
-        await saveRecording(doc)
-        onSaved?.()
-      } catch {
-        if (mountedRef.current) {
-          setError('录音可以回放，但写入本机存储失败。请检查浏览器是否允许本地存储。')
-        }
-      }
+      onSaved?.(true)
     },
     [attachAudio, clause.id, onSaved],
   )
@@ -196,7 +177,12 @@ export function RecordingSheet({
       return
     }
 
-    setStatus('requesting')
+    audioRef.current?.pause()
+    attachAudio(undefined)
+    setRecording(undefined)
+    setTags([])
+    setNote('')
+    if (mountedRef.current) setStatus('requesting')
     try {
       const stream = await navigator.mediaDevices.getUserMedia({
         audio: { echoCancellation: true, noiseSuppression: true },
@@ -247,40 +233,19 @@ export function RecordingSheet({
       setStatus('idle')
       setError(errorMessage(err))
     }
-  }, [clearTimer, finalizeRecording, stopRecording, stopStream])
+  }, [attachAudio, clearTimer, finalizeRecording, stopRecording, stopStream])
 
   useEffect(() => {
     if (!open) return
 
-    let cancelled = false
-    setLoading(true)
-    setError('')
-    setMetaDirty(false)
-    setMetaStatus('idle')
-    setStatus('idle')
+    audioRef.current?.pause()
     attachAudio(undefined)
     setRecording(undefined)
     setTags([])
     setNote('')
-
-    getRecording(clause.id)
-      .then((doc) => {
-        if (cancelled) return
-        setRecording(doc)
-        setTags(doc?.tags ?? [])
-        setNote(doc?.note ?? '')
-        if (doc?.blob) attachAudio(doc.blob, doc.duration)
-        setLoading(false)
-      })
-      .catch(() => {
-        if (cancelled) return
-        setLoading(false)
-        setError('读取本机录音失败，可能是浏览器禁用了 IndexedDB。')
-      })
-
-    return () => {
-      cancelled = true
-    }
+    setError('')
+    setStatus('idle')
+    setElapsed(0)
   }, [attachAudio, clause.id, open])
 
   useEffect(() => {
@@ -314,41 +279,6 @@ export function RecordingSheet({
     }
   }, [clearTimer, stopStream])
 
-  const persistMeta = useCallback(async () => {
-    const hasContent =
-      Boolean(recordingRef.current?.blob) ||
-      tagsRef.current.length > 0 ||
-      noteRef.current.trim().length > 0
-
-    if (!hasContent) {
-      setMetaDirty(false)
-      return
-    }
-
-    setMetaStatus('saving')
-    try {
-      await saveRecordingMeta(clause.id, tagsRef.current, noteRef.current)
-      if (mountedRef.current) {
-        setMetaStatus('saved')
-        setMetaDirty(false)
-        onSaved?.()
-      }
-    } catch {
-      if (mountedRef.current) {
-        setMetaStatus('idle')
-        setError('标记保存失败，请检查浏览器是否允许本地存储。')
-      }
-    }
-  }, [clause.id, onSaved])
-
-  useEffect(() => {
-    if (!open || loading || !metaDirty) return
-    const timer = window.setTimeout(() => {
-      void persistMeta()
-    }, 900)
-    return () => window.clearTimeout(timer)
-  }, [loading, metaDirty, note, open, persistMeta, tags])
-
   const handleClose = () => {
     if (status === 'recording') {
       setError('请先停止录音，再关闭。')
@@ -358,7 +288,6 @@ export function RecordingSheet({
       setError('正在请求麦克风，请稍候再关闭。')
       return
     }
-    if (metaDirty) void persistMeta()
     onClose()
   }
 
@@ -366,29 +295,20 @@ export function RecordingSheet({
     setTags((previous) =>
       previous.includes(tag) ? previous.filter((item) => item !== tag) : [...previous, tag],
     )
-    setMetaDirty(true)
   }
 
   const handleNoteChange = (event: ChangeEvent<HTMLTextAreaElement>) => {
     setNote(event.target.value.slice(0, 200))
-    setMetaDirty(true)
   }
 
-  const confirmDelete = async () => {
+  const confirmDelete = () => {
     if (!window.confirm('删除这条录音和手动标记？删除后无法恢复。')) return
-    try {
-      await deleteRecording(clause.id)
-      setRecording(undefined)
-      setTags([])
-      setNote('')
-      setMetaDirty(false)
-      setMetaStatus('idle')
-      attachAudio(undefined)
-      setError('')
-      onSaved?.()
-    } catch {
-      setError('删除失败，请稍后再试。')
-    }
+    setRecording(undefined)
+    setTags([])
+    setNote('')
+    attachAudio(undefined)
+    setError('')
+    onSaved?.(false)
   }
 
   const togglePlay = async () => {
@@ -415,15 +335,13 @@ export function RecordingSheet({
 
   const duration = audioDuration || recording?.duration || 0
   const hasAudio = Boolean(recording?.blob && audioUrl)
-  const hasSavedMeta =
-    Boolean(recording) && (recording?.tags.length || recording?.note || recording?.blob)
 
   return (
     <Modal
       open={open}
       onClose={handleClose}
       title={`第 ${clause.number} 条 · 录音对照`}
-      subtitle="录音只保存在本机浏览器"
+      subtitle="录音只在本次对照中保留"
       widthClass="sm:max-w-4xl"
     >
       <div className="px-5 py-5 sm:px-6">
@@ -446,16 +364,8 @@ export function RecordingSheet({
 
             <div className="order-3 mt-4 rounded-2xl border border-paper-line/80 bg-paper-light p-4 lg:col-start-1 lg:row-start-2 lg:mt-0">
               <div className="flex items-center justify-between gap-3">
-                <h3 className="text-sm font-semibold text-ink">手动标记</h3>
-                <span className="text-[10px] text-ink-faint">
-                  {metaStatus === 'saving'
-                    ? '保存中…'
-                    : metaStatus === 'saved'
-                      ? '已保存'
-                      : hasSavedMeta
-                        ? '自动保存'
-                        : '可选'}
-                </span>
+                <h3 className="text-sm font-semibold text-ink">本次标记</h3>
+                <span className="text-[10px] text-ink-faint">仅本次对照</span>
               </div>
               <div className="mt-3 flex flex-wrap gap-2">
                 {TAG_OPTIONS.map((option) => {
@@ -487,15 +397,9 @@ export function RecordingSheet({
                 className="mt-3 w-full resize-none rounded-xl border border-paper-line/80 bg-paper px-3 py-2.5 text-[13px] leading-relaxed text-ink outline-none transition placeholder:text-ink-faint/70 focus:border-cinnabar/40 focus:ring-2 focus:ring-cinnabar/10"
               />
               <div className="mt-2 flex items-center justify-between gap-3">
-                <span className="text-[10px] text-ink-faint">{note.length}/200</span>
-                <button
-                  type="button"
-                  onClick={() => void persistMeta()}
-                  disabled={!metaDirty}
-                  className="rounded-full border border-paper-line bg-paper px-3 py-1.5 text-[11px] text-ink-soft transition enabled:hover:border-cinnabar/35 enabled:hover:text-cinnabar disabled:opacity-40"
-                >
-                  保存标记
-                </button>
+                <span className="text-[10px] text-ink-faint">
+                  {note.length}/200 · 标记仅用于本次对照
+                </span>
               </div>
             </div>
           </div>
@@ -510,23 +414,27 @@ export function RecordingSheet({
                   <div>
                     <h3 className="text-sm font-semibold text-ink">背诵录音</h3>
                     <p className="text-[10px] text-ink-faint">
-                      {hasAudio ? '仅保留最近一次' : '最长 2 分钟'}
+                      {hasAudio ? '本次录音' : '最长 2 分钟'}
                     </p>
                   </div>
                 </div>
                 {hasAudio ? (
                   <span className="inline-flex items-center gap-1 rounded-full bg-jade-soft px-2 py-1 text-[10px] font-medium text-jade">
                     <span className="h-1.5 w-1.5 rounded-full bg-jade" />
-                    已有录音
+                    本次录音
                   </span>
                 ) : null}
               </div>
 
-              {loading ? (
-                <div className="flex h-44 items-center justify-center">
-                  <span className="h-6 w-6 animate-spin rounded-full border-2 border-paper-line border-t-cinnabar" />
-                </div>
-              ) : status === 'requesting' ? (
+              <p className="mt-3 rounded-xl bg-amber-soft/40 px-3 py-2 text-[10px] leading-relaxed text-amber">
+                录音只用于当下对照，
+                <br />
+                不会保存。
+                <br />
+                开始新录音或切换到下一条时，上一条会自动删除。
+              </p>
+
+              {status === 'requesting' ? (
                 <div className="flex h-44 flex-col items-center justify-center gap-3 text-center">
                   <span className="h-8 w-8 animate-spin rounded-full border-2 border-paper-line border-t-cinnabar" />
                   <p className="text-xs text-ink-faint">正在请求麦克风权限…</p>
@@ -548,20 +456,20 @@ export function RecordingSheet({
                   <p className="mt-4 font-serif text-3xl tabular-nums text-ink">
                     {formatTime(elapsed)}
                   </p>
-                  <p className="mt-1 text-[11px] text-ink-faint">正在录音 · 点击下方停止并保存</p>
+                  <p className="mt-1 text-[11px] text-ink-faint">正在录音 · 点击下方停止</p>
                   <button
                     type="button"
                     onClick={stopRecording}
                     className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-full bg-ink px-6 text-sm font-medium text-paper-light transition active:scale-[0.99]"
                   >
                     <IconStop className="h-4 w-4" />
-                    停止并保存
+                    停止录音
                   </button>
                 </div>
               ) : status === 'saving' ? (
                 <div className="flex h-44 flex-col items-center justify-center gap-3 text-center">
                   <span className="h-8 w-8 animate-spin rounded-full border-2 border-paper-line border-t-cinnabar" />
-                  <p className="text-xs text-ink-faint">正在保存录音…</p>
+                  <p className="text-xs text-ink-faint">正在处理录音…</p>
                 </div>
               ) : hasAudio ? (
                 <div className="pt-1">
@@ -657,9 +565,6 @@ export function RecordingSheet({
                 </div>
               ) : null}
 
-              <p className="mt-3 border-t border-paper-line/60 pt-3 text-[10px] leading-relaxed text-ink-faint">
-                录音保存在本机 IndexedDB，不会上传。更换浏览器或清除站点数据后会丢失。
-              </p>
             </div>
 
             <div className="mt-3 rounded-2xl border border-dashed border-paper-line bg-transparent px-4 py-3 text-[11px] leading-relaxed text-ink-faint">

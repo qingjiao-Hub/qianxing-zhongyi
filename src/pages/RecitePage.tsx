@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState, type MouseEvent } from 'react'
+import { useEffect, useMemo, useState, type MouseEvent } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import type { Rating, SessionMode, SessionSize } from '../types'
 import type { NoteOverrides } from '../types'
@@ -22,7 +22,6 @@ import {
   markCustomQueueExited,
   saveCustomQueue,
 } from '../lib/customQueueStorage'
-import { hasRecording } from '../lib/recordings'
 import {
   clearNoteOverride,
   getNoteOverride,
@@ -215,23 +214,11 @@ export function RecitePage() {
   const activeHintCount = Object.values(hints).filter(Boolean).length
   const textHintCount = [hints.original, hints.first, hints.cloze].filter(Boolean).length
 
-  const refreshAudio = useCallback(async () => {
-    if (!currentId) return
-    try {
-      setHasAudio(await hasRecording(currentId))
-    } catch {
-      setHasAudio(false)
-    }
-  }, [currentId])
-
-  useEffect(() => {
-    void refreshAudio()
-  }, [refreshAudio])
-
   useEffect(() => {
     setTypingOpen(false)
     setTypedText('')
     setTypingSubmitted(false)
+    setHasAudio(false)
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }, [index])
 
@@ -612,7 +599,7 @@ export function RecitePage() {
             type="button"
             onClick={() => setRecordingOpen(true)}
             className="relative inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-paper-line/80 bg-paper-light text-ink-soft transition active:scale-95"
-            aria-label={hasAudio ? '打开录音对照，已有录音' : '打开录音对照'}
+            aria-label="打开录音对照"
           >
             <IconMic className="h-4 w-4" />
             {hasAudio ? (
@@ -952,7 +939,7 @@ export function RecitePage() {
               <div className="min-w-0">
                 <p className="text-sm font-medium text-ink">录音对照</p>
                 <p className="mt-0.5 truncate text-[11px] text-ink-faint">
-                  {hasAudio ? '已有录音，可回放并修改标记' : '录下背诵，回放时对照原文'}
+                  {hasAudio ? '本次录音，可回放对照' : '录下背诵，回放时对照原文'}
                 </p>
               </div>
             </div>
@@ -972,10 +959,10 @@ export function RecitePage() {
         open={recordingOpen}
         onClose={() => {
           setRecordingOpen(false)
-          void refreshAudio()
+          setHasAudio(false)
         }}
         clause={clause}
-        onSaved={() => void refreshAudio()}
+        onSaved={(hasRecording) => setHasAudio(hasRecording)}
       />
 
       <MottoDialog

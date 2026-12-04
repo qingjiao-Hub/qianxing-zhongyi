@@ -1,17 +1,27 @@
-import { useState, type ReactNode } from 'react'
+import { useRef, useState, type ChangeEvent, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { AppShell } from '../components/AppShell'
 import { MottoDialog } from '../components/MottoDialog'
 import { PinyinDictionaryDialog } from '../components/PinyinDictionaryDialog'
 import { useBooks } from '../context/BooksContext'
 import { useMotto } from '../context/MottoContext'
+import { cn } from '../lib/cn'
+import {
+  backupAgeDays,
+  exportBackup,
+  getLastBackupAt,
+  importBackup,
+  parseBackup,
+} from '../lib/backup'
 import {
   IconArrowRight,
   IconBook,
   IconChevronLeft,
+  IconFile,
   IconInfo,
   IconSettings,
   IconSparkle,
+  IconUpload,
   IconVolume,
 } from '../components/Icons'
 
@@ -57,6 +67,13 @@ export function SettingsPage() {
   const [mottoOpen, setMottoOpen] = useState(false)
   const [pinyinOpen, setPinyinOpen] = useState(false)
   const [error, setError] = useState('')
+  const [backupNotice, setBackupNotice] = useState('')
+  const [lastBackupAt, setLastBackupAt] = useState(() => getLastBackupAt())
+  const fileInputRef = useRef<HTMLInputElement>(null)
+
+  const backupAge = backupAgeDays(lastBackupAt)
+  const backupLabel = lastBackupAt ? `上次备份：${backupAge ?? 0} 天前` : '还没备份过'
+  const backupOverdue = backupAge !== null && backupAge > 14
 
   const editMotto = () => {
     if (!canEdit) {
@@ -65,6 +82,45 @@ export function SettingsPage() {
     }
     setError('')
     setMottoOpen(true)
+  }
+
+  const handleExport = () => {
+    try {
+      exportBackup()
+      setError('')
+      setLastBackupAt(getLastBackupAt())
+      setBackupNotice('已导出备份文件。')
+    } catch {
+      setBackupNotice('')
+      setError('导出失败，请检查浏览器是否允许下载。')
+    }
+  }
+
+  const handleImport = async (event: ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0]
+    event.target.value = ''
+    if (!file) return
+    setBackupNotice('')
+    setError('')
+    let raw = ''
+    try {
+      raw = await file.text()
+    } catch {
+      setError('读取文件失败。')
+      return
+    }
+    const parsed = parseBackup(raw)
+    if (!parsed.ok) {
+      setError(parsed.error)
+      return
+    }
+    if (!window.confirm('这会覆盖你现在的进度，且无法撤销')) return
+    try {
+      const count = importBackup(parsed.value)
+      setBackupNotice(`已恢复 ${count} 项，请手动刷新页面`)
+    } catch {
+      setError('导入失败，可能是浏览器存储空间不足。')
+    }
   }
 
   return (
@@ -139,6 +195,54 @@ export function SettingsPage() {
             </span>
             <IconArrowRight className="h-3.5 w-3.5 text-ink-faint" />
           </Link>
+        </section>
+
+        <section className="mt-5 rounded-2xl border border-paper-line/80 bg-paper-light px-4 py-4 shadow-card">
+          <div className="flex items-center justify-between gap-3">
+            <div className="flex items-center gap-2">
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-amber-soft text-amber">
+                <IconFile className="h-3.5 w-3.5" />
+              </span>
+              <h2 className="text-sm font-semibold tracking-wide text-ink">进度备份</h2>
+            </div>
+            <span className={cn('text-[10px]', backupOverdue ? 'text-cinnabar' : 'text-ink-faint')}>
+              {backupLabel}
+            </span>
+          </div>
+          <p className="mt-2 text-[10px] leading-relaxed text-ink-faint">
+            导出会原样保存本机全部进度。建议在换手机或清理缓存前备份。
+          </p>
+          <div className="mt-3 grid grid-cols-2 gap-2.5">
+            <button
+              type="button"
+              onClick={handleExport}
+              className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-full border border-paper-line bg-paper px-3 text-xs font-medium text-ink-soft transition active:scale-[0.99]"
+            >
+              <IconFile className="h-3.5 w-3.5" />
+              导出备份
+            </button>
+            <button
+              type="button"
+              onClick={() => fileInputRef.current?.click()}
+              className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-full border border-paper-line bg-paper px-3 text-xs font-medium text-ink-soft transition active:scale-[0.99]"
+            >
+              <IconUpload className="h-3.5 w-3.5" />
+              导入备份
+            </button>
+          </div>
+          <input
+            ref={fileInputRef}
+            type="file"
+            accept=".json,application/json"
+            className="hidden"
+            aria-label="选择备份文件"
+            onChange={handleImport}
+          />
+          {backupNotice ? (
+            <p className="mt-3 rounded-xl bg-jade-soft px-3 py-2 text-[10px] leading-relaxed text-jade">
+              {backupNotice}
+            </p>
+          ) : null}
         </section>
 
         {error ? (

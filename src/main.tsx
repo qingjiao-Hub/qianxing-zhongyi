@@ -1,7 +1,10 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import App from './App'
+import { cleanupLegacyRecordings } from './lib/recordings'
 import './index.css'
+
+void cleanupLegacyRecordings()
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

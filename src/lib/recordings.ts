@@ -1,50 +1,60 @@
-import Dexie, { type Table } from 'dexie'
-import type { RecordingDoc, RecordingTag } from '../types'
+export const LEGACY_RECORDING_DB_NAME = 'shanghan-recitation'
+export const LEGACY_RECORDING_CLEANUP_KEY = 'shanghan.recordings.legacyCleanup.v1'
 
-class ShanghanDatabase extends Dexie {
-  recordings!: Table<RecordingDoc, string>
+type CleanupStorage = Pick<Storage, 'getItem' | 'setItem'>
 
-  constructor() {
-    super('shanghan-recitation')
-    this.version(1).stores({
-      recordings: 'itemId, updatedAt',
-    })
+/**
+ * 旧版录音保存在 IndexedDB。录音改为内存态后，首次进入背诵页时整库删除一次。
+ * 删除完成后写入标记，后续不再重复清理。
+ */
+export async function cleanupLegacyRecordings(
+  storage: CleanupStorage = window.localStorage,
+): Promise<boolean> {
+  if (typeof indexedDB === 'undefined') return false
+
+  try {
+    if (storage.getItem(LEGACY_RECORDING_CLEANUP_KEY) === '1') return false
+  } catch {
+    return false
   }
-}
 
-export const db = new ShanghanDatabase()
+  const factory = indexedDB as IDBFactory & {
+    databases?: () => Promise<Array<{ name?: string }>>
+  }
 
-export async function getRecording(itemId: string): Promise<RecordingDoc | undefined> {
-  return db.recordings.get(itemId)
-}
+  if (typeof factory.databases === 'function') {
+    try {
+      const databases = await factory.databases()
+      if (!databases.some((database) => database.name === LEGACY_RECORDING_DB_NAME)) {
+        return false
+      }
+    } catch {
+      // 浏览器不支持枚举时，继续尝试删除。
+    }
+  }
 
-export async function saveRecording(doc: RecordingDoc): Promise<void> {
-  await db.recordings.put(doc)
-}
+  return new Promise<boolean>((resolve) => {
+    let settled = false
+    const finish = () => {
+      if (settled) return
+      settled = true
+      try {
+        storage.setItem(LEGACY_RECORDING_CLEANUP_KEY, '1')
+      } catch {
+        // 清理已完成，标记写入失败时下次最多再尝试一次。
+      }
+      resolve(true)
+    }
 
-export async function saveRecordingMeta(
-  itemId: string,
-  tags: RecordingTag[],
-  note: string,
-): Promise<void> {
-  const existing = await getRecording(itemId)
-  const now = new Date().toISOString()
-  await db.recordings.put({
-    itemId,
-    blob: existing?.blob,
-    mimeType: existing?.mimeType,
-    duration: existing?.duration ?? 0,
-    tags,
-    note,
-    updatedAt: now,
+    try {
+      const request = indexedDB.deleteDatabase(LEGACY_RECORDING_DB_NAME)
+      request.onsuccess = finish
+      request.onerror = finish
+      request.onblocked = finish
+    } catch {
+      finish()
+      return
+    }
+    globalThis.setTimeout(finish, 1500)
   })
-}
-
-export async function deleteRecording(itemId: string): Promise<void> {
-  await db.recordings.delete(itemId)
-}
-
-export async function hasRecording(itemId: string): Promise<boolean> {
-  const recording = await getRecording(itemId)
-  return Boolean(recording?.blob)
 }

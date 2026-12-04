@@ -53,7 +53,7 @@ export function StatsPage() {
   }
 
   const handleReset = () => {
-    if (!window.confirm('清除本机保存的全部学习进度？此操作不可恢复，录音不会一并删除。')) return
+    if (!window.confirm('清除本机保存的全部学习进度？此操作不可恢复。')) return
     resetProgress()
   }
 
@@ -213,7 +213,7 @@ export function StatsPage() {
               清除本机学习记录
             </button>
             <p className="mt-1.5 text-[9px] text-ink-faint/70">
-              仅清除进度与打卡，不删除录音
+              仅清除进度与打卡；录音只在当下对照，不会保存
             </p>
           </div>
         </div>
