@@ -90,16 +90,46 @@ describe('一症多机 / 一机多症题库', () => {
     expect(calls).toBe(1)
   })
 
-  it('AI 失败时错误向上抛出，经典答案仍可由调用方展示', async () => {
+  it('流式分片拼装后结构校验仍通过', async () => {
+    const storage = new MemoryStorage()
+    vi.stubGlobal('window', { localStorage: storage })
+    const drill = buildSymptomDrills(formulas)[0]
+    const chunks = ['【成立在哪】你写「寒热」。\n', '【缺在哪】缺表里定位。\n', '【连锁可能】此为推测，非原案所有。\n', '【追问】你依据哪一句？']
+    const stream = (async (options: { onDelta?: (delta: string) => void }) => {
+      for (const chunk of chunks) options.onDelta?.(chunk)
+      return chunks.join('')
+    }) as unknown as typeof import('./tutorApi').streamTutorChat
+    const deltas: string[] = []
+    const value = await requestDrillJudgement('one-symptom', drill, '流式答案', {
+      stream,
+      onDelta: (delta) => deltas.push(delta),
+    })
+    expect(deltas.join('')).toBe(value)
+    expect(validateDrillJudgement('one-symptom', value).ok).toBe(true)
+  })
+
+  it('AI 失败时不写缓存，并保留可重试错误', async () => {
     const storage = new MemoryStorage()
     vi.stubGlobal('window', { localStorage: storage })
     const drill = buildPatternDrills(cases, formulas)[0]
     const stream = (async () => {
-      throw new Error('network')
+      throw new Error('transport failed')
     }) as unknown as typeof import('./tutorApi').streamTutorChat
     await expect(requestDrillJudgement('one-pattern', drill, '虚', { stream })).rejects.toThrow(
-      'network',
+      'transport failed',
     )
+    expect(getCachedDrillJudgement('one-pattern', drill.id, '虚', storage)).toBeNull()
     expect(classicPatternText(drill)).toContain('：')
+  })
+
+  it('AI 超时降级，且不写缓存', async () => {
+    const storage = new MemoryStorage()
+    vi.stubGlobal('window', { localStorage: storage })
+    const drill = buildPatternDrills(cases, formulas)[0]
+    const stream = (() => new Promise(() => {})) as unknown as typeof import('./tutorApi').streamTutorChat
+    await expect(
+      requestDrillJudgement('one-pattern', drill, '超时', { stream, timeoutMs: 20 }),
+    ).rejects.toThrow('判定超时')
+    expect(getCachedDrillJudgement('one-pattern', drill.id, '超时', storage)).toBeNull()
   })
 })

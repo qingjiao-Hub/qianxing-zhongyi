@@ -15,7 +15,7 @@ import {
 import { requestDrillJudgement } from '../lib/drillAi'
 import { saveDrillRecord } from '../lib/drillRecords'
 
-function JudgementBlock({ raw }: { raw: string }) {
+function JudgementBlock({ raw, streaming = false }: { raw: string; streaming?: boolean }) {
   return (
     <section className="rounded-2xl border border-jade/25 bg-jade-soft/35 px-4 py-4">
       <h2 className="font-serif text-[15px] font-semibold text-ink">判定</h2>
@@ -23,6 +23,7 @@ function JudgementBlock({ raw }: { raw: string }) {
         {raw.split(/\r?\n/).filter(Boolean).map((line, index) => (
           <p key={`${index}-${line}`}>{line}</p>
         ))}
+        {streaming ? <span className="inline-block animate-pulse text-cinnabar">▍</span> : null}
       </div>
       <p className="mt-2 text-[9px] text-ink-faint">判定由 AI 生成，仅作学习参考；经典答案以题库为准。</p>
     </section>
@@ -119,6 +120,7 @@ export function OneSymptomPage() {
       const value = await requestDrillJudgement('one-symptom', drill, answer, {
         force,
         signal: controller.signal,
+        onDelta: (delta) => setJudgement((current) => current + delta),
       })
       setJudgement(value)
       saveDrillRecord({
@@ -131,7 +133,7 @@ export function OneSymptomPage() {
         at: new Date().toISOString(),
       })
     } catch {
-      setJudgeError('判定暂不可用')
+      setJudgeError('判定暂不可用，可重试')
       saveDrillRecord({
         mode: 'one-symptom',
         drillId: drill.id,
@@ -179,14 +181,14 @@ export function OneSymptomPage() {
               >
                 {loading ? '判定中…' : '提交'}
               </button>
-              {submitted && judgement ? (
+              {submitted && (judgement || judgeError) ? (
                 <button
                   type="button"
                   disabled={loading}
                   onClick={() => void submit(true)}
                   className="inline-flex min-h-10 items-center gap-1 rounded-full border border-paper-line bg-paper px-3 text-[10px] text-ink-soft disabled:opacity-50"
                 >
-                  <IconRotate className="h-3.5 w-3.5" /> 重新判定
+                  <IconRotate className="h-3.5 w-3.5" /> {judgeError ? '重试判定' : '重新判定'}
                 </button>
               ) : null}
             </div>
@@ -215,7 +217,7 @@ export function OneSymptomPage() {
             ) : null}
 
             {submitted && judgeError ? <Unavailable>{judgeError}。经典答案仍可查看。</Unavailable> : null}
-            {submitted && judgement ? <JudgementBlock raw={judgement} /> : null}
+            {submitted && (judgement || loading) ? <JudgementBlock raw={judgement} streaming={loading} /> : null}
             {submitted ? (
               <div className="flex gap-2">
                 <button
@@ -291,6 +293,7 @@ export function OnePatternPage() {
       const value = await requestDrillJudgement('one-pattern', drill, answer, {
         force,
         signal: controller.signal,
+        onDelta: (delta) => setJudgement((current) => current + delta),
       })
       setJudgement(value)
       saveDrillRecord({
@@ -303,7 +306,7 @@ export function OnePatternPage() {
         at: new Date().toISOString(),
       })
     } catch {
-      setJudgeError('判定暂不可用')
+      setJudgeError('判定暂不可用，可重试')
       saveDrillRecord({
         mode: 'one-pattern',
         drillId: drill.id,
@@ -358,14 +361,14 @@ export function OnePatternPage() {
               >
                 {loading ? '判定中…' : '提交'}
               </button>
-              {submitted && judgement ? (
+              {submitted && (judgement || judgeError) ? (
                 <button
                   type="button"
                   disabled={loading}
                   onClick={() => void submit(true)}
                   className="inline-flex min-h-10 items-center gap-1 rounded-full border border-paper-line bg-paper px-3 text-[10px] text-ink-soft disabled:opacity-50"
                 >
-                  <IconRotate className="h-3.5 w-3.5" /> 重新判定
+                  <IconRotate className="h-3.5 w-3.5" /> {judgeError ? '重试判定' : '重新判定'}
                 </button>
               ) : null}
             </div>
@@ -386,7 +389,7 @@ export function OnePatternPage() {
             ) : null}
 
             {submitted && judgeError ? <Unavailable>{judgeError}。标准答案仍可查看。</Unavailable> : null}
-            {submitted && judgement ? <JudgementBlock raw={judgement} /> : null}
+            {submitted && (judgement || loading) ? <JudgementBlock raw={judgement} streaming={loading} /> : null}
             {submitted ? (
               <div className="flex gap-2">
                 <button

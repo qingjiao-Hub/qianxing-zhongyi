@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { compareHerbs } from './herbComparison'
+import { isSixChannelVerified, type TrainingCase } from './training'
 import {
   TRAIN_AI_CACHE_PREFIX,
   getCachedCritique,
@@ -8,7 +9,6 @@ import {
   saveCachedCritique,
   type TrainingCritique,
 } from './trainingAi'
-import type { TrainingCase } from './training'
 
 class MemoryStorage {
   data = new Map<string, string>()
@@ -103,6 +103,33 @@ describe('训练 AI 点评', () => {
     expect(parsed.scores.方药).toBe(3)
     expect(parsed.scores.total).toBe(8)
     expect(parsed.weakest).toBe('病性')
+  })
+
+  it('六经已校验时病位计分，总分为10', () => {
+    const parsed = parseCritiqueResponse(
+      JSON.stringify({
+        scores: { 位置: 2, 病性: 2, 病机: 2, 方药: 3, 思路: 1 },
+        reasons: {
+          位置: '六经归属明确',
+          病性: '你引用了原文症状',
+          病机: '病机方向正确',
+          方药: '药味与比例正确',
+          思路: '思路完整',
+        },
+        weakest: '位置',
+        question: '你依据哪一句定六经？',
+      }),
+      comparison,
+      true,
+    )
+    expect(parsed.scores.位置).toBe(2)
+    expect(parsed.scores.total).toBe(10)
+    expect(parsed.positionScored).toBe(true)
+  })
+
+  it('六经校验标记跟随数据，缺失时视为未校验', () => {
+    expect(isSixChannelVerified([{ ...item, six_channel_verified: true }])).toBe(true)
+    expect(isSixChannelVerified([item])).toBe(false)
   })
 
   it('病位即使拿满分也不进入八分总分', () => {

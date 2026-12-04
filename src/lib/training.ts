@@ -34,6 +34,7 @@ export interface TrainingCase {
   category_l1: string
   source_locator: string
   six_channel: string
+  six_channel_verified?: boolean
   chief_complaint: string
   four_diagnoses: FourDiagnoses
   pattern: string
@@ -54,6 +55,11 @@ export interface TrainingCase {
 export interface FormulaLexicon {
   formulaNames: string[]
   herbNames: string[]
+}
+
+/** 只有整批当前数据都明确标记 true，才把六经作为已校验口径。 */
+export function isSixChannelVerified(cases: TrainingCase[]): boolean {
+  return cases.length > 0 && cases.every((item) => item.six_channel_verified === true)
 }
 
 export interface TrainingData {
@@ -129,6 +135,7 @@ export function normalizeV2Cases(input: unknown): { cases: TrainingCase[]; missi
       category_l1: asText(record.category_l1, 'category_l1', caseId),
       source_locator: asText(record.source_locator, 'source_locator', caseId),
       six_channel: asText(record.six_channel, 'six_channel', caseId),
+      six_channel_verified: record.six_channel_verified === true,
       chief_complaint: asText(record.chief_complaint, 'chief_complaint', caseId),
       four_diagnoses: asDiagnoses(record.four_diagnoses, caseId),
       pattern: asText(record.pattern, 'pattern', caseId),
@@ -180,6 +187,7 @@ export function normalizeFallbackCases(
       category_l1: categoryMap?.[chapter] ?? '',
       source_locator: '',
       six_channel: typeof record.six_channel === 'string' ? record.six_channel : '未归',
+      six_channel_verified: false,
       chief_complaint: typeof record.chief_complaint === 'string' ? record.chief_complaint : '',
       four_diagnoses: diagnoses,
       pattern: typeof record.pattern === 'string' ? record.pattern : '',

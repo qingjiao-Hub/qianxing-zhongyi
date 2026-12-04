@@ -25,6 +25,7 @@ import {
   TRAIN_CATEGORIES,
   filterTrainingCases,
   firstSentence,
+  isSixChannelVerified,
   randomCases,
   summarizeBooks,
   summarizeCategories,
@@ -98,6 +99,7 @@ export function TrainPage() {
     () => (data ? visibleCases(data.cases, includeB, includeLowInfo) : []),
     [data, includeB, includeLowInfo],
   )
+  const sixChannelVerified = data ? isSixChannelVerified(data.cases) : false
   const hasCategories = Boolean(data?.categoryMap)
   const books = useMemo(() => {
     if (!data) return []
@@ -395,6 +397,7 @@ export function TrainPage() {
             allCount={visible.length}
             includeB={includeB}
             includeLowInfo={includeLowInfo}
+            sixChannelVerified={sixChannelVerified}
             book={book}
             category={category}
             chapter={chapter}
@@ -497,6 +500,7 @@ function CaseList({
   allCount,
   includeB,
   includeLowInfo,
+  sixChannelVerified,
   book,
   category,
   chapter,
@@ -513,6 +517,7 @@ function CaseList({
   allCount: number
   includeB: boolean
   includeLowInfo: boolean
+  sixChannelVerified: boolean
   book: string
   category: string
   chapter: string
@@ -529,11 +534,13 @@ function CaseList({
     <>
       <div className="mt-3 rounded-2xl border border-paper-line/80 bg-paper-light px-3.5 py-3 shadow-card">
         <p className="text-[10px] text-ink-soft">
-          六经筛选 <span className="text-[9px] text-ink-faint">待校验</span>
+          六经筛选 {sixChannelVerified ? null : <span className="text-[9px] text-ink-faint">待校验</span>}
         </p>
-        <p className="mt-1 text-[10px] leading-relaxed text-ink-faint">
-          六经标签正在重建，当前结果仅供参考
-        </p>
+        {!sixChannelVerified ? (
+          <p className="mt-1 text-[10px] leading-relaxed text-ink-faint">
+            六经标签正在重建，当前结果仅供参考
+          </p>
+        ) : null}
         <div className="mt-2 flex flex-wrap items-center gap-2">
           <select
             aria-label="按六经筛选"

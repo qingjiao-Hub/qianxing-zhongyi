@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { AppShell } from '../components/AppShell'
 import { IconChevronLeft, IconInfo, IconSparkle } from '../components/Icons'
 import { useTrainingData } from '../hooks/useTrainingData'
-import { TRAINING_CHANNELS, firstSentence, type TrainingCase } from '../lib/training'
+import { TRAINING_CHANNELS, firstSentence, isSixChannelVerified, type TrainingCase } from '../lib/training'
 import type { TrainingRecord } from '../lib/trainingRecords'
 import { loadDrillRecords } from '../lib/drillRecords'
 import { cn } from '../lib/cn'
@@ -79,7 +79,15 @@ function Trend({ records }: { records: TrainingRecord[] }) {
   )
 }
 
-function RecordDetail({ record, item }: { record: TrainingRecord; item?: TrainingCase }) {
+function RecordDetail({
+  record,
+  item,
+  positionScored,
+}: {
+  record: TrainingRecord
+  item?: TrainingCase
+  positionScored: boolean
+}) {
   return (
     <div className="mt-3 space-y-3 border-t border-paper-line/60 pt-3 text-[11px]">
       <div className="rounded-xl bg-paper px-3 py-2">
@@ -97,14 +105,16 @@ function RecordDetail({ record, item }: { record: TrainingRecord; item?: Trainin
         {DIMENSIONS.map((dimension) => (
           <div key={dimension} className="rounded-xl bg-paper px-3 py-2">
             <p className="flex items-center justify-between text-[9px] text-ink-faint">
-              <span>{dimension}{dimension === '位置' ? '（不计分）' : ''}</span>
+              <span>{dimension}{dimension === '位置' && !positionScored ? '（不计分）' : ''}</span>
               <span className="font-medium text-ink-soft">{record.score[dimension]}</span>
             </p>
             <p className="mt-1 leading-relaxed text-ink-soft">{record.reasons[dimension] || '无'}</p>
           </div>
         ))}
       </div>
-      <p className="text-[9px] text-ink-faint">病位暂不计分：六经标签正在重建</p>
+      {!positionScored ? (
+        <p className="text-[9px] text-ink-faint">病位暂不计分：六经标签正在重建</p>
+      ) : null}
       <div className="rounded-xl bg-paper px-3 py-2 leading-relaxed text-ink-soft">
         <p className="text-[9px] text-ink-faint">追问回答</p>
         <p className="mt-1">{record.reply || '未完成追问'}</p>
@@ -127,6 +137,7 @@ export function TrainRecordsPage() {
   const [expanded, setExpanded] = useState<string | null>(null)
   const [drillExpanded, setDrillExpanded] = useState<string | null>(null)
   const drillRecords = loadDrillRecords()
+  const sixChannelVerified = data ? isSixChannelVerified(data.cases) : false
   const caseById = useMemo(
     () => new Map((data?.cases ?? []).map((item) => [item.case_id, item])),
     [data],
@@ -192,9 +203,11 @@ export function TrainRecordsPage() {
         {channelStats.length > 0 ? (
           <section className="mt-3 rounded-2xl border border-paper-line/80 bg-paper-light px-4 py-4 shadow-card">
             <h2 className="font-serif text-[15px] font-semibold text-ink">
-              各六经平均分 <span className="text-[9px] font-normal text-ink-faint">待校验</span>
+              各六经平均分 {sixChannelVerified ? null : <span className="text-[9px] font-normal text-ink-faint">待校验</span>}
             </h2>
-            <p className="mt-1 text-[9px] text-ink-faint">按待校验标签分组，仅供参考</p>
+            {!sixChannelVerified ? (
+              <p className="mt-1 text-[9px] text-ink-faint">按待校验标签分组，仅供参考</p>
+            ) : null}
             <div className="mt-2 flex flex-wrap gap-2">
               {channelStats.map((entry) => (
                 <span key={entry.channel} className="rounded-full bg-paper-deep/60 px-2.5 py-1 text-[10px] text-ink-soft">
@@ -291,10 +304,10 @@ export function TrainRecordsPage() {
                   </span>
                   <span className="shrink-0 text-right">
                     <span className="font-serif text-[20px] text-ink">{record.score.total}</span>
-                    <span className="block text-[9px] text-ink-faint">/ 8</span>
+                    <span className="block text-[9px] text-ink-faint">/ {sixChannelVerified ? 10 : 8}</span>
                   </span>
                 </button>
-                {expandedRow ? <RecordDetail record={record} item={item} /> : null}
+                {expandedRow ? <RecordDetail record={record} item={item} positionScored={sixChannelVerified} /> : null}
               </article>
             )
           })}

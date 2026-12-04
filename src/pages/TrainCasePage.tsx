@@ -42,12 +42,12 @@ function stepLabel(step: number): string {
   return ['症状', '自己辨证', '看原案', 'AI 点评', '追问', '记录'][step - 1] ?? ''
 }
 
-function ScoreBars({ score }: { score: TrainingScore }) {
+function ScoreBars({ score, positionScored }: { score: TrainingScore; positionScored: boolean }) {
   return (
     <div className="space-y-2">
       {DIMENSIONS.map((dimension) => {
         const max = dimension === '方药' ? 3 : dimension === '思路' ? 1 : 2
-        const notCounted = dimension === '位置'
+        const notCounted = dimension === '位置' && !positionScored
         return (
           <div key={dimension} className={cn('flex items-center gap-2', notCounted && 'opacity-55')}>
             <span className="w-14 text-[10px] text-ink-faint">
@@ -65,8 +65,12 @@ function ScoreBars({ score }: { score: TrainingScore }) {
           </div>
         )
       })}
-      <p className="text-right text-[11px] font-semibold text-cinnabar">总分 {score.total}/8</p>
-      <p className="text-right text-[9px] text-ink-faint">病位暂不计分：六经标签正在重建</p>
+      <p className="text-right text-[11px] font-semibold text-cinnabar">
+        总分 {score.total}/{positionScored ? 10 : 8}
+      </p>
+      {!positionScored ? (
+        <p className="text-right text-[9px] text-ink-faint">病位暂不计分：六经标签正在重建</p>
+      ) : null}
     </div>
   )
 }
@@ -120,6 +124,7 @@ export function TrainCasePage() {
     () => (data?.cases ?? []).find((candidate) => candidate.case_id === caseId),
     [data, caseId],
   )
+  const positionScored = item?.six_channel_verified === true
 
   const [step, setStep] = useState(1)
   const [answers, setAnswers] = useState<TrainingAnswers>(EMPTY_ANSWERS)
@@ -153,7 +158,12 @@ export function TrainCasePage() {
     setValidationError('')
     setComparison(null)
     setComparisonError('')
-    setCritique(item ? getCachedCritique(item.case_id) : null)
+    const cached = item ? getCachedCritique(item.case_id) : null
+    setCritique(
+      cached && (cached.positionScored ?? false) === (item?.six_channel_verified === true)
+        ? cached
+        : null,
+    )
     setCritiqueError('')
     setFollowAnswer('')
     setFollowReply('')
@@ -440,7 +450,7 @@ export function TrainCasePage() {
               <div className="mt-3 space-y-3">
                 <div>
                   <p className="text-[11px] font-medium text-ink">
-                    病位（六经单选，待校验，暂不计分）
+                    病位（六经单选{positionScored ? '' : '，待校验，暂不计分'}）
                   </p>
                   <div className="mt-1.5 flex flex-wrap gap-1.5">
                     {['太阳', '阳明', '少阳', '太阴', '少阴', '厥阴', '未归', '不确定'].map((option) => (
@@ -605,7 +615,7 @@ export function TrainCasePage() {
                   <h2 className="font-serif text-[15px] font-semibold text-ink">AI 点评</h2>
                   <span className="text-[10px] text-ink-faint">已缓存</span>
                 </div>
-                <div className="mt-3"><ScoreBars score={critique.scores} /></div>
+                <div className="mt-3"><ScoreBars score={critique.scores} positionScored={positionScored} /></div>
                 <div className="mt-3 space-y-1.5">
                   {DIMENSIONS.map((dimension) => (
                     <p key={dimension} className="text-[10px] leading-relaxed text-ink-soft">
