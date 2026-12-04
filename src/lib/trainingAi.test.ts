@@ -36,6 +36,7 @@ const item: TrainingCase = {
     palpation: '脉浮缓',
   },
   pattern: '营卫不和',
+  formula: '桂枝汤',
   formula_primary: '桂枝汤',
   original_text: '太阳中风，头痛发热，汗出恶风。',
   clause_refs: ['shanghan#12'],

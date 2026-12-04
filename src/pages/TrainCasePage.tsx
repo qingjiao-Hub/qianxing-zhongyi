@@ -539,7 +539,7 @@ export function TrainCasePage() {
               <div className="rounded-2xl border border-cinnabar/15 bg-cinnabar-soft/25 px-4 py-4 shadow-card">
                 <h2 className="font-serif text-[15px] font-semibold text-ink">原案</h2>
                 <p className="mt-2 text-[11px] leading-relaxed text-ink-soft">辨证：{item.pattern}</p>
-                <p className="mt-1 text-[11px] leading-relaxed text-ink-soft">用方：{item.formula_primary}</p>
+                <p className="mt-1 text-[11px] leading-relaxed text-ink-soft">用方：{item.formula || item.formula_primary}</p>
                 <p className="mt-1 text-[11px] leading-relaxed text-ink-soft">结局：{item.outcome || '原文未载'}</p>
                 {item.pitfall ? <p className="mt-2 text-[10px] text-cinnabar-deep">易误判：{item.pitfall}</p> : null}
               </div>

@@ -37,6 +37,7 @@ export interface TrainingCase {
   chief_complaint: string
   four_diagnoses: FourDiagnoses
   pattern: string
+  formula: string
   formula_primary: string
   original_text: string
   clause_refs: string[]
@@ -131,6 +132,7 @@ export function normalizeV2Cases(input: unknown): { cases: TrainingCase[]; missi
       chief_complaint: asText(record.chief_complaint, 'chief_complaint', caseId),
       four_diagnoses: asDiagnoses(record.four_diagnoses, caseId),
       pattern: asText(record.pattern, 'pattern', caseId),
+      formula: typeof record.formula === 'string' ? record.formula : asText(record.formula_primary, 'formula_primary', caseId),
       formula_primary: asText(record.formula_primary, 'formula_primary', caseId),
       original_text: asText(record.original_text, 'original_text', caseId),
       clause_refs: clauses,
@@ -181,6 +183,7 @@ export function normalizeFallbackCases(
       chief_complaint: typeof record.chief_complaint === 'string' ? record.chief_complaint : '',
       four_diagnoses: diagnoses,
       pattern: typeof record.pattern === 'string' ? record.pattern : '',
+      formula: typeof record.formula === 'string' ? record.formula : primary,
       formula_primary: primary,
       original_text: typeof record.source_excerpt === 'string' ? record.source_excerpt : '',
       clause_refs: [],

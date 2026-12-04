@@ -113,7 +113,7 @@ function RecordDetail({ record, item }: { record: TrainingRecord; item?: Trainin
           <p className="text-[9px] text-ink-faint">原案</p>
           <p className="mt-1 font-serif leading-relaxed text-ink">{item.original_text}</p>
           <p className="mt-2 text-[10px] text-ink-faint">辨证：{item.pattern}</p>
-          <p className="text-[10px] text-ink-faint">用方：{item.formula_primary}</p>
+          <p className="text-[10px] text-ink-faint">用方：{item.formula || item.formula_primary}</p>
         </div>
       ) : null}
     </div>
