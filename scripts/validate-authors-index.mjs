@@ -19,6 +19,7 @@ const INDEX = join(ROOT, 'public', 'data', 'index')
 const CLASSICS_MANIFEST = join(ROOT, 'public', 'classics', 'manifest.json')
 
 const GROUPS = new Set(['shanghan-annotator', 'general', 'bencao', 'wenbing', 'zabing', 'jinjuan', 'other'])
+const TAGS = new Set(['经方注家', '方论', '本草', '温病', '杂病', '医案', '火神', '汇通', '针灸', '脾胃', '普及'])
 const LIMIT = 1.5 * 1024 * 1024
 
 const readJson = (p) => JSON.parse(readFileSync(p, 'utf-8'))
@@ -37,6 +38,12 @@ for (const a of authors.authors) {
   if (!GROUPS.has(a.group)) fail(`医家 ${a.name} group 非法：${a.group}`)
   if (a.positioning !== null) fail(`医家 ${a.name} positioning 应为 null`)
   if (typeof a.characters !== 'number' || a.characters <= 0) fail(`医家 ${a.name} characters 非法`)
+  if (!Array.isArray(a.tags) || a.tags.length === 0) fail(`医家 ${a.name} tags 为空`)
+  else {
+    for (const tag of a.tags) {
+      if (!TAGS.has(tag)) fail(`医家 ${a.name} tag 非法：${tag}`)
+    }
+  }
 }
 
 // 5. authors.json 里的 bookId 必须在 manifest
