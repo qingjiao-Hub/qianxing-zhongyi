@@ -7,6 +7,7 @@ import {
   type TutorPerspective,
 } from '../config/aiPrompt'
 import { streamTutorChat } from '../lib/tutorApi'
+import { loadFormulas, retrieveFormulaContext } from '../utils/ragMatcher'
 import { AppShell } from '../components/AppShell'
 import { MarkdownText } from '../components/MarkdownText'
 import {
@@ -63,7 +64,7 @@ export function TutorPage() {
     [],
   )
 
-  const send = (raw?: string) => {
+  const send = async (raw?: string) => {
     const content = (raw ?? input).trim()
     if (!content || thinking) return
 
@@ -87,6 +88,15 @@ export function TutorPage() {
     const controller = new AbortController()
     abortRef.current = controller
 
+    let ragContext = ''
+    try {
+      const formulas = await loadFormulas()
+      ragContext = retrieveFormulaContext(content, formulas).context
+    } catch {
+      // 方剂库不可用时仍允许普通对话，不阻断 AI 导师。
+    }
+    if (controller.signal.aborted) return
+
     const appendDelta = (delta: string) => {
       answer += delta
       if (!started) {
@@ -109,6 +119,7 @@ export function TutorPage() {
     streamTutorChat({
       messages: history,
       systemPrompt: buildTutorSystemPrompt(perspective),
+      context: ragContext,
       signal: controller.signal,
       onDelta: appendDelta,
     })

@@ -10,12 +10,14 @@ interface ChatMessage {
 interface ChatRequestBody {
   messages?: unknown
   systemPrompt?: unknown
+  context?: unknown
 }
 
 const DEEPSEEK_ENDPOINT = 'https://api.deepseek.com/chat/completions'
 const MAX_MESSAGES = 24
 const MAX_MESSAGE_CHARS = 12000
 const MAX_SYSTEM_CHARS = 20000
+const MAX_CONTEXT_CHARS = 12000
 
 function jsonError(message: string, status: number): Response {
   return new Response(JSON.stringify({ error: message }), {
@@ -77,6 +79,15 @@ export async function onRequestPost(context: {
     return jsonError('缺少 systemPrompt。', 400)
   }
 
+  const ragContext =
+    typeof body.context === 'string' && body.context.trim()
+      ? body.context.slice(0, MAX_CONTEXT_CHARS)
+      : ''
+
+  const finalSystemPrompt = ragContext
+    ? `${systemPrompt}\n\n【方剂库检索上下文】\n以下是系统从方剂库检索到的真实信息：${ragContext}。你必须结合这些真实的病机、症状和鉴别点回答，严禁瞎编。`
+    : systemPrompt
+
   const upstream = await fetch(DEEPSEEK_ENDPOINT, {
     method: 'POST',
     headers: {
@@ -86,7 +97,7 @@ export async function onRequestPost(context: {
     },
     body: JSON.stringify({
       model: 'deepseek-chat',
-      messages: [{ role: 'system', content: systemPrompt }, ...messages],
+      messages: [{ role: 'system', content: finalSystemPrompt }, ...messages],
       temperature: 0.4,
       max_tokens: 1800,
       stream: true,
