@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { Link, useParams, useSearchParams } from 'react-router-dom'
 import {
   dynastyForBook,
   fetchClassicBook,
@@ -10,10 +10,21 @@ import {
   type ClassicParagraph,
   type ClassicVolume,
 } from '../lib/classics'
+import {
+  classicSourceIdsFor,
+  loadClassicBookIndex,
+  locateClassicAnchor,
+  parseClassicAnchor,
+  type ClassicAnchorLocation,
+  type ClassicSegment,
+} from '../lib/classicSearch'
 import { cn } from '../lib/cn'
 import { AppShell } from '../components/AppShell'
 import { ClassicsAttribution } from '../components/ClassicsAttribution'
 import { IconAlert, IconChevronLeft, IconChevronRight, IconList } from '../components/Icons'
+
+const ANCHOR_TARGET_ID = 'classic-anchor-target'
+const ANCHOR_TARGET_CLASS = 'rounded-lg bg-amber-soft/60 px-1.5 ring-1 ring-amber/30'
 
 function VolumeOverview({
   volumes,
@@ -116,6 +127,9 @@ function VolumeDirectory({
 
 export function ClassicReaderPage() {
   const { sourceId } = useParams()
+  const [searchParams] = useSearchParams()
+  // 从 AI 导师的「参考原文」跳转时带 ?anchor=<bookId>#<ref>，用于定位到具体段落。
+  const anchorParam = searchParams.get('anchor') ?? ''
   const [book, setBook] = useState<ClassicBookMeta | null>(null)
   const [paragraphs, setParagraphs] = useState<ClassicParagraph[]>([])
   const [loading, setLoading] = useState(true)
@@ -123,6 +137,8 @@ export function ClassicReaderPage() {
   const [selectedVolumeId, setSelectedVolumeId] = useState('')
   const [expandedVolumeId, setExpandedVolumeId] = useState('')
   const [directoryOpen, setDirectoryOpen] = useState(false)
+  const [anchorTarget, setAnchorTarget] = useState<ClassicAnchorLocation | null>(null)
+  const appliedAnchor = useRef('')
 
   useEffect(() => {
     const controller = new AbortController()
@@ -133,10 +149,18 @@ export function ClassicReaderPage() {
     setSelectedVolumeId('')
     setExpandedVolumeId('')
     setDirectoryOpen(false)
+    setAnchorTarget(null)
+    appliedAnchor.current = ''
 
     async function load() {
       const manifest = await fetchClassicsManifest(controller.signal)
-      const meta = manifest.books.find((entry) => entry.source_id === sourceId)
+      // 索引书 id（shanghan 等）与阅读器 source_id（SHSRC0055 等）不一致时按对照表回退。
+      const candidates = classicSourceIdsFor(sourceId ?? '')
+      let meta: ClassicBookMeta | undefined
+      for (const candidate of candidates) {
+        meta = manifest.books.find((entry) => entry.source_id === candidate)
+        if (meta) break
+      }
       if (!meta) throw new Error('没有找到这本典籍')
       const data = await fetchClassicBook(meta.file, controller.signal)
       setBook(meta)
@@ -158,11 +182,67 @@ export function ClassicReaderPage() {
   const volumes = useMemo(() => groupClassicVolumes(paragraphs), [paragraphs])
   const volume = volumes.find((entry) => entry.id === selectedVolumeId)
   const expandedVolume = volumes.find((entry) => entry.id === expandedVolumeId) ?? volumes[0]
+  const volumeIndex = volume ? volumes.findIndex((entry) => entry.id === volume.id) : -1
 
   useEffect(() => {
     if (volumes.length === 0) return
     setExpandedVolumeId((current) => current || volumes[0].id)
   }, [volumes])
+
+  // 解析 ?anchor=：能从索引找回片段就展开对应卷并高亮段落，找不到就退化为第一卷顶部。
+  useEffect(() => {
+    if (!anchorParam || volumes.length === 0) return
+    const key = `${sourceId ?? ''}|${anchorParam}`
+    if (appliedAnchor.current === key) return
+    appliedAnchor.current = key
+    let cancelled = false
+
+    const applyAnchor = async () => {
+      const parsed = parseClassicAnchor(anchorParam)
+      let segment: ClassicSegment | undefined
+      if (parsed) {
+        const bookIndex = await loadClassicBookIndex(parsed.bookId)
+        segment =
+          bookIndex?.segments.find((item) => item.anchor === anchorParam) ??
+          (parsed.ref ? bookIndex?.segments.find((item) => item.ref === parsed.ref) : undefined)
+      }
+      if (cancelled) return
+
+      const location = segment ? locateClassicAnchor(volumes, segment) : null
+      if (location) {
+        setAnchorTarget(location)
+        setExpandedVolumeId(volumes[location.volumeIndex].id)
+        setSelectedVolumeId(volumes[location.volumeIndex].id)
+        setDirectoryOpen(false)
+        return
+      }
+      setAnchorTarget(null)
+      setExpandedVolumeId(volumes[0].id)
+      setSelectedVolumeId(volumes[0].id)
+      window.scrollTo({ top: 0, behavior: 'auto' })
+    }
+
+    void applyAnchor()
+    return () => {
+      cancelled = true
+      // StrictMode 下 effect 会执行两次，清理时放开守卫让第二次重新定位。
+      if (appliedAnchor.current === key) appliedAnchor.current = ''
+    }
+  }, [anchorParam, sourceId, volumes])
+
+  // 目标段落渲染出来后再滚动，避免卷切换前的空转。
+  useEffect(() => {
+    if (!anchorTarget) return
+    const timer = window.setTimeout(() => {
+      const section = volumes[anchorTarget.volumeIndex]?.sections[anchorTarget.sectionIndex]
+      const targetId =
+        anchorTarget.paragraphIndex >= 0 ? ANCHOR_TARGET_ID : (section?.id ?? '')
+      const element = targetId ? document.getElementById(targetId) : null
+      if (element) element.scrollIntoView({ block: 'center', behavior: 'smooth' })
+      else window.scrollTo({ top: 0, behavior: 'auto' })
+    }, 180)
+    return () => window.clearTimeout(timer)
+  }, [anchorTarget, volumes, selectedVolumeId])
 
   const chooseVolume = (next: ClassicVolume) => {
     setSelectedVolumeId(next.id)
@@ -308,7 +388,7 @@ export function ClassicReaderPage() {
               </div>
 
               <div className="mt-3 space-y-5">
-                {volume.sections.map((section) => (
+                {volume.sections.map((section, sectionIndex) => (
                   <section key={section.id} id={section.id} className="scroll-mt-4">
                     {section.title !== '正文' || volume.sections.length > 1 ? (
                       <h3 className="mb-1.5 font-serif text-sm font-semibold text-cinnabar">
@@ -316,17 +396,26 @@ export function ClassicReaderPage() {
                       </h3>
                     ) : null}
                     <div className="space-y-2.5">
-                      {section.paragraphs.map((paragraph, index) => (
-                        <p
-                          key={`${section.id}-${index}`}
-                          className={cn(
-                            'whitespace-pre-wrap font-serif text-[15px] leading-[1.95] text-ink',
-                            book.no_punctuation ? 'tracking-wide' : 'text-justify',
-                          )}
-                        >
-                          {paragraph}
-                        </p>
-                      ))}
+                      {section.paragraphs.map((paragraph, index) => {
+                        const isAnchorTarget =
+                          anchorTarget !== null &&
+                          anchorTarget.volumeIndex === volumeIndex &&
+                          anchorTarget.sectionIndex === sectionIndex &&
+                          anchorTarget.paragraphIndex === index
+                        return (
+                          <p
+                            key={`${section.id}-${index}`}
+                            id={isAnchorTarget ? ANCHOR_TARGET_ID : undefined}
+                            className={cn(
+                              'whitespace-pre-wrap font-serif text-[15px] leading-[1.95] text-ink',
+                              book.no_punctuation ? 'tracking-wide' : 'text-justify',
+                              isAnchorTarget && ANCHOR_TARGET_CLASS,
+                            )}
+                          >
+                            {paragraph}
+                          </p>
+                        )
+                      })}
                     </div>
                   </section>
                 ))}

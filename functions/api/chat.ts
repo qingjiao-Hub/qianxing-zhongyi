@@ -85,7 +85,7 @@ export async function onRequestPost(context: {
       : ''
 
   const finalSystemPrompt = ragContext
-    ? `${systemPrompt}\n\n【方剂库检索上下文】\n以下是系统从方剂库检索到的真实信息：${ragContext}。你必须结合这些真实的病机、症状和鉴别点回答，严禁瞎编。`
+    ? `${systemPrompt}\n\n【检索上下文】\n以下是系统从方剂库、本草库与典籍原文中检索到的真实信息：${ragContext}。你必须结合这些真实的病机、症状、条文和原文回答，严禁瞎编。`
     : systemPrompt
 
   const upstream = await fetch(DEEPSEEK_ENDPOINT, {

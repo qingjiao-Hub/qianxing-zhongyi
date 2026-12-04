@@ -7,6 +7,12 @@ import {
   type TutorPerspective,
 } from '../config/aiPrompt'
 import { streamTutorChat } from '../lib/tutorApi'
+import {
+  buildClassicContext,
+  loadClassicIndex,
+  searchClassics,
+  type ClassicHit,
+} from '../lib/classicSearch'
 import { loadFormulas, loadHerbs, retrieveFormulaContext } from '../utils/ragMatcher'
 import { AppShell } from '../components/AppShell'
 import { MarkdownText } from '../components/MarkdownText'
@@ -21,9 +27,43 @@ interface ChatMessage {
   id: number
   role: 'user' | 'assistant'
   content: string
+  /** 本条回答检索到的典籍原文，渲染在回答下方，可点击跳转阅读器。 */
+  references?: ClassicHit[]
 }
 
 const QUICK_QUESTIONS = ['解释本条', '历代医家争议', '系统论打比方']
+
+function previewText(text: string, length = 40): string {
+  const flat = text.replace(/\s+/g, '')
+  return flat.length > length ? `${flat.slice(0, length)}…` : flat
+}
+
+function ClassicReferences({ hits }: { hits: ClassicHit[] }) {
+  if (hits.length === 0) return null
+  return (
+    <div className="mt-2.5 border-t border-paper-line/60 pt-2">
+      <p className="text-[9px] tracking-[0.18em] text-ink-faint">参考原文</p>
+      <div className="mt-1.5 space-y-1.5">
+        {hits.map((hit) => (
+          <Link
+            key={hit.segment.anchor}
+            to={`/classics/${encodeURIComponent(hit.bookId)}?anchor=${encodeURIComponent(hit.segment.anchor)}`}
+            className="block rounded-xl border border-paper-line/70 bg-paper px-2.5 py-2 transition active:scale-[0.99]"
+          >
+            <span className="flex items-center gap-1.5 text-[10px] text-ink-soft">
+              <span className="font-serif text-cinnabar">《{hit.bookTitle}》</span>
+              <span className="min-w-0 flex-1 truncate">{hit.segment.ref}</span>
+              <IconArrowRight className="h-3 w-3 shrink-0 -rotate-45 text-ink-faint" />
+            </span>
+            <span className="mt-0.5 block text-[10px] leading-relaxed text-ink-faint">
+              {previewText(hit.segment.text)}
+            </span>
+          </Link>
+        ))}
+      </div>
+    </div>
+  )
+}
 
 export function TutorPage() {
   const { currentBook } = useBooks()
@@ -90,15 +130,22 @@ export function TutorPage() {
     const controller = new AbortController()
     abortRef.current = controller
 
-    let ragContext = ''
+    let context = ''
+    let classicHits: ClassicHit[] = []
     try {
-      const [formulas, herbs] = await Promise.all([
-        loadFormulas(),
+      // 方剂、本草、典籍索引并行加载，任一失败都不影响其它来源，也不阻断对话。
+      const [formulas, herbs, classicIndex] = await Promise.all([
+        loadFormulas().catch(() => []),
         loadHerbs().catch(() => []),
+        loadClassicIndex().catch(() => null),
       ])
-      ragContext = retrieveFormulaContext(content, formulas, herbs).context
+      const formulaContext = formulas.length > 0 ? retrieveFormulaContext(content, formulas, herbs).context : ''
+      if (classicIndex) classicHits = searchClassics(content, classicIndex)
+      const classicContext = buildClassicContext(classicHits)
+      // functions/api/chat.ts 的 context 上限是 12000，这里留出余量。
+      context = [formulaContext, classicContext].filter(Boolean).join('\n\n').slice(0, 10000)
     } catch {
-      // 方剂/本草库不可用时仍允许普通对话，不阻断 AI 导师。
+      // 方剂/本草/典籍库不可用时仍允许普通对话，不阻断 AI 导师。
     }
     if (controller.signal.aborted) return
 
@@ -109,7 +156,12 @@ export function TutorPage() {
         setThinking(false)
         setMessages((previous) => [
           ...previous,
-          { id: assistantId, role: 'assistant', content: answer },
+          {
+            id: assistantId,
+            role: 'assistant',
+            content: answer,
+            references: classicHits.length > 0 ? classicHits : undefined,
+          },
         ])
         setStreamingId(assistantId)
         return
@@ -124,7 +176,7 @@ export function TutorPage() {
     streamTutorChat({
       messages: history,
       systemPrompt: buildTutorSystemPrompt(perspective),
-      context: ragContext,
+      context,
       signal: controller.signal,
       onDelta: appendDelta,
     })
@@ -261,6 +313,7 @@ export function TutorPage() {
                     {streamingId === message.id ? (
                       <span className="ml-0.5 inline-block h-3.5 w-1 animate-pulse bg-cinnabar align-middle" />
                     ) : null}
+                    <ClassicReferences hits={message.references ?? []} />
                   </div>
                 </div>
               ),
