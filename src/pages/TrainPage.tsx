@@ -33,7 +33,7 @@ import {
 } from '../lib/training'
 import { loadTrainingRecords } from '../lib/trainingRecords'
 import { buildFormulaPairs } from '../lib/pairTraining'
-import { buildSymptomDrills } from '../lib/drills'
+import { buildPatternDrills, buildSymptomDrills } from '../lib/drills'
 import { loadFormulas } from '../utils/ragMatcher'
 import { cn } from '../lib/cn'
 
@@ -71,6 +71,7 @@ export function TrainPage() {
   const navigate = useNavigate()
   const [pairCount, setPairCount] = useState(0)
   const [symptomCount, setSymptomCount] = useState(0)
+  const [patternCount, setPatternCount] = useState(0)
   const includeB = params.get('b') === '1'
   const includeLowInfo = params.get('low') === '1'
   const view = params.get('view') ?? ''
@@ -84,10 +85,12 @@ export function TrainPage() {
       .then((items) => {
         setPairCount(buildFormulaPairs(items).length)
         setSymptomCount(buildSymptomDrills(items).length)
+        if (data) setPatternCount(buildPatternDrills(data.cases, items).length)
       })
       .catch(() => {
         setPairCount(0)
         setSymptomCount(0)
+        setPatternCount(0)
       })
   }, [data])
 
@@ -328,6 +331,24 @@ export function TrainPage() {
                 </span>
               </span>
               <IconChevronRight className="h-4 w-4 text-jade" />
+            </Link>
+
+            <Link
+              to="/train/one-pattern"
+              className="mt-2 flex items-center justify-between gap-3 rounded-2xl border border-amber/20 bg-amber-soft/40 px-4 py-3.5 shadow-card"
+            >
+              <span className="flex items-center gap-3">
+                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-amber text-paper-light">
+                  <IconSparkle className="h-4 w-4" />
+                </span>
+                <span>
+                  <span className="block font-serif text-[15px] font-semibold text-ink">一机多症</span>
+                  <span className="mt-0.5 block text-[10px] text-ink-faint">
+                    {patternCount || '…'} 首方可用 · 四个人病名不同，抓共同病机
+                  </span>
+                </span>
+              </span>
+              <IconChevronRight className="h-4 w-4 text-amber" />
             </Link>
 
             <div className="mt-4 grid grid-cols-2 gap-2.5">

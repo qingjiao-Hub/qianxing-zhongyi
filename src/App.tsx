@@ -24,7 +24,7 @@ import { TrainStatsPage } from './pages/TrainStatsPage'
 import { TrainRecordsPage } from './pages/TrainRecordsPage'
 import { SearchPage } from './pages/SearchPage'
 import { TrainPairPage } from './pages/TrainPairPage'
-import { OneSymptomPage } from './pages/DrillPages'
+import { OnePatternPage, OneSymptomPage } from './pages/DrillPages'
 
 function ScrollToTop() {
   const { pathname } = useLocation()
@@ -67,6 +67,7 @@ function BookScopedApp() {
             <Route path="/search" element={<SearchPage />} />
             <Route path="/train/pair" element={<TrainPairPage />} />
             <Route path="/train/one-symptom" element={<OneSymptomPage />} />
+            <Route path="/train/one-pattern" element={<OnePatternPage />} />
             <Route path="/settings" element={<SettingsPage />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>

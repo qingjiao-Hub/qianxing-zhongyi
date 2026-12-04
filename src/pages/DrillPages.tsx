@@ -2,10 +2,14 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { AppShell } from '../components/AppShell'
 import { IconChevronLeft, IconRotate, IconSparkle } from '../components/Icons'
+import { useTrainingData } from '../hooks/useTrainingData'
 import { loadFormulas, type FormulaRecord } from '../utils/ragMatcher'
 import {
   buildSymptomDrills,
+  buildPatternDrills,
+  classicPatternText,
   symptomClassicSummary,
+  type PatternDrill,
   type SymptomDrill,
 } from '../lib/drills'
 import { requestDrillJudgement } from '../lib/drillAi'
@@ -233,3 +237,173 @@ export function OneSymptomPage() {
   )
 }
 
+export function OnePatternPage() {
+  const { data, error: dataError } = useTrainingData()
+  const [formulas, setFormulas] = useState<FormulaRecord[]>([])
+  const [error, setError] = useState('')
+  const [drill, setDrill] = useState<PatternDrill | null>(null)
+  const [answer, setAnswer] = useState('')
+  const [submitted, setSubmitted] = useState(false)
+  const [judgement, setJudgement] = useState('')
+  const [judgeError, setJudgeError] = useState('')
+  const [loading, setLoading] = useState(false)
+  const abortRef = useRef<AbortController | null>(null)
+
+  useEffect(() => {
+    let active = true
+    loadFormulas()
+      .then((items) => {
+        if (active) setFormulas(items)
+      })
+      .catch(() => active && setError('方剂库加载失败，请返回后重试。'))
+    return () => {
+      active = false
+    }
+  }, [])
+
+  const drills = useMemo(
+    () => (data ? buildPatternDrills(data.cases, formulas) : []),
+    [data, formulas],
+  )
+  useEffect(() => {
+    if (!drill && drills.length > 0) setDrill(drills[0])
+  }, [drill, drills])
+  const index = drill ? drills.findIndex((item) => item.id === drill.id) : -1
+
+  const reset = (next: PatternDrill | null) => {
+    setDrill(next)
+    setAnswer('')
+    setSubmitted(false)
+    setJudgement('')
+    setJudgeError('')
+  }
+
+  const submit = async (force = false) => {
+    if (!drill) return
+    setSubmitted(true)
+    setJudgeError('')
+    setJudgement('')
+    setLoading(true)
+    abortRef.current?.abort()
+    const controller = new AbortController()
+    abortRef.current = controller
+    try {
+      const value = await requestDrillJudgement('one-pattern', drill, answer, {
+        force,
+        signal: controller.signal,
+      })
+      setJudgement(value)
+      saveDrillRecord({
+        mode: 'one-pattern',
+        drillId: drill.id,
+        question: drill.formula.formula_name,
+        answer,
+        judgement: value,
+        viewedAnswer: true,
+        at: new Date().toISOString(),
+      })
+    } catch {
+      setJudgeError('判定暂不可用')
+      saveDrillRecord({
+        mode: 'one-pattern',
+        drillId: drill.id,
+        question: drill.formula.formula_name,
+        answer,
+        judgement: '',
+        viewedAnswer: true,
+        at: new Date().toISOString(),
+      })
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  return (
+    <AppShell showNav={false}>
+      <DrillHeader
+        title="一机多症"
+        subtitle="四个人病名不同，抓的是什么？"
+        progress={drill ? `${index + 1}/${drills.length}` : '载入中'}
+      />
+      <main className="min-h-0 flex-1 overflow-y-auto px-4 pb-8 pt-4">
+        {error || dataError ? <Unavailable>{error || '医案库加载失败'}</Unavailable> : null}
+        {!drill && !error && !dataError ? <p className="mt-10 text-center text-[10px] text-ink-faint">正在载入…</p> : null}
+        {drill ? (
+          <section className="space-y-3">
+            <div className="rounded-2xl border border-ink/10 bg-ink px-4 py-4 text-paper-light">
+              <p className="text-[9px] tracking-[0.2em] text-paper-light/50">四案一机</p>
+              <h1 className="mt-1 font-serif text-[19px] font-semibold">这四个人，抓的是什么？</h1>
+            </div>
+            <div className="space-y-2">
+              {drill.cases.map((item) => (
+                <div key={item.case_id} className="rounded-2xl border border-paper-line/80 bg-paper-light px-3.5 py-3">
+                  <p className="line-clamp-2 font-serif text-[13px] leading-relaxed text-ink">{item.chief_complaint}</p>
+                  <p className="mt-1 text-[9px] text-ink-faint">{item.source_book} · {item.source_chapter}</p>
+                </div>
+              ))}
+            </div>
+            <textarea
+              value={answer}
+              onChange={(event) => setAnswer(event.target.value)}
+              rows={3}
+              placeholder="写出你认为的共同病机。"
+              className="w-full resize-none rounded-2xl border border-paper-line/80 bg-paper-light px-4 py-3 text-[12px] leading-relaxed text-ink outline-none focus:border-cinnabar/40"
+            />
+            <div className="flex gap-2">
+              <button
+                type="button"
+                disabled={loading}
+                onClick={() => void submit(false)}
+                className="min-h-10 flex-1 rounded-full bg-cinnabar px-4 text-[11px] font-medium text-paper-light disabled:opacity-50"
+              >
+                {loading ? '判定中…' : '提交'}
+              </button>
+              {submitted && judgement ? (
+                <button
+                  type="button"
+                  disabled={loading}
+                  onClick={() => void submit(true)}
+                  className="inline-flex min-h-10 items-center gap-1 rounded-full border border-paper-line bg-paper px-3 text-[10px] text-ink-soft disabled:opacity-50"
+                >
+                  <IconRotate className="h-3.5 w-3.5" /> 重新判定
+                </button>
+              ) : null}
+            </div>
+
+            {submitted ? (
+              <section className="rounded-2xl border border-paper-line/80 bg-paper-light px-4 py-4">
+                <h2 className="font-serif text-[15px] font-semibold text-ink">标准答案</h2>
+                <p className="mt-2 text-[11px] leading-relaxed text-ink-soft">{classicPatternText(drill)}</p>
+                <h3 className="mt-3 text-[10px] font-medium text-ink">各方用例对照</h3>
+                <div className="mt-1.5 space-y-1.5">
+                  {drill.cases.map((item) => (
+                    <p key={item.case_id} className="text-[10px] leading-relaxed text-ink-faint">
+                      <span className="text-ink-soft">{item.source_chapter}</span>：{item.pattern}
+                    </p>
+                  ))}
+                </div>
+              </section>
+            ) : null}
+
+            {submitted && judgeError ? <Unavailable>{judgeError}。标准答案仍可查看。</Unavailable> : null}
+            {submitted && judgement ? <JudgementBlock raw={judgement} /> : null}
+            {submitted ? (
+              <div className="flex gap-2">
+                <button
+                  type="button"
+                  onClick={() => reset(drills[(index + 1) % drills.length] ?? null)}
+                  className="min-h-10 flex-1 rounded-full border border-paper-line bg-paper text-[11px] text-ink-soft"
+                >
+                  下一题
+                </button>
+                <Link to="/train/records" className="inline-flex min-h-10 items-center rounded-full px-3 text-[10px] text-cinnabar">
+                  看记录
+                </Link>
+              </div>
+            ) : null}
+          </section>
+        ) : null}
+      </main>
+    </AppShell>
+  )
+}
