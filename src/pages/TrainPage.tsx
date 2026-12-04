@@ -8,6 +8,7 @@ import {
   IconChevronRight,
   IconList,
   IconScroll,
+  IconSearch,
   IconSparkle,
 } from '../components/Icons'
 import {
@@ -171,6 +172,9 @@ export function TrainPage() {
           <div className="flex shrink-0 flex-col items-end gap-1.5">
             <IncludeBSwitch checked={includeB} onChange={toggleB} />
             <div className="flex gap-2 text-[10px] text-ink-faint">
+              <Link to="/search" className="hover:text-cinnabar" aria-label="全局搜索">
+                <IconSearch className="h-4 w-4" />
+              </Link>
               <Link to="/train/stats" className="hover:text-cinnabar">交叉表</Link>
               <Link to="/train/records" className="hover:text-cinnabar">记录</Link>
             </div>

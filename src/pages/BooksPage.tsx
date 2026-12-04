@@ -1,4 +1,4 @@
-import { useNavigate, useSearchParams } from 'react-router-dom'
+import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import type { BookRuntime } from '../data/books'
 import { useBooks } from '../context/BooksContext'
 import { useStudy } from '../context/StudyContext'
@@ -10,7 +10,7 @@ import { ClassicsCatalog } from '../components/ClassicsCatalog'
 import { ProgressBar } from '../components/ProgressBar'
 import { Seal } from '../components/Seal'
 import { SettingsButton } from '../components/SettingsButton'
-import { IconArrowRight, IconChevronRight } from '../components/Icons'
+import { IconArrowRight, IconChevronRight, IconSearch } from '../components/Icons'
 
 const COVER_CLASS: Record<BookRuntime['accent'], string> = {
   cinnabar: 'from-[#9a3a2c] via-[#7d2a22] to-[#4f1713]',
@@ -55,7 +55,16 @@ export function BooksPage() {
             {tab === 'classics' ? '医家原著，按需加载阅读' : '选一本书，开始今天的默背'}
           </p>
         </div>
-        <SettingsButton />
+        <div className="flex shrink-0 items-center gap-2">
+          <Link
+            to="/search"
+            aria-label="全局搜索"
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-paper-line/80 bg-paper-light text-ink-soft"
+          >
+            <IconSearch className="h-4 w-4" />
+          </Link>
+          <SettingsButton />
+        </div>
       </header>
 
       <div className="mt-3 grid grid-cols-2 gap-2 px-5">
