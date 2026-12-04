@@ -7,7 +7,7 @@ import {
   type TutorPerspective,
 } from '../config/aiPrompt'
 import { streamTutorChat } from '../lib/tutorApi'
-import { loadFormulas, retrieveFormulaContext } from '../utils/ragMatcher'
+import { loadFormulas, loadHerbs, retrieveFormulaContext } from '../utils/ragMatcher'
 import { AppShell } from '../components/AppShell'
 import { MarkdownText } from '../components/MarkdownText'
 import {
@@ -90,10 +90,13 @@ export function TutorPage() {
 
     let ragContext = ''
     try {
-      const formulas = await loadFormulas()
-      ragContext = retrieveFormulaContext(content, formulas).context
+      const [formulas, herbs] = await Promise.all([
+        loadFormulas(),
+        loadHerbs().catch(() => []),
+      ])
+      ragContext = retrieveFormulaContext(content, formulas, herbs).context
     } catch {
-      // 方剂库不可用时仍允许普通对话，不阻断 AI 导师。
+      // 方剂/本草库不可用时仍允许普通对话，不阻断 AI 导师。
     }
     if (controller.signal.aborted) return
 

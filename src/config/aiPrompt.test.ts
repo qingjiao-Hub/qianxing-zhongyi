@@ -12,6 +12,9 @@ describe('AI 导师 System Prompt', () => {
     expect(TCM_TUTOR_SYSTEM_PROMPT).toContain('### 【经典本源】')
     expect(TCM_TUTOR_SYSTEM_PROMPT).toContain('### 【名家争鸣】')
     expect(TCM_TUTOR_SYSTEM_PROMPT).toContain('### 【象数借喻】')
+    expect(TCM_TUTOR_SYSTEM_PROMPT).toContain('### 【方义拆解】')
+    expect(TCM_TUTOR_SYSTEM_PROMPT).toContain('君臣佐使')
+    expect(TCM_TUTOR_SYSTEM_PROMPT).toContain('本草原文')
     expect(TCM_TUTOR_SYSTEM_PROMPT).toContain('绝不能编造古籍原话')
   })
 
