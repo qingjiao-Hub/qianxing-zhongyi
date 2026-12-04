@@ -1,0 +1,91 @@
+{
+  "version": 1,
+  "generated_at": "2026-12-04",
+  "totals": {
+    "books": 8,
+    "segments": 11292,
+    "bytes": 4749404
+  },
+  "books": [
+    {
+      "id": "shanghan",
+      "title": "伤寒论",
+      "author": "张仲景",
+      "dynasty": "汉",
+      "source": "项目 data/shanghan.json（宋本 398 条）",
+      "file": "shanghan.json",
+      "segments": 398,
+      "bytes": 92106
+    },
+    {
+      "id": "jingui",
+      "title": "金匮要略",
+      "author": "张仲景",
+      "dynasty": "汉",
+      "source": "项目 data/jingui.json（二十五篇 520 条）",
+      "file": "jingui.json",
+      "segments": 520,
+      "bytes": 181195
+    },
+    {
+      "id": "shennong",
+      "title": "神农本草经",
+      "author": "佚名",
+      "dynasty": "汉",
+      "source": "项目 data/shennong.json（孙星衍辑本 355 条）",
+      "file": "shennong.json",
+      "segments": 355,
+      "bytes": 81331
+    },
+    {
+      "id": "sishengxinyuan",
+      "title": "四圣心源",
+      "author": "黄元御",
+      "dynasty": "清",
+      "source": "D:\\中医古籍数据处理\\classics\\TCM-014-四圣心源.json",
+      "file": "sishengxinyuan.json",
+      "segments": 1148,
+      "bytes": 379454
+    },
+    {
+      "id": "changshayaojie",
+      "title": "长沙药解",
+      "author": "黄元御",
+      "dynasty": "清",
+      "source": "D:\\中医古籍数据处理\\classics\\TCM-015-长沙药解.json",
+      "file": "changshayaojie.json",
+      "segments": 847,
+      "bytes": 326366
+    },
+    {
+      "id": "benjingshuzheng",
+      "title": "本经疏证",
+      "author": "邹澍",
+      "dynasty": "清",
+      "source": "D:\\中医古籍数据处理\\classics\\TCM-050-本经疏证.json",
+      "file": "benjingshuzheng.json",
+      "segments": 3273,
+      "bytes": 1509243
+    },
+    {
+      "id": "zhubingyuanhou",
+      "title": "诸病源候论",
+      "author": "巢元方",
+      "dynasty": "隋",
+      "source": "D:\\中医古籍数据处理\\classics\\TCM-048-诸病源候论.json",
+      "file": "zhubingyuanhou.json",
+      "segments": 1753,
+      "bytes": 1019121
+    },
+    {
+      "id": "suwenxuanjie",
+      "title": "素问悬解",
+      "author": "黄元御",
+      "dynasty": "清",
+      "source": "D:\\中医古籍数据处理\\classics\\TCM-021-素问悬解.json",
+      "file": "suwenxuanjie.json",
+      "segments": 2998,
+      "bytes": 1160588
+    }
+  ]
+}
