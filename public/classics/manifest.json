@@ -42,6 +42,25 @@
       "sub_category": "伤寒"
     },
     {
+      "source_id": "TCM-057",
+      "book_name": "金匮要略辑义",
+      "author": "丹波元简",
+      "dynasty": "日本江户",
+      "main_category": "医理类",
+      "sub_category": "金匮",
+      "file": "TCM-057-金匮要略辑义.json",
+      "paragraphs": 30,
+      "characters": 217818,
+      "volumes": 7,
+      "punctuation_density": 0.1568,
+      "no_punctuation": false,
+      "license": "Public Domain",
+      "source": "TCM-Ancient-Books (GitHub)",
+      "is_public_domain": true,
+      "source_url": "https://github.com/xiaopangxia/TCM-Ancient-Books",
+      "edition_note": "未注明版本（据中医世家电子文本）"
+    },
+    {
       "source_id": "SHSRC0036",
       "book_name": "伤寒论条辨",
       "author": "方有执",
@@ -181,6 +200,44 @@
       "dynasty": "清",
       "main_category": "医理类",
       "sub_category": "伤寒"
+    },
+    {
+      "source_id": "TCM-055",
+      "book_name": "伤寒类方",
+      "author": "徐灵胎",
+      "dynasty": "清",
+      "main_category": "医理类",
+      "sub_category": "伤寒",
+      "file": "TCM-055-伤寒类方.json",
+      "paragraphs": 116,
+      "characters": 41458,
+      "volumes": 4,
+      "punctuation_density": 0.1642,
+      "no_punctuation": false,
+      "license": "Public Domain",
+      "source": "TCM-Ancient-Books (GitHub)",
+      "is_public_domain": true,
+      "source_url": "https://github.com/xiaopangxia/TCM-Ancient-Books",
+      "edition_note": "未注明版本（据中医世家电子文本）"
+    },
+    {
+      "source_id": "TCM-059",
+      "book_name": "伤寒论浅注补正",
+      "author": "唐容川",
+      "dynasty": "清",
+      "main_category": "医理类",
+      "sub_category": "伤寒",
+      "file": "TCM-059-伤寒论浅注补正.json",
+      "paragraphs": 2130,
+      "characters": 228463,
+      "volumes": 10,
+      "punctuation_density": 0.1382,
+      "no_punctuation": false,
+      "license": "Public Domain",
+      "source": "笈成 jicheng.tw（公有领域影校本）",
+      "is_public_domain": true,
+      "source_url": "https://jicheng.tw/tcm/book/傷寒論淺註補正/index.html",
+      "edition_note": "据北京大学图书馆扫描本，电子文本修订自永诸藏书（未转简体）"
     },
     {
       "source_id": "TCM-018",
@@ -457,6 +514,25 @@
       "is_public_domain": true
     },
     {
+      "source_id": "TCM-054",
+      "book_name": "金匮要略心典",
+      "author": "尤怡",
+      "dynasty": "清",
+      "main_category": "医理类",
+      "sub_category": "金匮",
+      "file": "TCM-054-金匮要略心典.json",
+      "paragraphs": 24,
+      "characters": 80659,
+      "volumes": 4,
+      "punctuation_density": 0.1481,
+      "no_punctuation": false,
+      "license": "Public Domain",
+      "source": "TCM-Ancient-Books (GitHub)",
+      "is_public_domain": true,
+      "source_url": "https://github.com/xiaopangxia/TCM-Ancient-Books",
+      "edition_note": "未注明版本（据中医世家电子文本）"
+    },
+    {
       "source_id": "TCM-030",
       "book_name": "金匮要略浅注",
       "author": "陈修园",
@@ -489,6 +565,25 @@
       "license": "Public Domain",
       "source": "笈成 jicheng.tw（公有领域影校本）",
       "is_public_domain": true
+    },
+    {
+      "source_id": "TCM-056",
+      "book_name": "伤寒明理论",
+      "author": "成无己",
+      "dynasty": "金",
+      "main_category": "医理类",
+      "sub_category": "伤寒",
+      "file": "TCM-056-伤寒明理论.json",
+      "paragraphs": 72,
+      "characters": 39765,
+      "volumes": 4,
+      "punctuation_density": 0.1552,
+      "no_punctuation": false,
+      "license": "Public Domain",
+      "source": "TCM-Ancient-Books (GitHub)",
+      "is_public_domain": true,
+      "source_url": "https://github.com/xiaopangxia/TCM-Ancient-Books",
+      "edition_note": "未注明版本（含《伤寒明理药方论》，据中医世家电子文本）"
     },
     {
       "source_id": "SHSRC0055",
@@ -781,6 +876,25 @@
       "is_public_domain": true
     },
     {
+      "source_id": "TCM-058",
+      "book_name": "医方集解",
+      "author": "汪昂",
+      "dynasty": "清",
+      "main_category": "本草方剂",
+      "sub_category": "方剂",
+      "file": "TCM-058-医方集解.json",
+      "paragraphs": 450,
+      "characters": 168617,
+      "volumes": 24,
+      "punctuation_density": 0.1436,
+      "no_punctuation": false,
+      "license": "Public Domain",
+      "source": "TCM-Ancient-Books (GitHub)",
+      "is_public_domain": true,
+      "source_url": "https://github.com/xiaopangxia/TCM-Ancient-Books",
+      "edition_note": "未注明版本（据中医世家电子文本）"
+    },
+    {
       "source_id": "TCM-032",
       "book_name": "时方歌括",
       "author": "陈修园",
@@ -1040,10 +1154,10 @@
     }
   ],
   "totals": {
-    "books": 60,
-    "paragraphs": 54661,
-    "characters": 10057944,
-    "bytes": 40083118
+    "books": 66,
+    "paragraphs": 57483,
+    "characters": 10834724,
+    "bytes": 42977501
   },
   "sources": [
     "Tao-Shanghan-Corpus / Zenodo（CC BY 4.0）",
