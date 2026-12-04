@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { useBooks } from '../context/BooksContext'
 import {
   buildTutorSystemPrompt,
@@ -36,6 +36,8 @@ export function TutorPage() {
   const abortRef = useRef<AbortController | null>(null)
   const bottomRef = useRef<HTMLDivElement>(null)
   const textareaRef = useRef<HTMLTextAreaElement>(null)
+  const [searchParams, setSearchParams] = useSearchParams()
+  const bootedQuery = useRef(false)
 
   const scrollToBottom = () => {
     window.setTimeout(() => {
@@ -157,6 +159,16 @@ export function TutorPage() {
         setStreamingId(null)
       })
   }
+
+  // 从「医案还原」带着问题进入时，自动发起一次复盘提问，并把 q 从地址栏去掉。
+  useEffect(() => {
+    if (bootedQuery.current) return
+    const question = searchParams.get('q')?.trim()
+    if (!question) return
+    bootedQuery.current = true
+    setSearchParams({}, { replace: true })
+    void send(question)
+  }, [])
 
   const onKeyDown = (event: React.KeyboardEvent<HTMLTextAreaElement>) => {
     if (event.key === 'Enter' && !event.shiftKey) {
@@ -318,7 +330,7 @@ export function TutorPage() {
             </button>
           </div>
           <p className="mt-1.5 text-center text-[9px] text-ink-faint">
-            当前为 Mock 演示，仅作学习参考，不构成医疗建议
+            回答由 DeepSeek 结合经典与本草原文生成，仅供学习参考，不构成医疗建议
           </p>
         </div>
       </div>

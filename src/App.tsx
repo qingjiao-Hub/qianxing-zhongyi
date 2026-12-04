@@ -6,6 +6,8 @@ import { MottoProvider } from './context/MottoContext'
 import { PinyinProvider } from './context/PinyinContext'
 import { MottoGate } from './components/MottoDialog'
 import { BooksPage } from './pages/BooksPage'
+import { CaseDetailPage } from './pages/CaseDetailPage'
+import { CasesPage } from './pages/CasesPage'
 import { ChallengePage } from './pages/ChallengePage'
 import { ClassicReaderPage } from './pages/ClassicReaderPage'
 import { HomePage } from './pages/HomePage'
@@ -49,6 +51,8 @@ function BookScopedApp() {
             <Route path="/study" element={<StudyPage />} />
             <Route path="/tutor" element={<TutorPage />} />
             <Route path="/challenge" element={<ChallengePage />} />
+            <Route path="/cases" element={<CasesPage />} />
+            <Route path="/cases/:caseId" element={<CaseDetailPage />} />
             <Route path="/settings" element={<SettingsPage />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>

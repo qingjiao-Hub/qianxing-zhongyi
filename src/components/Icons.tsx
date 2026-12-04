@@ -39,6 +39,16 @@ export function IconBook(props: IconProps) {
   )
 }
 
+export function IconScroll(props: IconProps) {
+  return (
+    <Base {...props}>
+      <path d="M4.6 6.5c0-1.1.9-2 2-2h10.8c1.1 0 2 .9 2 2v1.1H4.6Z" />
+      <path d="M4.6 7.6v10.3c0 1.6 1.2 2.5 2.5 2.5h9.6c1.5 0 2.7-1 2.7-2.5V7.6" />
+      <path d="M8.7 11.4h6.6M8.7 14.9h4.3" />
+    </Base>
+  )
+}
+
 export function IconBooks(props: IconProps) {
   return (
     <Base {...props}>
