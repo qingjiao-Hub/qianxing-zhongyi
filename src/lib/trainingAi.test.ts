@@ -40,6 +40,9 @@ const item: TrainingCase = {
   original_text: '太阳中风，头痛发热，汗出恶风。',
   clause_refs: ['shanghan#12'],
   confidence: 'A',
+  symptoms_text: '头痛发热汗出恶风',
+  pulse: '脉浮缓',
+  low_info: false,
 }
 
 const comparison = compareHerbs('桂枝 9', ['桂枝三两'])

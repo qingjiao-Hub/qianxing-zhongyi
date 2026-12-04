@@ -15,8 +15,8 @@ import {
   citedOriginalSymptom,
   clauseLabel,
   firstSentence,
+  stepOneView,
   validateAnswers,
-  type TrainingCase,
 } from '../lib/training'
 import { compareHerbs, formulaScore, parseUserFormula, type HerbComparison } from '../lib/herbComparison'
 import {
@@ -37,15 +37,6 @@ import { cn } from '../lib/cn'
 
 const DIMENSIONS = ['位置', '病性', '病机', '方药', '思路'] as const
 const EMPTY_ANSWERS: TrainingAnswers = { 位置: '', 病性: '', 病机: '', 方药: '', 思路: '' }
-
-function fourDiagnoses(item: TrainingCase): Array<[string, string]> {
-  return [
-    ['望', item.four_diagnoses.inspection || '原文未载'],
-    ['闻', item.four_diagnoses.auscultation_olfaction || '原文未载'],
-    ['问', item.four_diagnoses.inquiry || '原文未载'],
-    ['切', item.four_diagnoses.palpation || '原文未载'],
-  ]
-}
 
 function stepLabel(step: number): string {
   return ['症状', '自己辨证', '看原案', 'AI 点评', '追问', '记录'][step - 1] ?? ''
@@ -119,6 +110,7 @@ export function TrainCasePage() {
   const [params, setParams] = useSearchParams()
   const { data, error, reloadRecords } = useTrainingData()
   const includeB = params.get('b') === '1'
+  const includeLowInfo = params.get('low') === '1'
   const queue = (params.get('queue') ?? '').split(',').filter(Boolean)
   const item = useMemo(
     () => (data?.cases ?? []).find((candidate) => candidate.case_id === caseId),
@@ -338,7 +330,8 @@ export function TrainCasePage() {
   }
 
   const nextId = queue.indexOf(caseId) >= 0 ? queue[queue.indexOf(caseId) + 1] : ''
-  const back = `/train?view=list${includeB ? '&b=1' : ''}`
+  const back = `/train?view=list${includeB ? '&b=1' : ''}${includeLowInfo ? '&low=1' : ''}`
+  const stepOne = stepOneView(item, data?.lexicon ?? null)
 
   return (
     <AppShell showNav={false}>
@@ -376,26 +369,31 @@ export function TrainCasePage() {
               <p className="text-[9px] tracking-[0.18em] text-ink-faint">
                 {item.source_book} · {item.source_volume} · {item.source_chapter}
               </p>
-              <p className="mt-2 font-serif text-[19px] leading-relaxed text-ink">
-                {item.chief_complaint}
+              <p className="mt-2 font-serif text-[22px] font-semibold leading-relaxed text-ink">
+                {stepOne.chief}
               </p>
             </div>
             <div className="rounded-2xl border border-paper-line/80 bg-paper-light px-4 py-4 shadow-card">
-              <h2 className="font-serif text-[15px] font-semibold text-ink">四诊</h2>
-              <dl className="mt-2 grid grid-cols-2 gap-2">
-                {fourDiagnoses(item).map(([label, value]) => (
-                  <div key={label} className="rounded-xl bg-paper px-2.5 py-2">
-                    <dt className="text-[9px] text-cinnabar">{label}</dt>
-                    <dd className={cn('mt-0.5 text-[11px] leading-snug', value === '原文未载' ? 'text-ink-faint/70' : 'text-ink-soft')}>
-                      {value}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
+              <div className="flex items-center justify-between gap-2">
+                <h2 className="font-serif text-[15px] font-semibold text-ink">症状</h2>
+                {item.low_info ? (
+                  <span className="rounded-full bg-amber-soft px-2 py-0.5 text-[9px] text-amber">
+                    信息较少
+                  </span>
+                ) : null}
+              </div>
+              <p className="mt-2 font-serif text-[17px] leading-[1.9] text-ink-soft">
+                {stepOne.symptoms || '原文未载'}
+              </p>
+              {stepOne.pulse ? (
+                <p className="mt-3 border-t border-paper-line/60 pt-2 text-[12px] text-ink-soft">
+                  脉象：{stepOne.pulse}
+                </p>
+              ) : null}
             </div>
-            <div className="rounded-2xl border border-dashed border-paper-line px-4 py-3 text-[10px] leading-relaxed text-ink-faint">
-              原文与条文依据默认隐藏。先自己走一遍，再对原文。
-            </div>
+            <p className="text-center text-[10px] leading-relaxed text-ink-faint">
+              原文与作者辨证已隐藏，先自己走一遍
+            </p>
             <button
               type="button"
               onClick={() => setStep(2)}

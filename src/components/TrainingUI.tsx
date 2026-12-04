@@ -42,6 +42,37 @@ export function IncludeBSwitch({
   )
 }
 
+export function IncludeLowInfoSwitch({
+  checked,
+  onChange,
+}: {
+  checked: boolean
+  onChange: (next: boolean) => void
+}) {
+  return (
+    <button
+      type="button"
+      role="switch"
+      aria-checked={checked}
+      onClick={() => onChange(!checked)}
+      className={cn(
+        'inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[10px] transition',
+        checked
+          ? 'border-amber/40 bg-amber-soft text-amber'
+          : 'border-paper-line/80 bg-paper-light text-ink-faint',
+      )}
+    >
+      <span
+        className={cn(
+          'h-1.5 w-1.5 rounded-full',
+          checked ? 'bg-amber' : 'bg-ink-faint/40',
+        )}
+      />
+      显示信息较少的案
+    </button>
+  )
+}
+
 export function TrainingHeader({
   title,
   eyebrow,

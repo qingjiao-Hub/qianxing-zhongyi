@@ -1,3 +1,5 @@
+import { parseFormulaIngredients } from './herbComparison'
+
 export const TRAINING_CHANNELS = ['太阳', '阳明', '少阳', '太阴', '少阴', '厥阴', '未归'] as const
 export type TrainingChannel = (typeof TRAINING_CHANNELS)[number]
 
@@ -39,15 +41,24 @@ export interface TrainingCase {
   original_text: string
   clause_refs: string[]
   confidence: 'A' | 'B'
+  symptoms_text: string
+  pulse: string
+  low_info: boolean
   outcome?: string
   pitfall?: string
   physician?: string
   dynasty?: string
 }
 
+export interface FormulaLexicon {
+  formulaNames: string[]
+  herbNames: string[]
+}
+
 export interface TrainingData {
   cases: TrainingCase[]
   categoryMap: Record<string, string> | null
+  lexicon: FormulaLexicon | null
   source: 'v2' | 'fallback'
 }
 
@@ -107,6 +118,8 @@ export function normalizeV2Cases(input: unknown): { cases: TrainingCase[]; missi
       throw new Error(`医案 ${caseId} 的 confidence 不是 A/B`)
     }
     const clauses = Array.isArray(record.clause_refs) ? record.clause_refs.filter((item) => typeof item === 'string') : []
+    const symptoms = typeof record.symptoms_text === 'string' ? record.symptoms_text : ''
+    const pulse = typeof record.pulse === 'string' ? record.pulse : ''
     cases.push({
       case_id: caseId,
       source_book: asText(record.source_book, 'source_book', caseId),
@@ -122,6 +135,9 @@ export function normalizeV2Cases(input: unknown): { cases: TrainingCase[]; missi
       original_text: asText(record.original_text, 'original_text', caseId),
       clause_refs: clauses,
       confidence,
+      symptoms_text: symptoms,
+      pulse,
+      low_info: Boolean(record.low_info) || symptoms.trim().length < 8,
       outcome: typeof record.outcome === 'string' ? record.outcome : '',
       pitfall: typeof record.pitfall === 'string' ? record.pitfall : '',
       physician: typeof record.physician === 'string' ? record.physician : '',
@@ -146,6 +162,14 @@ export function normalizeFallbackCases(
     const diagnoses = asDiagnoses(record.four_diagnoses, caseId)
     const primary = String(record.formula ?? '').replace(/[（(][^）)]*[）)]/g, '').split(/[、,，/／]/)[0].trim()
     const chapter = typeof record.source_chapter === 'string' ? record.source_chapter : ''
+    const symptoms = [
+      diagnoses.inspection,
+      diagnoses.auscultation_olfaction,
+      diagnoses.inquiry,
+      diagnoses.palpation,
+    ]
+      .filter((value) => value && value !== '原文未载')
+      .join(' ')
     return {
       case_id: caseId,
       source_book: typeof record.source_book === 'string' ? record.source_book : '医案',
@@ -161,6 +185,9 @@ export function normalizeFallbackCases(
       original_text: typeof record.source_excerpt === 'string' ? record.source_excerpt : '',
       clause_refs: [],
       confidence: 'A' as const,
+      symptoms_text: symptoms || String(record.chief_complaint ?? ''),
+      pulse: diagnoses.palpation || '原文未载',
+      low_info: symptoms.trim().length < 8,
       outcome: typeof record.outcome === 'string' ? record.outcome : '',
       pitfall: '',
     }
@@ -171,6 +198,46 @@ async function fetchJson(fetcher: typeof fetch, url: string): Promise<unknown> {
   const response = await fetcher(url)
   if (!response.ok) throw new Error(`HTTP ${response.status}`)
   return response.json()
+}
+
+export function buildFormulaLexicon(input: unknown): FormulaLexicon | null {
+  if (!Array.isArray(input)) return null
+  const formulaNames: string[] = []
+  const herbNames = new Set<string>()
+  for (const raw of input) {
+    const formula = raw as { formula_name?: unknown; ingredients?: unknown }
+    if (typeof formula.formula_name === 'string') formulaNames.push(formula.formula_name)
+    if (Array.isArray(formula.ingredients)) {
+      for (const ingredient of parseFormulaIngredients(
+        formula.ingredients.filter((item): item is string => typeof item === 'string'),
+      )) {
+        if (ingredient.name.length >= 2) herbNames.add(ingredient.name)
+      }
+    }
+  }
+  if (formulaNames.length === 0 && herbNames.size === 0) return null
+  return { formulaNames, herbNames: [...herbNames] }
+}
+
+/** 闭卷第 1 步只展示症状；把混入症状段的方名/药名替换掉，避免泄题。 */
+export function blindTrainingText(text: string, lexicon: FormulaLexicon | null): string {
+  if (!lexicon || !text) return text
+  const terms = [...lexicon.formulaNames, ...lexicon.herbNames]
+    .filter((term) => term.length >= 2)
+    .sort((a, b) => b.length - a.length)
+  let result = text
+  for (const term of terms) result = result.split(term).join('〔略〕')
+  return result
+}
+
+/** 第 1 步只允许出现主诉、症状、脉象；四诊与作者答案都不进入这个视图。 */
+export function stepOneView(item: TrainingCase, lexicon: FormulaLexicon | null) {
+  const pulse = item.pulse.trim()
+  return {
+    chief: blindTrainingText(item.chief_complaint, lexicon),
+    symptoms: blindTrainingText(item.symptoms_text || item.chief_complaint, lexicon),
+    pulse: pulse && pulse !== '原文未载' ? blindTrainingText(pulse, lexicon) : null,
+  }
 }
 
 let trainingCache: Promise<TrainingData> | null = null
@@ -193,14 +260,22 @@ export async function loadTrainingData(fetcher: typeof fetch = fetch): Promise<T
       categoryMap = null
     }
 
+    let lexicon: FormulaLexicon | null = null
+    try {
+      lexicon = buildFormulaLexicon(await fetchJson(fetcher, `${base}data/formulas.json`))
+    } catch {
+      lexicon = null
+    }
+
     try {
       const raw = await fetchJson(fetcher, `${base}data/medical-cases-v2.json`)
-      return { cases: normalizeV2Cases(raw).cases, categoryMap, source: 'v2' as const }
+      return { cases: normalizeV2Cases(raw).cases, categoryMap, lexicon, source: 'v2' as const }
     } catch {
       const raw = await fetchJson(fetcher, `${base}data/classic-cases.json`)
       return {
         cases: normalizeFallbackCases(raw, categoryMap),
         categoryMap,
+        lexicon,
         source: 'fallback' as const,
       }
     }
@@ -213,8 +288,15 @@ export async function loadTrainingData(fetcher: typeof fetch = fetch): Promise<T
   }
 }
 
-export function visibleCases(cases: TrainingCase[], includeB: boolean): TrainingCase[] {
-  return includeB ? cases : cases.filter((item) => item.confidence === 'A')
+export function visibleCases(
+  cases: TrainingCase[],
+  includeB: boolean,
+  includeLowInfo = false,
+): TrainingCase[] {
+  return cases.filter(
+    (item) =>
+      (includeB || item.confidence === 'A') && (includeLowInfo || !item.low_info),
+  )
 }
 
 export interface CaseFilter {
@@ -223,6 +305,7 @@ export interface CaseFilter {
   category?: string
   channel?: string
   includeB: boolean
+  includeLowInfo?: boolean
 }
 
 export interface FilterResult {
@@ -231,7 +314,7 @@ export interface FilterResult {
 }
 
 export function filterTrainingCases(all: TrainingCase[], filter: CaseFilter): FilterResult {
-  const base = visibleCases(all, filter.includeB)
+  const base = visibleCases(all, filter.includeB, filter.includeLowInfo ?? false)
   const apply = (channel: string | undefined, category: string | undefined) =>
     base.filter((item) => {
       if (filter.book && item.source_book !== filter.book) return false

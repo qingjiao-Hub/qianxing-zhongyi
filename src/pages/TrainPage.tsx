@@ -12,6 +12,7 @@ import {
 } from '../components/Icons'
 import {
   IncludeBSwitch,
+  IncludeLowInfoSwitch,
   TrainingEmpty,
   TrainingHeader,
   TrainingLoading,
@@ -41,13 +42,14 @@ function queryWith(params: URLSearchParams, updates: Record<string, string | nul
   return next
 }
 
-function queueLink(cases: TrainingCase[], includeB: boolean): string {
+function queueLink(cases: TrainingCase[], includeB: boolean, includeLowInfo = false): string {
   const selected = randomCases(cases, 3)
   const first = selected[0]
   if (!first) return '/train'
   const params = new URLSearchParams()
   params.set('queue', selected.map((item) => item.case_id).join(','))
   if (includeB) params.set('b', '1')
+  if (includeLowInfo) params.set('low', '1')
   return `/train/case/${encodeURIComponent(first.case_id)}?${params.toString()}`
 }
 
@@ -64,13 +66,17 @@ export function TrainPage() {
   const [params, setParams] = useSearchParams()
   const navigate = useNavigate()
   const includeB = params.get('b') === '1'
+  const includeLowInfo = params.get('low') === '1'
   const view = params.get('view') ?? ''
   const book = params.get('book') ?? ''
   const category = params.get('category') ?? ''
   const chapter = params.get('chapter') ?? ''
   const channel = params.get('channel') ?? ''
 
-  const visible = useMemo(() => (data ? visibleCases(data.cases, includeB) : []), [data, includeB])
+  const visible = useMemo(
+    () => (data ? visibleCases(data.cases, includeB, includeLowInfo) : []),
+    [data, includeB, includeLowInfo],
+  )
   const hasCategories = Boolean(data?.categoryMap)
   const books = useMemo(() => {
     if (!data) return []
@@ -94,6 +100,7 @@ export function TrainPage() {
   }
 
   const toggleB = (next: boolean) => go({ b: next ? '1' : null })
+  const toggleLowInfo = (next: boolean) => go({ low: next ? '1' : null })
   const backTo = book || category || view === 'list' ? '/train' : null
 
   if (!data && !error) {
@@ -121,7 +128,14 @@ export function TrainPage() {
 
   const showingList = Boolean(book || category || view === 'list')
   const filtered = data
-    ? filterTrainingCases(data.cases, { book, chapter, category, channel, includeB })
+    ? filterTrainingCases(data.cases, {
+        book,
+        chapter,
+        category,
+        channel,
+        includeB,
+        includeLowInfo,
+      })
     : { cases: [], relaxed: null }
   const isCaseList = showingList && Boolean(chapter || view === 'list')
 
@@ -164,13 +178,20 @@ export function TrainPage() {
                 type="button"
                 onClick={() => {
                   const item = randomCases(visible, 1)[0]
-                  if (item) navigate(`/train/case/${encodeURIComponent(item.case_id)}${includeB ? '?b=1' : ''}`)
+                  if (item) {
+                    navigate(
+                      `/train/case/${encodeURIComponent(item.case_id)}${includeB ? '?b=1' : ''}${includeB && includeLowInfo ? '&low=1' : includeLowInfo ? '?low=1' : ''}`,
+                    )
+                  }
                 }}
                 className="inline-flex min-h-9 items-center gap-1.5 rounded-full bg-cinnabar px-3.5 text-[11px] font-medium text-paper-light shadow-seal"
               >
                 <IconSparkle className="h-3.5 w-3.5" />
                 随机一案
               </button>
+            </div>
+            <div className="mt-2">
+              <IncludeLowInfoSwitch checked={includeLowInfo} onChange={toggleLowInfo} />
             </div>
 
             <section className="mt-4 rounded-2xl border border-paper-line/80 bg-paper-light px-4 py-4 shadow-card">
@@ -276,7 +297,7 @@ export function TrainPage() {
             onStart={(item) =>
               navigate(`/train/case/${encodeURIComponent(item.case_id)}${includeB ? '?b=1' : ''}`)
             }
-            queueHref={queueLink}
+            queueHref={(items, includeBValue) => queueLink(items, includeBValue, includeLowInfo)}
           />
         ) : (
           <CaseList
@@ -284,6 +305,7 @@ export function TrainPage() {
             relaxed={filtered.relaxed}
             allCount={visible.length}
             includeB={includeB}
+            includeLowInfo={includeLowInfo}
             book={book}
             category={category}
             chapter={chapter}
@@ -291,8 +313,9 @@ export function TrainPage() {
             hasCategories={hasCategories}
             onFilter={(key, value) => go({ [key]: value || null, view: null })}
             onToggleB={toggleB}
+            onToggleLowInfo={toggleLowInfo}
             onOpen={(item) => navigate(`/train/case/${encodeURIComponent(item.case_id)}${includeB ? '?b=1' : ''}`)}
-            queueHref={(items) => queueLink(items, includeB)}
+            queueHref={(items) => queueLink(items, includeB, includeLowInfo)}
           />
         )}
       </main>
@@ -384,6 +407,7 @@ function CaseList({
   relaxed,
   allCount,
   includeB,
+  includeLowInfo,
   book,
   category,
   chapter,
@@ -391,6 +415,7 @@ function CaseList({
   hasCategories,
   onFilter,
   onToggleB,
+  onToggleLowInfo,
   onOpen,
   queueHref,
 }: {
@@ -398,6 +423,7 @@ function CaseList({
   relaxed: string | null
   allCount: number
   includeB: boolean
+  includeLowInfo: boolean
   book: string
   category: string
   chapter: string
@@ -405,6 +431,7 @@ function CaseList({
   hasCategories: boolean
   onFilter: (key: string, value: string) => void
   onToggleB: (next: boolean) => void
+  onToggleLowInfo: (next: boolean) => void
   onOpen: (item: TrainingCase) => void
   queueHref: (cases: TrainingCase[]) => string
 }) {
@@ -438,6 +465,7 @@ function CaseList({
             </select>
           ) : null}
           <IncludeBSwitch checked={includeB} onChange={onToggleB} />
+          <IncludeLowInfoSwitch checked={includeLowInfo} onChange={onToggleLowInfo} />
         </div>
         {relaxed ? (
           <p className="mt-2 rounded-lg bg-amber-soft/50 px-2.5 py-1.5 text-[10px] text-amber">

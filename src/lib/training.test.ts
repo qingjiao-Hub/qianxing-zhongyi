@@ -1,16 +1,20 @@
 import { beforeEach, describe, expect, it } from 'vitest'
 import {
   buildCrossTable,
+  buildFormulaLexicon,
   citedOriginalSymptom,
   filterTrainingCases,
   loadTrainingData,
   normalizeFallbackCases,
   normalizeV2Cases,
   resetTrainingDataCache,
+  stepOneView,
   validateAnswers,
   visibleCases,
   type TrainingCase,
 } from './training'
+import formulasJson from '../../public/data/formulas.json'
+import casesJson from '../../public/data/medical-cases-v2.json'
 
 function makeCase(overrides: Partial<TrainingCase> = {}): TrainingCase {
   return {
@@ -33,6 +37,9 @@ function makeCase(overrides: Partial<TrainingCase> = {}): TrainingCase {
     original_text: '太阳中风，头痛发热汗出恶风。',
     clause_refs: ['shanghan#12'],
     confidence: 'A',
+    symptoms_text: '发热汗出恶风，脉浮缓',
+    pulse: '脉浮缓',
+    low_info: false,
     ...overrides,
   }
 }
@@ -165,5 +172,46 @@ describe('训练题库与筛选', () => {
     expect(validateAnswers(full)).toBeNull()
     expect(citedOriginalSymptom('发热汗出', item)).toBe(true)
     expect(citedOriginalSymptom('我觉得是虚', item)).toBe(false)
+  })
+
+  it('第 1 步不出现任何方剂药名、病机或方名', () => {
+    const lexicon = buildFormulaLexicon(formulasJson)!
+    const allCases = normalizeV2Cases(casesJson).cases
+    for (const item of allCases) {
+      const view = stepOneView(item, lexicon)
+      const rendered = [view.chief, view.symptoms, view.pulse].filter(Boolean).join('\n')
+      for (const herb of lexicon.herbNames) {
+        expect(rendered, `${item.case_id} 泄漏药名 ${herb}`).not.toContain(herb)
+      }
+    }
+
+    const synthetic = makeCase({
+      pattern: 'UNIQUE_PATTERN_TEXT',
+      formula_primary: 'UNIQUE_FORMULA_TEXT',
+      outcome: 'UNIQUE_OUTCOME_TEXT',
+      symptoms_text: '发热汗出恶风',
+    })
+    const view = stepOneView(synthetic, lexicon)
+    const rendered = [view.chief, view.symptoms, view.pulse].filter(Boolean).join('\n')
+    expect(rendered).not.toContain(synthetic.pattern)
+    expect(rendered).not.toContain(synthetic.formula_primary)
+    expect(rendered).not.toContain(synthetic.outcome ?? '')
+  })
+
+  it('脉象为原文未载时不生成脉象行', () => {
+    const view = stepOneView(makeCase({ pulse: '原文未载' }), null)
+    expect(view.pulse).toBeNull()
+  })
+
+  it('低信息量样本默认不进入列表，开关后才出现', () => {
+    const low = makeCase({ case_id: 'low', low_info: true, symptoms_text: '发热。' })
+    const normal = makeCase({ case_id: 'normal', low_info: false, symptoms_text: '发热汗出恶风' })
+    expect(visibleCases([low, normal], false).map((item) => item.case_id)).toEqual(['normal'])
+    expect(visibleCases([low, normal], false, true).map((item) => item.case_id)).toEqual([
+      'low',
+      'normal',
+    ])
+    const filtered = filterTrainingCases([low, normal], { includeB: false })
+    expect(filtered.cases.map((item) => item.case_id)).toEqual(['normal'])
   })
 })

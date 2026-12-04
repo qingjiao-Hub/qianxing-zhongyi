@@ -9,7 +9,7 @@ export function TrainStatsPage() {
   const { data, error } = useTrainingData()
   const [params, setParams] = useSearchParams()
   const includeB = params.get('b') === '1'
-  const cases = data ? visibleCases(data.cases, includeB) : []
+  const cases = data ? visibleCases(data.cases, includeB, true) : []
   const allCases = data?.cases ?? []
   const table = data ? buildCrossTable(cases) : null
 
@@ -62,7 +62,7 @@ export function TrainStatsPage() {
               <div className="rounded-2xl border border-paper-line/80 bg-paper-light px-3 py-2.5">
                 <p className="text-[9px] text-ink-faint">A 级口径</p>
                 <p className="mt-0.5 font-serif text-[19px] text-ink">
-                  {visibleCases(allCases, false).length}
+                  {visibleCases(allCases, false, true).length}
                   <span className="ml-1 text-[10px] font-sans text-ink-faint">案</span>
                 </p>
               </div>
