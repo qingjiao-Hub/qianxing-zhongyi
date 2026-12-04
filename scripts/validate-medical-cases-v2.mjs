@@ -1,0 +1,190 @@
+#!/usr/bin/env node
+/**
+ * 校验 public/data/medical-cases-v2.json（医案题库 v2，前端运行时数据）。
+ *
+ * 检查项：
+ *  1. 总数 230–270
+ *  2. 必填字段非空；four_diagnoses 四诊齐全
+ *  3. case_id 唯一
+ *  4. formula_primary 全部命中 formulas.json 的方名
+ *  5. clause_refs 全部能在 shanghan/jingui/shennong 数据里解析到
+ *  6. 未归六经比例 ≤ 35%
+ *  7. original_text 能在 source_locator 指向的原文件里找到
+ *  8. category_l1 全部在 category-map.json 的大类集合内
+ *
+ * 用法：node scripts/validate-medical-cases-v2.mjs
+ */
+
+import { readFileSync } from 'node:fs'
+import { dirname, join, resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+const __dirname = dirname(fileURLToPath(import.meta.url))
+const ROOT = resolve(__dirname, '..')
+const DATA = join(ROOT, 'data')
+const PUB = join(ROOT, 'public', 'data')
+const RAW = 'D:\\中医古籍数据处理\\raw\\tcm-books'
+
+const readJson = (p) => JSON.parse(readFileSync(p, 'utf-8'))
+const cases = readJson(join(PUB, 'medical-cases-v2.json'))
+const formulas = readJson(join(DATA, 'formulas.json'))
+const categoryMap = readJson(join(PUB, 'category-map.json'))
+const shanghan = readJson(join(DATA, 'shanghan.json'))
+const jingui = readJson(join(DATA, 'jingui.json'))
+const shennong = readJson(join(DATA, 'shennong.json'))
+
+const errors = []
+const warns = []
+const fail = (msg) => errors.push(msg)
+
+const REQUIRED = [
+  'case_id', 'source_book', 'source_volume', 'source_chapter', 'category_l1',
+  'source_locator', 'physician', 'dynasty', 'six_channel', 'chief_complaint',
+  'pattern', 'formula', 'formula_primary', 'outcome', 'pitfall', 'original_text',
+  'confidence',
+]
+const FOUR = ['inspection', 'auscultation_olfaction', 'inquiry', 'palpation']
+const SIX = new Set(['太阳', '阳明', '少阳', '太阴', '少阴', '厥阴', '未归'])
+
+// 1. 数量
+if (cases.length < 230 || cases.length > 270) {
+  fail(`总数 ${cases.length} 不在 230–270 区间`)
+}
+
+// 2. 必填字段
+for (const c of cases) {
+  for (const key of REQUIRED) {
+    if (typeof c[key] !== 'string' || !c[key].trim()) {
+      fail(`${c.case_id ?? '?'} 字段 ${key} 为空`)
+    }
+  }
+  const fd = c.four_diagnoses
+  if (!fd || typeof fd !== 'object') {
+    fail(`${c.case_id} 缺少 four_diagnoses`)
+  } else {
+    for (const key of FOUR) {
+      if (typeof fd[key] !== 'string' || !fd[key].trim()) {
+        fail(`${c.case_id} four_diagnoses.${key} 为空`)
+      }
+    }
+  }
+  if (!SIX.has(c.six_channel)) fail(`${c.case_id} six_channel 非法：${c.six_channel}`)
+  if (!['A', 'B'].includes(c.confidence)) fail(`${c.case_id} confidence 非法：${c.confidence}`)
+}
+
+// 3. case_id 唯一
+const idSeen = new Set()
+for (const c of cases) {
+  if (idSeen.has(c.case_id)) fail(`case_id 重复：${c.case_id}`)
+  idSeen.add(c.case_id)
+}
+
+// 4. formula_primary
+const formulaNames = new Set(formulas.map((f) => f.formula_name))
+for (const c of cases) {
+  if (!formulaNames.has(c.formula_primary)) {
+    fail(`${c.case_id} formula_primary 不在方剂表：${c.formula_primary}`)
+  }
+  if (c.formula !== c.formula_primary) {
+    warns.push(`${c.case_id} formula 与 formula_primary 不一致`)
+  }
+}
+
+// 5. clause_refs
+const clauseIds = {
+  shanghan: new Set(),
+  jingui: new Set(),
+  shennong: new Set(),
+}
+for (const [book, data] of [['shanghan', shanghan], ['jingui', jingui], ['shennong', shennong]]) {
+  for (const chapter of data.chapters) {
+    for (const item of chapter.items) {
+      clauseIds[book].add(`shanghan#${item.number}`.replace('shanghan', book))
+      clauseIds[book].add(String(item.id))
+    }
+  }
+}
+for (const c of cases) {
+  if (!Array.isArray(c.clause_refs)) {
+    fail(`${c.case_id} clause_refs 不是数组`)
+    continue
+  }
+  if (c.clause_refs.length > 3) fail(`${c.case_id} clause_refs 超过 3 条`)
+  for (const ref of c.clause_refs) {
+    const m = /^(shanghan|jingui|shennong)#(.+)$/.exec(ref)
+    if (!m) {
+      fail(`${c.case_id} clause_refs 格式错误：${ref}`)
+      continue
+    }
+    const [, book, id] = m
+    const ok = clauseIds[book].has(`${book}#${id}`) || clauseIds[book].has(id)
+    if (!ok) fail(`${c.case_id} clause_refs 无法解析：${ref}`)
+  }
+}
+
+// 6. 未归比例
+const unassigned = cases.filter((c) => c.six_channel === '未归').length
+const ratio = unassigned / cases.length
+if (ratio > 0.35) fail(`未归六经比例 ${(ratio * 100).toFixed(1)}% 超过 35%`)
+
+// 8. 分类
+const catSet = new Set(Object.values(categoryMap))
+for (const c of cases) {
+  if (!catSet.has(c.category_l1)) fail(`${c.case_id} category_l1 不在归一表：${c.category_l1}`)
+}
+
+// 7. original_text 复核（按 locator 回原文件取行）
+const fileCache = new Map()
+const decoder = new TextDecoder('gb18030')
+function linesOf(file) {
+  if (!fileCache.has(file)) {
+    const buf = readFileSync(join(RAW, file))
+    fileCache.set(file, decoder.decode(buf).split('\n'))
+  }
+  return fileCache.get(file)
+}
+const squash = (s) => s.replace(/[\s\u3000\u00a0]+/g, '')
+
+let checked = 0
+for (const c of cases) {
+  const m = /^(.+?)#L(\d+)$/.exec(c.source_locator)
+  if (!m) {
+    fail(`${c.case_id} source_locator 格式错误：${c.source_locator}`)
+    continue
+  }
+  const [, file, lineStr] = m
+  const line = Number(lineStr)
+  let lines
+  try {
+    lines = linesOf(file)
+  } catch {
+    fail(`${c.case_id} 找不到源文件：${file}`)
+    continue
+  }
+  const window = squash(lines.slice(Math.max(0, line - 1), line - 1 + 800).join(''))
+  const target = squash(c.original_text)
+  if (!window.includes(target)) {
+    fail(`${c.case_id} original_text 在 ${c.source_locator} 附近找不到`)
+    continue
+  }
+  const head = squash(lines[line - 1] ?? '')
+  if (!head.includes(squash(c.original_text.slice(0, 8)))) {
+    warns.push(`${c.case_id} 起始 8 字不在 locator 行首行内`)
+  }
+  checked += 1
+}
+
+const conf = { A: 0, B: 0 }
+for (const c of cases) conf[c.confidence] += 1
+
+console.log(`医案 ${cases.length} 条 | A=${conf.A} B=${conf.B} | 未归 ${unassigned} (${(ratio * 100).toFixed(1)}%) | 原文复核 ${checked} 条通`)
+if (warns.length) {
+  console.log(`提示 ${warns.length} 条：`)
+  for (const w of warns.slice(0, 5)) console.log('  -', w)
+}
+if (errors.length) {
+  console.error(`\n校验失败 ${errors.length} 项：`)
+  for (const e of errors.slice(0, 30)) console.error('  ✗', e)
+  process.exit(1)
+}
+console.log('全部校验通过')
