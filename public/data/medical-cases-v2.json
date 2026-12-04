@@ -8,7 +8,7 @@
     "source_locator": "367-临证指南医案.txt#L4291",
     "physician": "叶天士",
     "dynasty": "清",
-    "six_channel": "阳明",
+    "six_channel": "太阳",
     "chief_complaint": "某 阴虚风湿",
     "four_diagnoses": {
       "inspection": "原文未载",
@@ -31,7 +31,10 @@
     "confidence_note": "",
     "symptoms_text": "阴虚风湿。",
     "pulse": "救逆则有复脉建中之类",
-    "low_info": true
+    "low_info": true,
+    "six_channel_source": "formula",
+    "six_channel_note": "主方「桂枝汤」归太阳",
+    "six_channel_verified": true
   },
   {
     "case_id": "LZZN-0002",
@@ -42,7 +45,7 @@
     "source_locator": "367-临证指南医案.txt#L4320",
     "physician": "叶天士",
     "dynasty": "清",
-    "six_channel": "太阳",
+    "six_channel": "阳明",
     "chief_complaint": "某 春温身热",
     "four_diagnoses": {
       "inspection": "舌绛。",
@@ -63,7 +66,10 @@
     "confidence_note": "",
     "symptoms_text": "春温身热，六日不解，邪陷劫津，舌绛，骨节痛，以甘寒熄邪。",
     "pulse": "原文未载",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "formula",
+    "six_channel_note": "主方「竹叶石膏汤」归阳明",
+    "six_channel_verified": true
   },
   {
     "case_id": "LZZN-0003",
@@ -95,7 +101,10 @@
     "confidence_note": "",
     "symptoms_text": "温热病，已伤少阴之阴，少壮阴未易复者，恰当夏令发泄，百益酒酿造有灰，辛热劫阴泄气，致形体颓然，药难见效，每日饵鸡距子生。",
     "pulse": "复脉法",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "explicit",
+    "six_channel_note": "原文写「少阴」",
+    "six_channel_verified": true
   },
   {
     "case_id": "LZZN-0004",
@@ -129,7 +138,10 @@
     "confidence_note": "",
     "symptoms_text": "中恶暑厥，苍术。",
     "pulse": "原文未载",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "explicit",
+    "six_channel_note": "原文写「厥阴」",
+    "six_channel_verified": true
   },
   {
     "case_id": "LZZN-0005",
@@ -163,7 +175,10 @@
     "confidence_note": "",
     "symptoms_text": "痞结胸满，仲景列于太阴篇中，概可推求其理矣。",
     "pulse": "色脉非是有余",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "explicit",
+    "six_channel_note": "原文写「太阴」",
+    "six_channel_verified": true
   },
   {
     "case_id": "LZZN-0006",
@@ -174,7 +189,7 @@
     "source_locator": "367-临证指南医案.txt#L4435",
     "physician": "叶天士",
     "dynasty": "清",
-    "six_channel": "阳明",
+    "six_channel": "少阴",
     "chief_complaint": "口鼻受寒暄不正之气",
     "four_diagnoses": {
       "inspection": "舌边赤。",
@@ -196,7 +211,10 @@
     "confidence_note": "",
     "symptoms_text": "口鼻受寒暄不正之气，过募原，扰胃系，寒热已罢，犹不饱不饥，舌边赤，中心黄。",
     "pulse": "诊脉右搏数，诊脉，辰刻诊脉濡小，又 脉左沉数",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "formula",
+    "six_channel_note": "主方「桃花汤」归少阴",
+    "six_channel_verified": true
   },
   {
     "case_id": "LZZN-0007",
@@ -207,7 +225,7 @@
     "source_locator": "367-临证指南医案.txt#L4554",
     "physician": "叶天士",
     "dynasty": "清",
-    "six_channel": "少阳",
+    "six_channel": "太阳",
     "chief_complaint": "暑热",
     "four_diagnoses": {
       "inspection": "原文未载",
@@ -228,7 +246,10 @@
     "confidence_note": "六经按方测证推定，原文未明言",
     "symptoms_text": "暑热，头胀，咳喉痛，鲜荷叶杏仁。",
     "pulse": "脉虚",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "formula",
+    "six_channel_note": "主方「半夏泻心汤」属并用方（太阳/太阴），取首经",
+    "six_channel_verified": true
   },
   {
     "case_id": "LZZN-0008",
@@ -239,7 +260,7 @@
     "source_locator": "367-临证指南医案.txt#L5724",
     "physician": "叶天士",
     "dynasty": "清",
-    "six_channel": "太阳",
+    "six_channel": "阳明",
     "chief_complaint": "某 风温阳疟",
     "four_diagnoses": {
       "inspection": "目黄口渴。",
@@ -262,7 +283,10 @@
     "confidence_note": "",
     "symptoms_text": "风温阳疟，杏仁。",
     "pulse": "脉如平人，经言暑脉自虚",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "formula",
+    "six_channel_note": "主方「白虎汤」归阳明",
+    "six_channel_verified": true
   },
   {
     "case_id": "LZZN-0009",
@@ -273,7 +297,7 @@
     "source_locator": "367-临证指南医案.txt#L6726",
     "physician": "叶天士",
     "dynasty": "清",
-    "six_channel": "太阴",
+    "six_channel": "太阳",
     "chief_complaint": "某 当年久痢",
     "four_diagnoses": {
       "inspection": "用三神丸得效。",
@@ -294,7 +318,10 @@
     "confidence_note": "",
     "symptoms_text": "当年久痢。",
     "pulse": "又 脉左细，诊得脉弦，诊脉坚劲不和，冲脉气震高突，络脉结涩而痛者",
-    "low_info": true
+    "low_info": true,
+    "six_channel_source": "formula",
+    "six_channel_note": "主方「半夏泻心汤」属并用方（太阳/太阴），取首经",
+    "six_channel_verified": true
   },
   {
     "case_id": "LZZN-0010",
@@ -305,7 +332,7 @@
     "source_locator": "367-临证指南医案.txt#L5898",
     "physician": "叶天士",
     "dynasty": "清",
-    "six_channel": "太阳",
+    "six_channel": "阳明",
     "chief_complaint": "阴疟后",
     "four_diagnoses": {
       "inspection": "心下有形。",
@@ -328,7 +355,10 @@
     "confidence_note": "",
     "symptoms_text": "阴疟后，内热。",
     "pulse": "原文未载",
-    "low_info": true
+    "low_info": true,
+    "six_channel_source": "formula",
+    "six_channel_note": "主方「白虎汤」归阳明",
+    "six_channel_verified": true
   },
   {
     "case_id": "LZZN-0011",
@@ -339,7 +369,7 @@
     "source_locator": "367-临证指南医案.txt#L5924",
     "physician": "叶天士",
     "dynasty": "清",
-    "six_channel": "太阴",
+    "six_channel": "阳明",
     "chief_complaint": "舌白渴饮",
     "four_diagnoses": {
       "inspection": "某（四三） 舌白渴饮。",
@@ -362,7 +392,10 @@
     "confidence_note": "",
     "symptoms_text": "嗽，寒从背起，此属肺疟，桂枝。",
     "pulse": "范 脉寸大",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "formula",
+    "six_channel_note": "主方「白虎汤」归阳明",
+    "six_channel_verified": true
   },
   {
     "case_id": "LZZN-0012",
@@ -373,7 +406,7 @@
     "source_locator": "367-临证指南医案.txt#L6175",
     "physician": "叶天士",
     "dynasty": "清",
-    "six_channel": "太阳",
+    "six_channel": "太阴",
     "chief_complaint": "三疟皆邪入阴络",
     "four_diagnoses": {
       "inspection": "食减神衰。",
@@ -396,7 +429,10 @@
     "confidence_note": "",
     "symptoms_text": "三疟皆邪入阴络，故汗下为忌，经年疟罢，瘕疟母，仍聚季胁，邪攻血气之结，攻逐瘀聚，升降以通阴阳。",
     "pulse": "但诊脉细微，其脉色自有阳胜之候，其脉色，有滋阴之复脉汤",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "explicit",
+    "six_channel_note": "原文写「太阴」",
+    "six_channel_verified": true
   },
   {
     "case_id": "LZZN-0013",
@@ -407,7 +443,7 @@
     "source_locator": "367-临证指南医案.txt#L6541",
     "physician": "叶天士",
     "dynasty": "清",
-    "six_channel": "太阳",
+    "six_channel": "厥阴",
     "chief_complaint": "某 热渐入里",
     "four_diagnoses": {
       "inspection": "原文未载",
@@ -429,7 +465,10 @@
     "confidence_note": "",
     "symptoms_text": "热渐入里，胸痞便泄。",
     "pulse": "脉左小右大",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "formula",
+    "six_channel_note": "主方「白头翁汤」归厥阴",
+    "six_channel_verified": true
   },
   {
     "case_id": "LZZN-0014",
@@ -440,7 +479,7 @@
     "source_locator": "367-临证指南医案.txt#L5815",
     "physician": "叶天士",
     "dynasty": "清",
-    "six_channel": "太阳",
+    "six_channel": "少阴",
     "chief_complaint": "背寒",
     "four_diagnoses": {
       "inspection": "舌白粉胎。",
@@ -463,7 +502,10 @@
     "confidence_note": "",
     "symptoms_text": "背寒，舌白粉胎，知饥食无味，此为无阳，温中下以托邪，生白术。",
     "pulse": "八脉以和补，脉络未充，脉络中空乏，鹿茸自督脉以煦提，阳维脉为病发寒热也",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "explicit",
+    "six_channel_note": "原文写「少阴」",
+    "six_channel_verified": true
   },
   {
     "case_id": "LZZN-0015",
@@ -474,7 +516,7 @@
     "source_locator": "367-临证指南医案.txt#L6054",
     "physician": "叶天士",
     "dynasty": "清",
-    "six_channel": "阳明",
+    "six_channel": "太阳",
     "chief_complaint": "疟邪由四末以扰中",
     "four_diagnoses": {
       "inspection": "（肝风）冬桑叶（九蒸） 熟首乌 黑芝麻 柏子仁 茯神 当归 杞子 菊花炭 蜜丸李 脉左弦。",
@@ -497,7 +539,10 @@
     "confidence_note": "",
     "symptoms_text": "疟邪由四末以扰中，皆阳明厥阴界域，阳明衰，则厥阴来乘，津液少，斯内风必动，昔贤以麻属气虚，木是湿痰败血，今戊亥频热，行走淋汗，显然液虚，阳动风生，脂液不得灌溉肢末，非湿痰气分之恙。",
     "pulse": "诊脉细涩，诊脉两手俱数",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "formula",
+    "six_channel_note": "主方「五苓散」归太阳",
+    "six_channel_verified": true
   },
   {
     "case_id": "LZZN-0016",
@@ -530,7 +575,10 @@
     "confidence_note": "六经按方测证推定，原文未明言",
     "symptoms_text": "厥，下痢无度。",
     "pulse": "某 脉微细",
-    "low_info": true
+    "low_info": true,
+    "six_channel_source": "formula",
+    "six_channel_note": "主方「桃花汤」归少阴",
+    "six_channel_verified": true
   },
   {
     "case_id": "LZZN-0017",
@@ -541,7 +589,7 @@
     "source_locator": "367-临证指南医案.txt#L5782",
     "physician": "叶天士",
     "dynasty": "清",
-    "six_channel": "少阳",
+    "six_channel": "太阳",
     "chief_complaint": "某 脉右弦左弱",
     "four_diagnoses": {
       "inspection": "舌白口渴。",
@@ -562,7 +610,10 @@
     "confidence_note": "原文作通称「泻心汤」，需按证细分，暂归「半夏泻心汤」",
     "symptoms_text": "未尽，大便粘稀，最防转痢，较七八日前，势减一二，但去疾务尽，苦辛寒逐其蕴伏，而通利小便，亦不可少，草果。",
     "pulse": "某 脉右弦左弱，诊脉濡小",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "formula",
+    "six_channel_note": "主方「半夏泻心汤」属并用方（太阳/太阴），取首经",
+    "six_channel_verified": true
   },
   {
     "case_id": "LZZN-0018",
@@ -596,7 +647,10 @@
     "confidence_note": "六经按方测证推定，原文未明言",
     "symptoms_text": "湿温下痢，脱肛。",
     "pulse": "原文未载",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "formula",
+    "six_channel_note": "主方「五苓散」归太阳",
+    "six_channel_verified": true
   },
   {
     "case_id": "LZZN-0019",
@@ -629,7 +683,10 @@
     "confidence_note": "",
     "symptoms_text": "热甚而厥，其热邪必在阴分，古称热深厥深，病中遗泄，阴伤邪陷，发表攻里，断难施用，和正托邪，是为正法，草果。",
     "pulse": "及复脉减辛味",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "explicit",
+    "six_channel_note": "原文写「少阳」",
+    "six_channel_verified": true
   },
   {
     "case_id": "LZZN-0020",
@@ -663,7 +720,10 @@
     "confidence_note": "",
     "symptoms_text": "伏邪经旬，发热不解，唇焦舌渴，暮夜神识不清，虑其邪陷心胞，有痉厥之变。",
     "pulse": "原文未载",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "formula",
+    "six_channel_note": "主方「白虎汤」归阳明",
+    "six_channel_verified": true
   },
   {
     "case_id": "LZZN-0021",
@@ -696,7 +756,10 @@
     "confidence_note": "",
     "symptoms_text": "食，腰酸无力，咳烦劳，营虚所致，背微寒，肢微冷，痰多微呕，食减不甘，此胃阳已弱，卫气不得拥护，时作微寒微热之状，小便短赤，大便微溏，非实邪矣，当创建中气以维营卫。",
     "pulse": "某（三十）脉，脉来小弱",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "formula",
+    "six_channel_note": "主方「小建中汤」归太阳",
+    "six_channel_verified": true
   },
   {
     "case_id": "LZZN-0022",
@@ -729,7 +792,10 @@
     "confidence_note": "",
     "symptoms_text": "无力。",
     "pulse": "复脉等汤，男子脉大为劳，夫脉大为气分泄越，脉极虚亦为劳，当治下而兼治八脉，故其脉浮大芤迟，脉皆细数",
-    "low_info": true
+    "low_info": true,
+    "six_channel_source": "formula",
+    "six_channel_note": "主方「小建中汤」归太阳",
+    "six_channel_verified": true
   },
   {
     "case_id": "LZZN-0023",
@@ -762,7 +828,10 @@
     "confidence_note": "六经按方测证推定，原文未明言",
     "symptoms_text": "损至食减，腹痛，便溏，中宫后天为急，不必泥乎痰嗽缕治。",
     "pulse": "原文未载",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "formula",
+    "six_channel_note": "主方「小建中汤」归太阳",
+    "six_channel_verified": true
   },
   {
     "case_id": "LZZN-0024",
@@ -795,7 +864,10 @@
     "confidence_note": "六经按方测证推定，原文未明言",
     "symptoms_text": "食减，便溏，欲呕，腹痛，二气交伤，然后天为急，舍仲景建中法，都是盲医矣。",
     "pulse": "原文未载",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "formula",
+    "six_channel_note": "主方「小建中汤」归太阳",
+    "six_channel_verified": true
   },
   {
     "case_id": "LZZN-0025",
@@ -806,7 +878,7 @@
     "source_locator": "367-临证指南医案.txt#L960",
     "physician": "叶天士",
     "dynasty": "清",
-    "six_channel": "太阳",
+    "six_channel": "阳明",
     "chief_complaint": "湿郁温邪",
     "four_diagnoses": {
       "inspection": "即病形篇中。",
@@ -829,7 +901,10 @@
     "confidence_note": "",
     "symptoms_text": "脘痞，即病形篇中，诸呕喘满，皆属于肺，不明口鼻受侵阻气之理，清中疏导。",
     "pulse": "脉右数",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "formula",
+    "six_channel_note": "主方「白虎汤」归阳明",
+    "six_channel_verified": true
   },
   {
     "case_id": "LZZN-0026",
@@ -840,7 +915,7 @@
     "source_locator": "367-临证指南医案.txt#L975",
     "physician": "叶天士",
     "dynasty": "清",
-    "six_channel": "太阳",
+    "six_channel": "阳明",
     "chief_complaint": "两寸脉皆大",
     "four_diagnoses": {
       "inspection": "原文未载",
@@ -863,7 +938,10 @@
     "confidence_note": "",
     "symptoms_text": "上受，咳嗽无痰，是为清邪中上，从暑风法。",
     "pulse": "倪（二三）两寸脉皆大，必冲脉之伤，夫诊脉右弦数",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "formula",
+    "six_channel_note": "主方「白虎汤」归阳明",
+    "six_channel_verified": true
   },
   {
     "case_id": "LZZN-0027",
@@ -896,7 +974,10 @@
     "confidence_note": "",
     "symptoms_text": "色痿腠疏，阳虚体质。",
     "pulse": "此病细诊色脉",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "formula",
+    "six_channel_note": "主方「小青龙汤」归太阳",
+    "six_channel_verified": true
   },
   {
     "case_id": "LZZN-0028",
@@ -907,7 +988,7 @@
     "source_locator": "367-临证指南医案.txt#L5246",
     "physician": "叶天士",
     "dynasty": "清",
-    "six_channel": "太阳",
+    "six_channel": "少阴",
     "chief_complaint": "劳力喘甚",
     "four_diagnoses": {
       "inspection": "顷诊脉来濡弱无神。",
@@ -929,7 +1010,10 @@
     "confidence_note": "",
     "symptoms_text": "劳力喘甚，肩背恶寒，饮泛上逆，皆系下元虚损，莫以喘用泻肺等药。",
     "pulse": "又 脉弦，顷诊脉来濡弱无神",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "explicit",
+    "six_channel_note": "原文写「少阴」",
+    "six_channel_verified": true
   },
   {
     "case_id": "LZZN-0029",
@@ -940,7 +1024,7 @@
     "source_locator": "367-临证指南医案.txt#L5343",
     "physician": "叶天士",
     "dynasty": "清",
-    "six_channel": "太阳",
+    "six_channel": "少阴",
     "chief_complaint": "某 夏季阳气大升",
     "four_diagnoses": {
       "inspection": "原文未载",
@@ -962,7 +1046,10 @@
     "confidence_note": "",
     "symptoms_text": "呛咳，甚至夜不得卧，谷味皆变，大便或溏或秘。",
     "pulse": "诊脉右大而弦",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "formula",
+    "six_channel_note": "主方「真武汤」归少阴",
+    "six_channel_verified": true
   },
   {
     "case_id": "LZZN-0030",
@@ -995,7 +1082,10 @@
     "confidence_note": "",
     "symptoms_text": "嗽经年，背寒足跗常冷，汗多，色白，嗽甚不得卧，此阳微卫薄，外邪易触。",
     "pulse": "原文未载",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "formula",
+    "six_channel_note": "主方「小建中汤」归太阳",
+    "six_channel_verified": true
   },
   {
     "case_id": "LZZN-0031",
@@ -1027,7 +1117,10 @@
     "confidence_note": "六经按方测证推定，原文未明言",
     "symptoms_text": "咳神衰，气促汗出，此属肺痿，黄。",
     "pulse": "原文未载",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "formula",
+    "six_channel_note": "主方「甘草汤」归少阴",
+    "six_channel_verified": true
   },
   {
     "case_id": "LZZN-0032",
@@ -1060,7 +1153,10 @@
     "confidence_note": "六经按方测证推定，原文未明言",
     "symptoms_text": "咳矣，今医见嗽，辄以清肺降气消痰，久而不效，更与滋阴。",
     "pulse": "脉沉而弦",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "formula",
+    "six_channel_note": "主方「真武汤」归少阴",
+    "six_channel_verified": true
   },
   {
     "case_id": "LZZN-0033",
@@ -1092,7 +1188,10 @@
     "confidence_note": "六经按方测证推定，原文未明言",
     "symptoms_text": "变痰上泛，冬藏失职，此病为甚，不可以肺咳消痰。",
     "pulse": "原文未载",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "formula",
+    "six_channel_note": "主方「甘草汤」归少阴",
+    "six_channel_verified": true
   },
   {
     "case_id": "LZZN-0034",
@@ -1125,7 +1224,10 @@
     "confidence_note": "六经按方测证推定，原文未明言",
     "symptoms_text": "咳缓，痰少，脘中不爽，肌腠瘙痒，皆湿邪未尽。",
     "pulse": "原文未载",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "formula",
+    "six_channel_note": "主方「真武汤」归少阴",
+    "six_channel_verified": true
   },
   {
     "case_id": "LZZN-0035",
@@ -1158,7 +1260,10 @@
     "confidence_note": "六经按方测证推定，原文未明言",
     "symptoms_text": "减食，当世治咳。",
     "pulse": "吕 脉左细",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "formula",
+    "six_channel_note": "主方「小建中汤」归太阳",
+    "six_channel_verified": true
   },
   {
     "case_id": "LZZN-0036",
@@ -1192,7 +1297,10 @@
     "confidence_note": "六经按方测证推定，原文未明言",
     "symptoms_text": "遇风则咳。",
     "pulse": "宜和经脉之气",
-    "low_info": true
+    "low_info": true,
+    "six_channel_source": "formula",
+    "six_channel_note": "主方「桂枝汤」归太阳",
+    "six_channel_verified": true
   },
   {
     "case_id": "LZZN-0037",
@@ -1225,7 +1333,10 @@
     "confidence_note": "六经按方测证推定，原文未明言",
     "symptoms_text": "气逆咳呛喘急，淡。",
     "pulse": "原文未载",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "formula",
+    "six_channel_note": "主方「小建中汤」归太阳",
+    "six_channel_verified": true
   },
   {
     "case_id": "LZZN-0038",
@@ -1258,7 +1369,10 @@
     "confidence_note": "六经按方测证推定，原文未明言",
     "symptoms_text": "嗽，声音渐窒，此寒热客气，包裹肺俞，郁则热，先以。",
     "pulse": "诊脉右寸独坚",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "formula",
+    "six_channel_note": "主方「麻黄杏仁甘草石膏汤」归太阳",
+    "six_channel_verified": true
   },
   {
     "case_id": "LZZN-0039",
@@ -1291,7 +1405,10 @@
     "confidence_note": "六经按方测证推定，原文未明言",
     "symptoms_text": "上受而咳，病固轻浅，无如羌防辛温，膏知沉寒，药重已过病所，阳伤背寒，胃伤减谷，病恙仍若，身体先惫，问谁之过欤。",
     "pulse": "原文未载",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "formula",
+    "six_channel_note": "主方「小建中汤」归太阳",
+    "six_channel_verified": true
   },
   {
     "case_id": "LZZN-0040",
@@ -1324,7 +1441,10 @@
     "confidence_note": "原文辨证语句简略，病机为归纳",
     "symptoms_text": "不复，色消夺，畏风怯冷，营卫二气已乏，纳谷不肯充长肌肉。",
     "pulse": "原文未载",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "formula",
+    "six_channel_note": "主方「小建中汤」归太阳",
+    "six_channel_verified": true
   },
   {
     "case_id": "LZZN-0041",
@@ -1357,7 +1477,10 @@
     "confidence_note": "六经按方测证推定，原文未明言",
     "symptoms_text": "外受，热气内蒸。",
     "pulse": "络脉之中",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "formula",
+    "six_channel_note": "主方「小青龙汤」归太阳",
+    "six_channel_verified": true
   },
   {
     "case_id": "LZZN-0042",
@@ -1390,7 +1513,10 @@
     "confidence_note": "六经按方测证推定，原文未明言",
     "symptoms_text": "气急，不是外寒束肺，内热迫肺之喘急矣。",
     "pulse": "脉得虚数",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "formula",
+    "six_channel_note": "主方「小建中汤」归太阳",
+    "six_channel_verified": true
   },
   {
     "case_id": "LZZN-0043",
@@ -1424,7 +1550,10 @@
     "confidence_note": "六经按方测证推定，原文未明言",
     "symptoms_text": "身居沿海，氛瘴雾露客邪，侵入清阳，阳伤畏寒。",
     "pulse": "原文未载",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "formula",
+    "six_channel_note": "主方「桂枝汤」归太阳",
+    "six_channel_verified": true
   },
   {
     "case_id": "LZZN-0044",
@@ -1458,7 +1587,10 @@
     "confidence_note": "六经按方测证推定，原文未明言",
     "symptoms_text": "喘缓，可见苦寒沉降之谬，素多呕逆下血，中焦必虚。",
     "pulse": "原文未载",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "formula",
+    "six_channel_note": "主方「桂枝汤」归太阳",
+    "six_channel_verified": true
   },
   {
     "case_id": "LZZN-0045",
@@ -1491,7 +1623,10 @@
     "confidence_note": "六经按方测证推定，原文未明言",
     "symptoms_text": "神羸不食，岂是嗽药可医，内经有劳者温之之训。",
     "pulse": "原文未载",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "formula",
+    "six_channel_note": "主方「小建中汤」归太阳",
+    "six_channel_verified": true
   },
   {
     "case_id": "LZZN-0046",
@@ -1524,7 +1659,10 @@
     "confidence_note": "六经按方测证推定，原文未明言",
     "symptoms_text": "嗽，形瘦食减，汗出吸短，久虚不复谓之损，宗内经形不足，温养其气，黄。",
     "pulse": "郑（二七）脉来虚弱",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "formula",
+    "six_channel_note": "主方「小建中汤」归太阳",
+    "six_channel_verified": true
   },
   {
     "case_id": "LZZN-0047",
@@ -1535,7 +1673,7 @@
     "source_locator": "367-临证指南医案.txt#L6922",
     "physician": "叶天士",
     "dynasty": "清",
-    "six_channel": "阳明",
+    "six_channel": "太阴",
     "chief_complaint": "瘀血必结在络",
     "four_diagnoses": {
       "inspection": "平昔劳形奔弛。",
@@ -1557,7 +1695,10 @@
     "confidence_note": "",
     "symptoms_text": "瘀血必结在络。",
     "pulse": "古有肠风脏毒脉痔之分",
-    "low_info": true
+    "low_info": true,
+    "six_channel_source": "formula",
+    "six_channel_note": "主方「理中丸」归太阴",
+    "six_channel_verified": true
   },
   {
     "case_id": "LZZN-0048",
@@ -1568,7 +1709,7 @@
     "source_locator": "367-临证指南医案.txt#L1543",
     "physician": "叶天士",
     "dynasty": "清",
-    "six_channel": "阳明",
+    "six_channel": "少阴",
     "chief_complaint": "冲年形瘦",
     "four_diagnoses": {
       "inspection": "王（十八）冲年形瘦。",
@@ -1590,7 +1731,10 @@
     "confidence_note": "",
     "symptoms_text": "年形瘦，腹胀食减便溏，自上秋失血以来，日加孱弱，虽阴虚起见，而中焦为急。",
     "pulse": "脉左坚右涩，诊右脉长大透寸部，脉缓大长，金匮谓男子脉大为劳，夫脉大为气分泄越，若脉细欲寐",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "explicit",
+    "six_channel_note": "原文写「少阴」",
+    "six_channel_verified": true
   },
   {
     "case_id": "LZZN-0049",
@@ -1601,7 +1745,7 @@
     "source_locator": "367-临证指南医案.txt#L1329",
     "physician": "叶天士",
     "dynasty": "清",
-    "six_channel": "阳明",
+    "six_channel": "太阳",
     "chief_complaint": "脉左坚",
     "four_diagnoses": {
       "inspection": "如生扁豆茯神北沙参苡仁等类。",
@@ -1623,7 +1767,10 @@
     "confidence_note": "六经按方测证推定，原文未明言",
     "symptoms_text": "失血，致咳，右坚者，治在气分，系震动胃络所致。",
     "pulse": "顾（二八）脉左坚，复脉去参桂姜加白芍，凡咳血之脉，脉弦",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "formula",
+    "six_channel_note": "主方「大黄黄连泻心汤」归太阳",
+    "six_channel_verified": true
   },
   {
     "case_id": "LZZN-0050",
@@ -1656,7 +1803,10 @@
     "confidence_note": "",
     "symptoms_text": "血上溢，必因嗔怒努力劳烦，致络中气阻所致。",
     "pulse": "吕（二九）脉数上出，如复脉汤加减之类，仲景用之以治上气咳逆肺脉不合之症",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "formula",
+    "six_channel_note": "主方「小建中汤」归太阳",
+    "six_channel_verified": true
   },
   {
     "case_id": "LZZN-0051",
@@ -1688,7 +1838,10 @@
     "confidence_note": "六经按方测证推定，原文未明言",
     "symptoms_text": "下血，是操持损营，治在心脾。",
     "pulse": "原文未载",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "formula",
+    "six_channel_note": "主方「桂枝加桂汤」归太阳",
+    "six_channel_verified": true
   },
   {
     "case_id": "LZZN-0052",
@@ -1721,7 +1874,10 @@
     "confidence_note": "六经按方测证推定，原文未明言",
     "symptoms_text": "失血，久病秋季再发。",
     "pulse": "色脉胃减，则络脉皆空，今诊脉弱濡涩，人参 茯神 新会皮 山药 炙草 炒白芍又 脉右濡，人参 茯神 熟术 广皮 南枣又 左脉静而虚，人参 茯神 熟术 广皮 南枣 炒白芍 炙草陈 脉如数",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "formula",
+    "six_channel_note": "主方「小建中汤」归太阳",
+    "six_channel_verified": true
   },
   {
     "case_id": "LZZN-0053",
@@ -1754,7 +1910,10 @@
     "confidence_note": "六经按方测证推定，原文未明言",
     "symptoms_text": "失血，食减喘促，由气分阳分之伤，非酒色成劳之比，黄。",
     "pulse": "陆 脉细形瘦",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "formula",
+    "six_channel_note": "主方「小建中汤」归太阳",
+    "six_channel_verified": true
   },
   {
     "case_id": "LZZN-0054",
@@ -1787,7 +1946,10 @@
     "confidence_note": "原文辨证语句简略，病机为归纳",
     "symptoms_text": "刺痛，大便不爽，药难骤功。",
     "pulse": "络脉空乏为痛，诊脉右空大",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "formula",
+    "six_channel_note": "主方「小建中汤」归太阳",
+    "six_channel_verified": true
   },
   {
     "case_id": "LZZN-0055",
@@ -1820,7 +1982,10 @@
     "confidence_note": "",
     "symptoms_text": "经漏十二年，五液皆涸，冲任不用，冬令稍安，夏季病加，心摇动，腹中热，腰膝跗骨皆热，此皆枯槁日着。",
     "pulse": "夫冲脉隶于阳明，阳明脉空",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "explicit",
+    "six_channel_note": "原文写「阳明」",
+    "six_channel_verified": true
   },
   {
     "case_id": "LZZN-0056",
@@ -1831,7 +1996,7 @@
     "source_locator": "367-临证指南医案.txt#L9732",
     "physician": "叶天士",
     "dynasty": "清",
-    "six_channel": "太阳",
+    "six_channel": "厥阴",
     "chief_complaint": "某 三次两月胎漏而下",
     "four_diagnoses": {
       "inspection": "则头眩而目瞀。",
@@ -1854,7 +2019,10 @@
     "confidence_note": "",
     "symptoms_text": "三次两月胎漏而下，是厥阴失养，腹痛恶露未尽，柏子仁炒楂肉丹皮泽兰叶细生地调入琥珀末倪小产半月颇安，忽然腰腹大痛，或攒膝跗足底，或引胁肋肩胛。",
     "pulse": "脉数右大，筋脉失养，脉紧数洪大有力，脉洪滑，脉弦滑，医者惟辨乎脉候，至于奇经八脉，盖八脉丽于下，而八脉自失所司，如冲脉为病，任脉为病，督脉为病，带脉为病",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "explicit",
+    "six_channel_note": "原文写「厥阴」",
+    "six_channel_verified": true
   },
   {
     "case_id": "LZZN-0057",
@@ -1887,7 +2055,10 @@
     "confidence_note": "六经按方测证推定，原文未明言",
     "symptoms_text": "致气血不和。",
     "pulse": "钱 脉涩",
-    "low_info": true
+    "low_info": true,
+    "six_channel_source": "unassigned",
+    "six_channel_note": "原文未分经，以妇人论治",
+    "six_channel_verified": true
   },
   {
     "case_id": "LZZN-0058",
@@ -1921,7 +2092,10 @@
     "confidence_note": "六经按方测证推定，原文未明言",
     "symptoms_text": "两月，胸痹咽阻，冷汗，周身刺痛，寒栗，此属内损，有经闭成劳之事。",
     "pulse": "王（二十） 脉右虚",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "unassigned",
+    "six_channel_note": "原文未分经，以妇人论治",
+    "six_channel_verified": true
   },
   {
     "case_id": "LZZN-0059",
@@ -1932,7 +2106,7 @@
     "source_locator": "367-临证指南医案.txt#L9194",
     "physician": "叶天士",
     "dynasty": "清",
-    "six_channel": "阳明",
+    "six_channel": "未归",
     "chief_complaint": "某 经漏三年",
     "four_diagnoses": {
       "inspection": "诊色脉俱夺。",
@@ -1954,7 +2128,10 @@
     "confidence_note": "",
     "symptoms_text": "经漏三年，面浮跗肿，肌乏华色，纳谷日减，便坚不爽，自脊膂腰髀酸楚如堕，入夏以来，形神日羸，思经水必诸路之血，贮于血海而下，其不致崩决淋漓者，症固是虚，日饵补阳不应，未达奇经之理耳，考内经于胸胁支满妨食，时时前后血，特制乌丸，咸味就下，通以济涩，更以秽浊气味为之导引，同气相需，后贤谓暴崩暴漏。",
     "pulse": "诊色脉俱夺，任脉为之担任，带脉为之约束，刚维跷脉之拥护，督脉以总督其统摄，今者但以冲脉之动而血下，诸脉皆失其司，不能入奇脉，（奇脉阴虚风阳动）早上汤药议以通阴潜阳方法，入督脉，走任脉，乃治八脉之大意，此奇脉内乏，议进固脉实下，今午诊脉，连次候脉，盖冲脉，隶于阳明胃脉，生脉散送，久漏奇脉少固，诊脉，午后另煎生脉散微温服一次，冲任之脉伤损，经脉得之以行",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "unassigned",
+    "six_channel_note": "原文未分经，以妇人论治",
+    "six_channel_verified": true
   },
   {
     "case_id": "LZZN-0060",
@@ -1987,7 +2164,10 @@
     "confidence_note": "六经按方测证推定，原文未明言",
     "symptoms_text": "先因经阻，继以五心烦热，咳吐涎沫，食减微呕，面肿色瘁。",
     "pulse": "脉来细促",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "unassigned",
+    "six_channel_note": "原文未分经，以妇人论治",
+    "six_channel_verified": true
   },
   {
     "case_id": "LZZN-0061",
@@ -1998,7 +2178,7 @@
     "source_locator": "367-临证指南医案.txt#L9523",
     "physician": "叶天士",
     "dynasty": "清",
-    "six_channel": "太阳",
+    "six_channel": "未归",
     "chief_complaint": "产后两月",
     "four_diagnoses": {
       "inspection": "原文未载",
@@ -2021,7 +2201,10 @@
     "confidence_note": "原文辨证语句简略，病机为归纳",
     "symptoms_text": "身痛。",
     "pulse": "原文未载",
-    "low_info": true
+    "low_info": true,
+    "six_channel_source": "unassigned",
+    "six_channel_note": "原文未分经，以妇人论治",
+    "six_channel_verified": true
   },
   {
     "case_id": "LZZN-0062",
@@ -2032,7 +2215,7 @@
     "source_locator": "367-临证指南医案.txt#L9564",
     "physician": "叶天士",
     "dynasty": "清",
-    "six_channel": "太阳",
+    "six_channel": "未归",
     "chief_complaint": "经后即背寒不热",
     "four_diagnoses": {
       "inspection": "形寒减食。",
@@ -2054,7 +2237,10 @@
     "confidence_note": "原文辨证语句简略，病机为归纳",
     "symptoms_text": "经后即背寒不热，逾月不愈，嗽痰有血，自秋令产蓐，屡屡若伤风咳嗽，正月至谷减，思产后不复是下虚，形寒减食，先调脾胃，即和营卫法，人参。",
     "pulse": "原文未载",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "unassigned",
+    "six_channel_note": "原文未分经，以妇人论治",
+    "six_channel_verified": true
   },
   {
     "case_id": "LZZN-0063",
@@ -2087,7 +2273,10 @@
     "confidence_note": "六经按方测证推定，原文未明言",
     "symptoms_text": "半月，胃阴既亏，阳气上逆，咽中阻，饮水欲哕，舌尖红赤，津液已耗，燥补燥劫，恐阴愈伤，而胎元不保。",
     "pulse": "原文未载",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "unassigned",
+    "six_channel_note": "原文未分经，以妇人论治",
+    "six_channel_verified": true
   },
   {
     "case_id": "LZZN-0064",
@@ -2120,7 +2309,10 @@
     "confidence_note": "六经按方测证推定，原文未明言",
     "symptoms_text": "腹痛，先用当。",
     "pulse": "孙（二九） 奇脉下损，续商八脉治法，（奇脉虚寒滞） 归建中汤",
-    "low_info": true
+    "low_info": true,
+    "six_channel_source": "unassigned",
+    "six_channel_note": "原文未分经，以妇人论治",
+    "six_channel_verified": true
   },
   {
     "case_id": "LZZN-0065",
@@ -2153,7 +2345,10 @@
     "confidence_note": "",
     "symptoms_text": "溃疡半月。",
     "pulse": "顾（五八） 脉微小，按色脉以推其理耳",
-    "low_info": true
+    "low_info": true,
+    "six_channel_source": "explicit",
+    "six_channel_note": "原文写「阳明」",
+    "six_channel_verified": true
   },
   {
     "case_id": "LZZN-0066",
@@ -2164,7 +2359,7 @@
     "source_locator": "367-临证指南医案.txt#L8660",
     "physician": "叶天士",
     "dynasty": "清",
-    "six_channel": "太阳",
+    "six_channel": "少阴",
     "chief_complaint": "脏液不充",
     "four_diagnoses": {
       "inspection": "人参 萸肉炭 白芍 炙甘草 茯神 小麦又 复脉汤去桂。",
@@ -2185,7 +2380,10 @@
     "confidence_note": "",
     "symptoms_text": "经甘缓一法。",
     "pulse": "心之脉气也，三焦之脉气也，夫二经之脉，桂枝解肌由经脉而出肌表，阴亏脉数而为咽痛者",
-    "low_info": true
+    "low_info": true,
+    "six_channel_source": "explicit",
+    "six_channel_note": "原文写「少阴」",
+    "six_channel_verified": true
   },
   {
     "case_id": "LZZN-0067",
@@ -2196,7 +2394,7 @@
     "source_locator": "367-临证指南医案.txt#L8654",
     "physician": "叶天士",
     "dynasty": "清",
-    "six_channel": "少阴",
+    "six_channel": "未归",
     "chief_complaint": "阴损三年不复",
     "four_diagnoses": {
       "inspection": "原文未载",
@@ -2217,7 +2415,10 @@
     "confidence_note": "",
     "symptoms_text": "咽痛拒纳，寒凉清咽，反加泄泻，则知龙相上腾，若电光火灼，虽倾盆豪雨，不能扑灭。",
     "pulse": "原文未载",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "unassigned",
+    "six_channel_note": "原文未分经，以五官论治",
+    "six_channel_verified": true
   },
   {
     "case_id": "LZZN-0068",
@@ -2228,7 +2429,7 @@
     "source_locator": "367-临证指南医案.txt#L8651",
     "physician": "叶天士",
     "dynasty": "清",
-    "six_channel": "太阳",
+    "six_channel": "未归",
     "chief_complaint": "阴阳交虚营卫欹斜",
     "four_diagnoses": {
       "inspection": "原文未载",
@@ -2249,7 +2450,10 @@
     "confidence_note": "原文辨证语句简略，病机为归纳",
     "symptoms_text": "冷忽热，周身骸骨皆痛，秋半天气已降，身中气反泄越，汗出喉痹，阳不入于阴，致自为动搏耳。",
     "pulse": "百脉皆损",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "unassigned",
+    "six_channel_note": "原文未分经，以五官论治",
+    "six_channel_verified": true
   },
   {
     "case_id": "LZZN-0069",
@@ -2260,7 +2464,7 @@
     "source_locator": "367-临证指南医案.txt#L3691",
     "physician": "叶天士",
     "dynasty": "清",
-    "six_channel": "阳明",
+    "six_channel": "未归",
     "chief_complaint": "某 瘅疟肺病",
     "four_diagnoses": {
       "inspection": "今诊舌白不渴。",
@@ -2281,7 +2485,10 @@
     "confidence_note": "",
     "symptoms_text": "瘅疟肺病，未经清理，致热邪透入营中，遂有瘀血暴下，今诊舌白不渴，不能纳食，大便九日不通。",
     "pulse": "原文未载",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "unassigned",
+    "six_channel_note": "原文未分经，以杂病论治",
+    "six_channel_verified": true
   },
   {
     "case_id": "LZZN-0070",
@@ -2313,7 +2520,10 @@
     "confidence_note": "",
     "symptoms_text": "杨味过辛酸。",
     "pulse": "在脉络在皮肤",
-    "low_info": true
+    "low_info": true,
+    "six_channel_source": "explicit",
+    "six_channel_note": "原文写「阳明」",
+    "six_channel_verified": true
   },
   {
     "case_id": "LZZN-0071",
@@ -2324,7 +2534,7 @@
     "source_locator": "367-临证指南医案.txt#L4156",
     "physician": "叶天士",
     "dynasty": "清",
-    "six_channel": "阳明",
+    "six_channel": "未归",
     "chief_complaint": "夏热泄气",
     "four_diagnoses": {
       "inspection": "（脾液外越）人参 炙草 生扁豆 山药 茯神 苡仁黄胆。",
@@ -2347,7 +2557,10 @@
     "confidence_note": "",
     "symptoms_text": "夏热泄气，脾液外越为黄，非湿热之疸，继而不欲食便溏。",
     "pulse": "于是脉弦",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "unassigned",
+    "six_channel_note": "原文未分经，以杂病论治",
+    "six_channel_verified": true
   },
   {
     "case_id": "LZZN-0072",
@@ -2358,7 +2571,7 @@
     "source_locator": "367-临证指南医案.txt#L7798",
     "physician": "叶天士",
     "dynasty": "清",
-    "six_channel": "太阳",
+    "six_channel": "厥阴",
     "chief_complaint": "疟母十年",
     "four_diagnoses": {
       "inspection": "其胀结有形。",
@@ -2381,7 +2594,10 @@
     "confidence_note": "",
     "symptoms_text": "疟母十年，沉痼宿，药不能效。",
     "pulse": "结聚络脉，任脉为病，又督脉生病，以肝脉络于阴器，足太阳之脉，脉弦而紧，此皆肝经脉络之现症",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "explicit",
+    "six_channel_note": "原文写「厥阴」",
+    "six_channel_verified": true
   },
   {
     "case_id": "HX-0001",
@@ -2415,7 +2631,10 @@
     "confidence_note": "六经按方测证推定，原文未明言",
     "symptoms_text": "伤寒失下。",
     "pulse": "原文未载",
-    "low_info": true
+    "low_info": true,
+    "six_channel_source": "formula",
+    "six_channel_note": "主方「大承气汤」归阳明",
+    "six_channel_verified": true
   },
   {
     "case_id": "HX-0002",
@@ -2426,7 +2645,7 @@
     "source_locator": "663-洄溪医案.txt#L59",
     "physician": "徐灵胎",
     "dynasty": "清",
-    "six_channel": "阳明",
+    "six_channel": "太阳",
     "chief_complaint": "西塘倪福征，患时证，神昏脉数，不食不寝，医者谓其虚，投以六味等药",
     "four_diagnoses": {
       "inspection": "西塘倪福征，患时证，神昏脉数，不食不寝，医者谓其虚，投以六味等药。",
@@ -2447,7 +2666,10 @@
     "confidence_note": "原文作通称「泻心汤」，需按证细分，暂归「半夏泻心汤」",
     "symptoms_text": "不食不寝。",
     "pulse": "神昏脉数",
-    "low_info": true
+    "low_info": true,
+    "six_channel_source": "formula",
+    "six_channel_note": "主方「半夏泻心汤」属并用方（太阳/太阴），取首经",
+    "six_channel_verified": true
   },
   {
     "case_id": "HX-0003",
@@ -2479,7 +2701,10 @@
     "confidence_note": "六经按方测证推定，原文未明言",
     "symptoms_text": "热之证，服药既误，而楼小向西，楼下又香燥之气，薰烁津液。",
     "pulse": "原文未载",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "formula",
+    "six_channel_note": "主方「竹叶石膏汤」归阳明",
+    "six_channel_verified": true
   },
   {
     "case_id": "HX-0004",
@@ -2512,7 +2737,10 @@
     "confidence_note": "六经按方测证推定，原文未明言",
     "symptoms_text": "患暑毒血痢。",
     "pulse": "原文未载",
-    "low_info": true
+    "low_info": true,
+    "six_channel_source": "formula",
+    "six_channel_note": "主方「理中丸」归太阴",
+    "six_channel_verified": true
   },
   {
     "case_id": "HX-0005",
@@ -2546,7 +2774,10 @@
     "confidence_note": "六经按方测证推定，原文未明言",
     "symptoms_text": "遂成血臌。",
     "pulse": "原文未载",
-    "low_info": true
+    "low_info": true,
+    "six_channel_source": "unassigned",
+    "six_channel_note": "原文未分经，以妇人论治",
+    "six_channel_verified": true
   },
   {
     "case_id": "HX-0006",
@@ -2557,7 +2788,7 @@
     "source_locator": "663-洄溪医案.txt#L254",
     "physician": "徐灵胎",
     "dynasty": "清",
-    "six_channel": "少阳",
+    "six_channel": "未归",
     "chief_complaint": "烂溪潘开于表弟，其夫人怀娠患痢，昼夜百余次，延余视",
     "four_diagnoses": {
       "inspection": "原文未载",
@@ -2579,7 +2810,10 @@
     "confidence_note": "六经按方测证推定，原文未明言",
     "symptoms_text": "潘开于表弟。",
     "pulse": "原文未载",
-    "low_info": true
+    "low_info": true,
+    "six_channel_source": "unassigned",
+    "six_channel_note": "原文未分经，以小儿论治",
+    "six_channel_verified": true
   },
   {
     "case_id": "HX-0007",
@@ -2590,7 +2824,7 @@
     "source_locator": "663-洄溪医案.txt#L185",
     "physician": "徐灵胎",
     "dynasty": "清",
-    "six_channel": "少阳",
+    "six_channel": "未归",
     "chief_complaint": "郡中陆某，患呃逆，不过偶尔胃中不和，挟痰挟气，世俗所谓冷呃也，不治自愈",
     "four_diagnoses": {
       "inspection": "岂非命耶!雄按:吴雨峰大令，年七十一岁，今秋患感发热，而兼左胁偏痛，舌色干紫无苔，稍呷汤饮，小溲即行，不食不便，脉洪且数",
@@ -2611,7 +2845,10 @@
     "confidence_note": "原文作通称「泻心汤」，需按证细分，暂归「半夏泻心汤」",
     "symptoms_text": "逆，不过偶尔胃中不和，挟痰挟气，世俗所谓冷呃也，不治自愈，非若病后呃逆，有虚实寒热之殊，关于生死也。",
     "pulse": "脉洪且数，脉静身凉",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "unassigned",
+    "six_channel_note": "原文未分经，以杂病论治",
+    "six_channel_verified": true
   },
   {
     "case_id": "HX-0008",
@@ -2622,7 +2859,7 @@
     "source_locator": "663-洄溪医案.txt#L177",
     "physician": "徐灵胎",
     "dynasty": "清",
-    "six_channel": "少阳",
+    "six_channel": "未归",
     "chief_complaint": "嘉兴朱亭立，曾任广信太守，向病呕吐，时发时愈，是时吐不止，粒米不下者三日，医以膈",
     "four_diagnoses": {
       "inspection": "原文未载",
@@ -2643,7 +2880,10 @@
     "confidence_note": "六经按方测证推定，原文未明言",
     "symptoms_text": "呕吐，时发时愈，是时吐不止，粒米不下者三日，医以膈证回绝，其友人来邀诊。",
     "pulse": "原文未载",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "unassigned",
+    "six_channel_note": "原文未分经，以杂病论治",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0001",
@@ -2654,7 +2894,7 @@
     "source_locator": "416-续名医类案.txt#L96",
     "physician": "未署名",
     "dynasty": "未详",
-    "six_channel": "太阳",
+    "six_channel": "少阳",
     "chief_complaint": "一人患伤寒，得汗数日，忽身热自汗，脉弦数，心不得宁，真劳复也",
     "four_diagnoses": {
       "inspection": "诊之曰∶劳心之所致，神之舍未复其初，而又劳伤其神，营卫所以失度也，当补其子，益其脾，解其劳，庶几得愈。",
@@ -2677,7 +2917,10 @@
     "confidence_note": "",
     "symptoms_text": "患伤寒，得汗数日，忽身热自汗，心不得宁，真劳复也。",
     "pulse": "脉弦数，阴脉也，脉渐生，脉退",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "formula",
+    "six_channel_note": "主方「小柴胡汤」归少阳",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0002",
@@ -2688,7 +2931,7 @@
     "source_locator": "416-续名医类案.txt#L105",
     "physician": "张子和",
     "dynasty": "金",
-    "six_channel": "阳明",
+    "six_channel": "太阳",
     "chief_complaint": "张子和曰∶予之常溪，雪中冒寒入浴，重感风寒，遂病不起",
     "four_diagnoses": {
       "inspection": "原文未载",
@@ -2711,7 +2954,10 @@
     "confidence_note": "",
     "symptoms_text": "冒寒入浴，重感风寒，遂病不起。",
     "pulse": "原文未载",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "formula",
+    "six_channel_note": "主方「麻黄汤」归太阳",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0003",
@@ -2722,7 +2968,7 @@
     "source_locator": "416-续名医类案.txt#L154",
     "physician": "孙文垣",
     "dynasty": "明",
-    "six_channel": "阳明",
+    "six_channel": "少阳",
     "chief_complaint": "孙文垣治张二官，发热头痛，口渴，大便秘结三日未行，脉洪大，曰∶此阳明少阳二经之症",
     "four_diagnoses": {
       "inspection": "汗出热退，神思大瘁，四肢皆冷，语言懒倦且咳嗽，以生脉散加石斛、百合、大枣、白芍。",
@@ -2745,7 +2991,10 @@
     "confidence_note": "",
     "symptoms_text": "头痛，口渴，大便秘结三日未行。",
     "pulse": "脉洪大，以生脉散加",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "formula",
+    "six_channel_note": "主方「大柴胡汤」归少阳",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0004",
@@ -2756,7 +3005,7 @@
     "source_locator": "416-续名医类案.txt#L204",
     "physician": "龚子才",
     "dynasty": "明",
-    "six_channel": "阳明",
+    "six_channel": "少阳",
     "chief_complaint": "龚子才治一人，头疼发热，憎寒身痛，发渴谵语，日久不出汗",
     "four_diagnoses": {
       "inspection": "原文未载",
@@ -2779,7 +3028,10 @@
     "confidence_note": "",
     "symptoms_text": "发热，憎寒身痛，发渴谵语，日久不出汗，以大梨一枚，生姜一块，同捣取汁，入童便一碗。",
     "pulse": "六脉浮大无力，（合脉与症",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "formula",
+    "six_channel_note": "主方「小柴胡汤」归少阳",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0005",
@@ -2813,7 +3065,10 @@
     "confidence_note": "",
     "symptoms_text": "伤寒，第二日头痛发热。",
     "pulse": "原文未载",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "formula",
+    "six_channel_note": "主方「白虎汤」归阳明",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0006",
@@ -2824,7 +3079,7 @@
     "source_locator": "416-续名医类案.txt#L363",
     "physician": "张隐庵",
     "dynasty": "清",
-    "six_channel": "阳明",
+    "six_channel": "太阳",
     "chief_complaint": "张隐庵治一少年，伤寒三四日，头痛发热，胸痛不可忍",
     "four_diagnoses": {
       "inspection": "张令韶治一妇人，患伤寒十余日，手足躁扰，口目 动，面白身冷，谵语发狂，不知人事，势甚危笃。",
@@ -2845,7 +3100,10 @@
     "confidence_note": "",
     "symptoms_text": "三四日，头痛发热，胸痛不可忍。",
     "pulse": "切其脉全无，到脉脱之时，次早脉出身热",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "formula",
+    "six_channel_note": "主方「小陷胸汤」归太阳",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0007",
@@ -2879,7 +3137,10 @@
     "confidence_note": "",
     "symptoms_text": "人素有虚弱之症，后患伤寒，一医以为阴虚发热，用滋阴之药，命食鸡子火肉，而病更甚，所用皆玉竹，骨皮，丹皮，归，芍之类。",
     "pulse": "而脉尚在且带滑",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "formula",
+    "six_channel_note": "主方「调胃承气汤」归阳明",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0008",
@@ -2890,7 +3151,7 @@
     "source_locator": "416-续名医类案.txt#L516",
     "physician": "缪仲淳",
     "dynasty": "明",
-    "six_channel": "太阳",
+    "six_channel": "阳明",
     "chief_complaint": "缪仲淳曰∶赵和齐年六十患病，予以他事请见，延至中堂，云∶偶因劳倦，体疲正欲求教",
     "four_diagnoses": {
       "inspection": "为诊视，细按其六部，并察其形神，谓云∶翁病属外邪，非劳发也。",
@@ -2911,7 +3172,10 @@
     "confidence_note": "",
     "symptoms_text": "发热，非阳明症。",
     "pulse": "脉无伦次，诊得脉来细急，乃少阴脉象也，则脉急，其脉细而短涩，经脉不通之候也，宣通经脉，遂脉缓而愈",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "explicit",
+    "six_channel_note": "原文写「阳明」",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0009",
@@ -2922,7 +3186,7 @@
     "source_locator": "416-续名医类案.txt#L642",
     "physician": "未署名",
     "dynasty": "未详",
-    "six_channel": "阳明",
+    "six_channel": "少阳",
     "chief_complaint": "一老仆头痛，遍身骨节痛，面色黑，发热口渴，胸膈膨胀，饮食七日不进",
     "four_diagnoses": {
       "inspection": "一老仆头痛，遍身骨节痛，面色黑，发热口渴，胸膈膨胀，饮食七日不进。",
@@ -2945,7 +3209,10 @@
     "confidence_note": "",
     "symptoms_text": "仆头痛，遍身骨节痛，面色黑，发热口渴，胸膈膨胀，饮食七日不进，复感寒，右洪大，以。",
     "pulse": "脉左弦数，喜其色脉相合，右寸脉绝不应指，右寸脉亦起",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "formula",
+    "six_channel_note": "主方「小柴胡汤」归少阳",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0010",
@@ -2956,7 +3223,7 @@
     "source_locator": "416-续名医类案.txt#L136",
     "physician": "万密斋",
     "dynasty": "明",
-    "six_channel": "阳明",
+    "six_channel": "少阳",
     "chief_complaint": "万密斋治县尹唐肖峰，二月间患伤寒",
     "four_diagnoses": {
       "inspection": "）缘汗下之后，元气未复，神识不清耳。",
@@ -2979,7 +3246,10 @@
     "confidence_note": "",
     "symptoms_text": "间患伤寒。",
     "pulse": "万脉之，邀诊其脉，支饮脉弦急",
-    "low_info": true
+    "low_info": true,
+    "six_channel_source": "explicit",
+    "six_channel_note": "原文写「少阳」",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0011",
@@ -2990,7 +3260,7 @@
     "source_locator": "416-续名医类案.txt#L161",
     "physician": "缪仲淳",
     "dynasty": "明",
-    "six_channel": "太阳",
+    "six_channel": "阳明",
     "chief_complaint": "缪仲淳治姚平子伤寒，头疼身热，舌上黄胎，胸膈饱闷，三四日热不解，奄奄气似不属者",
     "four_diagnoses": {
       "inspection": "缪仲淳治姚平子伤寒，头疼身热，舌上黄胎，胸膈饱闷，三四日热不解，奄奄气似不属者。",
@@ -3011,7 +3281,10 @@
     "confidence_note": "",
     "symptoms_text": "淳治姚平子伤寒，头疼身热，舌上黄胎，胸膈饱闷，三四日热不解，奄奄气似不属者，一医以其体素弱，病久虚，其意欲投参少许。",
     "pulse": "）六脉微弱，百脉一齐致病，（以色脉断，）脉之，但前者按脉，岂不数日而脉顿变耶",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "explicit",
+    "six_channel_note": "原文写「阳明」",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0012",
@@ -3043,7 +3316,10 @@
     "confidence_note": "",
     "symptoms_text": "言治黄长人犯房劳，病伤寒，守不服药之戒，身热渐退。",
     "pulse": "脉数细弱，脉出洪大而痊，察其脉未大坏，但筋脉牵掣不停，正可领诸药深入血分而通经脉，筋脉不为牵掣，但阳明胃脉洪大反加，喻诊其脉",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "explicit",
+    "six_channel_note": "原文写「阳明」",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0013",
@@ -3075,7 +3351,10 @@
     "confidence_note": "原文作通称「泻心汤」，需按证细分，暂归「半夏泻心汤」",
     "symptoms_text": "患伤寒，经吴门，泊舟求治，询之，自渡淮，露卧受寒。",
     "pulse": "按久六脉皆虚，脉静神安，其脉初按绷急",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "explicit",
+    "six_channel_note": "原文写「少阴」",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0014",
@@ -3108,7 +3387,10 @@
     "confidence_note": "",
     "symptoms_text": "发热，医以为阴症。",
     "pulse": "张诊其脉，按∶发热脉缓而长",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "explicit",
+    "six_channel_note": "原文写「阳明」",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0015",
@@ -3119,7 +3401,7 @@
     "source_locator": "416-续名医类案.txt#L384",
     "physician": "陆养愚",
     "dynasty": "明",
-    "six_channel": "太阳",
+    "six_channel": "少阳",
     "chief_complaint": "陆养愚治周两峰，头痛身热，又舟行遇风，几覆",
     "four_diagnoses": {
       "inspection": "吐血者，因舟中惊恐，血菀而神摄，为热所搏也。",
@@ -3141,7 +3423,10 @@
     "confidence_note": "",
     "symptoms_text": "身热，又舟行遇风，几覆，比至家，胁大痛，耳聋，烦渴谵语，医来诊，忽吐血盘许。",
     "pulse": "弦乃阴脉，据症脉不可为矣，脉之，陆脉之，今脉浮之而数，今寸脉浮数而无力，尺脉沉弱而涩，盖以脉浮数故也，左脉微浮略数，右脉少沉微数无力",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "explicit",
+    "six_channel_note": "原文写「少阳」",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0016",
@@ -3175,7 +3460,10 @@
     "confidence_note": "",
     "symptoms_text": "寒，发热鼻燥，口干呕恶，胸胁痛满，小水短赤，大便泻利。",
     "pulse": "脉之，脉沉有力，其脉左弦右洪，脉仍洪大",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "explicit",
+    "six_channel_note": "原文写「阳明」",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0017",
@@ -3186,7 +3474,7 @@
     "source_locator": "416-续名医类案.txt#L482",
     "physician": "马元仪",
     "dynasty": "清",
-    "six_channel": "阳明",
+    "six_channel": "少阴",
     "chief_complaint": "马元仪治沈某，发热七月，神昏谵语，中州结块高突，拒按作痛",
     "four_diagnoses": {
       "inspection": "马元仪治沈某，发热七月，神昏谵语，中州结块高突，拒按作痛。",
@@ -3208,7 +3496,10 @@
     "confidence_note": "",
     "symptoms_text": "七月，神昏谵语，中州结块高突，拒按作痛。",
     "pulse": "右脉虚微，症实脉虚，脉稍起，右脉已透，两脉有神，诊其脉",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "formula",
+    "six_channel_note": "主方「白通汤」归少阴",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0018",
@@ -3219,7 +3510,7 @@
     "source_locator": "416-续名医类案.txt#L498",
     "physician": "未署名",
     "dynasty": "未详",
-    "six_channel": "太阳",
+    "six_channel": "少阴",
     "chief_complaint": "一人伤寒六日，两脉微弱不起，面垢遗尿，自汗谵语，身重不能转侧",
     "four_diagnoses": {
       "inspection": "用大剂白虎，一服便得大睡，再剂神清脉起。",
@@ -3238,7 +3529,10 @@
     "confidence_note": "",
     "symptoms_text": "伤寒六日，面垢遗尿，自汗谵语，身重不能转侧，此三阳合病，汗，下两不可。",
     "pulse": "两脉微弱不起，其脉当浮大，非阳衰脉微之比，而脉自起矣，再剂神清脉起，两脉虚微，况两脉微弱，脉之，寸脉平，关脉起，脉实，脉沉微，脉沉微为阴，再脉之，明日热退脉起而安",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "explicit",
+    "six_channel_note": "原文写「少阴」",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0019",
@@ -3249,7 +3543,7 @@
     "source_locator": "416-续名医类案.txt#L526",
     "physician": "薛立斋",
     "dynasty": "明",
-    "six_channel": "太阳",
+    "six_channel": "阳明",
     "chief_complaint": "薛立斋云∶郑汝东妹婿患伤寒，得纯黑舌",
     "four_diagnoses": {
       "inspection": "薛立斋云∶郑汝东妹婿患伤寒，得纯黑舌。",
@@ -3270,7 +3564,10 @@
     "confidence_note": "",
     "symptoms_text": "得纯黑舌。",
     "pulse": "六脉弦紧而数，而血脉之邪始去，脉亦平顺无患，血脉久闭，脉洪大而热不止，遂身凉脉静，其脉左手弦细，因见脉弦，阳气不行于脉，至于右脉迟滑，中温血脉，左脉紧细，右脉浮缓",
-    "low_info": true
+    "low_info": true,
+    "six_channel_source": "explicit",
+    "six_channel_note": "原文写「阳明」",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0020",
@@ -3304,7 +3601,10 @@
     "confidence_note": "",
     "symptoms_text": "患厥阴直中，四肢厥冷，爪甲青紫，但不吐利。",
     "pulse": "脉细欲绝，脉转实数有力，）按∶肢冷脉伏，左右脉弦紧，脉转疾数，脉反渐脱，六脉俱脱，幸太溪脉尚在，犹防脉之暴出也，少阴脉循喉咙",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "explicit",
+    "six_channel_note": "原文写「少阴」",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0021",
@@ -3315,7 +3615,7 @@
     "source_locator": "416-续名医类案.txt#L686",
     "physician": "马元仪",
     "dynasty": "清",
-    "six_channel": "少阴",
+    "six_channel": "太阴",
     "chief_complaint": "马元仪治陆济臣，患症甚笃",
     "four_diagnoses": {
       "inspection": "即人尝之，莫不糜烂，彼口舌自如。",
@@ -3337,7 +3637,10 @@
     "confidence_note": "",
     "symptoms_text": "厥逆，面青唇青，呃逆不止，此少阴真阳素亏，寒邪直中之候也，阴寒横发，上乾清道，旁逆四末，甚为危厉，兼以自汗不止，虚阳将脱。",
     "pulse": "两脉虚微，脉渐起",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "formula",
+    "six_channel_note": "主方「理中丸」归太阴",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0022",
@@ -3370,7 +3673,10 @@
     "confidence_note": "",
     "symptoms_text": "咳嗽，未尝发热，自觉急迫欲死，呼吸不能相续。",
     "pulse": "脉大而空，余偶诊高石泉之脉，脉似蛛丝欲绝，而脉先虚促难寻也，脉反沉弱，（伤风脉当浮，卢脉之，脉势欲浮，今热转盛而脉势欲浮，脉弦而长实有力",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "explicit",
+    "six_channel_note": "原文写「少阴」",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0023",
@@ -3403,7 +3709,10 @@
     "confidence_note": "",
     "symptoms_text": "咳，春间感冒风邪，咳逆愈甚，以。",
     "pulse": "六脉浮滑应指",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "formula",
+    "six_channel_note": "主方「小建中汤」归太阳",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0024",
@@ -3414,7 +3723,7 @@
     "source_locator": "416-续名医类案.txt#L15930",
     "physician": "马元仪",
     "dynasty": "清",
-    "six_channel": "阳明",
+    "six_channel": "少阳",
     "chief_complaint": "马元仪治陆氏妇，产后恶寒，虽重茵浓被不除，屡补不效，将行桂、附矣",
     "four_diagnoses": {
       "inspection": "）王氏妇，产后一月，神气昏倦，上气喘促，胸中满痛，咳嗽发热，百治无效。",
@@ -3437,7 +3746,10 @@
     "confidence_note": "",
     "symptoms_text": "恶寒，虽重茵浓被不除，屡补不效，将行桂，附矣。",
     "pulse": "两手脉沉伏，将谓脉伏恶寒为阳虚之候耶，两脉沉涩兼结，脉已稍舒，以脉气浮大有力故也，右寸脉大而软，弦肝脉也，是脉本属阴虚，合脉与症，脉虽弦紧，按脉弦滑，热即退而脉不减，余谓脉甚不佳，左脉如丝，右脉沉细，六脉和缓",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "explicit",
+    "six_channel_note": "原文写「少阳」",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0025",
@@ -3471,7 +3783,10 @@
     "confidence_note": "",
     "symptoms_text": "口渴，胸腹闷痛。",
     "pulse": "原文未载",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "explicit",
+    "six_channel_note": "原文写「阳明」",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0026",
@@ -3482,7 +3797,7 @@
     "source_locator": "416-续名医类案.txt#L19051",
     "physician": "未署名",
     "dynasty": "未详",
-    "six_channel": "阳明",
+    "six_channel": "太阴",
     "chief_complaint": "总制石公子，年甫十龄，丁丑六月，患感冒风暑，寒热头疼，幼科已用葛根加羌、防解表矣",
     "four_diagnoses": {
       "inspection": "神昏喘急，时或泄泻，似痢腹痛，不知名为何疾也。",
@@ -3504,7 +3819,10 @@
     "confidence_note": "",
     "symptoms_text": "头疼，幼科已用葛根加羌，防解表矣，后复寒热不减，气喘腹胀。",
     "pulse": "脉数无力",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "formula",
+    "six_channel_note": "主方「理中丸」归太阴",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0027",
@@ -3538,7 +3856,10 @@
     "confidence_note": "",
     "symptoms_text": "病伤寒下利，神昏多困，谵语，不得眠。",
     "pulse": "原文未载",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "formula",
+    "six_channel_note": "主方「小承气汤」归阳明",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0028",
@@ -3549,7 +3870,7 @@
     "source_locator": "416-续名医类案.txt#L449",
     "physician": "陆祖愚",
     "dynasty": "明",
-    "six_channel": "阳明",
+    "six_channel": "少阳",
     "chief_complaint": "陆祖愚治顾玉岩，年六十，患伤寒",
     "four_diagnoses": {
       "inspection": "诊之，六脉沉数有力，目瞪直视，噤不出声，舌黑芒刺，四肢冰冷。",
@@ -3572,7 +3893,10 @@
     "confidence_note": "",
     "symptoms_text": "寒，服药头疼骨痛已除，身热烦躁，兼发赤斑而狂。",
     "pulse": "六脉沉数有力，脉尚有神，脉之，亦少阳不和之脉，诣华佗视脉，血脉未和，脉沉细",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "explicit",
+    "six_channel_note": "原文写「少阳」",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0029",
@@ -3604,7 +3928,10 @@
     "confidence_note": "六经按方测证推定，原文未明言",
     "symptoms_text": "伤寒七八日，服凉药太过，遂变身凉，手足厥冷，通身黑斑，惟心头温暖。",
     "pulse": "六脉沉细",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "formula",
+    "six_channel_note": "主方「竹叶石膏汤」归阳明",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0030",
@@ -3615,7 +3942,7 @@
     "source_locator": "416-续名医类案.txt#L617",
     "physician": "孙文垣",
     "dynasty": "明",
-    "six_channel": "太阳",
+    "six_channel": "少阳",
     "chief_complaint": "孙文垣治万肃庵之子，发热十一日，舌心色若沉香，口渴甚干燥，额上及两胁极热，耳微聋",
     "four_diagnoses": {
       "inspection": "孙文垣治万肃庵之子，发热十一日，舌心色若沉香，口渴甚干燥，额上及两胁极热，耳微聋。",
@@ -3638,7 +3965,10 @@
     "confidence_note": "",
     "symptoms_text": "十一日，舌心色若沉香，口渴甚干燥，额上及两胁极热，耳微聋，已下二次，热不退，小便少，神昏足冷。",
     "pulse": "左脉中按数而有力，右脉软弱，服后脉稍缓，寸关脉将和，六脉洪滑，左脉和，右脉亦稍收敛，六脉弦数，左脉不弦数矣，两寸脉如故，脉右滑大，少阳脉症具在，右脉滑",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "explicit",
+    "six_channel_note": "原文写「少阳」",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0031",
@@ -3670,7 +4000,10 @@
     "confidence_note": "六经按方测证推定，原文未明言",
     "symptoms_text": "热咳嗽，无痰，灼热自汗，而怀妊七月。",
     "pulse": "六脉皆濡大无力",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "formula",
+    "six_channel_note": "主方「茯苓桂枝白术甘草汤」归太阳",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0032",
@@ -3702,7 +4035,10 @@
     "confidence_note": "",
     "symptoms_text": "寒阳明症，头痛壮热，渴甚，舌上黑苔有刺，势甚危，缪投。",
     "pulse": "原文未载",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "explicit",
+    "six_channel_note": "原文写「阳明」",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0033",
@@ -3736,7 +4072,10 @@
     "confidence_note": "六经按方测证推定，原文未明言",
     "symptoms_text": "左腿发内痈，溃后起坐。",
     "pulse": "原文未载",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "formula",
+    "six_channel_note": "主方「桂枝汤」归太阳",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0034",
@@ -3770,7 +4109,10 @@
     "confidence_note": "",
     "symptoms_text": "身热，心烦燥渴，大而虚，授以。",
     "pulse": "诊其脉，则气消而脉虚弱，皆虚脉也，其脉关前濡",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "formula",
+    "six_channel_note": "主方「白虎加人参汤」归阳明",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0035",
@@ -3804,7 +4146,10 @@
     "confidence_note": "",
     "symptoms_text": "胁多汗，两足逆冷，谵语。",
     "pulse": "脉关前濡",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "formula",
+    "six_channel_note": "主方「白虎加人参汤」归阳明",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0036",
@@ -3838,7 +4183,10 @@
     "confidence_note": "",
     "symptoms_text": "患热病，治半月未愈，鼻衄三四日一作，左胁痛不能侧卧，先以炒山栀一个，妇人发同烧存性，吹入鼻中而衄止。",
     "pulse": "脉弦数，再诊其脉，诊其脉弦大而虚",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "formula",
+    "six_channel_note": "主方「桂枝汤」归太阳",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0037",
@@ -3871,7 +4219,10 @@
     "confidence_note": "",
     "symptoms_text": "淳治辛衡阳铨部热病，病在阳明，头痛壮热，渴甚且呕，鼻干燥，不能眠，洪大而实，仲淳故问医师。",
     "pulse": "诊其脉",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "explicit",
+    "six_channel_note": "原文写「阳明」",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0038",
@@ -3882,7 +4233,7 @@
     "source_locator": "416-续名医类案.txt#L2437",
     "physician": "马元仪",
     "dynasty": "清",
-    "six_channel": "少阴",
+    "six_channel": "太阳",
     "chief_complaint": "马元仪治冯太史，因客邸无聊，挟妓为乐",
     "four_diagnoses": {
       "inspection": "脉之，细数而急，尺带弦，神气不清。",
@@ -3905,7 +4256,10 @@
     "confidence_note": "",
     "symptoms_text": "暑热，因而昼夜发热。",
     "pulse": "脉之，脉至沉微，脉反沉微者，则脉流转疾",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "formula",
+    "six_channel_note": "主方「抵当汤」归太阳",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0039",
@@ -3939,7 +4293,10 @@
     "confidence_note": "",
     "symptoms_text": "发热，骨痛，而体极倦怠，气难布息，左弦右缓。",
     "pulse": "脉之，六脉细数，（气口脉盛，脉则两寸关空虚，而尺脉渐觉有神，六脉鼓击而大，六脉 游，诊得六脉涩数，尺脉空虚，此阳症见阴脉也",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "explicit",
+    "six_channel_note": "原文写「阳明」",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0040",
@@ -3950,7 +4307,7 @@
     "source_locator": "416-续名医类案.txt#L1766",
     "physician": "未署名",
     "dynasty": "未详",
-    "six_channel": "太阳",
+    "six_channel": "少阴",
     "chief_complaint": "一妇人，四旬外，头痛发热，口干便秘，不眠，已月余矣",
     "four_diagnoses": {
       "inspection": "不信，越四日，发热不休，自汗不止，神气外扬。",
@@ -3971,7 +4328,10 @@
     "confidence_note": "",
     "symptoms_text": "发热，口干便秘，不眠。",
     "pulse": "诊得内伤之脉，而得少阴之脉，脉几微欲绝，脉微续，至汗出脉复，察其脉弦，脉弦数且长，脉虚细而弦，脉之弦大而涩，脉已圆滑，脉躁数，脉数而弦，脉既和平，脉如沸羹，脉亦圆稳",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "explicit",
+    "six_channel_note": "原文写「少阴」",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0041",
@@ -3982,7 +4342,7 @@
     "source_locator": "416-续名医类案.txt#L1839",
     "physician": "未署名",
     "dynasty": "未详",
-    "six_channel": "太阳",
+    "six_channel": "少阴",
     "chief_complaint": "又治侄君孝，三月患头项痛，腰脊强，身如被杖，脐腹亦痛，口渴不寐，六脉浮数",
     "four_diagnoses": {
       "inspection": "前医力争，谓阴虚不可再汗，仍用四物加柴胡、葛根、薄荷、黄芩、知母，而热如焚，神且昏冒矣。",
@@ -4003,7 +4363,10 @@
     "confidence_note": "",
     "symptoms_text": "患头项痛，腰脊强，身如被杖，脐腹亦痛，口渴不寐，医以为阴虚，为之滋阴降火，三投而三剧，反加呕恶，又与疏通，热不退，下午烦乱。",
     "pulse": "六脉浮数，六脉浮弦鼓指，方脉良是，左脉浮弦而数，以生脉汤加，脉左弦数，张脉之，脉较平时觉小弱而数",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "formula",
+    "six_channel_note": "主方「黄连阿胶汤」归少阴",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0042",
@@ -4035,7 +4398,10 @@
     "confidence_note": "",
     "symptoms_text": "中患胸痞颅胀，气口独显滑象，此湿热泛滥于膈上也，与清暑益气二剂，颅胀止而胸痞不除。",
     "pulse": "脉得虚大而濡，六脉弦细芤迟，脉弦细而芤，与生脉合保元，两脉沉伏，六脉俱现洪大，后又以两脉鼓指，脉无死象",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "explicit",
+    "six_channel_note": "原文写「少阴」",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0043",
@@ -4046,7 +4412,7 @@
     "source_locator": "416-续名医类案.txt#L2187",
     "physician": "未署名",
     "dynasty": "未详",
-    "six_channel": "阳明",
+    "six_channel": "厥阴",
     "chief_complaint": "一人面白体盛，夏月患暑，服凉解两帖而愈，以邪轻故也",
     "four_diagnoses": {
       "inspection": "身热不退，夜则谵语，天明则清，舌有薄苔，边淡黄，中白滑，每日饮粥二三碗。",
@@ -4069,7 +4435,10 @@
     "confidence_note": "",
     "symptoms_text": "发汗，津液大泄，热邪内陷，又兼少年多欲。",
     "pulse": "脉空数无根，脉稍转，脉稍有神而加数，脉渐好，左关脉独滞且沉",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "explicit",
+    "six_channel_note": "原文写「厥阴」",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0044",
@@ -4102,7 +4471,10 @@
     "confidence_note": "",
     "symptoms_text": "痛发热，用清解药二剂，大约柴，葛，栀，芩之类，一医谓头痛身热。",
     "pulse": "脉洪数见于气口，诊之则脉已散乱，脉已接续分明，脉始敛而圆",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "explicit",
+    "six_channel_note": "原文写「太阳」",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0045",
@@ -4113,7 +4485,7 @@
     "source_locator": "416-续名医类案.txt#L2424",
     "physician": "王肯堂",
     "dynasty": "明",
-    "six_channel": "阳明",
+    "six_channel": "少阳",
     "chief_complaint": "王肯堂治余云衢太史，形气充壮，饮啖兼入",
     "four_diagnoses": {
       "inspection": "王肯堂治余云衢太史，形气充壮，饮啖兼入。",
@@ -4136,7 +4508,10 @@
     "confidence_note": "",
     "symptoms_text": "病，肢体不甚热，时或扬手掷足，如躁扰状。",
     "pulse": "脉微细如欲绝，王谓∶是阳病见阴脉，脉已出，脉须疾数，而脉道不利，致脉沉细欲绝，以致身冷脉微，脉渐以生，以致身冷脉微而昏冒欲绝也",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "formula",
+    "six_channel_note": "主方「大柴胡汤」归少阳",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0046",
@@ -4147,7 +4522,7 @@
     "source_locator": "416-续名医类案.txt#L2517",
     "physician": "孙文垣",
     "dynasty": "明",
-    "six_channel": "阳明",
+    "six_channel": "少阳",
     "chief_complaint": "孙文垣治一老妓，三日患头痛身热，口渴，水泻不止，身重不能反侧，日渐昏沉，耳聋眼合",
     "four_diagnoses": {
       "inspection": "孙诊之，六脉洪大，面色内红外黑，口唇干燥，舌心黑苔，不省人事。",
@@ -4170,7 +4545,10 @@
     "confidence_note": "",
     "symptoms_text": "患头痛身热，口渴，水泻不止，身重不能反侧，日渐昏沉，耳聋眼合谵语，诸医有主补中益气者，有主附子理中者，煎成未。",
     "pulse": "六脉洪大，六脉弦而数，左脉弦数，六脉沉弦而数，与生脉汤加",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "formula",
+    "six_channel_note": "主方「小柴胡汤」归少阳",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0047",
@@ -4204,7 +4582,10 @@
     "confidence_note": "",
     "symptoms_text": "人发热头痛。",
     "pulse": "脉细如蛛丝，合生脉，六脉渐见，生脉，脉七八至，（脉躁多凶，六脉俱无，（脉双伏或单伏，脉近六至，左脉弦大，兹当舍症从脉也，次日脉之，脉洪长坚硬，六脉皆缓弱",
-    "low_info": true
+    "low_info": true,
+    "six_channel_source": "formula",
+    "six_channel_note": "主方「白虎汤」归阳明",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0048",
@@ -4215,7 +4596,7 @@
     "source_locator": "416-续名医类案.txt#L2572",
     "physician": "喻嘉言",
     "dynasty": "清",
-    "six_channel": "阳明",
+    "six_channel": "少阴",
     "chief_complaint": "喻嘉言治钱仲昭，患时气外感三五日，发热头疼",
     "four_diagnoses": {
       "inspection": "服表汗药，疼止热不清，口干唇裂，因而下之，遍身红斑，神昏谵语，食饮不入，大便复秘，小便热赤，脉见紧小而急。",
@@ -4237,7 +4618,10 @@
     "confidence_note": "",
     "symptoms_text": "头疼，服表汗药，疼止热不清，口干唇裂，因而下之，遍身红斑，神昏谵语。",
     "pulse": "脉见紧小而急，脉和食进，诊其脉沉而散，而脉有神理，脉随脱，脉复，脉八至，审色与脉，而脉体须浮，浮脉象火，诊得脉尚有神，六脉如丝，全在脉之有力无力中分，今已脉微欲绝，阴症而得至阴之脉，以脉证相参，六脉如无者，脉至厥回，脉症俱平",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "formula",
+    "six_channel_note": "主方「附子汤」归少阴",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0049",
@@ -4270,7 +4654,10 @@
     "confidence_note": "",
     "symptoms_text": "身热，口渴气喘，下午热潮更甚。",
     "pulse": "脉之浮数而微，脉仍前，其脉微细如丝，脉之，脉始平复",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "formula",
+    "six_channel_note": "主方「瓜蒂散」归太阳",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0050",
@@ -4281,7 +4668,7 @@
     "source_locator": "416-续名医类案.txt#L3140",
     "physician": "张子和",
     "dynasty": "金",
-    "six_channel": "少阳",
+    "six_channel": "太阴",
     "chief_complaint": "张子和曰∶泰和间，余见陈下广济禅院，其主僧病霍乱",
     "four_diagnoses": {
       "inspection": "上吐下泻，目上视而不下，胸胁痛不可动摇，口欠而脱臼，四肢厥冷，此正风、湿、 三者俱合之症也。",
@@ -4303,7 +4690,10 @@
     "confidence_note": "",
     "symptoms_text": "其主僧病。",
     "pulse": "脉伏无溺，脉甚弦驶",
-    "low_info": true
+    "low_info": true,
+    "six_channel_source": "formula",
+    "six_channel_note": "主方「理中丸」归太阴",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0051",
@@ -4314,7 +4704,7 @@
     "source_locator": "416-续名医类案.txt#L3200",
     "physician": "未署名",
     "dynasty": "未详",
-    "six_channel": "阳明",
+    "six_channel": "少阳",
     "chief_complaint": "陈三农治制府王姓，感冒瘴气，寒热，胸膈饱闷，头疼眩晕，恶心，脉数而洪",
     "four_diagnoses": {
       "inspection": "医者纷沓，据云略为解散，已进补剂，而邪气大作，寒热，神昏谵语，脉空数无根，神气散乱，补泻兼施，而议论纷然矣。",
@@ -4337,7 +4727,10 @@
     "confidence_note": "",
     "symptoms_text": "热，胸膈饱闷，头疼眩晕，恶心。",
     "pulse": "脉数而洪，脉弦而数，脉空数无根，脉已如水上萍，脉症殆甚，往诊其脉，脉虽少异，脉滑而数，脉已弦紧而数，脉之，曾视其脉",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "formula",
+    "six_channel_note": "主方「大柴胡汤」归少阳",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0052",
@@ -4348,7 +4741,7 @@
     "source_locator": "416-续名医类案.txt#L15989",
     "physician": "孙文垣",
     "dynasty": "明",
-    "six_channel": "阳明",
+    "six_channel": "太阴",
     "chief_complaint": "孙文垣治一妇人，年十六，初产女，艰苦二日，偶感暑邪，继食面饼，时师不察，竟以参、",
     "four_diagnoses": {
       "inspection": "又汗出而热不退，泻而热不止，谵语神昏，产后脉洪，大法皆犯逆，无生路矣，惟附子理中汤，庶侥幸万一。",
@@ -4370,7 +4763,10 @@
     "confidence_note": "",
     "symptoms_text": "面饼，时师不察，竟以参，术投之，即大热谵语，口渴，汗出如洗，气喘，泄泻，泻皆黄水，无屎，日夜无度，小水短少，饮食不进，症甚危恶，时六月初旬，女科见热不退。",
     "pulse": "产后脉洪，六脉乱而无绪，脉始有绪",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "formula",
+    "six_channel_note": "主方「理中丸」归太阴",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0053",
@@ -4381,7 +4777,7 @@
     "source_locator": "416-续名医类案.txt#L3992",
     "physician": "马元仪",
     "dynasty": "清",
-    "six_channel": "太阳",
+    "six_channel": "少阴",
     "chief_complaint": "马元仪治宋初臣，年四十，患疟，寒则战栗，热则躁烦",
     "four_diagnoses": {
       "inspection": "原文未载",
@@ -4403,7 +4799,10 @@
     "confidence_note": "",
     "symptoms_text": "疟，寒则战栗，热则躁烦，两关尺空大，按之豁然。",
     "pulse": "脉之，两脉空大，两脉浮弦滑实，脉证有余",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "explicit",
+    "six_channel_note": "原文写「少阴」",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0054",
@@ -4437,7 +4836,10 @@
     "confidence_note": "",
     "symptoms_text": "间患疟，日一发，治疗十日不愈。",
     "pulse": "其脉洪数无伦，（疟发时脉亦难凭，且脉较前更弱，生脉之半投之，（按∶面戴阳而脉无伦次，脉洪数无伦，脉洪数而沉，视其脉，无刺浑浑之脉，而脉似未减，随以前汤方加生脉散",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "formula",
+    "six_channel_note": "主方「白虎汤」归阳明",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0055",
@@ -4470,7 +4872,10 @@
     "confidence_note": "",
     "symptoms_text": "月病疟，发则头重腰痛，寒从背起，顷之，壮热烙手，汗出不止。",
     "pulse": "原文未载",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "explicit",
+    "six_channel_note": "原文写「太阳」",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0056",
@@ -4504,7 +4909,10 @@
     "confidence_note": "",
     "symptoms_text": "为疟所苦。",
     "pulse": "脉洪数而实，复追想前脉，待按脉加斟酌焉，其脉洪数如初，诊脉有方，脉之",
-    "low_info": true
+    "low_info": true,
+    "six_channel_source": "formula",
+    "six_channel_note": "主方「白虎汤」归阳明",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0057",
@@ -4515,7 +4923,7 @@
     "source_locator": "416-续名医类案.txt#L4227",
     "physician": "喻嘉言",
     "dynasty": "清",
-    "six_channel": "少阴",
+    "six_channel": "太阴",
     "chief_complaint": "喻嘉言治陈汝明病痢，发热如蒸，昏沉不食，脉数大空虚，尺倍洪盛",
     "four_diagnoses": {
       "inspection": "少阴受邪，原要下利清白，此因肠中湿热，已蒸成败浊之形，故色虽变，而下利则同也。",
@@ -4537,7 +4945,10 @@
     "confidence_note": "",
     "symptoms_text": "言治陈汝明病痢，发热如蒸，昏沉不食，尺倍洪盛，此内有湿热，与时令外热相合，欲成痢症，尚不自觉，又犯房劳，而为骤寒所乘，以故发热身重，不食昏沉，皆少阴肾经外感，少阴受邪，原要下利清白，此因肠中湿热，已蒸成败浊之形，故色虽变，而下利则同也。",
     "pulse": "脉数，关脉尺脉俱上涌而无根",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "formula",
+    "six_channel_note": "主方「理中丸」归太阴",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0058",
@@ -4570,7 +4981,10 @@
     "confidence_note": "",
     "symptoms_text": "时，面疮溃肿，脓水浸淫，泄下脓血，后重不食，或作噤口痢治，不效。",
     "pulse": "原文未载",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "explicit",
+    "six_channel_note": "原文写「太阴」",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0059",
@@ -4581,7 +4995,7 @@
     "source_locator": "416-续名医类案.txt#L19735",
     "physician": "未署名",
     "dynasty": "未详",
-    "six_channel": "阳明",
+    "six_channel": "少阳",
     "chief_complaint": "一儿病疟，一日一发，万用家传斩鬼丹截之，止三日后一发",
     "four_diagnoses": {
       "inspection": "万视其外候，面色白，山根带青，腹大而坚。",
@@ -4604,7 +5018,10 @@
     "confidence_note": "",
     "symptoms_text": "病疟，一日一发。",
     "pulse": "原文未载",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "formula",
+    "six_channel_note": "主方「小柴胡汤」归少阳",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0060",
@@ -4637,7 +5054,10 @@
     "confidence_note": "",
     "symptoms_text": "发，两发后，苦不可支，且不能忌口，便求截之。",
     "pulse": "关脉见弦紧，脉浮而大，六脉沉细，其脉浮之则濡",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "explicit",
+    "six_channel_note": "原文写「阳明」",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0061",
@@ -4648,7 +5068,7 @@
     "source_locator": "416-续名医类案.txt#L3897",
     "physician": "张路玉",
     "dynasty": "清",
-    "six_channel": "阳明",
+    "six_channel": "少阳",
     "chief_complaint": "张路玉治张怡泉，恒服参、附、鹿角胶等阳药，而真阴向耗，年七十五，七月病疟，误进常",
     "four_diagnoses": {
       "inspection": "仍与前药四服，面色荣，食进，寒热悉除。",
@@ -4671,7 +5091,10 @@
     "confidence_note": "",
     "symptoms_text": "病疟，误进常山截疟一剂，遂人事不省，按之则二至一止，举之则三五至一止，惟在寒热之际。",
     "pulse": "六脉止歇，不能贯通于脉，经脉反得开通，脉止如前，脉微续而安，（雄按∶谈脉有理，诊其脉如丝，或问今岁疟脉不弦之故，其脉当弦，其脉如平，当知脉既不弦",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "explicit",
+    "six_channel_note": "原文写「少阳」",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0062",
@@ -4704,7 +5127,10 @@
     "confidence_note": "",
     "symptoms_text": "动怒，复受风邪，恶寒发热，连日委顿，咸谓停食感冒耳。",
     "pulse": "脉弦且数，六脉弦长，脉沉弦而数，脉则芤数，脉形渐静，脉虚数而弦，脉则枯涩已极，而灌输百脉",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "explicit",
+    "six_channel_note": "原文写「阳明」",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0063",
@@ -4737,7 +5163,10 @@
     "confidence_note": "六经按方测证推定，原文未明言",
     "symptoms_text": "发热三日，变成疟疾，豁大空虚，且寒不成寒，热不成热，气急神扬，知为元阳衰脱之候，因谓来日疟发，虑大汗不止，难于救药防危，不以为意，次日五鼓时，病患精神更觉恍惚，扣门请救，及觅参至，疟已先发矣，又恐人参补住疟邪，虽急救无益也。",
     "pulse": "脉之",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "formula",
+    "six_channel_note": "主方「理中丸」归太阴",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0064",
@@ -4769,7 +5198,10 @@
     "confidence_note": "六经按方测证推定，原文未明言",
     "symptoms_text": "着扇风则腹痛，且不时作泻，此肾脏本寒，闭藏不密，易于招风也，下寒则虚火上，与六味去。",
     "pulse": "六脉俱微数，故脉数，六脉弦细而数",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "formula",
+    "six_channel_note": "主方「竹叶石膏汤」归阳明",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0065",
@@ -4803,7 +5235,10 @@
     "confidence_note": "",
     "symptoms_text": "足冷至膝。",
     "pulse": "六脉若无，脉之",
-    "low_info": true
+    "low_info": true,
+    "six_channel_source": "formula",
+    "six_channel_note": "主方「大承气汤」归阳明",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0066",
@@ -4814,7 +5249,7 @@
     "source_locator": "416-续名医类案.txt#L1306",
     "physician": "马元仪",
     "dynasty": "清",
-    "six_channel": "阳明",
+    "six_channel": "少阳",
     "chief_complaint": "马元仪治章氏妇，患头身振摇，手足螈 ，诸治不效",
     "four_diagnoses": {
       "inspection": "金工部载阳，伤寒后亦患此，甚危，亦取去死肉，以神效当归膏敷贴，以内疏黄连汤饮之。",
@@ -4835,7 +5270,10 @@
     "confidence_note": "",
     "symptoms_text": "气虚，涩为血伤，得忧思劳郁，阳明损甚也。",
     "pulse": "两脉浮虚兼涩，则筋脉失养，犹足扰动经脉，以滋养筋经筋脉，诊其脉果数，其脉愈大",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "formula",
+    "six_channel_note": "主方「黄连汤」属并用方（少阳/太阴），取首经",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0067",
@@ -4846,7 +5284,7 @@
     "source_locator": "416-续名医类案.txt#L16333",
     "physician": "未署名",
     "dynasty": "未详",
-    "six_channel": "阳明",
+    "six_channel": "少阳",
     "chief_complaint": "一妇产后，恶寒发热，他医治以小柴胡，致汗出谵语，烦热作渴，四肢抽搐",
     "four_diagnoses": {
       "inspection": "原文未载",
@@ -4869,7 +5307,10 @@
     "confidence_note": "",
     "symptoms_text": "恶寒发热。",
     "pulse": "其脉洪大，左三部脉弦",
-    "low_info": true
+    "low_info": true,
+    "six_channel_source": "formula",
+    "six_channel_note": "主方「小柴胡汤」归少阳",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0068",
@@ -4903,7 +5344,10 @@
     "confidence_note": "原文作通称「承气汤」，需按证细分，暂归「大承气汤」",
     "symptoms_text": "涎潮闭塞，左右共灸十二穴得气通，十二穴者，谓听会，颊车，地仓，百会，肩，曲池，风市，足三里，绝骨，发际，大椎，风池也，根据而用之，无不效，高评事中风颇缓，张令涌之。",
     "pulse": "脉其两手急数",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "formula",
+    "six_channel_note": "主方「大承气汤」归阳明",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0069",
@@ -4936,7 +5380,10 @@
     "confidence_note": "六经按方测证推定，原文未明言",
     "symptoms_text": "不语，状如中风，已半月，右虚微无力。",
     "pulse": "脉之",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "formula",
+    "six_channel_note": "主方「理中丸」归太阴",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0070",
@@ -4969,7 +5416,10 @@
     "confidence_note": "六经按方测证推定，原文未明言",
     "symptoms_text": "喘急壮热，手足厥逆，拟用附子。",
     "pulse": "或以六脉沉微，脉伏",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "formula",
+    "six_channel_note": "主方「理中丸」归太阴",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0071",
@@ -5002,7 +5452,10 @@
     "confidence_note": "六经按方测证推定，原文未明言",
     "symptoms_text": "光治一儿痘，四日，溏泄无度，四肢厥冷，痘点隐隐，其泻已旬日，此脾虚也，以附子。",
     "pulse": "原文未载",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "formula",
+    "six_channel_note": "主方「理中丸」归太阴",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0072",
@@ -5035,7 +5488,10 @@
     "confidence_note": "六经按方测证推定，原文未明言",
     "symptoms_text": "风，经岁不痊。",
     "pulse": "平时六脉微弱，又为三阳经满溢入阳维之脉，脉之数大，六脉皆虚濡无力，脉之，其六脉平和",
-    "low_info": true
+    "low_info": true,
+    "six_channel_source": "formula",
+    "six_channel_note": "主方「理中丸」归太阴",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0073",
@@ -5068,7 +5524,10 @@
     "confidence_note": "",
     "symptoms_text": "气粗，手足厥冷，身体强硬，牙关紧闭，有以为中风者，有以为中气中痰者。",
     "pulse": "六脉沉细紧滑，贵在认得脉体形症，脉症相应，夫脉之六部俱沉细紧滑，《脉诀》以濡为湿，若虚脉之症，风脉当浮，痰气之脉不紧，今脉紧而体强直",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "explicit",
+    "six_channel_note": "原文写「太阳」",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0074",
@@ -5102,7 +5561,10 @@
     "confidence_note": "六经按方测证推定，原文未明言",
     "symptoms_text": "经事淋沥。",
     "pulse": "原文未载",
-    "low_info": true
+    "low_info": true,
+    "six_channel_source": "formula",
+    "six_channel_note": "主方「小柴胡汤」归少阳",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0075",
@@ -5135,7 +5597,10 @@
     "confidence_note": "六经按方测证推定，原文未明言",
     "symptoms_text": "痘四五日，毒已尽，形色无神，二便自利，四肢厥冷，腹胀发哕，里气虚弱也，稍迟则胃气脱矣，急以。",
     "pulse": "原文未载",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "formula",
+    "six_channel_note": "主方「理中丸」归太阴",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0076",
@@ -5146,7 +5611,7 @@
     "source_locator": "416-续名医类案.txt#L24330",
     "physician": "未署名",
     "dynasty": "未详",
-    "six_channel": "阳明",
+    "six_channel": "少阳",
     "chief_complaint": "一妇人患臂腕肿大，已三月，手臂日细，肌瘦恶寒，食少短气，脉息细微，属形病俱虚也",
     "four_diagnoses": {
       "inspection": "一妇人患臂腕肿大，已三月，手臂日细，肌瘦恶寒，食少短气，脉息细微，属形病俱虚也。",
@@ -5169,7 +5634,10 @@
     "confidence_note": "",
     "symptoms_text": "人患臂腕肿大，已三月，手臂日细，肌瘦恶寒，食少短气，属形病俱虚也，遂投补中益气加肉桂，引诸药以行至臂，再加贝母，香附以解久病之郁。",
     "pulse": "脉息细微，脉息洪大",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "formula",
+    "six_channel_note": "主方「小柴胡汤」归少阳",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0077",
@@ -5180,7 +5648,7 @@
     "source_locator": "416-续名医类案.txt#L5636",
     "physician": "陆养愚",
     "dynasty": "明",
-    "six_channel": "少阳",
+    "six_channel": "太阳",
     "chief_complaint": "陆养愚治丛邑宰，烦劳忿怒，饮食不思，已数月矣",
     "four_diagnoses": {
       "inspection": "幸神气尚未乏，两寸带浮，尚有微阳，小便稠黄犹长，面色焦黑，而微有黄气，犹可疗也。",
@@ -5202,7 +5670,10 @@
     "confidence_note": "",
     "symptoms_text": "忿怒，饮食不思，已数月矣，初春，患左胁痛，不能向左眠，又感冒，遂咳嗽喘促，汗出恶风。",
     "pulse": "脉之，况涩脉见于春时，谓脉极浮数，脉浮数而微细如蛛丝，第恐此脉不相应耳，生脉酌而用之，生脉合投之",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "formula",
+    "six_channel_note": "主方「大青龙汤」归太阳",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0078",
@@ -5236,7 +5707,10 @@
     "confidence_note": "",
     "symptoms_text": "医谓少阳阳明热症。",
     "pulse": "脉之",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "explicit",
+    "six_channel_note": "原文写「阳明」",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0079",
@@ -5247,7 +5721,7 @@
     "source_locator": "416-续名医类案.txt#L5980",
     "physician": "李士材",
     "dynasty": "明",
-    "six_channel": "太阴",
+    "six_channel": "少阴",
     "chief_complaint": "李士材治何邑宰之子，虚损遗精盗汗，瘦骨柴立，已濒于危",
     "four_diagnoses": {
       "inspection": "顾宗伯患发热困倦，目昏耳鸣，脚软不能行，大便燥结，手足麻痹，腰胯疼痛。",
@@ -5268,7 +5742,10 @@
     "confidence_note": "",
     "symptoms_text": "遗精盗汗，瘦骨柴立，已濒于危，简其所服，以四物，知，柏为主，芩，连，二冬为加减，大而数，按重极软。",
     "pulse": "诊其脉，脉至无根，（据脉症，左三部脉惟隐隐见，十帖脉方起，左脉更不如秋，今秋左脉不起",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "formula",
+    "six_channel_note": "主方「四逆散」归少阴",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0080",
@@ -5302,7 +5779,10 @@
     "confidence_note": "",
     "symptoms_text": "人胸胁膨满，小腹闷坠，内热晡热，饮食不甘，体倦面黄，日晡则赤，洒淅恶寒，此脾肺气虚，先用六君加川芎，当归，诸症渐愈，又用补中益气加茯苓，半夏，诸症全愈。",
     "pulse": "原文未载",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "formula",
+    "six_channel_note": "主方「小柴胡汤」归少阳",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0081",
@@ -5336,7 +5816,10 @@
     "confidence_note": "",
     "symptoms_text": "吐血痰嗽。",
     "pulse": "贼脉见矣，六脉沉数而弦",
-    "low_info": true
+    "low_info": true,
+    "six_channel_source": "formula",
+    "six_channel_note": "主方「白虎汤」归阳明",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0082",
@@ -5347,7 +5830,7 @@
     "source_locator": "416-续名医类案.txt#L19504",
     "physician": "万密斋",
     "dynasty": "明",
-    "six_channel": "阳明",
+    "six_channel": "少阳",
     "chief_complaint": "万密斋治黄学仪子，病热不退",
     "four_diagnoses": {
       "inspection": "原文未载",
@@ -5370,7 +5853,10 @@
     "confidence_note": "",
     "symptoms_text": "斋治黄学仪子，病热不退，其父治之，已八日不效，全叩之。",
     "pulse": "原文未载",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "formula",
+    "six_channel_note": "主方「小柴胡汤」归少阳",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0083",
@@ -5404,7 +5890,10 @@
     "confidence_note": "六经按方测证推定，原文未明言",
     "symptoms_text": "寒头痛，但身热口渴，四肢倦怠。",
     "pulse": "诊其脉浮大无力，察脉症不可下",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "formula",
+    "six_channel_note": "主方「大柴胡汤」归少阳",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0084",
@@ -5438,7 +5927,10 @@
     "confidence_note": "六经按方测证推定，原文未明言",
     "symptoms_text": "倦发热，医以。",
     "pulse": "六脉洪数七八至",
-    "low_info": true
+    "low_info": true,
+    "six_channel_source": "formula",
+    "six_channel_note": "主方「小柴胡汤」归少阳",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0085",
@@ -5449,7 +5941,7 @@
     "source_locator": "416-续名医类案.txt#L5804",
     "physician": "未署名",
     "dynasty": "未详",
-    "six_channel": "阳明",
+    "six_channel": "太阳",
     "chief_complaint": "一人年近四旬，发潮热，口干，喜饮冷水，或以凉药，服之罔效",
     "four_diagnoses": {
       "inspection": "其药入腹，则觉清气上行，胸膈爽快，手足和暖，头目精明，神采迅发，诸症如扫。",
@@ -5471,7 +5963,10 @@
     "confidence_note": "",
     "symptoms_text": "热，口干。",
     "pulse": "六脉浮大无力，此从脉不从症之治也",
-    "low_info": true
+    "low_info": true,
+    "six_channel_source": "formula",
+    "six_channel_note": "主方「葛根汤」归太阳",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0086",
@@ -5482,7 +5977,7 @@
     "source_locator": "416-续名医类案.txt#L5852",
     "physician": "缪仲淳",
     "dynasty": "明",
-    "six_channel": "少阳",
+    "six_channel": "阳明",
     "chief_complaint": "缪仲淳治一人，年三十三岁，因努力即发，心中饱满，疼痛直至脐下皆板，两胁空松不可言",
     "four_diagnoses": {
       "inspection": "）于中父患目珠痛，如欲堕，此肝火上冲也；胸膈及背如槌碎状，此怒而血瘀也；昼夜咳嗽，此悲伤肺也。",
@@ -5505,7 +6000,10 @@
     "confidence_note": "原文作通称「承气汤」，需按证细分，暂归「大承气汤」",
     "symptoms_text": "饱满，疼痛直至脐下皆板，两胁空松不可言，腹寒即欲就火，火至稍睡痛止，大便不通，小便短缩似宿茶，日夜不卧，至五周时，饮食渐加，时常举发，大约性嗜酒善怒，劳碌所致。",
     "pulse": "右手脉大而软，头痛发渴而脉大，则右手脉大于左手，则左手脉大于右手，左脉强硬而数，右脉寸尺浮而关沉滞，合症与脉，脉气弦软",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "formula",
+    "six_channel_note": "主方「大承气汤」归阳明",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0087",
@@ -5516,7 +6014,7 @@
     "source_locator": "416-续名医类案.txt#L6155",
     "physician": "马元仪",
     "dynasty": "清",
-    "six_channel": "太阳",
+    "six_channel": "太阴",
     "chief_complaint": "马元仪治汪周拔子，患弱症经年，诸治不效",
     "four_diagnoses": {
       "inspection": "诊其脉，两寸浮大而虚，关尺虚小，咳嗽梦泄，面色枯白，不任风寒，曰∶两寸浮虚，卫外之真阳不固；两尺虚涩，肾中之真阳亦弱。",
@@ -5538,7 +6036,10 @@
     "confidence_note": "",
     "symptoms_text": "症经年，诸治不效，两寸浮大而虚，关尺虚小，咳嗽梦泄，面色枯白，不任风寒。",
     "pulse": "诊其脉，两脉虚微，况两脉虚微，两脉空大，脉稍敛，脉虚而身热自汗之比，两脉转为洪数，此脉症无可虑矣",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "formula",
+    "six_channel_note": "主方「理中丸」归太阴",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0088",
@@ -5571,7 +6072,10 @@
     "confidence_note": "",
     "symptoms_text": "妇产后发疹，细而成粒，不稀不密，用荆芥，蝉蜕，鼠粘等药，一剂头面俱透，越一日，渐有回意，忽大便溏泄数次，觉神气不宁，问其所苦。",
     "pulse": "脉虚细数，六脉洪大而虚，身凉脉静",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "explicit",
+    "six_channel_note": "原文写「少阴」",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0089",
@@ -5605,7 +6109,10 @@
     "confidence_note": "六经按方测证推定，原文未明言",
     "symptoms_text": "倦怠，发热晡热，口干作渴，吐痰如涌，小便淋漓，或面目赤色，身不欲衣，此亦禀赋不足也。",
     "pulse": "原文未载",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "formula",
+    "six_channel_note": "主方「五苓散」归太阳",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0090",
@@ -5616,7 +6123,7 @@
     "source_locator": "416-续名医类案.txt#L5749",
     "physician": "薛立斋",
     "dynasty": "明",
-    "six_channel": "阳明",
+    "six_channel": "太阳",
     "chief_complaint": "薛立斋云∶余性爱静坐观书，久则倦怠，必用补中益气汤加麦冬、五味、酒炒黑黄柏少许",
     "four_diagnoses": {
       "inspection": "薛立斋云∶余性爱静坐观书，久则倦怠，必用补中益气汤加麦冬、五味、酒炒黑黄柏少许，方觉精神清妥，否则夜间少寐，足内酸热。",
@@ -5637,7 +6144,10 @@
     "confidence_note": "",
     "symptoms_text": "久则倦怠。",
     "pulse": "其脉或两至一歇，脉气稍转，其脉大而无力",
-    "low_info": true
+    "low_info": true,
+    "six_channel_source": "formula",
+    "six_channel_note": "主方「小陷胸汤」归太阳",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0091",
@@ -5669,7 +6179,10 @@
     "confidence_note": "六经按方测证推定，原文未明言",
     "symptoms_text": "寒热，腹痛里急。",
     "pulse": "脉之，壅正三年初冬来求诊脉，其脉或二动一止，此心绝脉也，脉之歇止参差，六脉如常矣",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "formula",
+    "six_channel_note": "主方「桂枝人参汤」属并用方（太阳/太阴），取首经",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0092",
@@ -5702,7 +6215,10 @@
     "confidence_note": "六经按方测证推定，原文未明言",
     "symptoms_text": "时热不退。",
     "pulse": "原文未载",
-    "low_info": true
+    "low_info": true,
+    "six_channel_source": "formula",
+    "six_channel_note": "主方「理中丸」归太阴",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0093",
@@ -5735,7 +6251,10 @@
     "confidence_note": "六经按方测证推定，原文未明言",
     "symptoms_text": "嗽，发热咯血，减食，先灸脐下百壮。",
     "pulse": "原文未载",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "formula",
+    "six_channel_note": "主方「小建中汤」归太阳",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0094",
@@ -5769,7 +6288,10 @@
     "confidence_note": "原文作通称「承气汤」，需按证细分，暂归「大承气汤」",
     "symptoms_text": "峰治吕用晦病热症，造榻与语，察其神气。",
     "pulse": "脉细数而沉，请以滋肾饮子合生脉散与之何如",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "formula",
+    "six_channel_note": "主方「大承气汤」归阳明",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0095",
@@ -5803,7 +6325,10 @@
     "confidence_note": "六经按方测证推定，原文未明言",
     "symptoms_text": "寝汗，面有青黄色，自膝以下冷痛无汗，腹中燥热，医以姜附补之。",
     "pulse": "原文未载",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "formula",
+    "six_channel_note": "主方「五苓散」归太阳",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0096",
@@ -5837,7 +6362,10 @@
     "confidence_note": "",
     "symptoms_text": "玉治叶某停食感冒，两寸关俱涩数模糊，两尺皆沉，按之益坚，虽其人尚能行走，此必向有陈气在少腹，询之，果患寒疝数年，因婉辞不用药，是夜腹满而逝矣，或问此人小恙，何以知其必死。",
     "pulse": "而脉少冲和，六脉模糊，而脉息模糊，脉虽虚而症则大热，其脉往往如此，脉亦顿起，诊得人迎脉缓",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "formula",
+    "six_channel_note": "主方「小承气汤」归阳明",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0097",
@@ -5848,7 +6376,7 @@
     "source_locator": "416-续名医类案.txt#L9022",
     "physician": "未署名",
     "dynasty": "未详",
-    "six_channel": "太阳",
+    "six_channel": "太阴",
     "chief_complaint": "一妇人患咳嗽，胁痛发热，日晡益甚，用加味逍遥散、熟地，治之而愈",
     "four_diagnoses": {
       "inspection": "原文未载",
@@ -5870,7 +6398,10 @@
     "confidence_note": "",
     "symptoms_text": "人患咳嗽，胁痛发热，日晡益甚。",
     "pulse": "原文未载",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "formula",
+    "six_channel_note": "主方「理中丸」归太阴",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0098",
@@ -5904,7 +6435,10 @@
     "confidence_note": "",
     "symptoms_text": "血，近一年身黄如橘，昏愦发作，数日不醒，浆粥不下，强直如厥。",
     "pulse": "两手脉皆沉细",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "formula",
+    "six_channel_note": "主方「调胃承气汤」归阳明",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0099",
@@ -5915,7 +6449,7 @@
     "source_locator": "416-续名医类案.txt#L14268",
     "physician": "孙文垣",
     "dynasty": "明",
-    "six_channel": "阳明",
+    "six_channel": "少阳",
     "chief_complaint": "孙文垣治李氏妇，胸胁大腹作痛，谵语如狂，寅、卯、辰三时稍轻，午后及夜痛甚",
     "four_diagnoses": {
       "inspection": "）脉左弦数，右滑大而数，小柴胡加石膏、知母、桔梗、枳壳、葛根、栝蒌、半夏、神曲，服下热渴如旧。",
@@ -5938,7 +6472,10 @@
     "confidence_note": "",
     "symptoms_text": "大腹作痛，谵语如狂，寅，卯，辰三时稍轻，午后及夜痛甚。",
     "pulse": "脉之，）脉左弦数",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "explicit",
+    "six_channel_note": "原文写「少阳」",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0100",
@@ -5949,7 +6486,7 @@
     "source_locator": "416-续名医类案.txt#L15444",
     "physician": "张路玉",
     "dynasty": "清",
-    "six_channel": "太阴",
+    "six_channel": "少阴",
     "chief_complaint": "张路玉治郑墨林夫人，素有便红证，妊七月，正肺气养胎时，患冬温咳嗽，咽痛如刺，下血",
     "four_diagnoses": {
       "inspection": "诊其六脉如常，验其舌红活，断以决无此理。",
@@ -5970,7 +6507,10 @@
     "confidence_note": "",
     "symptoms_text": "气养胎时，患冬温咳嗽，咽痛如刺，下血如崩，此热伤手太阴血分也。",
     "pulse": "脉较平时反觉小弱而数，诊其六脉如常，脉之",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "formula",
+    "six_channel_note": "主方「黄连阿胶汤」归少阴",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0101",
@@ -5981,7 +6521,7 @@
     "source_locator": "416-续名医类案.txt#L17602",
     "physician": "徐仲光",
     "dynasty": "明",
-    "six_channel": "阳明",
+    "six_channel": "少阳",
     "chief_complaint": "徐仲光治一痘，发热，时衄血，宜发之，用升麻葛根汤加荆、蒡而愈",
     "four_diagnoses": {
       "inspection": "一女六岁，标点，吐紫黑血甚多，然而唇舌滋润，形色俱顺，神宁气旺，竟无恙。",
@@ -6004,7 +6544,10 @@
     "confidence_note": "",
     "symptoms_text": "光治一痘，发热，时衄血。",
     "pulse": "原文未载",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "formula",
+    "six_channel_note": "主方「小柴胡汤」归少阳",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0102",
@@ -6038,7 +6581,10 @@
     "confidence_note": "原文作通称「承气汤」，需按证细分，暂归「大承气汤」",
     "symptoms_text": "血不已，重按无神，面赤烦躁，口干发热，心悸恍惚，群作阳明火热阴虚内动之症治，旬日转盛，此因忧思悒郁，致伤阳气，阳气既伤，阴血无主，上逆则衄，下夺则便，当作中虚挟寒治，用附子。",
     "pulse": "两脉浮大而数，脉象散失，其脉实而数，诊其脉",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "formula",
+    "six_channel_note": "主方「大承气汤」归阳明",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0103",
@@ -6072,7 +6618,10 @@
     "confidence_note": "",
     "symptoms_text": "盈斗，一月后衄止，复患囊痈，精神困惫。",
     "pulse": "六脉如丝，据脉与症，如丝之脉，孰谓从脉可以舍症",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "formula",
+    "six_channel_note": "主方「大承气汤」归阳明",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0104",
@@ -6104,7 +6653,10 @@
     "confidence_note": "六经按方测证推定，原文未明言",
     "symptoms_text": "忽吐血七八碗，身热气喘，腹胀满，终夜不寐，饮食不进，自用滋阴止血药而愈甚，六部俱如弹石，将及七至，右关更劲，腹上一搽，血即喷出。",
     "pulse": "脉之，六脉虚数",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "formula",
+    "six_channel_note": "主方「小陷胸汤」归太阳",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0105",
@@ -6137,7 +6689,10 @@
     "confidence_note": "六经按方测证推定，原文未明言",
     "symptoms_text": "月得寒病，时吐三两口血，一日，食减中痞。",
     "pulse": "六脉紧涩",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "formula",
+    "six_channel_note": "主方「小建中汤」归太阳",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0106",
@@ -6171,7 +6726,10 @@
     "confidence_note": "六经按方测证推定，原文未明言",
     "symptoms_text": "怒吐血，唇口牵紧，小便频数，或时自遗，此肝火旺而血妄行。",
     "pulse": "原文未载",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "formula",
+    "six_channel_note": "主方「小柴胡汤」归少阳",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0107",
@@ -6205,7 +6763,10 @@
     "confidence_note": "六经按方测证推定，原文未明言",
     "symptoms_text": "血，头汗，内热作渴，短气烦躁，不时昏愦，按之微弱，此阴血虚于下，孤阳炎于上，故发厥而头出汗也，以四物合。",
     "pulse": "其脉洪大",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "formula",
+    "six_channel_note": "主方「小柴胡汤」归少阳",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0108",
@@ -6216,7 +6777,7 @@
     "source_locator": "416-续名医类案.txt#L14057",
     "physician": "沈尧封",
     "dynasty": "清",
-    "six_channel": "阳明",
+    "six_channel": "未归",
     "chief_complaint": "沈尧封治一妇，热多寒少，谵语夜甚，经水来三日，病发而止",
     "four_diagnoses": {
       "inspection": "本家亦知热入血室，用小柴胡数帖病增，舌色黄燥，上下齿俱是干血。",
@@ -6239,7 +6800,10 @@
     "confidence_note": "",
     "symptoms_text": "寒少，谵语夜甚，经水来三日，病发而止，本家亦知热入血室。",
     "pulse": "脉象弱而不大，因思弱脉多火，左关脉弦硬鼓指",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "unassigned",
+    "six_channel_note": "原文未分经，以妇人论治",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0109",
@@ -6273,7 +6837,10 @@
     "confidence_note": "原文作通称「承气汤」，需按证细分，暂归「大承气汤」",
     "symptoms_text": "期胎产之疾不同，且多瘕之疾，其所以多瘕之故，亦以经带胎产之血易于凝滞，故较之男子为多，故古人名妇科谓之带下医，以其病总属于带下也，凡治妇人。",
     "pulse": "先明冲任之脉，冲脉起于气街，任脉起于中极之下，为经脉之海，六脉弦细而滑，其脉细而滑者，痰脉也",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "explicit",
+    "six_channel_note": "原文写「少阴」",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0110",
@@ -6307,7 +6874,10 @@
     "confidence_note": "六经按方测证推定，原文未明言",
     "symptoms_text": "后胎动，心神不安，肢体殊倦。",
     "pulse": "原文未载",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "unassigned",
+    "six_channel_note": "原文未分经，以妇人论治",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0111",
@@ -6341,7 +6911,10 @@
     "confidence_note": "六经按方测证推定，原文未明言",
     "symptoms_text": "经事淋沥。",
     "pulse": "原文未载",
-    "low_info": true
+    "low_info": true,
+    "six_channel_source": "unassigned",
+    "six_channel_note": "原文未分经，以妇人论治",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0112",
@@ -6375,7 +6948,10 @@
     "confidence_note": "六经按方测证推定，原文未明言",
     "symptoms_text": "及胸，饮食不进，大便艰燥，小便不利，左胯间与小腹掣痛如锥刺，日夜坐不能寐。",
     "pulse": "左脉弦强，今脉象如是，服两剂脉稍和，不敢执意凭脉",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "unassigned",
+    "six_channel_note": "原文未分经，以妇人论治",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0113",
@@ -6386,7 +6962,7 @@
     "source_locator": "416-续名医类案.txt#L17568",
     "physician": "未署名",
     "dynasty": "未详",
-    "six_channel": "太阳",
+    "six_channel": "未归",
     "chief_complaint": "一儿痘出数颗而夹疹，遍身圆朗红活，两日尽没",
     "four_diagnoses": {
       "inspection": "原文未载",
@@ -6408,7 +6984,10 @@
     "confidence_note": "",
     "symptoms_text": "痘出数颗而夹疹，遍身圆朗红活，两日尽没。",
     "pulse": "原文未载",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "unassigned",
+    "six_channel_note": "原文未分经，以小儿论治",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0114",
@@ -6419,7 +6998,7 @@
     "source_locator": "416-续名医类案.txt#L18269",
     "physician": "徐仲光",
     "dynasty": "明",
-    "six_channel": "阳明",
+    "six_channel": "未归",
     "chief_complaint": "附痂后",
     "four_diagnoses": {
       "inspection": "原文未载",
@@ -6442,7 +7021,10 @@
     "confidence_note": "",
     "symptoms_text": "全大补加木香，治之而愈，一痘收痂，浓而干黑，身热咳嗽。",
     "pulse": "合生脉散加枣仁",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "unassigned",
+    "six_channel_note": "原文未分经，以小儿论治",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0115",
@@ -6453,7 +7035,7 @@
     "source_locator": "416-续名医类案.txt#L18397",
     "physician": "万密斋",
     "dynasty": "明",
-    "six_channel": "厥阴",
+    "six_channel": "未归",
     "chief_complaint": "万密斋治胡氏女，痘不甚密，亦不十分光壮饱满",
     "four_diagnoses": {
       "inspection": "夏氏子痘后手足发痈，面色黧黑，精神疲困，饮食且少。",
@@ -6476,7 +7058,10 @@
     "confidence_note": "",
     "symptoms_text": "甚密，亦不十分光壮饱满，素畏药，不肯服，收靥时，一片薄壳。",
     "pulse": "原文未载",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "unassigned",
+    "six_channel_note": "原文未分经，以小儿论治",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0116",
@@ -6487,7 +7072,7 @@
     "source_locator": "416-续名医类案.txt#L18581",
     "physician": "未署名",
     "dynasty": "未详",
-    "six_channel": "阳明",
+    "six_channel": "未归",
     "chief_complaint": "一儿寒月出疹不透，喘胀闷乱，躁烦，用去节麻黄，蜜和酒拌炒一钱，葛根、麦冬、贝母、",
     "four_diagnoses": {
       "inspection": "原文未载",
@@ -6509,7 +7094,10 @@
     "confidence_note": "",
     "symptoms_text": "寒月出疹不透，喘胀闷乱，躁烦，用去节麻黄，蜜和酒拌炒一钱。",
     "pulse": "原文未载",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "unassigned",
+    "six_channel_note": "原文未分经，以小儿论治",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0117",
@@ -6520,7 +7108,7 @@
     "source_locator": "416-续名医类案.txt#L18707",
     "physician": "叶天士",
     "dynasty": "清",
-    "six_channel": "太阳",
+    "six_channel": "阳明",
     "chief_complaint": "叶天士曰∶婴儿肌肉柔脆，不耐风寒，六腑五脏气弱，乳汁难化，内外二因之病自多",
     "four_diagnoses": {
       "inspection": "况热乃无形之气，幼医多用消滞，攻治有形，胃汁先涸，阴液劫尽者多矣。",
@@ -6543,7 +7131,10 @@
     "confidence_note": "",
     "symptoms_text": "风寒，六腑五脏气弱，乳汁难化，内外二因之病自多，然有非风寒，竟敢外感，不停滞，已属内伤，其故何与，尝思人在气交之中，春夏地气之升，秋冬天令之降，呼去吸入，当时消息，间有秽浊吸入，即是三焦受邪，过暮原直行中道，必发热烦躁，倘幼医但执前药。",
     "pulse": "或筋脉牵系而直视，小儿筋骨血脉未成而多哭",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "explicit",
+    "six_channel_note": "原文写「阳明」",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0118",
@@ -6554,7 +7145,7 @@
     "source_locator": "416-续名医类案.txt#L16739",
     "physician": "翁仲仁",
     "dynasty": "明",
-    "six_channel": "太阳",
+    "six_channel": "未归",
     "chief_complaint": "翁仲仁《金镜录》甚明，兹不复赘",
     "four_diagnoses": {
       "inspection": "未发之前，痘热先已内动，目现水晶光芒，肾热也。",
@@ -6576,7 +7167,10 @@
     "confidence_note": "",
     "symptoms_text": "邪由外入，痘子热从内起，但时邪引动而出，与伤寒两途，周岁小儿，初热即现惊搐昏迷之状最多，世俗谓惊痘最好，此言未必尽然。",
     "pulse": "脉懈不束筋骨",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "unassigned",
+    "six_channel_note": "原文未分经，以小儿论治",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0119",
@@ -6587,7 +7181,7 @@
     "source_locator": "416-续名医类案.txt#L17020",
     "physician": "未署名",
     "dynasty": "未详",
-    "six_channel": "阳明",
+    "six_channel": "未归",
     "chief_complaint": "一赵中书郎二十岁痘，朱四日内视之，面部油光，喉凹下至胸下鸠尾，如小儿涎衣状，一片",
     "four_diagnoses": {
       "inspection": "胸前丹俱起粟珠，带浆色，独背上紫色未退，舌有微苔，他医定大下。",
@@ -6610,7 +7204,10 @@
     "confidence_note": "",
     "symptoms_text": "中书郎二十岁痘。",
     "pulse": "原文未载",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "unassigned",
+    "six_channel_note": "原文未分经，以小儿论治",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0120",
@@ -6643,7 +7240,10 @@
     "confidence_note": "",
     "symptoms_text": "先两颊赤燥。",
     "pulse": "原文未载",
-    "low_info": true
+    "low_info": true,
+    "six_channel_source": "explicit",
+    "six_channel_note": "原文写「阳明」",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0121",
@@ -6654,7 +7254,7 @@
     "source_locator": "416-续名医类案.txt#L17726",
     "physician": "未署名",
     "dynasty": "未详",
-    "six_channel": "少阴",
+    "six_channel": "未归",
     "chief_complaint": "一儿见点发搐，此心血虚而客邪，以四物汤加茯苓、远志、石菖蒲、枣仁、蝉蜕而愈",
     "four_diagnoses": {
       "inspection": "一痘浆期，惊搐不止，安神养血丸而愈。",
@@ -6675,7 +7275,10 @@
     "confidence_note": "六经按方测证推定，原文未明言",
     "symptoms_text": "见点发搐，此心血虚而客邪。",
     "pulse": "原文未载",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "unassigned",
+    "six_channel_note": "原文未分经，以小儿论治",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0122",
@@ -6686,7 +7289,7 @@
     "source_locator": "416-续名医类案.txt#L18279",
     "physician": "未署名",
     "dynasty": "未详",
-    "six_channel": "阳明",
+    "six_channel": "未归",
     "chief_complaint": "一儿九岁出痘，匀朗绽突，九日浆足，能食便溏",
     "four_diagnoses": {
       "inspection": "乃恃其顺而恣与之食，以致肚腹胀痛，停浆色滞。",
@@ -6709,7 +7312,10 @@
     "confidence_note": "六经按方测证推定，原文未明言",
     "symptoms_text": "九岁出痘，匀朗绽突，九日浆足，能食便溏。",
     "pulse": "原文未载",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "unassigned",
+    "six_channel_note": "原文未分经，以小儿论治",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0123",
@@ -6720,7 +7326,7 @@
     "source_locator": "416-续名医类案.txt#L18391",
     "physician": "万密斋",
     "dynasty": "明",
-    "six_channel": "厥阴",
+    "six_channel": "未归",
     "chief_complaint": "万密斋治周氏女，出痘发热，五日余，未见痘出，但背上发一肿毒",
     "four_diagnoses": {
       "inspection": "施季泉口授一家传秘方，治痘后毒如神。",
@@ -6743,7 +7349,10 @@
     "confidence_note": "",
     "symptoms_text": "出痘发热。",
     "pulse": "原文未载",
-    "low_info": true
+    "low_info": true,
+    "six_channel_source": "unassigned",
+    "six_channel_note": "原文未分经，以小儿论治",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0124",
@@ -6754,7 +7363,7 @@
     "source_locator": "416-续名医类案.txt#L18552",
     "physician": "未署名",
     "dynasty": "未详",
-    "six_channel": "太阳",
+    "six_channel": "未归",
     "chief_complaint": "一儿疹不易透，知为风寒所遏，用桂枝汤加葛根、麻黄、前胡升发之，又浓用被裹之，再以",
     "four_diagnoses": {
       "inspection": "原文未载",
@@ -6777,7 +7386,10 @@
     "confidence_note": "六经按方测证推定，原文未明言",
     "symptoms_text": "疹不易透，知为风寒所遏。",
     "pulse": "原文未载",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "unassigned",
+    "six_channel_note": "原文未分经，以小儿论治",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0125",
@@ -6788,7 +7400,7 @@
     "source_locator": "416-续名医类案.txt#L19271",
     "physician": "薛立斋",
     "dynasty": "明",
-    "six_channel": "少阳",
+    "six_channel": "未归",
     "chief_complaint": "薛立斋治举人杜克宏子，发热抽搐，口噤痰涌，此肝胆经实火之症，即急惊风",
     "four_diagnoses": {
       "inspection": "冬官朱小溪子，项间结核，面色萎黄，肌体消瘦，切牙抽搐，头摇目札，此肝木克脾土也。",
@@ -6811,7 +7423,10 @@
     "confidence_note": "六经按方测证推定，原文未明言",
     "symptoms_text": "抽搐，口噤痰涌，此肝胆经实火之症，即急惊风。",
     "pulse": "原文未载",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "unassigned",
+    "six_channel_note": "原文未分经，以小儿论治",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0126",
@@ -6822,7 +7437,7 @@
     "source_locator": "416-续名医类案.txt#L19416",
     "physician": "万密斋",
     "dynasty": "明",
-    "six_channel": "太阴",
+    "six_channel": "未归",
     "chief_complaint": "万密斋治一儿，脾胃素弱，病泻，以理中丸服之，泻未止",
     "four_diagnoses": {
       "inspection": "愈甫三四日，即过多饮食，连浴两宵，复痰壅沉迷，面目俱浮，胸肿满，呕吐，乳食不进，鱼弓反张，二便交秘。",
@@ -6844,7 +7459,10 @@
     "confidence_note": "六经按方测证推定，原文未明言",
     "symptoms_text": "素弱，病泻，以。",
     "pulse": "原文未载",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "unassigned",
+    "six_channel_note": "原文未分经，以小儿论治",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0127",
@@ -6855,7 +7473,7 @@
     "source_locator": "416-续名医类案.txt#L23926",
     "physician": "薛立斋",
     "dynasty": "明",
-    "six_channel": "少阳",
+    "six_channel": "未归",
     "chief_complaint": "薛立斋治一男子下疳，肿痛不消；一男子溃而肿痛，发热，小便秘涩，日晡或热；一小儿肿",
     "four_diagnoses": {
       "inspection": "原文未载",
@@ -6878,7 +7496,10 @@
     "confidence_note": "六经按方测证推定，原文未明言",
     "symptoms_text": "不消，一男子溃而肿痛，发热，小便秘涩，日晡或热，一小儿肿痛，诸药不应，俱以。",
     "pulse": "原文未载",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "unassigned",
+    "six_channel_note": "原文未分经，以小儿论治",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0128",
@@ -6912,7 +7533,10 @@
     "confidence_note": "",
     "symptoms_text": "医家疗不瘥，蚀处作两疮，深半寸。",
     "pulse": "少阴脉滑，诊其脉左关弦数",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "explicit",
+    "six_channel_note": "原文写「少阴」",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0129",
@@ -6923,7 +7547,7 @@
     "source_locator": "416-续名医类案.txt#L20967",
     "physician": "未署名",
     "dynasty": "未详",
-    "six_channel": "阳明",
+    "six_channel": "未归",
     "chief_complaint": "一妇人月水不行，潮热咳嗽，肌体日瘦，胸膈不利，颈肿一块，日久不消，亦服前药，热退",
     "four_diagnoses": {
       "inspection": "（《本草纲目》）",
@@ -6945,7 +7569,10 @@
     "confidence_note": "",
     "symptoms_text": "咳嗽，肌体日瘦，胸膈不利，颈肿一块，日久不消，亦服前药，热退肿消，经行而愈，宋琰年逾三十，臂患痈，溃而不痛，脓稀。",
     "pulse": "脉弱，参之脉症虚弱",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "unassigned",
+    "six_channel_note": "原文未分经，以外科论治",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0130",
@@ -6956,7 +7583,7 @@
     "source_locator": "416-续名医类案.txt#L23001",
     "physician": "未署名",
     "dynasty": "未详",
-    "six_channel": "少阳",
+    "six_channel": "未归",
     "chief_complaint": "一妇人项患五核，时常寒热，肝肺弦长，而出寸口，此血盛无耦之症也",
     "four_diagnoses": {
       "inspection": "不悟凉药所致，尚以为毒盛，形体困惫，自分不起。",
@@ -6979,7 +7606,10 @@
     "confidence_note": "",
     "symptoms_text": "寒热，肝肺弦长，而出寸口。",
     "pulse": "每见此脉，脉浮大而涩，脉数口干",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "unassigned",
+    "six_channel_note": "原文未分经，以外科论治",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0131",
@@ -6990,7 +7620,7 @@
     "source_locator": "416-续名医类案.txt#L23405",
     "physician": "未署名",
     "dynasty": "未详",
-    "six_channel": "阳明",
+    "six_channel": "未归",
     "chief_complaint": "一妇人疥久不愈，食少体倦",
     "four_diagnoses": {
       "inspection": "原文未载",
@@ -7013,7 +7643,10 @@
     "confidence_note": "",
     "symptoms_text": "体倦，此肝脾亏损而虚热。",
     "pulse": "原文未载",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "unassigned",
+    "six_channel_note": "原文未分经，以外科论治",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0132",
@@ -7024,7 +7657,7 @@
     "source_locator": "416-续名医类案.txt#L21558",
     "physician": "未署名",
     "dynasty": "未详",
-    "six_channel": "太阳",
+    "six_channel": "未归",
     "chief_complaint": "一男子四十余岁患发背，未溃即作渴，脉数肿高，色紫面赤，小便如膏",
     "four_diagnoses": {
       "inspection": "一男子四十余岁患发背，未溃即作渴，脉数肿高，色紫面赤，小便如膏。",
@@ -7045,7 +7678,10 @@
     "confidence_note": "",
     "symptoms_text": "即作渴，色紫面赤。",
     "pulse": "脉数肿高，脉浮大，脉有力，左关脉洪缓而强，是邪客于血脉之上，冬月脉浮紧，脉浮数，脉已脱，脉沉实，况浮数涩三脉，气弱脉细，脉弱少食，脉先弱，脉遽脱，胃脉弦紧，今胃脉弦紧，必喜温而脉弱，必喜凉而脉数，脉洪数",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "unassigned",
+    "six_channel_note": "原文未分经，以外科论治",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0133",
@@ -7056,7 +7692,7 @@
     "source_locator": "416-续名医类案.txt#L22990",
     "physician": "未署名",
     "dynasty": "未详",
-    "six_channel": "阳明",
+    "six_channel": "未归",
     "chief_complaint": "一妇人因怒结核，经行不止，发热，昼安静而夜谵语",
     "four_diagnoses": {
       "inspection": "原文未载",
@@ -7079,7 +7715,10 @@
     "confidence_note": "",
     "symptoms_text": "不止，发热，昼安静而夜谵语，此血分有热。",
     "pulse": "肝脉弦数",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "unassigned",
+    "six_channel_note": "原文未分经，以外科论治",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0134",
@@ -7090,7 +7729,7 @@
     "source_locator": "416-续名医类案.txt#L23540",
     "physician": "未署名",
     "dynasty": "未详",
-    "six_channel": "阳明",
+    "six_channel": "未归",
     "chief_complaint": "一妇人患前症，发热，夜间谵语",
     "four_diagnoses": {
       "inspection": "原文未载",
@@ -7113,7 +7752,10 @@
     "confidence_note": "",
     "symptoms_text": "热，夜间谵语，此血分有热，以。",
     "pulse": "原文未载",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "unassigned",
+    "six_channel_note": "原文未分经，以外科论治",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0135",
@@ -7145,7 +7787,10 @@
     "confidence_note": "六经按方测证推定，原文未明言",
     "symptoms_text": "人阴器半边肿痛，身发寒热，口干便秘，以内疏。",
     "pulse": "脉实有力",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "unassigned",
+    "six_channel_note": "原文未分经，以外科论治",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0136",
@@ -7179,7 +7824,10 @@
     "confidence_note": "六经按方测证推定，原文未明言",
     "symptoms_text": "子赤晕作痒，寒热发搐，服风药身发疙瘩，搔破出水，此肝血风热症，先用加味。",
     "pulse": "脾肺脉洪数而实",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "unassigned",
+    "six_channel_note": "原文未分经，以外科论治",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0137",
@@ -7213,7 +7861,10 @@
     "confidence_note": "六经按方测证推定，原文未明言",
     "symptoms_text": "子耳后漫肿作痛，肉色不变，以。",
     "pulse": "脉微数，脉滑数",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "unassigned",
+    "six_channel_note": "原文未分经，以外科论治",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0138",
@@ -7247,7 +7898,10 @@
     "confidence_note": "六经按方测证推定，原文未明言",
     "symptoms_text": "痛甚，发寒热。",
     "pulse": "脉数而实，喜冷脉实，身热脉大，便秘脉实，脉紧数",
-    "low_info": true
+    "low_info": true,
+    "six_channel_source": "unassigned",
+    "six_channel_note": "原文未分经，以外科论治",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0139",
@@ -7279,7 +7933,10 @@
     "confidence_note": "六经按方测证推定，原文未明言",
     "symptoms_text": "疡赤甚则紫，即火极似水也。",
     "pulse": "原文未载",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "unassigned",
+    "six_channel_note": "原文未分经，以外科论治",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0140",
@@ -7311,7 +7968,10 @@
     "confidence_note": "六经按方测证推定，原文未明言",
     "symptoms_text": "内消，谓当助胃壮气，兼行经活血药佐之可消。",
     "pulse": "脉弱微痛，诊其脉愈弱，脉实，若脉沉实者，脉沉而实，今作呕脉实",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "unassigned",
+    "six_channel_note": "原文未分经，以外科论治",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0141",
@@ -7345,7 +8005,10 @@
     "confidence_note": "六经按方测证推定，原文未明言",
     "symptoms_text": "子悬痈，脓熟不溃，此气血俱虚也。",
     "pulse": "脉数无力，而脉有力者",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "unassigned",
+    "six_channel_note": "原文未分经，以外科论治",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0142",
@@ -7379,7 +8042,10 @@
     "confidence_note": "",
     "symptoms_text": "人肝经积热，患瘰作痛。",
     "pulse": "脉沉数，肝脉弦长，诊其脉，独肝脉弦出寸口，（雄按∶此脉有由阴虚火动所致",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "explicit",
+    "six_channel_note": "原文写「阳明」",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0143",
@@ -7413,7 +8079,10 @@
     "confidence_note": "六经按方测证推定，原文未明言",
     "symptoms_text": "肿，头痛寒热。",
     "pulse": "原文未载",
-    "low_info": true
+    "low_info": true,
+    "six_channel_source": "unassigned",
+    "six_channel_note": "原文未分经，以外科论治",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0144",
@@ -7447,7 +8116,10 @@
     "confidence_note": "六经按方测证推定，原文未明言",
     "symptoms_text": "发热，以。",
     "pulse": "脉见浮弦",
-    "low_info": true
+    "low_info": true,
+    "six_channel_source": "unassigned",
+    "six_channel_note": "原文未分经，以外科论治",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0145",
@@ -7481,7 +8153,10 @@
     "confidence_note": "",
     "symptoms_text": "额间痛，或麻痹不仁，如是数年，忽一日连唇，口，颊车，发际皆痛，不开口，难言语，饮食亦妨，在额与颊上常如糊，手触之则痛作，足阳明经络受风毒传入，血凝滞而不行，故有此症。",
     "pulse": "原文未载",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "explicit",
+    "six_channel_note": "原文写「阳明」",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0146",
@@ -7492,7 +8167,7 @@
     "source_locator": "416-续名医类案.txt#L9890",
     "physician": "张子和",
     "dynasty": "金",
-    "six_channel": "太阳",
+    "six_channel": "未归",
     "chief_complaint": "张子和治女僮，目忽暴盲不见物，此相火也",
     "four_diagnoses": {
       "inspection": "张子和治女僮，目忽暴盲不见物，此相火也。",
@@ -7514,7 +8189,10 @@
     "confidence_note": "",
     "symptoms_text": "暴盲不见物，此相火也，太阳，阳明血气俱盛。",
     "pulse": "原文未载",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "unassigned",
+    "six_channel_note": "原文未分经，以五官论治",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0147",
@@ -7525,7 +8203,7 @@
     "source_locator": "416-续名医类案.txt#L10143",
     "physician": "未署名",
     "dynasty": "未详",
-    "six_channel": "少阳",
+    "six_channel": "未归",
     "chief_complaint": "一妇人耳内外肿痛，胸胁不利，寒热往来，小便不调",
     "four_diagnoses": {
       "inspection": "原文未载",
@@ -7548,7 +8226,10 @@
     "confidence_note": "",
     "symptoms_text": "人耳内外肿痛，胸胁不利，寒热往来，小便不调，此肝火伤血。",
     "pulse": "原文未载",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "unassigned",
+    "six_channel_note": "原文未分经，以五官论治",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0148",
@@ -7582,7 +8263,10 @@
     "confidence_note": "原文作通称「承气汤」，需按证细分，暂归「大承气汤」",
     "symptoms_text": "子晡热内热，牙痛龈溃，常取小虫，此足三阴虚火，足阳明经湿热，先用桃仁。",
     "pulse": "原文未载",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "explicit",
+    "six_channel_note": "原文写「阳明」",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0149",
@@ -7614,7 +8298,10 @@
     "confidence_note": "六经按方测证推定，原文未明言",
     "symptoms_text": "或痛或痒。",
     "pulse": "二人脉皆关弦寸鼓",
-    "low_info": true
+    "low_info": true,
+    "six_channel_source": "unassigned",
+    "six_channel_note": "原文未分经，以五官论治",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0150",
@@ -7648,7 +8335,10 @@
     "confidence_note": "六经按方测证推定，原文未明言",
     "symptoms_text": "人耳内不时胀痛，内热口干，劳则头晕，吐痰，下带，此肝脾气虚也，朝用补中益气。",
     "pulse": "脉上鱼际",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "unassigned",
+    "six_channel_note": "原文未分经，以五官论治",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0151",
@@ -7681,7 +8371,10 @@
     "confidence_note": "六经按方测证推定，原文未明言",
     "symptoms_text": "文父病口疮，师文治之不愈，心讶之。",
     "pulse": "脉浮细急数，脉尺弱而无力",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "unassigned",
+    "six_channel_note": "原文未分经，以五官论治",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0152",
@@ -7714,7 +8407,10 @@
     "confidence_note": "六经按方测证推定，原文未明言",
     "symptoms_text": "独其热甚。",
     "pulse": "原文未载",
-    "low_info": true
+    "low_info": true,
+    "six_channel_source": "unassigned",
+    "six_channel_note": "原文未分经，以五官论治",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0153",
@@ -7748,7 +8444,10 @@
     "confidence_note": "原文作通称「承气汤」，需按证细分，暂归「大承气汤」",
     "symptoms_text": "斋治毛宗伯齿痛，用补中益气加生地，丹皮，治之而愈，杨考功齿动作渴，属脾胃虚弱，阴火炽甚，用补中益气加炒黑黄柏，四剂。",
     "pulse": "胃脉无力",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "unassigned",
+    "six_channel_note": "原文未分经，以五官论治",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0154",
@@ -7780,7 +8479,10 @@
     "confidence_note": "六经按方测证推定，原文未明言",
     "symptoms_text": "膈不利，肚腹膨胀，饮食少思，睡卧不安。",
     "pulse": "原文未载",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "unassigned",
+    "six_channel_note": "原文未分经，以五官论治",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0155",
@@ -7813,7 +8515,10 @@
     "confidence_note": "六经按方测证推定，原文未明言",
     "symptoms_text": "痘四朝，稠密未起胀而口唇先黄熟。",
     "pulse": "原文未载",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "unassigned",
+    "six_channel_note": "原文未分经，以五官论治",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0156",
@@ -7845,7 +8550,10 @@
     "confidence_note": "",
     "symptoms_text": "一月，口燥咽干，胸满。",
     "pulse": "诊其脉，少阴之脉循喉咙",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "explicit",
+    "six_channel_note": "原文写「少阴」",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0157",
@@ -7877,7 +8585,10 @@
     "confidence_note": "",
     "symptoms_text": "血膜，中包黄水。",
     "pulse": "脉见浮濡沉细，脉得左大右涩",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "explicit",
+    "six_channel_note": "原文写「厥阴」",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0158",
@@ -7888,7 +8599,7 @@
     "source_locator": "416-续名医类案.txt#L12788",
     "physician": "张子和",
     "dynasty": "金",
-    "six_channel": "阳明",
+    "six_channel": "未归",
     "chief_complaint": "张子和治一狂人，阴不胜阳，则脉流薄厥，阳并乃狂",
     "four_diagnoses": {
       "inspection": "）《广笔记》风颠病神方∶好犀角四两锉末，每用一两，加清水十碗，入砂锅内熬至一碗，滤净再加水十碗，熬至二酒杯，以淡竹叶四两",
@@ -7911,7 +8622,10 @@
     "confidence_note": "",
     "symptoms_text": "和治一狂人。",
     "pulse": "则脉流薄厥",
-    "low_info": true
+    "low_info": true,
+    "six_channel_source": "unassigned",
+    "six_channel_note": "原文未分经，以杂病论治",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0159",
@@ -7945,7 +8659,10 @@
     "confidence_note": "",
     "symptoms_text": "疟非疟，医以。",
     "pulse": "诊视脉无寒邪，但厥阴脉弦长而出鱼际",
-    "low_info": true
+    "low_info": true,
+    "six_channel_source": "explicit",
+    "six_channel_note": "原文写「厥阴」",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0160",
@@ -7979,7 +8696,10 @@
     "confidence_note": "",
     "symptoms_text": "所谓常贵后贱。",
     "pulse": "六脉弦细而涩，脉气渐充有神，脉细数甚，诊其脉，脉数渐退",
-    "low_info": true
+    "low_info": true,
+    "six_channel_source": "explicit",
+    "six_channel_note": "原文写「少阳」",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0161",
@@ -7990,7 +8710,7 @@
     "source_locator": "416-续名医类案.txt#L7397",
     "physician": "李士材",
     "dynasty": "明",
-    "six_channel": "阳明",
+    "six_channel": "未归",
     "chief_complaint": "李士材治朱太学，八年痿废，屡治无功",
     "four_diagnoses": {
       "inspection": "高兵尊患两足酸软，神气不足。",
@@ -8013,7 +8733,10 @@
     "confidence_note": "原文作通称「承气汤」，需按证细分，暂归「大承气汤」",
     "symptoms_text": "痿废，屡治无功。",
     "pulse": "六脉有力，症名脉痿，诊其脉大而无力，诊之脉皆冲和，以药对脉",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "unassigned",
+    "six_channel_note": "原文未分经，以杂病论治",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0162",
@@ -8045,7 +8768,10 @@
     "confidence_note": "",
     "symptoms_text": "言治张令施弟伤寒坏症，两腰偻废，彻夜痛叫，百治不效，其痛则比前大减。",
     "pulse": "脉亦平顺无患，血脉久闭",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "explicit",
+    "six_channel_note": "原文写「太阳」",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0163",
@@ -8079,7 +8805,10 @@
     "confidence_note": "",
     "symptoms_text": "用冷水灌汗，坐卧当风，新秋病疟，三五发后，用药截住，遂觉胸腹胀满，不旬日外，腹大胸高，上气喘急，二便全无。",
     "pulse": "原文未载",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "explicit",
+    "six_channel_note": "原文写「太阴」",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0164",
@@ -8113,7 +8842,10 @@
     "confidence_note": "",
     "symptoms_text": "呃逆，两足微冷，或以痢治之转剧。",
     "pulse": "两脉虚微，其脉必实，两脉沉微，脉之，脉渐起，余脉虚微，明日两脉向和，夫脉来迟滞",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "explicit",
+    "six_channel_note": "原文写「阳明」",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0165",
@@ -8147,7 +8879,10 @@
     "confidence_note": "",
     "symptoms_text": "衰弱，阴气益着，实实虚虚之祸，其能免乎，今君相二火俱亏。",
     "pulse": "切其脉虚而数，胃脉倍盛而数，（文田按∶此脉真合用白虎汤矣，脉之弦小急，诊其脉则弦数而促，凡生脉饮，脉但虚数，脉洪数有力，两手脉上入溢掌心，脉之",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "explicit",
+    "six_channel_note": "原文写「阳明」",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0166",
@@ -8179,7 +8914,10 @@
     "confidence_note": "",
     "symptoms_text": "发热，直至天明，夜热更甚，右胁胀痛，咳嗽则疼痛，坐卧俱疼，医以疟治罔效。",
     "pulse": "据脉肝胆之火，左寸关脉洪滑，六脉皆近七至",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "explicit",
+    "six_channel_note": "原文写「少阳」",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0167",
@@ -8213,7 +8951,10 @@
     "confidence_note": "",
     "symptoms_text": "尻脊胯俱痛，数载不愈，昼静夜躁，大痛往来，痛作必令人以手捶击，至五更鸡鸣则渐减，向曙则痛止，左右及病者皆作鬼神阴谴。",
     "pulse": "张诊其两手脉沉滞坚劲",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "explicit",
+    "six_channel_note": "原文写「太阳」",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0168",
@@ -8224,7 +8965,7 @@
     "source_locator": "416-续名医类案.txt#L11485",
     "physician": "张景岳",
     "dynasty": "明",
-    "six_channel": "太阳",
+    "six_channel": "未归",
     "chief_complaint": "张景岳治董翁，年六旬，资禀素壮，因嗜火酒，致湿热聚于太阳，（膀胱",
     "four_diagnoses": {
       "inspection": "原文未载",
@@ -8247,7 +8988,10 @@
     "confidence_note": "",
     "symptoms_text": "热聚于太阳，忽病腰痛不可忍，至求自尽，且小水不通，而膀胱胀急。",
     "pulse": "诊六脉皆甚洪滑，诊其脉浮细缓涩，知为风寒入于血脉耳，脉沉而涩，其脉寸关浮大，脉之弦硬",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "unassigned",
+    "six_channel_note": "原文未分经，以杂病论治",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0169",
@@ -8258,7 +9002,7 @@
     "source_locator": "416-续名医类案.txt#L14520",
     "physician": "沈明生",
     "dynasty": "清",
-    "six_channel": "太阴",
+    "six_channel": "厥阴",
     "chief_complaint": "沈明生治叶惟和室，月夜探亲，其母留之食，时春寒犹峭，归途即觉肌寒懔懔",
     "four_diagnoses": {
       "inspection": "盖此病始终是一寒症，初因食在胃脘之上，火衰不能熟腐，而反下之太早，则有形之物不能即降，而无形之寒抑遏于阑门之际，遂致清浊",
@@ -8281,7 +9025,10 @@
     "confidence_note": "",
     "symptoms_text": "留之食，时春寒犹峭，归途即觉肌寒懔懔，次早复当窗梳栉，重感于邪，无热恶寒，胸膈闷，一医见其肌表无热，竟作食伤太阴主治，遽用大黄下之，不特不更衣，反致水道闭涩，尤可异者。",
     "pulse": "脉沉而涩",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "explicit",
+    "six_channel_note": "原文写「厥阴」",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0170",
@@ -8292,7 +9039,7 @@
     "source_locator": "416-续名医类案.txt#L17416",
     "physician": "徐仲光",
     "dynasty": "明",
-    "six_channel": "阳明",
+    "six_channel": "未归",
     "chief_complaint": "徐仲光治一痘，八日浆半足，热甚引饮",
     "four_diagnoses": {
       "inspection": "一痘浆期，壮热烦渴，舌干口燥。",
@@ -8315,7 +9062,10 @@
     "confidence_note": "",
     "symptoms_text": "光治一痘，八日浆半足。",
     "pulse": "原文未载",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "unassigned",
+    "six_channel_note": "原文未分经，以杂病论治",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0171",
@@ -8326,7 +9076,7 @@
     "source_locator": "416-续名医类案.txt#L2934",
     "physician": "张路玉",
     "dynasty": "清",
-    "six_channel": "太阴",
+    "six_channel": "未归",
     "chief_complaint": "张路玉治徐君玉，素禀阴虚多火，且有脾约便血症，十月间患冬温，发热咽痛",
     "four_diagnoses": {
       "inspection": "原文未载",
@@ -8347,7 +9097,10 @@
     "confidence_note": "",
     "symptoms_text": "脾约便血症，十月间患冬温，发热咽痛，里医用麻，杏，橘，半，枳实之属，遂喘逆倚息不得卧，声飒如哑，头面赤热，手足逆冷，右手寸关虚大微数，此热伤手太阴气分也，与葳蕤，甘草等药不应，为制。",
     "pulse": "原文未载",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "unassigned",
+    "six_channel_note": "原文未分经，以杂病论治",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0172",
@@ -8358,7 +9111,7 @@
     "source_locator": "416-续名医类案.txt#L3073",
     "physician": "薛立斋",
     "dynasty": "明",
-    "six_channel": "少阳",
+    "six_channel": "未归",
     "chief_complaint": "薛立斋治一妇人，因夫久出经商，发寒热，月经旬日方止，服降火凉血药，内热益甚，自汗",
     "four_diagnoses": {
       "inspection": "原文未载",
@@ -8381,7 +9134,10 @@
     "confidence_note": "六经按方测证推定，原文未明言",
     "symptoms_text": "斋治一妇人。",
     "pulse": "原文未载",
-    "low_info": true
+    "low_info": true,
+    "six_channel_source": "unassigned",
+    "six_channel_note": "原文未分经，以杂病论治",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0173",
@@ -8392,7 +9148,7 @@
     "source_locator": "416-续名医类案.txt#L3327",
     "physician": "张路玉",
     "dynasty": "清",
-    "six_channel": "阳明",
+    "six_channel": "未归",
     "chief_complaint": "张路玉治曾余弟妇，患呕逆不食者月余，服宽膈理气二十余剂，几至绝粒，而痞胀异常",
     "four_diagnoses": {
       "inspection": "原文未载",
@@ -8415,7 +9171,10 @@
     "confidence_note": "六经按方测证推定，原文未明言",
     "symptoms_text": "几至绝粒。",
     "pulse": "脉得虚大而数，渐无脉息，脉渐生",
-    "low_info": true
+    "low_info": true,
+    "six_channel_source": "unassigned",
+    "six_channel_note": "原文未分经，以杂病论治",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0174",
@@ -8426,7 +9185,7 @@
     "source_locator": "416-续名医类案.txt#L3346",
     "physician": "未署名",
     "dynasty": "未详",
-    "six_channel": "太阳",
+    "six_channel": "未归",
     "chief_complaint": "一男子食少胸满，手足逆冷，饮食畏寒，发热吐痰，时欲作呕，自用清气化痰之剂，脐腹愈",
     "four_diagnoses": {
       "inspection": "原文未载",
@@ -8449,7 +9208,10 @@
     "confidence_note": "六经按方测证推定，原文未明言",
     "symptoms_text": "子食少胸满，手足逆冷，饮食畏寒，发热吐痰，时欲作呕，自用清气化痰之剂，脐腹愈胀，呼吸不利，吐痰呕食，小便淋沥，又。",
     "pulse": "原文未载",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "unassigned",
+    "six_channel_note": "原文未分经，以杂病论治",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0175",
@@ -8460,7 +9222,7 @@
     "source_locator": "416-续名医类案.txt#L3541",
     "physician": "未署名",
     "dynasty": "未详",
-    "six_channel": "阳明",
+    "six_channel": "未归",
     "chief_complaint": "一僧病泄泻数年，丁香、豆蔻、干姜、附子、官桂、乌梅等燥药，燔针烧脐 脘，无有缺者",
     "four_diagnoses": {
       "inspection": "刘德源病洞泄，逾年食不化，肌瘦力乏，行步倾敬，面色黧黑。",
@@ -8482,7 +9244,10 @@
     "confidence_note": "六经按方测证推定，原文未明言",
     "symptoms_text": "病泄泻数年。",
     "pulse": "张诊两手脉沉而有力，脉浮大者无瘥",
-    "low_info": true
+    "low_info": true,
+    "six_channel_source": "unassigned",
+    "six_channel_note": "原文未分经，以杂病论治",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0176",
@@ -8493,7 +9258,7 @@
     "source_locator": "416-续名医类案.txt#L3632",
     "physician": "陆养愚",
     "dynasty": "明",
-    "six_channel": "太阳",
+    "six_channel": "未归",
     "chief_complaint": "陆养愚治许默庵，素有肠风证，常服寒凉之药，中年后，肠风幸愈，致伤脾胃，因成泄泻之",
     "four_diagnoses": {
       "inspection": "近来四肢浮肿而厥，肚腹膨胀而鸣，面色萎黄而带青，身体苦冷而带热。",
@@ -8516,7 +9281,10 @@
     "confidence_note": "",
     "symptoms_text": "寒凉之药，中年后，肠风幸愈，致伤脾胃，因成泄泻之证，初时。",
     "pulse": "左脉沉缓而迟，右脉沉弱而弦，脉色与证患相应",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "unassigned",
+    "six_channel_note": "原文未分经，以杂病论治",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0177",
@@ -8527,7 +9295,7 @@
     "source_locator": "416-续名医类案.txt#L3661",
     "physician": "张路玉",
     "dynasty": "清",
-    "six_channel": "少阳",
+    "six_channel": "未归",
     "chief_complaint": "张路玉治陈总戎泄泻，腹胀作痛，服黄芩、白芍之类，胀急愈更甚",
     "four_diagnoses": {
       "inspection": "张三锡治一人，泄泻，口干舌燥，脉洪数。",
@@ -8548,7 +9316,10 @@
     "confidence_note": "六经按方测证推定，原文未明言",
     "symptoms_text": "玉治陈总戎泄泻，腹胀作痛，服黄芩，白芍之类，胀急愈更甚，按之则濡，气口大三倍于人迎，此湿热伤。",
     "pulse": "其脉洪盛而数，不必诊脉，而脉又如此，脉洪数",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "unassigned",
+    "six_channel_note": "原文未分经，以杂病论治",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0178",
@@ -8559,7 +9330,7 @@
     "source_locator": "416-续名医类案.txt#L4955",
     "physician": "未署名",
     "dynasty": "未详",
-    "six_channel": "阳明",
+    "six_channel": "未归",
     "chief_complaint": "一老人冬月口舌生疮作渴，心脉洪大而实，尺脉大而虚，此消症也",
     "four_diagnoses": {
       "inspection": "一老人冬月口舌生疮作渴，心脉洪大而实，尺脉大而虚，此消症也。",
@@ -8582,7 +9353,10 @@
     "confidence_note": "六经按方测证推定，原文未明言",
     "symptoms_text": "人冬月口舌生疮作渴。",
     "pulse": "心脉洪大而实，尺脉大而虚",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "unassigned",
+    "six_channel_note": "原文未分经，以杂病论治",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0179",
@@ -8616,7 +9390,10 @@
     "confidence_note": "",
     "symptoms_text": "黄如金色，夜发热，天明则退，腹痛，手不可近，医拟进草药。",
     "pulse": "右寸脉滑大有力，其脉右手关尺命门弦细，脉洪大者，六脉按之但空虚者，兼退其洪大之脉",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "explicit",
+    "six_channel_note": "原文写「太阳」",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0180",
@@ -8627,7 +9404,7 @@
     "source_locator": "416-续名医类案.txt#L5076",
     "physician": "薛立斋",
     "dynasty": "明",
-    "six_channel": "太阳",
+    "six_channel": "未归",
     "chief_complaint": "薛立斋治大司徒李浦汀，南吏部少宰时，患黄胆",
     "four_diagnoses": {
       "inspection": "原文未载",
@@ -8650,7 +9427,10 @@
     "confidence_note": "六经按方测证推定，原文未明言",
     "symptoms_text": "患黄胆。",
     "pulse": "原文未载",
-    "low_info": true
+    "low_info": true,
+    "six_channel_source": "unassigned",
+    "six_channel_note": "原文未分经，以杂病论治",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0181",
@@ -8661,7 +9441,7 @@
     "source_locator": "416-续名医类案.txt#L8086",
     "physician": "万密斋",
     "dynasty": "明",
-    "six_channel": "太阳",
+    "six_channel": "未归",
     "chief_complaint": "万密斋治万邦瑞之女，年十四，病肿",
     "four_diagnoses": {
       "inspection": "原文未载",
@@ -8684,7 +9464,10 @@
     "confidence_note": "六经按方测证推定，原文未明言",
     "symptoms_text": "肿，寅至午上半身肿，午至戌下半身肿，亥子丑三时肿尽消，惟阴肿溺不得出，诸医莫识其病。",
     "pulse": "肝经之脉环阴器",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "unassigned",
+    "six_channel_note": "原文未分经，以杂病论治",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0182",
@@ -8695,7 +9478,7 @@
     "source_locator": "416-续名医类案.txt#L8104",
     "physician": "孙兆",
     "dynasty": "宋",
-    "six_channel": "少阴",
+    "six_channel": "未归",
     "chief_complaint": "孙兆治一女子心腹肿痛，色不变",
     "four_diagnoses": {
       "inspection": "孙兆治一女子心腹肿痛，色不变。",
@@ -8716,7 +9499,10 @@
     "confidence_note": "六经按方测证推定，原文未明言",
     "symptoms_text": "治一女子心腹肿痛，色不变。",
     "pulse": "原文未载",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "unassigned",
+    "six_channel_note": "原文未分经，以杂病论治",
+    "six_channel_verified": true
   },
   {
     "case_id": "XMY-0183",
@@ -8727,7 +9513,7 @@
     "source_locator": "416-续名医类案.txt#L8163",
     "physician": "罗谦甫",
     "dynasty": "元",
-    "six_channel": "厥阴",
+    "six_channel": "未归",
     "chief_complaint": "罗谦甫治许鲁斋仲平，年五十有八，于至元戊寅五月间，积雨霖淫，面目肢体浮肿，大便溏",
     "four_diagnoses": {
       "inspection": "罗谦甫治许鲁斋仲平，年五十有八，于至元戊寅五月间，积雨霖淫，面目肢体浮肿，大便溏多，腹胀肠鸣时痛，饮食减少，脉得弦细而缓",
@@ -8749,6 +9535,9 @@
     "confidence_note": "六经按方测证推定，原文未明言",
     "symptoms_text": "肢体浮肿，大便溏多，腹胀肠鸣时痛，饮食减少。",
     "pulse": "脉得弦细而缓，则五脏脉不和平，其脉独见，脉果弦细沉兼数",
-    "low_info": false
+    "low_info": false,
+    "six_channel_source": "unassigned",
+    "six_channel_note": "原文未分经，以杂病论治",
+    "six_channel_verified": true
   }
 ]

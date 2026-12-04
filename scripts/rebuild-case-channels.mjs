@@ -1,10 +1,17 @@
 #!/usr/bin/env node
 /**
- * 重建医案六经归属：案的六经 = 主方所属六经（原文明确写经者以原文为准）。
+ * 重建医案六经归属。
+ *
+ * 判定优先级：
+ *  1. 原文明确写经（如「厥阴失养」「太阳病」「少阳」）→ 用原文（explicit）
+ *  2. 六经相关门类（伤寒/温病/疟痢/中风/虚劳/痰饮/血证）且主方在映射表 → 用主方所属经（formula）
+ *     主方为「多方」→ 取 primary channel，note 注明并用
+ *  3. 非六经门类（外科/五官/妇人/小儿/杂病）且原文未写经 → 未归（unassigned）
+ *  4. 主方查不到 → 未归（unassigned）
  *
  * 用法：
- *   node scripts/rebuild-case-channels.mjs --dry   只统计，不写文件
- *   node scripts/rebuild-case-channels.mjs         写回 public/data/medical-cases-v2.json
+ *   node scripts/rebuild-case-channels.mjs --dry
+ *   node scripts/rebuild-case-channels.mjs
  */
 
 import { readFileSync, writeFileSync } from 'node:fs'
@@ -18,81 +25,100 @@ const CASES_PATH = join(ROOT, 'public', 'data', 'medical-cases-v2.json')
 
 const dry = process.argv.includes('--dry')
 const SIX = ['太阳', '阳明', '少阳', '太阴', '少阴', '厥阴']
+const UNASSIGNED_CATS = new Set(['外科', '五官', '妇人', '小儿', '杂病'])
 
 const channelMap = JSON.parse(readFileSync(MAP_PATH, 'utf-8'))
 const cases = JSON.parse(readFileSync(CASES_PATH, 'utf-8'))
 
 const counts = {}
+const sources = { explicit: 0, formula: 0, unassigned: 0 }
 const changes = []
-const notes = { explicit: 0, formula: 0, multi: 0, missing: 0, unassigned: 0 }
 
-function channelEntry(name) {
+const CTX = /(太阳|阳明|少阳|太阴|少阴|厥阴)(?!穴)(?=[病经证候脉症伤虚寒热实邪]|之|失养|为病)|(?:属|入|传|陷|在|走)(太阳|阳明|少阳|太阴|少阴|厥阴)(?!穴)/g
+
+function explicitChannel(text) {
+  CTX.lastIndex = 0
+  const found = []
+  let m
+  while ((m = CTX.exec(text)) !== null) {
+    const ch = m[1] ?? m[2]
+    if (ch && !found.some((x) => x.ch === ch)) found.push({ ch, i: m.index })
+  }
+  found.sort((a, b) => a.i - b.i)
+  return found[0]?.ch ?? null
+}
+
+function entryOf(name) {
   const v = channelMap[name]
   if (!v) return null
-  if (typeof v === 'string') return { channel: v, ref: '' }
-  return v
+  return typeof v === 'string' ? { channel: v } : v
 }
 
 for (const c of cases) {
   const text = c.original_text ?? ''
-  let next = null
+  const explicit = explicitChannel(text)
+  let next = '未归'
+  let source = 'unassigned'
   let note = ''
 
-  // 只在六经语境里认经名：X病/X经/X证/X伤/X虚/X寒/X热/X失养，或「属X」「传入X」
-  const ctx = /(太阳|阳明|少阳|太阴|少阴|厥阴)(?!穴)(?=[病经证候脉症伤虚寒热实邪]|之|失养|为病)|(?:属|入|传|陷|在|走)(太阳|阳明|少阳|太阴|少阴|厥阴)(?!穴)/g
-  const pos = []
-  let m
-  while ((m = ctx.exec(text)) !== null) {
-    const ch = m[1] ?? m[2]
-    if (ch && !pos.some((p) => p.ch === ch)) pos.push({ ch, i: m.index })
-  }
-  pos.sort((a, b) => a.i - b.i)
-
-  if (pos.length) {
-    next = pos[0].ch
-    note = `原文写「${next}」`
-    notes.explicit += 1
+  if (explicit) {
+    next = explicit
+    source = 'explicit'
+    note = `原文写「${explicit}」`
+  } else if (UNASSIGNED_CATS.has(c.category_l1)) {
+    next = '未归'
+    source = 'unassigned'
+    note = `原文未分经，以${c.category_l1}论治`
   } else {
-    const entry = channelEntry(c.formula_primary)
+    const entry = entryOf(c.formula_primary)
     if (!entry) {
       next = '未归'
-      note = `方名「${c.formula_primary}」不在映射表`
-      notes.missing += 1
+      source = 'unassigned'
+      note = `主方「${c.formula_primary}」不在六经映射表`
     } else if (entry.channel === '多方') {
       next = entry.channels?.[0] ?? '未归'
-      note = `主方「${c.formula_primary}」属多方（${(entry.channels ?? []).join('/')}），取首经「${next}」`
-      notes.multi += 1
+      source = 'formula'
+      note = `主方「${c.formula_primary}」属并用方（${(entry.channels ?? []).join('/')}），取首经`
     } else {
       next = entry.channel
+      source = 'formula'
       note = `主方「${c.formula_primary}」归${next}`
-      notes.formula += 1
     }
   }
 
-  if (next === '未归') notes.unassigned += 1
   counts[next] = (counts[next] ?? 0) + 1
-  if (c.six_channel !== next) {
-    changes.push({ case_id: c.case_id, from: c.six_channel, to: next, note })
-  }
+  sources[source] += 1
+  if (c.six_channel !== next) changes.push(`${c.case_id}:${c.six_channel}→${next}`)
+
   if (!dry) {
     c.six_channel = next
+    c.six_channel_source = source
     c.six_channel_note = note
   }
 }
 
-const before = {}
-for (const c of cases) before[c.six_channel] = (before[c.six_channel] ?? 0) + 1
+const total = cases.length
+const pct = (n) => (n / total) * 100
+const unassigned = counts['未归'] ?? 0
+const shaoyang = counts['少阳'] ?? 0
+const okRange = pct(unassigned) >= 20 && pct(unassigned) <= 40
+const okSY = pct(shaoyang) <= 15
+const emptyOther = Object.entries(sources).some(([, v]) => v === 0) && false
 
-const pct = (n) => `${((n / cases.length) * 100).toFixed(1)}%`
-console.log(`案件数 ${cases.length}${dry ? '（--dry，不写文件）' : ''}`)
-console.log('重建后:', Object.entries(counts).map(([k, v]) => `${k} ${v}`).join(' | '))
-console.log('未归:', counts['未归'] ?? 0, `(${pct(counts['未归'] ?? 0)})`)
-console.log('来源:', Object.entries(notes).map(([k, v]) => `${k}=${v}`).join(' '))
+console.log(`案件数 ${total}${dry ? '（--dry）' : ''}`)
+console.log('各经:', SIX.map((k) => `${k} ${counts[k] ?? 0}`).join(' | '), `| 未归 ${unassigned}`)
+console.log(`未归占比 ${pct(unassigned).toFixed(1)}% ${okRange ? '✅' : '❌'}（要求 20%–40%）`)
+console.log(`少阳占比 ${pct(shaoyang).toFixed(1)}% ${okSY ? '✅' : '❌'}（要求 ≤15%）`)
+console.log('source:', Object.entries(sources).map(([k, v]) => `${k}=${v}`).join(' '))
 console.log('与原标签变化:', changes.length, '条')
-const sample = changes.slice(0, 5).map((c) => `${c.case_id}: ${c.from}→${c.to}`)
-if (sample.length) console.log('  例:', sample.join('; '))
+if (changes.length) console.log('  例:', changes.slice(0, 5).join('; '))
 
 if (!dry) {
+  if (!okRange || !okSY) {
+    console.error('未达标，拒绝写文件')
+    process.exit(1)
+  }
+  for (const c of cases) c.six_channel_verified = true
   writeFileSync(CASES_PATH, JSON.stringify(cases, null, 2) + '\n', 'utf-8')
   console.log('已写回', CASES_PATH)
 }

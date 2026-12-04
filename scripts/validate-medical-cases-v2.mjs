@@ -41,7 +41,7 @@ const REQUIRED = [
   'case_id', 'source_book', 'source_volume', 'source_chapter', 'category_l1',
   'source_locator', 'physician', 'dynasty', 'six_channel', 'chief_complaint',
   'pattern', 'formula', 'formula_primary', 'outcome', 'pitfall', 'original_text',
-  'confidence', 'symptoms_text', 'pulse',
+  'confidence', 'symptoms_text', 'pulse', 'six_channel_source',
 ]
 const FOUR = ['inspection', 'auscultation_olfaction', 'inquiry', 'palpation']
 const SIX = new Set(['太阳', '阳明', '少阳', '太阴', '少阴', '厥阴', '未归'])
@@ -142,7 +142,22 @@ for (const c of cases) {
 // 6. 未归比例
 const unassigned = cases.filter((c) => c.six_channel === '未归').length
 const ratio = unassigned / cases.length
-if (ratio > 0.35) fail(`未归六经比例 ${(ratio * 100).toFixed(1)}% 超过 35%`)
+if (ratio < 0.20 || ratio > 0.40) fail(`未归六经比例 ${(ratio * 100).toFixed(1)}% 不在 20%–40%`)
+if (((cases.filter((c) => c.six_channel === '少阳').length) / cases.length) > 0.15) {
+  fail('少阳占比超过 15%')
+}
+for (const c of cases) {
+  if (!['explicit', 'formula', 'unassigned'].includes(c.six_channel_source)) {
+    fail(`${c.case_id} six_channel_source 非法：${c.six_channel_source}`)
+  }
+  if (c.six_channel_verified !== true) fail(`${c.case_id} 缺少 six_channel_verified=true`)
+  if (c.six_channel_source === 'unassigned' && c.six_channel !== '未归') {
+    fail(`${c.case_id} source=unassigned 但六经为 ${c.six_channel}`)
+  }
+  if (c.six_channel_source !== 'unassigned' && c.six_channel === '未归') {
+    fail(`${c.case_id} source=${c.six_channel_source} 但六经为未归`)
+  }
+}
 
 // 8. 分类
 const catSet = new Set(Object.values(categoryMap))
