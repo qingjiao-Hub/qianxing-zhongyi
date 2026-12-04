@@ -448,7 +448,13 @@ function CaseList({
   return (
     <>
       <div className="mt-3 rounded-2xl border border-paper-line/80 bg-paper-light px-3.5 py-3 shadow-card">
-        <div className="flex flex-wrap items-center gap-2">
+        <p className="text-[10px] text-ink-soft">
+          六经筛选 <span className="text-[9px] text-ink-faint">待校验</span>
+        </p>
+        <p className="mt-1 text-[10px] leading-relaxed text-ink-faint">
+          六经标签正在重建，当前结果仅供参考
+        </p>
+        <div className="mt-2 flex flex-wrap items-center gap-2">
           <select
             aria-label="按六经筛选"
             value={channel}

@@ -47,12 +47,15 @@ function ScoreBars({ score }: { score: TrainingScore }) {
     <div className="space-y-2">
       {DIMENSIONS.map((dimension) => {
         const max = dimension === '方药' ? 3 : dimension === '思路' ? 1 : 2
+        const notCounted = dimension === '位置'
         return (
-          <div key={dimension} className="flex items-center gap-2">
-            <span className="w-8 text-[10px] text-ink-faint">{dimension}</span>
+          <div key={dimension} className={cn('flex items-center gap-2', notCounted && 'opacity-55')}>
+            <span className="w-14 text-[10px] text-ink-faint">
+              {dimension}{notCounted ? '（不计分）' : ''}
+            </span>
             <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-paper-deep">
               <span
-                className="block h-full rounded-full bg-cinnabar"
+                className={cn('block h-full rounded-full', notCounted ? 'bg-ink-faint/40' : 'bg-cinnabar')}
                 style={{ width: `${Math.min(100, (score[dimension] / max) * 100)}%` }}
               />
             </span>
@@ -62,7 +65,8 @@ function ScoreBars({ score }: { score: TrainingScore }) {
           </div>
         )
       })}
-      <p className="text-right text-[11px] font-semibold text-cinnabar">总分 {score.total}/10</p>
+      <p className="text-right text-[11px] font-semibold text-cinnabar">总分 {score.total}/8</p>
+      <p className="text-right text-[9px] text-ink-faint">病位暂不计分：六经标签正在重建</p>
     </div>
   )
 }
@@ -435,7 +439,9 @@ export function TrainCasePage() {
               ) : null}
               <div className="mt-3 space-y-3">
                 <div>
-                  <p className="text-[11px] font-medium text-ink">病位（六经单选）</p>
+                  <p className="text-[11px] font-medium text-ink">
+                    病位（六经单选，待校验，暂不计分）
+                  </p>
                   <div className="mt-1.5 flex flex-wrap gap-1.5">
                     {['太阳', '阳明', '少阳', '太阴', '少阴', '厥阴', '未归', '不确定'].map((option) => (
                       <button

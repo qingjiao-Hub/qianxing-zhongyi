@@ -24,8 +24,9 @@ export interface TrainingCritiqueInput {
 
 export const TRAIN_AI_SYSTEM_PROMPT = `你是一位严格的中医经典训练点评官，只评价用户的辨证答案，不替用户重写完整病案。
 必须只输出一个 JSON 对象，不要 Markdown 代码块，不要额外文字：
-{"scores":{"位置":0,"病性":0,"病机":0,"方药":0,"思路":0},"reasons":{"位置":"...","病性":"...","病机":"...","方药":"...","思路":"..."},"weakest":"位置|病性|病机|方药|思路","question":"针对最弱项只问一个问题"}
-评分档位：位置0-2，病性0-2，病机0-2，方药0-3（药味齐2分+比例1分），思路0-1，总分10。
+{"scores":{"位置":0,"病性":0,"病机":0,"方药":0,"思路":0},"reasons":{"位置":"...","病性":"...","病机":"...","方药":"...","思路":"..."},"weakest":"病性|病机|方药|思路","question":"针对最弱项只问一个问题"}
+评分档位：病性0-2，病机0-2，方药0-3（药味齐2分+比例1分），思路0-1，总分8。
+六经标签正在重建，位置仅供讨论，scores.位置固定为0，不计入总分，weakest 不得选择位置。
 严格按档位，宁可低分，不许模糊给分。每个理由必须引用用户原句，不能编造古籍原文。
 代码已经给出逐味方药对照，方药分数必须以对照结果为主要依据；比例不确定时只按存在性给分。
 只问一个问题，问句必须针对最弱项，不能泛泛而谈。`
@@ -127,11 +128,13 @@ export function parseCritiqueResponse(raw: string, comparison: HerbComparison): 
       throw new Error(`AI 点评缺少「${key}」理由。`)
     }
   }
-  // 方药分以代码逐味对照为准，防止模型忽略缺失药味。
+  // 位置仍保留在记录中用于讨论，但六经标签重建期间不计分。
+  scores.位置 = 0
   scores.方药 = formulaScore(comparison)
-  scores.total = Math.round((scores.位置 + scores.病性 + scores.病机 + scores.方药 + scores.思路) * 10) / 10
+  scores.total =
+    Math.round((scores.病性 + scores.病机 + scores.方药 + scores.思路) * 10) / 10
   const weakest = typeof data.weakest === 'string' ? data.weakest : ''
-  if (!dimensions.some(([key]) => key === weakest)) {
+  if (!['病性', '病机', '方药', '思路'].includes(weakest)) {
     throw new Error('AI 点评没有指出有效的最弱项。')
   }
   if (typeof data.question !== 'string' || !data.question.trim()) {

@@ -51,9 +51,9 @@ const comparison = compareHerbs('桂枝 9', ['桂枝三两'])
 function validCritique(): TrainingCritique {
   return {
     scores: {
-      位置: 2,
-      病性: 1,
-      病机: 1,
+      位置: 0,
+      病性: 2,
+      病机: 2,
       方药: 3,
       思路: 1,
       total: 8,
@@ -83,10 +83,10 @@ afterEach(() => {
 })
 
 describe('训练 AI 点评', () => {
-  it('解析五维 JSON，并用代码对照锁定方药分', () => {
+  it('病位不计分时总分为8', () => {
     const parsed = parseCritiqueResponse(
       JSON.stringify({
-        scores: { 位置: 2, 病性: 1, 病机: 1, 方药: 1, 思路: 1 },
+        scores: { 位置: 2, 病性: 2, 病机: 2, 方药: 1, 思路: 1 },
         reasons: {
           位置: '你写了太阳',
           病性: '你引用发热',
@@ -99,9 +99,30 @@ describe('训练 AI 点评', () => {
       }),
       comparison,
     )
+    expect(parsed.scores.位置).toBe(0)
     expect(parsed.scores.方药).toBe(3)
     expect(parsed.scores.total).toBe(8)
     expect(parsed.weakest).toBe('病性')
+  })
+
+  it('病位即使拿满分也不进入八分总分', () => {
+    const parsed = parseCritiqueResponse(
+      JSON.stringify({
+        scores: { 位置: 2, 病性: 2, 病机: 2, 方药: 3, 思路: 1 },
+        reasons: {
+          位置: '六经归属有讨论空间',
+          病性: '你引用了原文症状',
+          病机: '病机方向正确',
+          方药: '药味与比例正确',
+          思路: '思路完整',
+        },
+        weakest: '思路',
+        question: '你的思路依据是哪一句原文？',
+      }),
+      comparison,
+    )
+    expect(parsed.scores.位置).toBe(0)
+    expect(parsed.scores.total).toBe(8)
   })
 
   it('缓存命中时不重复请求', async () => {

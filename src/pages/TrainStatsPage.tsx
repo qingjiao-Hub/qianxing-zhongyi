@@ -87,6 +87,7 @@ export function TrainStatsPage() {
                   <tr className="border-b border-paper-line/70 bg-paper-deep/45 text-ink-soft">
                     <th className="sticky left-0 z-10 min-w-[92px] bg-paper-deep/45 px-2.5 py-2.5 text-left font-medium">
                       大类 / 六经
+                      <span className="ml-1 text-[9px] font-normal text-ink-faint">待校验</span>
                     </th>
                     {table.channels.map((channel) => (
                       <th key={channel} className="px-2 py-2.5 text-center font-medium">
@@ -128,7 +129,7 @@ export function TrainStatsPage() {
               </table>
             </div>
             <p className="mt-2 text-[9px] text-ink-faint">
-              “未归”单列统计；所有数字均由当前题库动态计算。
+              六经标签未经校验，分布仅供参考。所有数字均由当前题库动态计算。
             </p>
           </>
         ) : null}
