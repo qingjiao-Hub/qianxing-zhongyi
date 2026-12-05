@@ -155,9 +155,17 @@ export function TrainingHeader({
 
 export function TrainingLoading() {
   return (
-    <div className="mt-16 flex flex-col items-center gap-2 text-ink-faint">
-      <span className="h-6 w-6 animate-spin rounded-full border-2 border-paper-line border-t-cinnabar" />
-      <p className="text-[10px]">正在载入医案…</p>
+    <div className="mt-4 space-y-2">
+      <p className="px-1 text-[10px] text-ink-faint">索引加载中…</p>
+      {[0, 1, 2].map((row) => (
+        <div
+          key={row}
+          className="rounded-2xl border border-paper-line/60 bg-paper-light px-4 py-3"
+        >
+          <span className="block h-3 w-3/4 animate-pulse rounded bg-paper-deep/60" />
+          <span className="mt-2 block h-2 w-1/2 animate-pulse rounded bg-paper-deep/40" />
+        </div>
+      ))}
     </div>
   )
 }

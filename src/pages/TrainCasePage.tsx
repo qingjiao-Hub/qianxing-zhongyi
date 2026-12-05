@@ -12,6 +12,7 @@ import {
   trainingMaskedView,
 } from '../lib/caseTraining'
 import { streamTutorChat } from '../lib/tutorApi'
+import { loadCaseDetail } from '../lib/caseData'
 import type { TrainingCase } from '../lib/training'
 
 function SymptomsCard({ item }: { item: TrainingCase }) {
@@ -89,9 +90,16 @@ export function TrainCasePage() {
   const [feedbackError, setFeedbackError] = useState('')
   const [loading, setLoading] = useState(false)
   const abortRef = useRef<AbortController | null>(null)
-  const item = useMemo(
+  const baseItem = useMemo(
     () => (data?.cases ?? []).find((candidate) => candidate.case_id === caseId),
     [data, caseId],
+  )
+  const [detailItem, setDetailItem] = useState<TrainingCase | null>(null)
+  const [detailLoading, setDetailLoading] = useState(false)
+  const [detailError, setDetailError] = useState('')
+  const item = detailItem?.case_id === caseId ? detailItem : baseItem
+  const waitingForDetail = Boolean(
+    baseItem && !baseItem.original_text && !detailItem && !detailError,
   )
   const mode = params.get('mode') === 'read' ? 'read' : 'train'
 
@@ -104,6 +112,35 @@ export function TrainCasePage() {
     setLoading(false)
   }, [caseId, mode])
 
+  useEffect(() => {
+    setDetailItem(null)
+    setDetailError('')
+    if (!baseItem) {
+      setDetailLoading(false)
+      return
+    }
+    if (baseItem.original_text) {
+      setDetailItem(baseItem)
+      setDetailLoading(false)
+      return
+    }
+    setDetailLoading(true)
+    let active = true
+    loadCaseDetail(caseId)
+      .then((next) => {
+        if (active) setDetailItem(next)
+      })
+      .catch((reason: unknown) => {
+        if (active) setDetailError(reason instanceof Error ? reason.message : '原文加载失败')
+      })
+      .finally(() => {
+        if (active) setDetailLoading(false)
+      })
+    return () => {
+      active = false
+    }
+  }, [baseItem, caseId])
+
   const switchMode = (next: 'read' | 'train') => {
     const updated = new URLSearchParams(params)
     if (next === 'train') updated.delete('mode')
@@ -112,7 +149,7 @@ export function TrainCasePage() {
   }
 
   const submit = async () => {
-    if (!item || !answer.trim() || loading) return
+    if (!detailItem || !answer.trim() || loading) return
     setSubmitted(true)
     setLoading(true)
     setFeedback('')
@@ -123,7 +160,7 @@ export function TrainCasePage() {
     let text = ''
     try {
       await streamTutorChat({
-        messages: [{ role: 'user', content: buildCaseMentorPrompt(item, answer, effectiveFormulaSource(item)) }],
+        messages: [{ role: 'user', content: buildCaseMentorPrompt(detailItem, answer, effectiveFormulaSource(detailItem)) }],
         systemPrompt: CASE_MENTOR_SYSTEM_PROMPT,
         signal: controller.signal,
         onDelta: (delta) => {
@@ -213,6 +250,17 @@ export function TrainCasePage() {
 
       <main className="min-h-0 flex-1 overflow-y-auto px-4 pb-8 pt-3">
         <TrainingDataFallbackNotice data={data} />
+        {detailLoading || waitingForDetail ? (
+          <div className="mt-4 space-y-2">
+            <p className="px-1 text-[10px] text-ink-faint">正在载入原文…</p>
+            <div className="h-24 animate-pulse rounded-2xl bg-paper-deep/35" />
+            <div className="h-32 animate-pulse rounded-2xl bg-paper-deep/25" />
+          </div>
+        ) : detailError ? (
+          <p className="mt-4 rounded-2xl border border-cinnabar/25 bg-cinnabar-soft/40 px-4 py-3 text-[11px] text-ink-soft">
+            原文加载失败：{detailError}
+          </p>
+        ) : (
         <div className="space-y-3">
           {item.multi_visit ? (
             <p className="rounded-xl border border-jade/20 bg-jade-soft/30 px-3 py-2 text-[10px] text-jade">
@@ -305,6 +353,7 @@ export function TrainCasePage() {
             </>
           )}
         </div>
+        )}
       </main>
     </AppShell>
   )

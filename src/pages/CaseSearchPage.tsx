@@ -3,7 +3,7 @@ import { useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import { AppShell } from '../components/AppShell'
 import { MarkedText } from '../components/MarkedText'
 import { IconChevronLeft } from '../components/Icons'
-import { useTrainingData } from '../hooks/useTrainingData'
+import { fullTextToCase, loadFullText, type FullTextCase } from '../lib/caseData'
 import {
   rememberBrowseReturn,
   searchCases,
@@ -11,13 +11,15 @@ import {
 } from '../lib/caseBrowse'
 
 export function CaseSearchPage() {
-  const { data } = useTrainingData()
   const location = useLocation()
   const navigate = useNavigate()
   const [params, setParams] = useSearchParams()
   const q = params.get('q') ?? ''
   const [draft, setDraft] = useState(q)
   const [limit, setLimit] = useState(50)
+  const [fullText, setFullText] = useState<FullTextCase[] | null>(null)
+  const [fullTextLoading, setFullTextLoading] = useState(false)
+  const [fullTextError, setFullTextError] = useState('')
   const sourcePath = location.pathname + location.search
 
   useEffect(() => {
@@ -45,9 +47,29 @@ export function CaseSearchPage() {
     requestAnimationFrame(() => window.scrollTo(0, y))
   }, [sourcePath])
 
+  useEffect(() => {
+    if (!q.trim() || fullText) return
+    let active = true
+    setFullTextLoading(true)
+    setFullTextError('')
+    loadFullText()
+      .then((next) => {
+        if (active) setFullText(next)
+      })
+      .catch((reason: unknown) => {
+        if (active) setFullTextError(reason instanceof Error ? reason.message : '全文库加载失败')
+      })
+      .finally(() => {
+        if (active) setFullTextLoading(false)
+      })
+    return () => {
+      active = false
+    }
+  }, [q, fullText])
+
   const search = useMemo(
-    () => searchCases(data?.cases ?? [], q),
-    [data, q],
+    () => searchCases((fullText ?? []).map(fullTextToCase), q),
+    [fullText, q],
   )
 
   const openResult = (caseId: string) => {
@@ -84,7 +106,11 @@ export function CaseSearchPage() {
         />
         {q.trim() ? (
           <p className="mt-2 text-[10px] text-ink-faint">
-            在 {search.caseCount} 条医案中找到 {search.matchCount} 处
+            {fullTextLoading
+              ? '正在载入全文库…'
+              : fullTextError
+                ? `全文库加载失败：${fullTextError}`
+                : `在 ${search.caseCount} 条医案中找到 ${search.matchCount} 处`}
           </p>
         ) : null}
       </header>
@@ -94,6 +120,10 @@ export function CaseSearchPage() {
           <p className="mt-10 text-center text-[11px] text-ink-faint">
             输入关键词，检索全部医案原文。
           </p>
+        ) : fullTextLoading && !fullText ? (
+          <p className="mt-10 text-center text-[11px] text-ink-faint">正在载入全文库…</p>
+        ) : fullTextError && !fullText ? (
+          <p className="mt-10 text-center text-[11px] text-cinnabar">{fullTextError}</p>
         ) : search.results.length === 0 ? (
           <div className="mt-10 text-center">
             <p className="font-serif text-[15px] text-ink">未找到「{q}」</p>

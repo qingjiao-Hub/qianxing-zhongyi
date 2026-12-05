@@ -3,7 +3,9 @@ import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'reac
 import { AppShell } from '../components/AppShell'
 import { IconChevronLeft, IconSearch, IconSparkle } from '../components/Icons'
 import { useTrainingData } from '../hooks/useTrainingData'
+import { loadCaseDetail } from '../lib/caseData'
 import { findHits, highlightParts } from '../lib/caseBrowse'
+import type { TrainingCase } from '../lib/training'
 
 interface DetailState {
   from?: string
@@ -24,11 +26,39 @@ export function CaseBrowseDetailPage() {
     () => (data?.cases ?? []).find((candidate) => candidate.case_id === caseId),
     [data, caseId],
   )
+  const [detailItem, setDetailItem] = useState<TrainingCase | null>(null)
+  const [detailError, setDetailError] = useState('')
+  const loadedItem = detailItem?.case_id === caseId ? detailItem : null
   const query = state.q ?? params.get('q') ?? ''
   const hits = useMemo(
-    () => (item && query ? findHits(item.original_text, query) : []),
-    [item, query],
+    () => (loadedItem && query ? findHits(loadedItem.original_text, query) : []),
+    [loadedItem, query],
   )
+
+  useEffect(() => {
+    setDetailItem(null)
+    setDetailError('')
+    if (!item) {
+      return
+    }
+    if (item.original_text) {
+      setDetailItem(item)
+      return
+    }
+    let active = true
+    loadCaseDetail(caseId)
+      .then((next) => {
+        if (active) setDetailItem(next)
+      })
+      .catch((reason: unknown) => {
+        if (active) setDetailError(reason instanceof Error ? reason.message : '原文加载失败')
+      })
+      .finally(() => {
+      })
+    return () => {
+      active = false
+    }
+  }, [item, caseId])
 
   useEffect(() => {
     setCurrent(0)
@@ -61,14 +91,37 @@ export function CaseBrowseDetailPage() {
     )
   }
 
+  if (detailError) {
+    return (
+      <AppShell showNav={false}>
+        <p className="m-4 rounded-2xl border border-cinnabar/25 bg-cinnabar-soft/40 px-4 py-3 text-[11px] text-ink-soft">
+          原文加载失败：{detailError}
+        </p>
+      </AppShell>
+    )
+  }
+
+  if (!loadedItem) {
+    return (
+      <AppShell showNav={false}>
+        <div className="px-4 pt-4">
+          <p className="text-[10px] text-ink-faint">正在载入原文…</p>
+          <div className="mt-3 h-40 animate-pulse rounded-2xl bg-paper-deep/30" />
+        </div>
+      </AppShell>
+    )
+  }
+
+  const caseItem = loadedItem
+
   const back = () => {
     if (state.from) {
       navigate(state.from)
       return
     }
     navigate(
-      `/cases/browse/${encodeURIComponent(item.source_book)}/${encodeURIComponent(
-        item.source_chapter.trim() || '未分章',
+      `/cases/browse/${encodeURIComponent(caseItem.source_book)}/${encodeURIComponent(
+        caseItem.source_chapter.trim() || '未分章',
       )}`,
     )
   }
@@ -79,7 +132,7 @@ export function CaseBrowseDetailPage() {
   }
 
   let hitIndex = 0
-  const parts = highlightParts(item.original_text, query)
+  const parts = highlightParts(caseItem.original_text, query)
 
   return (
     <AppShell showNav={false}>
@@ -95,10 +148,10 @@ export function CaseBrowseDetailPage() {
           </button>
           <div className="min-w-0 flex-1">
             <p className="truncate text-[9px] text-ink-faint">
-              {item.source_book} · {item.source_volume}
+              {caseItem.source_book} · {caseItem.source_volume}
             </p>
             <h1 className="mt-0.5 truncate font-serif text-[17px] font-semibold text-ink">
-              {item.source_chapter}
+              {caseItem.source_chapter}
             </h1>
           </div>
           <Link
@@ -164,10 +217,10 @@ export function CaseBrowseDetailPage() {
 
         <div className="mt-3 flex flex-wrap gap-1.5">
           {[
-            { label: '方', value: item.formula || item.formula_primary },
-            { label: '六经', value: item.six_channel },
-            { label: '门类', value: item.category_l1 },
-            { label: '病机', value: item.pattern },
+            { label: '方', value: caseItem.formula || caseItem.formula_primary },
+            { label: '六经', value: caseItem.six_channel },
+            { label: '门类', value: caseItem.category_l1 },
+            { label: '病机', value: caseItem.pattern },
           ].map((tag) =>
             tag.value ? (
               <button
@@ -182,9 +235,9 @@ export function CaseBrowseDetailPage() {
           )}
         </div>
 
-        {item.trainable !== false ? (
+        {caseItem.trainable !== false ? (
           <Link
-            to={`/train/case/${encodeURIComponent(item.case_id)}`}
+            to={`/train/case/${encodeURIComponent(caseItem.case_id)}`}
             className="mt-4 flex items-center justify-center gap-1.5 rounded-full bg-cinnabar px-4 py-2.5 text-[11px] font-medium text-paper-light"
           >
             <IconSparkle className="h-3.5 w-3.5" />

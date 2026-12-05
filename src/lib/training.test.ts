@@ -13,6 +13,7 @@ import {
   visibleCases,
   type TrainingCase,
 } from './training'
+import { resetCaseDataCache } from './caseData'
 import formulasJson from '../../public/data/formulas.json'
 import casesJson from '../../public/data/medical-cases-v2.json'
 
@@ -51,6 +52,7 @@ function rawCase(overrides: Record<string, unknown> = {}) {
 
 beforeEach(() => {
   resetTrainingDataCache()
+  resetCaseDataCache()
 })
 
 describe('训练题库与筛选', () => {
@@ -132,6 +134,56 @@ describe('训练题库与筛选', () => {
     expect(cases[0].category_l1).toBe('伤寒')
     expect(cases[0].clause_refs).toEqual([])
     expect(cases[0].formula_primary).toBe('桂枝汤')
+  })
+
+  it('index.json 存在时只加载轻量索引，不请求分片', async () => {
+    const calls: string[] = []
+    const fetcher = (async (url: string) => {
+      calls.push(url)
+      if (url.includes('cases/index.json')) {
+        return {
+          ok: true,
+          status: 200,
+          json: async () => ({
+            version: 1,
+            totals: { cases: 1, shards: 1 },
+            cases: [
+              {
+                id: 'case-1',
+                cc: '头痛',
+                book: '书',
+                vol: '卷一',
+                chap: '章',
+                cat: '伤寒',
+                chan: '太阳',
+                conf: 'A',
+                trainable: true,
+                class: 'single',
+                shard: 's001',
+              },
+            ],
+          }),
+        }
+      }
+      if (url.includes('category-map')) return { ok: true, status: 200, json: async () => ({}) }
+      return { ok: true, status: 200, json: async () => [] }
+    }) as unknown as typeof fetch
+    const result = await loadTrainingData(fetcher)
+    expect(result.source).toBe('index')
+    expect(result.cases[0]).toMatchObject({ case_id: 'case-1', shard: 's001', original_text: '' })
+    expect(calls.some((url) => url.includes('/shards/'))).toBe(false)
+  })
+
+  it('index.json 缺失时回退 medical-cases-v2.json', async () => {
+    const fetcher = (async (url: string) => {
+      if (url.includes('cases/index.json')) return { ok: false, status: 404, json: async () => ({}) }
+      if (url.includes('medical-cases-v2')) return { ok: true, status: 200, json: async () => [rawCase()] }
+      if (url.includes('category-map')) return { ok: true, status: 200, json: async () => ({}) }
+      return { ok: true, status: 200, json: async () => [] }
+    }) as unknown as typeof fetch
+    const result = await loadTrainingData(fetcher)
+    expect(result.source).toBe('v2')
+    expect(result.cases).toHaveLength(1)
   })
 
   it('v2 不存在时回退 classic-cases；门类表缺失时 categoryMap 为 null', async () => {

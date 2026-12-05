@@ -1,9 +1,11 @@
-import { useEffect, useMemo } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import { AppShell } from '../components/AppShell'
 import { IconChevronLeft, IconSearch } from '../components/Icons'
 import { useTrainingData } from '../hooks/useTrainingData'
+import { loadCaseDetail } from '../lib/caseData'
 import { chapterCases, rememberBrowseReturn, takeBrowseReturn } from '../lib/caseBrowse'
+import type { TrainingCase } from '../lib/training'
 
 export function CaseChapterPage() {
   const { book = '', chapter = '' } = useParams()
@@ -14,7 +16,35 @@ export function CaseChapterPage() {
     () => (data ? chapterCases(data.cases, book, chapter) : []),
     [data, book, chapter],
   )
+  const [fullCases, setFullCases] = useState<TrainingCase[]>([])
+  const [detailLoading, setDetailLoading] = useState(false)
   const sourcePath = location.pathname + location.search
+
+  useEffect(() => {
+    setFullCases([])
+    if (!data || cases.length === 0) return
+    if (cases.every((item) => item.original_text)) {
+      setFullCases(cases)
+      return
+    }
+    setDetailLoading(true)
+    let active = true
+    Promise.all(cases.map((item) => loadCaseDetail(item.case_id)))
+      .then((next) => {
+        if (active) setFullCases(next)
+      })
+      .catch(() => {
+        if (active) setFullCases(cases)
+      })
+      .finally(() => {
+        if (active) setDetailLoading(false)
+      })
+    return () => {
+      active = false
+    }
+  }, [data, cases])
+
+  const displayCases = fullCases.length > 0 ? fullCases : cases
 
   useEffect(() => {
     const y = takeBrowseReturn(sourcePath)
@@ -71,7 +101,8 @@ export function CaseChapterPage() {
           <p className="mt-10 text-center text-[10px] text-ink-faint">本章没有原文。</p>
         ) : null}
         <div className="mt-2 space-y-2">
-          {cases.map((item) => (
+          {detailLoading ? <p className="py-6 text-center text-[10px] text-ink-faint">正在载入原文…</p> : null}
+          {displayCases.map((item) => (
             <button
               key={item.case_id}
               type="button"

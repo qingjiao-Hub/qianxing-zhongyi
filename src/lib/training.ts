@@ -1,4 +1,5 @@
 import { parseFormulaIngredients } from './herbComparison'
+import { indexEntryToCase, loadCaseIndex } from './caseData'
 
 export const TRAINING_CHANNELS = ['太阳', '阳明', '少阳', '太阴', '少阴', '厥阴', '未归'] as const
 export type TrainingChannel = (typeof TRAINING_CHANNELS)[number]
@@ -60,6 +61,8 @@ export interface TrainingCase {
   case_type?: CaseType
   masked_text?: string
   trainable?: boolean
+  shard?: string
+  case_class?: string
   original_text: string
   clause_refs: string[]
   confidence: 'A' | 'B'
@@ -86,7 +89,7 @@ export interface TrainingData {
   cases: TrainingCase[]
   categoryMap: Record<string, string> | null
   lexicon: FormulaLexicon | null
-  source: 'v2' | 'fallback'
+  source: 'index' | 'v2' | 'fallback'
   skipped: SkippedCase[]
   fallbackReason?: string
 }
@@ -374,6 +377,20 @@ export async function loadTrainingData(
 
     let fallbackReason = ''
     try {
+      const index = await loadCaseIndex(fetcher, noStore)
+      if (index.cases.length === 0) throw new Error('案例索引为空')
+      return {
+        cases: index.cases.map(indexEntryToCase),
+        categoryMap,
+        lexicon,
+        source: 'index' as const,
+        skipped: [],
+      }
+    } catch (reason) {
+      fallbackReason = reason instanceof Error ? reason.message : '医案索引加载失败'
+    }
+
+    try {
       const raw = await fetchJson(fetcher, dataUrl('medical-cases-v2.json'), noStore)
       const normalized = normalizeV2Cases(raw)
       return {
@@ -384,7 +401,8 @@ export async function loadTrainingData(
         skipped: normalized.skipped,
       }
     } catch (reason) {
-      fallbackReason = reason instanceof Error ? reason.message : '医案主数据加载失败'
+      const reasonText = reason instanceof Error ? reason.message : '医案主数据加载失败'
+      fallbackReason = `${fallbackReason}；${reasonText}`
     }
     const raw = await fetchJson(fetcher, dataUrl('classic-cases.json'), noStore)
     return {
