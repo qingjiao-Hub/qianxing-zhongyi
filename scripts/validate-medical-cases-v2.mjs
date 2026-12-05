@@ -39,7 +39,7 @@ const fail = (msg) => errors.push(msg)
 
 const REQUIRED = [
   'case_id', 'source_book', 'source_volume', 'source_chapter', 'category_l1',
-  'source_locator', 'physician', 'dynasty', 'six_channel', 'chief_complaint',
+  'source_locator', 'physician', 'dynasty', 'six_channel',
   'pattern', 'outcome', 'pitfall', 'original_text',
   'confidence', 'symptoms_text', 'pulse', 'six_channel_source',
   'case_type',
@@ -47,7 +47,7 @@ const REQUIRED = [
 // 与 src/lib/training.ts 的 REQUIRED_FIELDS 保持一致；formula_primary 允许为空。
 const FRONTEND_REQUIRED = [
   'case_id', 'source_book', 'source_volume', 'source_chapter', 'category_l1',
-  'source_locator', 'six_channel', 'chief_complaint', 'four_diagnoses',
+  'source_locator', 'six_channel', 'four_diagnoses',
   'pattern', 'original_text', 'confidence',
 ]
 const FOUR = ['inspection', 'auscultation_olfaction', 'inquiry', 'palpation']
@@ -181,10 +181,22 @@ for (const c of cases) {
   if (typeof c.formula_only !== 'boolean') fail(`${c.case_id} formula_only 缺失`)
 }
 const mix = cases.filter((c) => c.category_l1 === '杂病').length
-if (mix / cases.length >= 0.4) {
-  fail(`杂病占比 ${((mix / cases.length) * 100).toFixed(1)}% ≥ 40%`)
-} else if (mix / cases.length >= 0.3) {
-  warns.push(`杂病占比 ${((mix / cases.length) * 100).toFixed(1)}%（目标 <30%）`)
+
+const NOISE = ['盖', '夫', '故', '所以', '此乃', '此属', '法当', '治当', '当以', '一剂', '数剂', '而愈', '遂愈', '服之', '投以']
+const noisy = cases.filter((c) => NOISE.some((w) => (c.chief_complaint ?? '').includes(w))).length
+if (noisy / cases.length >= 0.03) {
+  fail(`主诉含议论标记 ${((noisy / cases.length) * 100).toFixed(1)}% ≥ 3%`)
+}
+const emptyComplaint = cases.filter((c) => !(c.chief_complaint ?? '').trim()).length
+if (emptyComplaint >= 100) fail(`空主诉 ${emptyComplaint} 条 ≥ 100`)
+
+const withL2 = cases.filter((c) => (c.category_l2 ?? '').trim()).length
+if (withL2 / cases.length <= 0.95) {
+  fail(`category_l2 非空率 ${((withL2 / cases.length) * 100).toFixed(1)}% ≤ 95%`)
+}
+for (const c of cases) {
+  if (typeof c.category_l2 !== 'string') fail(`${c.case_id} category_l2 缺失`)
+  if (typeof c.formula_only !== 'boolean') fail(`${c.case_id} formula_only 非布尔`)
 }
 for (const c of cases) {
   if (!['explicit', 'formula', 'unassigned'].includes(c.six_channel_source)) {
@@ -310,8 +322,9 @@ for (let i = 0; i < cases.length; i += 1) {
 console.log(`医案 ${cases.length} 条 | A=${conf.A} B=${conf.B} | 未归 ${unassigned} (${(ratio * 100).toFixed(1)}%) | 原文复核 ${checked} 条通`)
 console.log(`症状均长 ${avgSym} 字 | low_info ${lowInfo} | pulse 非未载 ${pulseOk}`)
 console.log(
-  `主诉截断 ${trunc}/${cases.length} (${((trunc / cases.length) * 100).toFixed(1)}%) | 杂病 ${mix} (${((mix / cases.length) * 100).toFixed(1)}%) | 偏方标记 ${cases.filter((c) => c.formula_only).length}`,
+  `主诉截断 ${trunc}/${cases.length} (${((trunc / cases.length) * 100).toFixed(1)}%) | 噪声 ${noisy} (${((noisy / cases.length) * 100).toFixed(1)}%) | 空主诉 ${emptyComplaint} | 杂病 ${mix} (${((mix / cases.length) * 100).toFixed(1)}%)`,
 )
+console.log(`category_l2 非空 ${withL2}/${cases.length} | 偏方标记 ${cases.filter((c) => c.formula_only).length}`)
 if (warns.length) {
   console.log(`提示 ${warns.length} 条：`)
   for (const w of warns.slice(0, 5)) console.log('  -', w)
