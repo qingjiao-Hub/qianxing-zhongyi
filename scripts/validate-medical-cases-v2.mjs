@@ -42,7 +42,7 @@ const REQUIRED = [
   'source_locator', 'physician', 'dynasty', 'six_channel',
   'pattern', 'outcome', 'pitfall', 'original_text',
   'confidence', 'symptoms_text', 'pulse', 'six_channel_source',
-  'case_type', 'first_visit_text', 'formula_source',
+  'case_type', 'formula_source',
 ]
 // 与 src/lib/training.ts 的 REQUIRED_FIELDS 保持一致；formula_primary 允许为空。
 const FRONTEND_REQUIRED = [
@@ -118,11 +118,14 @@ for (const c of cases) {
     fail(`${c.case_id} formula_source 非法：${c.formula_source}`)
   }
   if (!Array.isArray(c.later_visits)) fail(`${c.case_id} later_visits 非数组`)
-  if (c.multi_visit && !(c.first_visit_text.length < c.original_text.length)) {
-    fail(`${c.case_id} multi_visit=true 但 first_visit_text 未短于原文`)
-  }
-  if (!c.multi_visit && c.first_visit_text !== c.original_text) {
-    fail(`${c.case_id} multi_visit=false 但 first_visit_text 与原文不一致`)
+  if (typeof c.first_visit_text !== 'string') fail(`${c.case_id} first_visit_text 非字符串`)
+  if (c.first_visit_text) {
+    if (!c.original_text.startsWith(c.first_visit_text)) {
+      fail(`${c.case_id} first_visit_text 不是原文前缀`)
+    }
+    if (c.first_visit_text.length >= c.original_text.length) {
+      fail(`${c.case_id} first_visit_text 未短于原文`)
+    }
   }
 }
 
