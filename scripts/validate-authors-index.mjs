@@ -20,6 +20,8 @@ const CLASSICS_MANIFEST = join(ROOT, 'public', 'classics', 'manifest.json')
 
 const GROUPS = new Set(['shanghan-annotator', 'general', 'bencao', 'wenbing', 'zabing', 'jinjuan', 'other'])
 const TAGS = new Set(['经方注家', '方论', '本草', '温病', '杂病', '医案', '火神', '汇通', '针灸', '脾胃', '普及'])
+// 繁体特征字（简繁不同形者），索引 text 中不得出现
+const TRAD = '傷論證醫藥氣陰陽虛實熱發與為經脈湯當無黃膽溼'
 const LIMIT = 1.5 * 1024 * 1024
 
 const readJson = (p) => JSON.parse(readFileSync(p, 'utf-8'))
@@ -74,6 +76,8 @@ for (const book of manifest.books) {
   const files = book.files ?? [book.file]
   if (!files.length) fail(`${book.id} 没有索引文件`)
   const anchors = new Set()
+  const refCounters = new Map()
+  const owned = book.id === 'shanghan' || book.id === 'jingui' || book.id === 'shennong'
   let segments = 0
   for (const file of files) {
     const path = join(INDEX, file)
@@ -95,6 +99,27 @@ for (const book of manifest.books) {
       if (!s.anchor || !s.text) fail(`${file} 存在空 anchor/text`)
       if (anchors.has(s.anchor)) fail(`${book.id} anchor 重复：${s.anchor}`)
       anchors.add(s.anchor)
+
+      // 索引 text 必须是简体
+      for (const ch of TRAD) {
+        if (s.text.includes(ch)) {
+          fail(`${file} text 含繁体字「${ch}」：${s.anchor}`)
+          break
+        }
+      }
+
+      // anchor 结构：<bookId>#<ref>·<n>，n 从 1 连续（自有经典的条文体索引除外）
+      if (owned) continue
+      const m = /^(.+?)#(.+)·(\d+)$/.exec(s.anchor)
+      if (!m) {
+        fail(`${file} anchor 格式异常：${s.anchor}`)
+        continue
+      }
+      const [, id, ref, nStr] = m
+      if (id !== book.id) fail(`${s.anchor} 的 bookId 与 ${book.id} 不符`)
+      const expect = (refCounters.get(ref) ?? 0) + 1
+      if (Number(nStr) !== expect) fail(`${s.anchor} 编号不连续（应为 ${expect}）`)
+      refCounters.set(ref, Number(nStr))
     }
     segments += data.segments.length
   }

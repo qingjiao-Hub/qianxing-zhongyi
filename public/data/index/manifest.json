@@ -2,10 +2,10 @@
   "version": 1,
   "generated_at": "2026-12-04",
   "totals": {
-    "books": 63,
+    "books": 69,
     "authors": 26,
-    "segments": 60968,
-    "bytes": 39824282
+    "segments": 64241,
+    "bytes": 42808713
   },
   "books": [
     {
@@ -33,6 +33,19 @@
       ],
       "segments": 3520,
       "bytes": 1349012
+    },
+    {
+      "id": "TCM-057",
+      "title": "金匮要略辑义",
+      "author": "丹波元简",
+      "dynasty": "日本江户",
+      "source": "TCM-Ancient-Books (GitHub)",
+      "file": "TCM-057.json",
+      "files": [
+        "TCM-057.json"
+      ],
+      "segments": 291,
+      "bytes": 707469
     },
     {
       "id": "SHSRC0036",
@@ -98,7 +111,7 @@
         "TCM-051.json"
       ],
       "segments": 749,
-      "bytes": 288228
+      "bytes": 288244
     },
     {
       "id": "SHSRC0013",
@@ -138,6 +151,32 @@
       ],
       "segments": 3382,
       "bytes": 1318308
+    },
+    {
+      "id": "TCM-055",
+      "title": "伤寒类方",
+      "author": "徐灵胎",
+      "dynasty": "清",
+      "source": "TCM-Ancient-Books (GitHub)",
+      "file": "TCM-055.json",
+      "files": [
+        "TCM-055.json"
+      ],
+      "segments": 132,
+      "bytes": 145379
+    },
+    {
+      "id": "TCM-059",
+      "title": "伤寒论浅注补正",
+      "author": "唐容川",
+      "dynasty": "清",
+      "source": "笈成 jicheng.tw（公有领域影校本）",
+      "file": "TCM-059.json",
+      "files": [
+        "TCM-059.json"
+      ],
+      "segments": 2145,
+      "bytes": 1156652
     },
     {
       "id": "TCM-018",
@@ -215,7 +254,7 @@
         "TCM-024.json"
       ],
       "segments": 1015,
-      "bytes": 355151
+      "bytes": 355153
     },
     {
       "id": "TCM-016",
@@ -228,7 +267,7 @@
         "TCM-016.json"
       ],
       "segments": 484,
-      "bytes": 285659
+      "bytes": 285660
     },
     {
       "id": "TCM-014",
@@ -348,6 +387,19 @@
       "bytes": 518201
     },
     {
+      "id": "TCM-054",
+      "title": "金匮要略心典",
+      "author": "尤怡",
+      "dynasty": "清",
+      "source": "TCM-Ancient-Books (GitHub)",
+      "file": "TCM-054.json",
+      "files": [
+        "TCM-054.json"
+      ],
+      "segments": 113,
+      "bytes": 261684
+    },
+    {
       "id": "TCM-030",
       "title": "金匮要略浅注",
       "author": "陈修园",
@@ -372,6 +424,19 @@
       ],
       "segments": 324,
       "bytes": 119422
+    },
+    {
+      "id": "TCM-056",
+      "title": "伤寒明理论",
+      "author": "成无己",
+      "dynasty": "金",
+      "source": "TCM-Ancient-Books (GitHub)",
+      "file": "TCM-056.json",
+      "files": [
+        "TCM-056.json"
+      ],
+      "segments": 82,
+      "bytes": 128459
     },
     {
       "id": "SHSRC0055",
@@ -602,6 +667,19 @@
       ],
       "segments": 3419,
       "bytes": 5814117
+    },
+    {
+      "id": "TCM-058",
+      "title": "医方集解",
+      "author": "汪昂",
+      "dynasty": "清",
+      "source": "TCM-Ancient-Books (GitHub)",
+      "file": "TCM-058.json",
+      "files": [
+        "TCM-058.json"
+      ],
+      "segments": 510,
+      "bytes": 584769
     },
     {
       "id": "TCM-032",
@@ -845,15 +923,15 @@
       "name": "李时珍",
       "dynasty": "明",
       "group": "bencao",
+      "tags": [
+        "本草"
+      ],
       "characters": 1820261,
       "books": [
         "TCM-013",
         "TCM-040",
         "TCM-003",
         "TCM-041"
-      ],
-      "tags": [
-        "本草"
       ]
     },
     {
@@ -861,12 +939,12 @@
       "name": "魏之琇",
       "dynasty": "清",
       "group": "zabing",
+      "tags": [
+        "医案"
+      ],
       "characters": 922305,
       "books": [
         "TCM-052"
-      ],
-      "tags": [
-        "医案"
       ]
     },
     {
@@ -874,14 +952,14 @@
       "name": "孙思邈",
       "dynasty": "唐",
       "group": "other",
+      "tags": [
+        "方论"
+      ],
       "characters": 919157,
       "books": [
         "TCM-039",
         "TCM-038",
         "TCM-012"
-      ],
-      "tags": [
-        "方论"
       ]
     },
     {
@@ -889,6 +967,10 @@
       "name": "黄元御",
       "dynasty": "清",
       "group": "shanghan-annotator",
+      "tags": [
+        "经方注家",
+        "本草"
+      ],
       "characters": 866189,
       "books": [
         "SHSRC0013",
@@ -901,10 +983,6 @@
         "TCM-023",
         "TCM-019",
         "TCM-015"
-      ],
-      "tags": [
-        "经方注家",
-        "本草"
       ]
     },
     {
@@ -912,15 +990,15 @@
       "name": "陈士铎",
       "dynasty": "清",
       "group": "other",
+      "tags": [
+        "本草"
+      ],
       "characters": 801741,
       "books": [
         "TCM-047",
         "TCM-045",
         "TCM-007",
         "TCM-046"
-      ],
-      "tags": [
-        "本草"
       ]
     },
     {
@@ -928,12 +1006,12 @@
       "name": "沈金鳌",
       "dynasty": "清",
       "group": "zabing",
+      "tags": [
+        "杂病"
+      ],
       "characters": 641520,
       "books": [
         "TCM-049"
-      ],
-      "tags": [
-        "杂病"
       ]
     },
     {
@@ -941,13 +1019,13 @@
       "name": "张锡纯",
       "dynasty": "民国",
       "group": "other",
-      "characters": 540614,
-      "books": [
-        "TCM-005"
-      ],
       "tags": [
         "汇通",
         "医案"
+      ],
+      "characters": 540614,
+      "books": [
+        "TCM-005"
       ]
     },
     {
@@ -955,6 +1033,11 @@
       "name": "陈修园",
       "dynasty": "清",
       "group": "general",
+      "tags": [
+        "经方注家",
+        "普及",
+        "本草"
+      ],
       "characters": 507519,
       "books": [
         "TCM-008",
@@ -965,11 +1048,6 @@
         "TCM-035",
         "TCM-033",
         "TCM-031"
-      ],
-      "tags": [
-        "经方注家",
-        "普及",
-        "本草"
       ]
     },
     {
@@ -977,27 +1055,12 @@
       "name": "邹澍",
       "dynasty": "清",
       "group": "bencao",
+      "tags": [
+        "本草"
+      ],
       "characters": 481111,
       "books": [
         "TCM-050"
-      ],
-      "tags": [
-        "本草"
-      ]
-    },
-    {
-      "id": "yetianshi",
-      "name": "叶天士",
-      "dynasty": "清",
-      "group": "wenbing",
-      "characters": 326866,
-      "books": [
-        "TCM-010",
-        "TCM-026"
-      ],
-      "tags": [
-        "温病",
-        "医案"
       ]
     },
     {
@@ -1005,25 +1068,13 @@
       "name": "丹波元简",
       "dynasty": "日本江户",
       "group": "shanghan-annotator",
-      "characters": 247587,
-      "books": [
-        "SHSRC0041"
-      ],
       "tags": [
         "经方注家"
-      ]
-    },
-    {
-      "id": "qianhuang",
-      "name": "钱潢",
-      "dynasty": "清",
-      "group": "shanghan-annotator",
-      "characters": 246601,
-      "books": [
-        "SHSRC0022"
       ],
-      "tags": [
-        "经方注家"
+      "characters": 465405,
+      "books": [
+        "SHSRC0041",
+        "TCM-057"
       ]
     },
     {
@@ -1031,15 +1082,44 @@
       "name": "唐容川",
       "dynasty": "清",
       "group": "other",
-      "characters": 210048,
-      "books": [
-        "TCM-036",
-        "TCM-009",
-        "TCM-037"
-      ],
       "tags": [
         "经方注家",
         "汇通"
+      ],
+      "characters": 438511,
+      "books": [
+        "TCM-036",
+        "TCM-059",
+        "TCM-009",
+        "TCM-037"
+      ]
+    },
+    {
+      "id": "yetianshi",
+      "name": "叶天士",
+      "dynasty": "清",
+      "group": "wenbing",
+      "tags": [
+        "温病",
+        "医案"
+      ],
+      "characters": 326866,
+      "books": [
+        "TCM-010",
+        "TCM-026"
+      ]
+    },
+    {
+      "id": "qianhuang",
+      "name": "钱潢",
+      "dynasty": "清",
+      "group": "shanghan-annotator",
+      "tags": [
+        "经方注家"
+      ],
+      "characters": 246601,
+      "books": [
+        "SHSRC0022"
       ]
     },
     {
@@ -1047,153 +1127,15 @@
       "name": "郑钦安",
       "dynasty": "清",
       "group": "other",
+      "tags": [
+        "经方注家",
+        "火神"
+      ],
       "characters": 207829,
       "books": [
         "TCM-051",
         "TCM-024",
         "TCM-016"
-      ],
-      "tags": [
-        "经方注家",
-        "火神"
-      ]
-    },
-    {
-      "id": "chaoyuanfang",
-      "name": "巢元方",
-      "dynasty": "隋",
-      "group": "zabing",
-      "characters": 200885,
-      "books": [
-        "TCM-048"
-      ],
-      "tags": [
-        "杂病"
-      ]
-    },
-    {
-      "id": "fangyouzhi",
-      "name": "方有执",
-      "dynasty": "明",
-      "group": "shanghan-annotator",
-      "characters": 144570,
-      "books": [
-        "SHSRC0036"
-      ],
-      "tags": [
-        "经方注家"
-      ]
-    },
-    {
-      "id": "huangfumi",
-      "name": "皇甫谧",
-      "dynasty": "晋",
-      "group": "other",
-      "characters": 135583,
-      "books": [
-        "TCM-004"
-      ],
-      "tags": [
-        "针灸"
-      ]
-    },
-    {
-      "id": "zhangqingzi",
-      "name": "张卿子",
-      "dynasty": "明",
-      "group": "shanghan-annotator",
-      "characters": 123668,
-      "books": [
-        "SHSRC0052"
-      ],
-      "tags": [
-        "经方注家"
-      ]
-    },
-    {
-      "id": "lidongyuan",
-      "name": "李东垣",
-      "dynasty": "金元",
-      "group": "jinjuan",
-      "characters": 117242,
-      "books": [
-        "TCM-027",
-        "TCM-006",
-        "TCM-028"
-      ],
-      "tags": [
-        "脾胃"
-      ]
-    },
-    {
-      "id": "chengwuji",
-      "name": "成无己",
-      "dynasty": "金",
-      "group": "shanghan-annotator",
-      "characters": 115825,
-      "books": [
-        "SHSRC0055"
-      ],
-      "tags": [
-        "经方注家",
-        "方论"
-      ]
-    },
-    {
-      "id": "wujutong",
-      "name": "吴鞠通",
-      "dynasty": "清",
-      "group": "wenbing",
-      "characters": 115647,
-      "books": [
-        "TCM-001"
-      ],
-      "tags": [
-        "温病"
-      ]
-    },
-    {
-      "id": "xulingtai",
-      "name": "徐灵胎",
-      "dynasty": "清",
-      "group": "general",
-      "characters": 108396,
-      "books": [
-        "TCM-011",
-        "TCM-043",
-        "TCM-044",
-        "TCM-042"
-      ],
-      "tags": [
-        "经方注家",
-        "本草",
-        "医案"
-      ]
-    },
-    {
-      "id": "keqin",
-      "name": "柯琴",
-      "dynasty": "清",
-      "group": "shanghan-annotator",
-      "characters": 103468,
-      "books": [
-        "SHSRC0005"
-      ],
-      "tags": [
-        "经方注家"
-      ]
-    },
-    {
-      "id": "youyi",
-      "name": "尤怡",
-      "dynasty": "清",
-      "group": "shanghan-annotator",
-      "characters": 85852,
-      "books": [
-        "SHSRC0045"
-      ],
-      "tags": [
-        "经方注家"
       ]
     },
     {
@@ -1201,13 +1143,155 @@
       "name": "汪昂",
       "dynasty": "清",
       "group": "general",
-      "characters": 35554,
-      "books": [
-        "TCM-002"
-      ],
       "tags": [
         "方论",
         "普及"
+      ],
+      "characters": 204171,
+      "books": [
+        "TCM-058",
+        "TCM-002"
+      ]
+    },
+    {
+      "id": "chaoyuanfang",
+      "name": "巢元方",
+      "dynasty": "隋",
+      "group": "zabing",
+      "tags": [
+        "杂病"
+      ],
+      "characters": 200885,
+      "books": [
+        "TCM-048"
+      ]
+    },
+    {
+      "id": "youyi",
+      "name": "尤怡",
+      "dynasty": "清",
+      "group": "shanghan-annotator",
+      "tags": [
+        "经方注家"
+      ],
+      "characters": 166511,
+      "books": [
+        "SHSRC0045",
+        "TCM-054"
+      ]
+    },
+    {
+      "id": "chengwuji",
+      "name": "成无己",
+      "dynasty": "金",
+      "group": "shanghan-annotator",
+      "tags": [
+        "经方注家",
+        "方论"
+      ],
+      "characters": 155590,
+      "books": [
+        "TCM-056",
+        "SHSRC0055"
+      ]
+    },
+    {
+      "id": "xulingtai",
+      "name": "徐灵胎",
+      "dynasty": "清",
+      "group": "general",
+      "tags": [
+        "经方注家",
+        "本草",
+        "医案"
+      ],
+      "characters": 149854,
+      "books": [
+        "TCM-055",
+        "TCM-011",
+        "TCM-043",
+        "TCM-044",
+        "TCM-042"
+      ]
+    },
+    {
+      "id": "fangyouzhi",
+      "name": "方有执",
+      "dynasty": "明",
+      "group": "shanghan-annotator",
+      "tags": [
+        "经方注家"
+      ],
+      "characters": 144570,
+      "books": [
+        "SHSRC0036"
+      ]
+    },
+    {
+      "id": "huangfumi",
+      "name": "皇甫谧",
+      "dynasty": "晋",
+      "group": "other",
+      "tags": [
+        "针灸"
+      ],
+      "characters": 135583,
+      "books": [
+        "TCM-004"
+      ]
+    },
+    {
+      "id": "zhangqingzi",
+      "name": "张卿子",
+      "dynasty": "明",
+      "group": "shanghan-annotator",
+      "tags": [
+        "经方注家"
+      ],
+      "characters": 123668,
+      "books": [
+        "SHSRC0052"
+      ]
+    },
+    {
+      "id": "lidongyuan",
+      "name": "李东垣",
+      "dynasty": "金元",
+      "group": "jinjuan",
+      "tags": [
+        "脾胃"
+      ],
+      "characters": 117242,
+      "books": [
+        "TCM-027",
+        "TCM-006",
+        "TCM-028"
+      ]
+    },
+    {
+      "id": "wujutong",
+      "name": "吴鞠通",
+      "dynasty": "清",
+      "group": "wenbing",
+      "tags": [
+        "温病"
+      ],
+      "characters": 115647,
+      "books": [
+        "TCM-001"
+      ]
+    },
+    {
+      "id": "keqin",
+      "name": "柯琴",
+      "dynasty": "清",
+      "group": "shanghan-annotator",
+      "tags": [
+        "经方注家"
+      ],
+      "characters": 103468,
+      "books": [
+        "SHSRC0005"
       ]
     },
     {
@@ -1215,12 +1299,12 @@
       "name": "王好古",
       "dynasty": "元",
       "group": "general",
+      "tags": [
+        "经方注家"
+      ],
       "characters": 31906,
       "books": [
         "TCM-053"
-      ],
-      "tags": [
-        "经方注家"
       ]
     }
   ]
