@@ -8,6 +8,10 @@ import {
   dynastiesFor,
   formatCharacters,
   groupClassicVolumes,
+  classicSectionId,
+  decodeClassicSectionId,
+  findClassicSection,
+  flattenClassicSections,
   indexBooksByAuthor,
   mainCategoriesFor,
   sortBooksByDynasty,
@@ -55,6 +59,29 @@ describe('医家典籍数据', () => {
     expect(volumes[0].sections.map((section) => section.title)).toEqual(['第一节', '第二节'])
     expect(volumes[0].paragraphCount).toBe(2)
     expect(volumes[1].title).toBe('卷二')
+  })
+
+  it('section id 由卷名与章节名稳定生成，与数组顺序无关', () => {
+    const first = groupClassicVolumes([paragraph({ paragraph: '甲' })])
+    const reordered = groupClassicVolumes([
+      paragraph({ volume: '卷二', section: '另节', paragraph: '乙' }),
+      paragraph({ paragraph: '甲' }),
+    ])
+    expect(first[0].sections[0].id).toBe(classicSectionId('卷一', '第一节'))
+    expect(decodeClassicSectionId(first[0].sections[0].id)).toBe('卷一__第一节')
+    expect(reordered[1].sections[0].id).toBe(first[0].sections[0].id)
+  })
+
+  it('跨卷串联上一节/下一节', () => {
+    const volumes = groupClassicVolumes([
+      paragraph({ paragraph: '甲' }),
+      paragraph({ section: '第二节', paragraph: '乙' }),
+      paragraph({ volume: '卷二', section: '第三节', paragraph: '丙' }),
+    ])
+    const flat = flattenClassicSections(volumes)
+    expect(flat.map((entry) => entry.section.title)).toEqual(['第一节', '第二节', '第三节'])
+    expect(findClassicSection(volumes, flat[2].section.id)?.volume.title).toBe('卷二')
+    expect(flat[1].index).toBe(1)
   })
 
   it('内容大分类与子分类', () => {

@@ -1,3 +1,5 @@
+import { classicSourceIdsFor } from './citationTargets'
+
 export interface ClassicBookMeta {
   source_id: string
   id?: string
@@ -233,6 +235,106 @@ export async function fetchClassicBook(
   return (await response.json()) as ClassicParagraph[]
 }
 
+/** 加载一本典籍：manifest 里的 source_id 与路由里的书 id 可能不同，沿用 citation 对照表。 */
+export async function loadClassicBook(
+  sourceId: string,
+  signal?: AbortSignal,
+): Promise<{ book: ClassicBookMeta; paragraphs: ClassicParagraph[] }> {
+  const manifest = await fetchClassicsManifest(signal)
+  const candidates = classicSourceIdsFor(sourceId)
+  let book: ClassicBookMeta | undefined
+  for (const candidate of candidates) {
+    book = manifest.books.find(
+      (entry) => entry.source_id === candidate || entry.id === candidate,
+    )
+    if (book) break
+  }
+  if (!book) throw new Error('没有找到这本典籍')
+  const files = book.files && book.files.length > 0 ? book.files : [book.file]
+  const chunks = await Promise.all(files.map((file) => fetchClassicBook(file, signal)))
+  return { book, paragraphs: chunks.flat() }
+}
+
+export function classicSectionId(volumeTitle: string, sectionTitle: string): string {
+  return encodeURIComponent(`${volumeTitle}__${sectionTitle}`)
+}
+
+export function decodeClassicSectionId(value: string): string {
+  try {
+    return decodeURIComponent(value)
+  } catch {
+    return value
+  }
+}
+
+export interface ClassicDirectoryReturn {
+  expandedVolume: string
+  scrollY: number
+}
+
+const CLASSIC_RETURN_KEY = 'shanghan.classics.return.v1'
+
+export function rememberClassicDirectory(
+  path: string,
+  value: ClassicDirectoryReturn,
+): void {
+  try {
+    const raw = sessionStorage.getItem(CLASSIC_RETURN_KEY)
+    const map = raw ? JSON.parse(raw) : {}
+    sessionStorage.setItem(
+      CLASSIC_RETURN_KEY,
+      JSON.stringify({ ...(map && typeof map === 'object' ? map : {}), [path]: value }),
+    )
+  } catch {
+    // 返回位置只是增强功能。
+  }
+}
+
+export function takeClassicDirectory(path: string): ClassicDirectoryReturn | null {
+  try {
+    const raw = sessionStorage.getItem(CLASSIC_RETURN_KEY)
+    if (!raw) return null
+    const map = JSON.parse(raw)
+    if (!map || typeof map !== 'object') return null
+    const value = map[path]
+    if (!value || typeof value !== 'object' || typeof value.scrollY !== 'number') return null
+    delete map[path]
+    sessionStorage.setItem(CLASSIC_RETURN_KEY, JSON.stringify(map))
+    return {
+      expandedVolume: typeof value.expandedVolume === 'string' ? value.expandedVolume : '',
+      scrollY: value.scrollY,
+    }
+  } catch {
+    return null
+  }
+}
+
+export interface FlatClassicSection {
+  volume: ClassicVolume
+  section: ClassicSection
+  index: number
+}
+
+export function flattenClassicSections(volumes: ClassicVolume[]): FlatClassicSection[] {
+  return volumes.flatMap((volume) =>
+    volume.sections.map((section) => ({ volume, section, index: 0 })),
+  ).map((entry, index) => ({ ...entry, index }))
+}
+
+export function findClassicSection(
+  volumes: ClassicVolume[],
+  sectionId: string,
+): FlatClassicSection | null {
+  const decoded = decodeClassicSectionId(sectionId)
+  return (
+    flattenClassicSections(volumes).find(
+      (entry) =>
+        entry.section.id === sectionId ||
+        decodeClassicSectionId(entry.section.id) === decoded,
+    ) ?? null
+  )
+}
+
 export interface ClassicSection {
   id: string
   title: string
@@ -256,7 +358,7 @@ export function groupClassicVolumes(paragraphs: ClassicParagraph[]): ClassicVolu
     let volume = volumeMap.get(volumeTitle)
     if (!volume) {
       volume = {
-        id: `volume-${volumes.length}`,
+        id: encodeURIComponent(volumeTitle),
         title: volumeTitle,
         sections: [],
         paragraphCount: 0,
@@ -269,7 +371,7 @@ export function groupClassicVolumes(paragraphs: ClassicParagraph[]): ClassicVolu
     let section = volume.sections.find((entry) => entry.title === sectionTitle)
     if (!section) {
       section = {
-        id: `section-${volumes.length - 1}-${volume.sections.length}`,
+        id: encodeURIComponent(`${volumeTitle}__${sectionTitle}`),
         title: sectionTitle,
         paragraphs: [],
       }
