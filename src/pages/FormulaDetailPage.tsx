@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import { AppShell } from '../components/AppShell'
 import { IconChevronLeft } from '../components/Icons'
@@ -53,6 +54,16 @@ export function FormulaDetailPage() {
     if (location.key !== 'default') navigate(-1)
     else navigate('/study/formulas')
   }
+  const [visibleClaims, setVisibleClaims] = useState(25)
+  const [openClaims, setOpenClaims] = useState<Set<number>>(() => new Set([0, 1, 2]))
+  const toggleClaim = (index: number) => {
+    setOpenClaims((current) => {
+      const next = new Set(current)
+      if (next.has(index)) next.delete(index)
+      else next.add(index)
+      return next
+    })
+  }
 
   if (!formula) {
     return (
@@ -95,25 +106,42 @@ export function FormulaDetailPage() {
           </p>
         ) : (
           <div className="space-y-2">
-            {formula.claims.map((claim, index) => (
-              <details
-                key={claim.target}
-                open={index < 3}
-                className="rounded-2xl border border-paper-line/80 bg-paper-light px-4 py-3 shadow-card"
+            {formula.claims.slice(0, visibleClaims).map((claim, index) => {
+              const open = openClaims.has(index)
+              return (
+                <section key={claim.target} className="rounded-2xl border border-paper-line/80 bg-paper-light px-4 py-3 shadow-card">
+                  <button
+                    type="button"
+                    onClick={() => toggleClaim(index)}
+                    className="flex w-full items-center justify-between gap-2 text-left"
+                    aria-expanded={open}
+                  >
+                    <span className="min-w-0 font-serif text-[13px] font-medium text-ink">
+                      {claim.target}
+                    </span>
+                    <span className="shrink-0 rounded-full bg-amber-soft px-1.5 py-0.5 text-[9px] text-amber">
+                      {claim.sources.length} 个来源
+                    </span>
+                  </button>
+                  {open ? (
+                    <div className="mt-2 space-y-1.5 border-t border-paper-line/50 pt-2">
+                      {claim.sources.map((source, sourceIndex) => (
+                        <SourceRow key={`${claim.target}-${sourceIndex}-${source.book}`} source={source} />
+                      ))}
+                    </div>
+                  ) : null}
+                </section>
+              )
+            })}
+            {formula.claims.length > visibleClaims ? (
+              <button
+                type="button"
+                onClick={() => setVisibleClaims((value) => value + 25)}
+                className="w-full rounded-full border border-paper-line bg-paper px-4 py-2 text-[10px] text-ink-soft"
               >
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-2">
-                  <span className="font-serif text-[13px] font-medium text-ink">{claim.target}</span>
-                  <span className="shrink-0 rounded-full bg-amber-soft px-1.5 py-0.5 text-[9px] text-amber">
-                    {claim.sources.length} 个来源
-                  </span>
-                </summary>
-                <div className="mt-2 space-y-1.5 border-t border-paper-line/50 pt-2">
-                  {claim.sources.map((source, sourceIndex) => (
-                    <SourceRow key={`${claim.target}-${sourceIndex}-${source.book}`} source={source} />
-                  ))}
-                </div>
-              </details>
-            ))}
+                加载更多（已显示 {visibleClaims}/{formula.claims.length}）
+              </button>
+            ) : null}
           </div>
         )}
       </main>

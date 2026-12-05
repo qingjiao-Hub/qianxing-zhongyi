@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { AppShell } from '../components/AppShell'
 import { IconChevronLeft, IconSearch } from '../components/Icons'
@@ -6,7 +6,12 @@ import { HERB_CLAIMS, searchHerbs } from '../lib/herbClaims'
 
 export function HerbListPage() {
   const [query, setQuery] = useState('')
+  const [limit, setLimit] = useState(60)
   const herbs = useMemo(() => searchHerbs(query), [query])
+
+  useEffect(() => {
+    setLimit(60)
+  }, [query])
 
   return (
     <AppShell showNav={false}>
@@ -43,7 +48,7 @@ export function HerbListPage() {
       <main className="flex-1 px-4 pb-8 pt-3">
         <p className="mb-2 text-[9px] text-ink-faint">{herbs.length} 味药</p>
         <div className="space-y-2">
-          {herbs.map((herb) => (
+          {herbs.slice(0, limit).map((herb) => (
             <Link
               key={herb.id}
               to={`/study/herbs/${encodeURIComponent(herb.id)}`}
@@ -72,6 +77,15 @@ export function HerbListPage() {
             </Link>
           ))}
         </div>
+        {herbs.length > limit ? (
+          <button
+            type="button"
+            onClick={() => setLimit((value) => value + 60)}
+            className="mt-3 w-full rounded-full border border-paper-line bg-paper px-4 py-2 text-[10px] text-ink-soft"
+          >
+            加载更多（已显示 {Math.min(limit, herbs.length)}/{herbs.length}）
+          </button>
+        ) : null}
         {herbs.length === 0 ? (
           <p className="mt-10 text-center text-[11px] text-ink-faint">
             没有找到「{query}」，试试更短的药名或症状。

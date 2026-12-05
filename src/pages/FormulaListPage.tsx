@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { AppShell } from '../components/AppShell'
 import { IconChevronLeft, IconSearch } from '../components/Icons'
@@ -6,7 +6,12 @@ import { FORMULA_CLAIMS, searchFormulas } from '../lib/formulaClaims'
 
 export function FormulaListPage() {
   const [query, setQuery] = useState('')
+  const [limit, setLimit] = useState(50)
   const formulas = useMemo(() => searchFormulas(query), [query])
+
+  useEffect(() => {
+    setLimit(50)
+  }, [query])
 
   return (
     <AppShell showNav={false}>
@@ -43,7 +48,7 @@ export function FormulaListPage() {
       <main className="flex-1 px-4 pb-8 pt-3">
         <p className="mb-2 text-[9px] text-ink-faint">{formulas.length} 首方</p>
         <div className="space-y-2">
-          {formulas.map((formula) => (
+          {formulas.slice(0, limit).map((formula) => (
             <Link
               key={formula.id}
               to={`/study/formulas/${encodeURIComponent(formula.id)}`}
@@ -68,6 +73,15 @@ export function FormulaListPage() {
             </Link>
           ))}
         </div>
+        {formulas.length > limit ? (
+          <button
+            type="button"
+            onClick={() => setLimit((value) => value + 50)}
+            className="mt-3 w-full rounded-full border border-paper-line bg-paper px-4 py-2 text-[10px] text-ink-soft"
+          >
+            加载更多（已显示 {Math.min(limit, formulas.length)}/{formulas.length}）
+          </button>
+        ) : null}
         {formulas.length === 0 ? (
           <p className="mt-10 text-center text-[11px] text-ink-faint">
             没有找到「{query}」，试试更短的方名或症状。
