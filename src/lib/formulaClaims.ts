@@ -1,4 +1,5 @@
 import raw from '../../formula-claims.json'
+import { jinguiClauseLink, shanghanClauseLink } from './originalLinks'
 
 export type FormulaSourceType = 'formula' | 'case' | 'classic' | 'book'
 
@@ -68,6 +69,13 @@ export function formulaSourceLink(source: FormulaSource): string | null {
   if (source.type === 'classic' && source.sourceId && source.sectionId) {
     const query = source.formula ? `?q=${encodeURIComponent(source.formula)}` : ''
     return `/classics/${encodeURIComponent(source.sourceId)}/${source.sectionId}${query}`
+  }
+  // 新补入的原典：伤寒论方剂条文、金匮要略同名方。
+  if (source.formula && source.book === '金匮要略') {
+    return jinguiClauseLink(source.formula) ?? shanghanClauseLink(source.formula)
+  }
+  if (source.formula && source.book === '伤寒论') {
+    return shanghanClauseLink(source.formula)
   }
   return null
 }

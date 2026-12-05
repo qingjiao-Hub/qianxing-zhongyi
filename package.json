@@ -16,7 +16,9 @@
     "test:watch": "vitest",
     "validate:data": "node scripts/validate-data.mjs",
     "validate:books": "node scripts/validate-books.mjs",
-    "validate": "node scripts/validate-data.mjs && node scripts/validate-books.mjs"
+    "validate:original-links": "node scripts/validate-original-links.mjs",
+    "build:original-links": "node scripts/build-original-links.mjs",
+    "validate": "node scripts/validate-data.mjs && node scripts/validate-books.mjs && node scripts/validate-original-links.mjs"
   },
   "dependencies": {
     "dexie": "^4.4.7",

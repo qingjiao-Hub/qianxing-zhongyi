@@ -14,6 +14,7 @@ import {
 } from '../lib/classics'
 import { ClassicsAttribution } from './ClassicsAttribution'
 import { IconArrowRight, IconChevronRight, IconInfo, IconSearch } from './Icons'
+import { ORIGINAL_BOOK_IDS, originalBookMeta } from '../lib/originalLinks'
 
 type ViewMode = 'content' | 'author'
 
@@ -111,6 +112,28 @@ export function ClassicsCatalog() {
       <p className="mt-1 text-[10px] leading-relaxed text-ink-faint">
         当前已收录 {authors.length} 位医家，共 {books.length} 部著作。支持按医家流派与朝代流派双重筛选。
       </p>
+
+      <div className="mt-3 rounded-2xl border border-cinnabar/20 bg-cinnabar-soft/25 px-3 py-2.5">
+        <p className="text-[9px] tracking-[0.22em] text-ink-faint">四部原典</p>
+        <div className="mt-1.5 grid grid-cols-2 gap-1.5">
+          {ORIGINAL_BOOK_IDS.map((id) => {
+            const meta = originalBookMeta(id)
+            if (!meta) return null
+            return (
+              <Link
+                key={id}
+                to={`/classics/${id}`}
+                className="rounded-xl border border-paper-line/60 bg-paper px-2.5 py-2"
+              >
+                <span className="block truncate font-serif text-[12px] text-ink">{meta.name}</span>
+                <span className="mt-0.5 block text-[9px] text-ink-faint">
+                  {meta.author} · {meta.paragraphs} 段
+                </span>
+              </Link>
+            )
+          })}
+        </div>
+      </div>
 
       <form
         onSubmit={(event) => {

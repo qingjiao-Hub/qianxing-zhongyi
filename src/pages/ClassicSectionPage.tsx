@@ -13,6 +13,15 @@ import {
   type ClassicBookMeta,
   type ClassicParagraph,
 } from '../lib/classics'
+import {
+  formulaHref,
+  formulasInClassicSection,
+  herbAtShennongParagraph,
+  huangdiLibraryLink,
+  isOriginalBook,
+  shennongHerbHref,
+} from '../lib/originalLinks'
+import { paragraphHitAnchor, parseParagraphParam } from '../lib/sectionAnchor'
 
 interface ReaderState {
   from?: string
@@ -31,6 +40,7 @@ export function ClassicSectionPage() {
   const [error, setError] = useState('')
   const [currentHit, setCurrentHit] = useState(0)
   const markRefs = useRef<Array<HTMLElement | null>>([])
+  const paragraphRefs = useRef<Array<HTMLParagraphElement | null>>([])
   const state = (location.state ?? {}) as ReaderState
   const query = params.get('q') ?? ''
 
@@ -69,10 +79,24 @@ export function ClassicSectionPage() {
     [current, query],
   )
   const totalHits = paragraphHits.reduce((sum, hits) => sum + hits.length, 0)
+  // 原典定位链接会带 ?p=段落序号，用于从药物/方剂直接落到本篇的具体一条。
+  const targetParagraph = useMemo(() => parseParagraphParam(params.get('p')), [params])
 
   useEffect(() => {
     setCurrentHit(0)
   }, [sectionId, query])
+
+  useEffect(() => {
+    if (targetParagraph < 0) return
+    const anchor = paragraphHitAnchor(paragraphHits, targetParagraph)
+    if (!anchor) return
+    if (anchor.count > 0) {
+      setCurrentHit(anchor.start)
+      markRefs.current[anchor.start]?.scrollIntoView({ block: 'center', behavior: 'smooth' })
+      return
+    }
+    paragraphRefs.current[targetParagraph]?.scrollIntoView({ block: 'center', behavior: 'smooth' })
+  }, [targetParagraph, paragraphHits, totalHits])
 
   useEffect(() => {
     if (totalHits === 0) return
@@ -133,6 +157,13 @@ export function ClassicSectionPage() {
 
   const section = current.section
   const characters = section.paragraphs.reduce((sum, paragraph) => sum + paragraph.length, 0)
+  const originalBook = isOriginalBook(book.source_id) ? book.source_id : null
+  const shennongBook = originalBook === 'ORIGINAL-SHENNONG'
+  const formulasHere = originalBook ? formulasInClassicSection(originalBook, section.title) : []
+  const libraryHref =
+    originalBook === 'ORIGINAL-HUANGDI'
+      ? huangdiLibraryLink(current.volume.title, section.title)
+      : null
   let hitIndex = 0
 
   return (
@@ -160,6 +191,33 @@ export function ClassicSectionPage() {
         <p className="mt-2 text-[9px] text-ink-faint">
           {section.paragraphs.length} 段 · 约 {characters.toLocaleString('zh-CN')} 字
         </p>
+        {libraryHref ? (
+          <Link
+            to={libraryHref}
+            className="mt-2 inline-flex items-center gap-1 rounded-full border border-jade/25 bg-jade-soft/30 px-2 py-0.5 text-[9px] text-jade"
+          >
+            在背诵库读本篇 ›
+          </Link>
+        ) : null}
+        {formulasHere.length > 0 ? (
+          <details className="mt-2 rounded-xl border border-paper-line/60 bg-paper-light/70 px-2.5 py-1.5">
+            <summary className="flex cursor-pointer list-none items-center gap-1 text-[9px] text-ink-faint [&::-webkit-details-marker]:hidden">
+              本篇方剂 {formulasHere.length} 首
+              <span className="text-[8px]">▾</span>
+            </summary>
+            <div className="mt-1.5 flex flex-wrap gap-1">
+              {formulasHere.map((entry) => (
+                <Link
+                  key={entry.name}
+                  to={formulaHref(entry.name)}
+                  className="rounded-full border border-paper-line bg-paper px-2 py-0.5 text-[9px] text-ink-soft"
+                >
+                  {entry.name}
+                </Link>
+              ))}
+            </div>
+          </details>
+        ) : null}
         {totalHits > 0 ? (
           <div className="mt-2 flex items-center justify-between rounded-xl bg-amber-soft/55 px-3 py-1.5 text-[10px] text-amber">
             <span>
@@ -193,34 +251,51 @@ export function ClassicSectionPage() {
 
       <main className="flex-1 px-5 pb-10 pt-4">
         <article className="font-serif text-[14px] leading-[2.05] text-ink">
-          {section.paragraphs.map((paragraph, index) => (
-            <p
-              key={`${section.id}-${index}`}
-              className="whitespace-pre-wrap"
-              style={{ textIndent: '2em' }}
-            >
-              {highlightParts(paragraph, query).map((part, partIndex) => {
-                if (!part.mark) return <span key={`text-${partIndex}`}>{part.text}</span>
-                const index = hitIndex
-                hitIndex += 1
-                return (
-                  <mark
-                    key={`mark-${index}`}
-                    ref={(node) => {
-                      markRefs.current[index] = node
-                    }}
-                    className={
-                      index === currentHit
-                        ? 'rounded-sm bg-amber px-0.5 text-ink'
-                        : 'rounded-sm bg-amber-soft px-0.5 text-ink'
-                    }
+          {section.paragraphs.map((paragraph, index) => {
+            const herb = shennongBook ? herbAtShennongParagraph(section.title, index) : null
+            return (
+              <div key={`${section.id}-${index}`} className="mb-1">
+                <p
+                  ref={(node) => {
+                    paragraphRefs.current[index] = node
+                  }}
+                  className={`whitespace-pre-wrap ${
+                    index === targetParagraph ? 'rounded-lg bg-amber-soft/25' : ''
+                  }`}
+                  style={{ textIndent: '2em' }}
+                >
+                  {highlightParts(paragraph, query).map((part, partIndex) => {
+                    if (!part.mark) return <span key={`text-${partIndex}`}>{part.text}</span>
+                    const index = hitIndex
+                    hitIndex += 1
+                    return (
+                      <mark
+                        key={`mark-${index}`}
+                        ref={(node) => {
+                          markRefs.current[index] = node
+                        }}
+                        className={
+                          index === currentHit
+                            ? 'rounded-sm bg-amber px-0.5 text-ink'
+                            : 'rounded-sm bg-amber-soft px-0.5 text-ink'
+                        }
+                      >
+                        {part.text}
+                      </mark>
+                    )
+                  })}
+                </p>
+                {herb ? (
+                  <Link
+                    to={shennongHerbHref(herb)}
+                    className="ml-[2em] inline-flex items-center gap-1 rounded-full border border-jade/25 bg-jade-soft/30 px-2 py-0.5 text-[9px] text-jade"
                   >
-                    {part.text}
-                  </mark>
-                )
-              })}
-            </p>
-          ))}
+                    药物作用 · {herb} ›
+                  </Link>
+                ) : null}
+              </div>
+            )
+          })}
         </article>
 
         <div className="mt-6 flex items-center justify-between gap-2 border-t border-paper-line/60 pt-3">

@@ -2,12 +2,14 @@ import { useState } from 'react'
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import { AppShell } from '../components/AppShell'
 import { IconChevronLeft } from '../components/Icons'
+import { OriginalTextBlock } from '../components/OriginalTextBlock'
 import {
   findHerb,
   herbSourceLink,
   sourceTypeLabel,
   type HerbSource,
 } from '../lib/herbClaims'
+import { originalRowsForHerb } from '../lib/originalLinks'
 
 function SourceRow({ source, herbName }: { source: HerbSource; herbName: string }) {
   const link = herbSourceLink(source, herbName)
@@ -102,6 +104,7 @@ export function HerbDetailPage() {
       </header>
 
       <main className="flex-1 px-4 pb-8 pt-3">
+        <OriginalTextBlock title="本经原文" rows={originalRowsForHerb(herb.name)} />
         {herb.claims.length === 0 ? (
           <p className="mt-10 text-center text-[11px] text-ink-faint">
             这味药暂时没有可回溯的主治记录。

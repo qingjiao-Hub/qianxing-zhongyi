@@ -54,4 +54,10 @@ describe('方剂作用索引', () => {
       .find((entry) => entry.type === 'classic' && entry.sourceId)!
     expect(formulaSourceLink(source)).toContain('/classics/')
   })
+
+  it('伤寒论方剂来源回跳新补入的原典条文', () => {
+    const link = formulaSourceLink({ type: 'formula', book: '伤寒论', formula: '桂枝汤' })
+    expect(link).toContain('/classics/ORIGINAL-SHANGHAN/')
+    expect(formulaSourceLink({ type: 'formula', book: '伤寒论', formula: '查无此方' })).toBeNull()
+  })
 })

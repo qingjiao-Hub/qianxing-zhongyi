@@ -1,4 +1,5 @@
 import raw from '../../herb-claims.json'
+import { shanghanClauseLink, shennongHerbLink } from './originalLinks'
 
 export type HerbSourceType = 'classic' | 'book' | 'case' | 'formula'
 
@@ -72,6 +73,15 @@ export function herbSourceLink(source: HerbSource, herbName: string): string | n
   }
   if (source.type === 'case' && source.caseId) {
     return `/train/case/${encodeURIComponent(source.caseId)}`
+  }
+  // 新补入的原典：伤寒论方剂条文、神农本草经药条。
+  if (source.book === '伤寒论' && source.formula) {
+    const link = shanghanClauseLink(source.formula)
+    if (link) return link
+  }
+  if (source.book === '神农本草经') {
+    const link = shennongHerbLink(herbName)
+    if (link) return link
   }
   return null
 }

@@ -2,12 +2,14 @@ import { useState } from 'react'
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import { AppShell } from '../components/AppShell'
 import { IconChevronLeft } from '../components/Icons'
+import { OriginalTextBlock } from '../components/OriginalTextBlock'
 import {
   findFormula,
   formulaSourceLabel,
   formulaSourceLink,
   type FormulaSource,
 } from '../lib/formulaClaims'
+import { originalRowsForFormula } from '../lib/originalLinks'
 
 function SourceRow({ source }: { source: FormulaSource }) {
   const link = formulaSourceLink(source)
@@ -100,6 +102,7 @@ export function FormulaDetailPage() {
       </header>
 
       <main className="flex-1 px-4 pb-8 pt-3">
+        <OriginalTextBlock title="原典对照" rows={originalRowsForFormula(formula.name)} />
         {formula.claims.length === 0 ? (
           <p className="mt-10 text-center text-[11px] text-ink-faint">
             这首方暂时没有可回溯的主治记录。

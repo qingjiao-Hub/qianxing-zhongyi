@@ -38,13 +38,30 @@ describe('药物作用索引', () => {
     expect(herbSourceLink(caseSource, caseHerb.name)).toContain('/train/case/')
   })
 
-  it('无原文锚点的方剂来源不生成死链', () => {
+  it('方剂来源回跳新补入的《伤寒论》原典，锚点缺失时不留死链', () => {
     const herb = HERB_CLAIMS.herbs.find((entry) =>
       entry.claims.some((claim) => claim.sources.some((source) => source.type === 'formula')),
     )!
     const formula = herb.claims
       .flatMap((claim) => claim.sources)
       .find((source) => source.type === 'formula')!
-    expect(herbSourceLink(formula, herb.name)).toBeNull()
+    expect(herbSourceLink(formula, herb.name)).toContain('/classics/ORIGINAL-SHANGHAN/')
+    expect(
+      herbSourceLink({ type: 'formula', book: '伤寒论', formula: '查无此方' }, herb.name),
+    ).toBeNull()
+  })
+
+  it('神农本草经来源回跳本经药条', () => {
+    const herb = HERB_CLAIMS.herbs.find(
+      (entry) =>
+        entry.name === '麻黄' &&
+        entry.claims.some((claim) => claim.sources.some((source) => source.book === '神农本草经')),
+    )!
+    const source = herb.claims
+      .flatMap((claim) => claim.sources)
+      .find((entry) => entry.book === '神农本草经')!
+    const link = herbSourceLink(source, herb.name)
+    expect(link).toContain('/classics/ORIGINAL-SHENNONG/')
+    expect(link).toContain('p=')
   })
 })

@@ -277,6 +277,48 @@ pnpm validate:data
 
 > 如果浏览器里之前导入过自定义词库，App 会继续优先显示自定义词库。打开「导入自定义词库」→「恢复默认词库」，即可切回这次生成的 398 条版本。
 
+## 典籍库与互链
+
+典籍库（`/classics`）收录 70 部公有领域古籍，其中四部原典为白文全本：
+
+| 原典 | source_id | 篇 / 品 | 段 |
+| --- | --- | --- | --- |
+| 黄帝内经（素问·灵枢） | `ORIGINAL-HUANGDI` | 162 篇 | 290 |
+| 伤寒论（宋本） | `ORIGINAL-SHANGHAN` | 10 篇 | 398 |
+| 金匮要略 | `ORIGINAL-JINGUI` | 25 篇 | 520 |
+| 神农本草经 | `ORIGINAL-SHENNONG` | 3 品 | 355 |
+
+路由：`/classics` → `/classics/:sourceId` → `/classics/:sourceId/:sectionId`，正文页支持 `?q=关键词&p=篇内段号` 定位并高亮。
+
+**互链方向**
+
+- 药物作用 → 《神农本草经》药条（`/classics/ORIGINAL-SHENNONG/...`）、以及每味药涉及的《伤寒论》方剂条文。
+- 方剂作用 → 《伤寒论》主方条文；若同方见于《金匮要略》，再给一条金匮篇目入口。
+- 原典阅读页 ← 反向：《伤寒论》《金匮要略》篇首列出「本篇方剂」，《神农本草经》每条药下挂「药物作用」，《黄帝内经》每篇给出「在背诵库读本篇」。
+
+**原典定位索引**
+
+互链的锚点由 `src/config/original-links.json` 提供，脚本生成、不要手改：
+
+```bash
+node scripts/build-original-links.mjs    # 生成索引
+node scripts/validate-original-links.mjs # 校验每个锚点在本篇正文里真实存在
+```
+
+索引来源：`formulas.json` 的 `related_clauses`（《伤寒论》条文号）+ 正文匹配（异体字、加味方都做了剥离，避免「白虎加桂枝汤」被当成「桂枝汤」）。药条优先用 `herbs.json` 的 `original` 原文全等匹配，其次按药名在段首定位。
+
+修改药物 / 方剂数据后的完整顺序：
+
+```bash
+node scripts/build-herb-claims.mjs
+node scripts/build-formula-claims.mjs
+node scripts/merge-extra-claims.mjs
+node scripts/build-original-links.mjs
+pnpm validate
+```
+
+> 《神农本草经》底本缺「茯苓」「厚朴」等条（原文里写作「浓朴」等），这些药不会生成药条链接，不做人工补字。
+
 ## 学习进度存储
 
 - 每次三档自评会**立即**写入 `localStorage`，不等页面刷新。
