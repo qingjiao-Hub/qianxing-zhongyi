@@ -168,7 +168,24 @@ for (const c of cases) {
 // 6. 未归比例
 const unassigned = cases.filter((c) => c.six_channel === '未归').length
 const ratio = unassigned / cases.length
-// 本轮允许大量未归，不设上下限
+// 主诉截断率
+const trunc = cases.filter((c) => (c.chief_complaint ?? '').slice(0, 20) === c.original_text.slice(0, 20)).length
+if (trunc / cases.length >= 0.05) {
+  fail(`chief_complaint 与前 20 字完全相同的比例 ${((trunc / cases.length) * 100).toFixed(1)}% ≥ 5%`)
+}
+if (cases.some((c) => c.source_book === '本草纲目')) {
+  fail('主库仍含本草纲目条目')
+}
+for (const c of cases) {
+  if (typeof c.chief_complaint_missing !== 'boolean') fail(`${c.case_id} chief_complaint_missing 缺失`)
+  if (typeof c.formula_only !== 'boolean') fail(`${c.case_id} formula_only 缺失`)
+}
+const mix = cases.filter((c) => c.category_l1 === '杂病').length
+if (mix / cases.length >= 0.4) {
+  fail(`杂病占比 ${((mix / cases.length) * 100).toFixed(1)}% ≥ 40%`)
+} else if (mix / cases.length >= 0.3) {
+  warns.push(`杂病占比 ${((mix / cases.length) * 100).toFixed(1)}%（目标 <30%）`)
+}
 for (const c of cases) {
   if (!['explicit', 'formula', 'unassigned'].includes(c.six_channel_source)) {
     fail(`${c.case_id} six_channel_source 非法：${c.six_channel_source}`)
@@ -292,6 +309,9 @@ for (let i = 0; i < cases.length; i += 1) {
 
 console.log(`医案 ${cases.length} 条 | A=${conf.A} B=${conf.B} | 未归 ${unassigned} (${(ratio * 100).toFixed(1)}%) | 原文复核 ${checked} 条通`)
 console.log(`症状均长 ${avgSym} 字 | low_info ${lowInfo} | pulse 非未载 ${pulseOk}`)
+console.log(
+  `主诉截断 ${trunc}/${cases.length} (${((trunc / cases.length) * 100).toFixed(1)}%) | 杂病 ${mix} (${((mix / cases.length) * 100).toFixed(1)}%) | 偏方标记 ${cases.filter((c) => c.formula_only).length}`,
+)
 if (warns.length) {
   console.log(`提示 ${warns.length} 条：`)
   for (const w of warns.slice(0, 5)) console.log('  -', w)
