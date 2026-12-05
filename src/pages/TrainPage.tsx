@@ -1,12 +1,10 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useMemo } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { AppShell } from '../components/AppShell'
 import {
   IconBook,
   IconBooks,
-  IconChart,
   IconChevronRight,
-  IconList,
   IconScroll,
   IconSearch,
   IconSparkle,
@@ -33,9 +31,6 @@ import {
   visibleCases,
   type TrainingCase,
 } from '../lib/training'
-import { buildFormulaPairs } from '../lib/pairTraining'
-import { buildPatternDrills, buildSymptomDrills } from '../lib/drills'
-import { loadFormulas } from '../utils/ragMatcher'
 import { cn } from '../lib/cn'
 
 function queryWith(params: URLSearchParams, updates: Record<string, string | null>): URLSearchParams {
@@ -48,15 +43,12 @@ function queryWith(params: URLSearchParams, updates: Record<string, string | nul
 }
 
 function queueLink(cases: TrainingCase[], includeB: boolean, includeLowInfo = false): string {
-  const selected = randomCases(
-    cases.filter((item) => item.trainable !== false),
-    3,
-  )
+  const selected = randomCases(cases, 3)
   const first = selected[0]
   if (!first) return '/train'
   const params = new URLSearchParams()
   params.set('queue', selected.map((item) => item.case_id).join(','))
-  params.set('mode', 'train')
+  params.set('mode', 'read')
   if (includeB) params.set('b', '1')
   if (includeLowInfo) params.set('low', '1')
   return `/train/case/${encodeURIComponent(first.case_id)}?${params.toString()}`
@@ -82,9 +74,6 @@ export function TrainPage() {
   const { data, error, records, retry } = useTrainingData()
   const [params, setParams] = useSearchParams()
   const navigate = useNavigate()
-  const [pairCount, setPairCount] = useState(0)
-  const [symptomCount, setSymptomCount] = useState(0)
-  const [patternCount, setPatternCount] = useState(0)
   const includeB = params.get('b') !== '0'
   const includeLowInfo = params.get('low') !== '0'
   const view = params.get('view') ?? ''
@@ -92,20 +81,6 @@ export function TrainPage() {
   const category = params.get('category') ?? ''
   const chapter = params.get('chapter') ?? ''
   const channel = params.get('channel') ?? ''
-
-  useEffect(() => {
-    loadFormulas()
-      .then((items) => {
-        setPairCount(buildFormulaPairs(items).length)
-        setSymptomCount(buildSymptomDrills(items).length)
-        if (data) setPatternCount(buildPatternDrills(data.cases, items).length)
-      })
-      .catch(() => {
-        setPairCount(0)
-        setSymptomCount(0)
-        setPatternCount(0)
-      })
-  }, [data])
 
   const visible = useMemo(
     () => (data ? visibleCases(data.cases, includeB, includeLowInfo) : []),
@@ -140,15 +115,15 @@ export function TrainPage() {
 
   const toggleB = (next: boolean) => go({ b: next ? '1' : '0' })
   const toggleLowInfo = (next: boolean) => go({ low: next ? '1' : '0' })
-  const openCase = (item: TrainingCase, mode: 'read' | 'train') => {
-    navigate(caseHref(item, item.trainable === false ? 'read' : mode, includeB, includeLowInfo))
+  const openCase = (item: TrainingCase) => {
+    navigate(caseHref(item, 'read', includeB, includeLowInfo))
   }
   const backTo = book || category || view === 'list' ? '/train' : null
 
   if (!data && !error) {
     return (
       <AppShell>
-        <TrainingHeader title="医案学习" eyebrow="CASE STUDY" right={<Link to="/train/stats" className="text-[10px] text-ink-faint">交叉表</Link>} />
+        <TrainingHeader title="医案学习" eyebrow="CASE STUDY" />
         <TrainingLoading />
       </AppShell>
     )
@@ -205,8 +180,8 @@ export function TrainPage() {
         eyebrow="CASE STUDY"
         subtitle={
           isCaseList
-            ? '先自己辨证，再看原案与 AI 点评'
-            : '按书读或按病练，把医案走成自己的辨证手感'
+            ? '按书或按病，逐条阅读原案原文'
+            : '按书读或按病读，逐条看原案原文'
         }
         back={backTo}
         right={
@@ -216,8 +191,6 @@ export function TrainPage() {
               <Link to="/search" className="hover:text-cinnabar" aria-label="全局搜索">
                 <IconSearch className="h-4 w-4" />
               </Link>
-              <Link to="/train/stats" className="hover:text-cinnabar">交叉表</Link>
-              <Link to="/train/records" className="hover:text-cinnabar">记录</Link>
             </div>
           </div>
         }
@@ -255,9 +228,9 @@ export function TrainPage() {
               <button
                 type="button"
                 onClick={() => {
-                  const item = randomCases(visible.filter((entry) => entry.trainable !== false), 1)[0]
+                  const item = randomCases(visible, 1)[0]
                   if (item) {
-                    openCase(item, 'train')
+                    openCase(item)
                   }
                 }}
                 className="inline-flex min-h-9 items-center gap-1.5 rounded-full bg-cinnabar px-3.5 text-[11px] font-medium text-paper-light shadow-seal"
@@ -273,7 +246,7 @@ export function TrainPage() {
               to={`/train?view=list${includeB ? '&b=1' : '&b=0'}${includeLowInfo ? '&low=1' : '&low=0'}`}
               className="mt-2 flex items-center justify-between rounded-xl border border-cinnabar/20 bg-cinnabar-soft/30 px-3 py-2 text-[10px] text-cinnabar"
             >
-              <span>查看全部医案 · 阅读或训练</span>
+              <span>查看全部医案 · 阅读原文</span>
               <span>{visible.length} 案</span>
             </Link>
 
@@ -298,7 +271,7 @@ export function TrainPage() {
                     <span className="min-w-0">
                       <span className="block truncate font-serif text-[14px] text-ink">{entry.book}</span>
                       <span className="mt-0.5 block text-[10px] text-ink-faint">
-                        {entry.count} 案 · 已练 {entry.practiced}
+                        {entry.count} 案
                       </span>
                     </span>
                     <IconChevronRight className="h-3.5 w-3.5 shrink-0 text-ink-faint" />
@@ -314,8 +287,8 @@ export function TrainPage() {
                     <IconBooks className="h-4 w-4" />
                   </span>
                   <div>
-                    <h2 className="font-serif text-[16px] font-semibold text-ink">按病练</h2>
-                    <p className="text-[10px] text-ink-faint">跨三本书，按 12 个门类横向练</p>
+                    <h2 className="font-serif text-[16px] font-semibold text-ink">按病读</h2>
+                    <p className="text-[10px] text-ink-faint">跨三本书，按 12 个门类横向读</p>
                   </div>
                 </div>
                 <div className="mt-3 grid grid-cols-2 gap-2">
@@ -331,7 +304,7 @@ export function TrainPage() {
                         >
                           <span className="block font-serif text-[14px] text-ink">{item}</span>
                           <span className="mt-0.5 block text-[9px] text-ink-faint">
-                            {entry?.count ?? 0} 案 · 已练 {entry?.practiced ?? 0}
+                            {entry?.count ?? 0} 案
                           </span>
                         </button>
                       )
@@ -341,87 +314,14 @@ export function TrainPage() {
               </section>
             ) : (
               <p className="mt-3 rounded-xl border border-dashed border-paper-line px-3 py-2 text-[10px] text-ink-faint">
-                门类归一表未载，按病练入口暂隐藏；按书读仍可使用。
+                门类归一表未载，按病读入口暂隐藏；按书读仍可使用。
               </p>
             )}
 
-            <Link
-              to="/train/pair"
-              className="mt-3 flex items-center justify-between gap-3 rounded-2xl border border-cinnabar/20 bg-cinnabar-soft/35 px-4 py-3.5 shadow-card"
-            >
-              <span className="flex items-center gap-3">
-                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-cinnabar text-paper-light">
-                  <IconSparkle className="h-4 w-4" />
-                </span>
-                <span>
-                  <span className="block font-serif text-[15px] font-semibold text-ink">
-                    辨一对
-                  </span>
-                  <span className="mt-0.5 block text-[10px] text-ink-faint">
-                    {pairCount > 0 ? `${pairCount} 组` : '正在载入…'} · 只给症状，辨两方分水岭
-                  </span>
-                </span>
-              </span>
-              <IconChevronRight className="h-4 w-4 text-cinnabar" />
-            </Link>
-
-            <Link
-              to="/train/one-symptom"
-              className="mt-2 flex items-center justify-between gap-3 rounded-2xl border border-jade/20 bg-jade-soft/35 px-4 py-3.5 shadow-card"
-            >
-              <span className="flex items-center gap-3">
-                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-jade text-paper-light">
-                  <IconSparkle className="h-4 w-4" />
-                </span>
-                <span>
-                  <span className="block font-serif text-[15px] font-semibold text-ink">一症多机</span>
-                  <span className="mt-0.5 block text-[10px] text-ink-faint">
-                    {symptomCount || '…'} 个症状 · 同一症状能牵出哪些病机
-                  </span>
-                </span>
-              </span>
-              <IconChevronRight className="h-4 w-4 text-jade" />
-            </Link>
-
-            <Link
-              to="/train/one-pattern"
-              className="mt-2 flex items-center justify-between gap-3 rounded-2xl border border-amber/20 bg-amber-soft/40 px-4 py-3.5 shadow-card"
-            >
-              <span className="flex items-center gap-3">
-                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-amber text-paper-light">
-                  <IconSparkle className="h-4 w-4" />
-                </span>
-                <span>
-                  <span className="block font-serif text-[15px] font-semibold text-ink">一机多症</span>
-                  <span className="mt-0.5 block text-[10px] text-ink-faint">
-                    {patternCount || '…'} 首方可用 · 四个人病名不同，抓共同病机
-                  </span>
-                </span>
-              </span>
-              <IconChevronRight className="h-4 w-4 text-amber" />
-            </Link>
-
-            <div className="mt-4 grid grid-cols-2 gap-2.5">
-              <Link
-                to={`/train/stats${includeB ? '?b=1' : ''}`}
-                className="flex items-center gap-2 rounded-2xl border border-paper-line/80 bg-paper-light px-3 py-3 text-[11px] text-ink-soft shadow-card"
-              >
-                <IconChart className="h-4 w-4 text-cinnabar" />
-                交叉表
-              </Link>
-              <Link
-                to="/train/records"
-                className="flex items-center gap-2 rounded-2xl border border-paper-line/80 bg-paper-light px-3 py-3 text-[11px] text-ink-soft shadow-card"
-              >
-                <IconList className="h-4 w-4 text-jade" />
-                医案学习记录
-              </Link>
-            </div>
           </>
         ) : !isCaseList ? (
           <DoorList
             dataCases={visible}
-            records={records}
             book={book}
             category={category}
             includeB={includeB}
@@ -433,7 +333,7 @@ export function TrainPage() {
                 view: null,
               })
             }
-            onStart={(item) => openCase(item, 'train')}
+            onStart={(item) => openCase(item)}
             queueHref={(items, includeBValue) => queueLink(items, includeBValue, includeLowInfo)}
           />
         ) : (
@@ -452,7 +352,7 @@ export function TrainPage() {
             onFilter={(key, value) => go({ [key]: value || null, view: null })}
             onToggleB={toggleB}
             onToggleLowInfo={toggleLowInfo}
-            onOpen={(item, mode) => openCase(item, mode)}
+            onOpen={(item) => openCase(item)}
             queueHref={(items) => queueLink(items, includeB, includeLowInfo)}
           />
         )}
@@ -463,7 +363,6 @@ export function TrainPage() {
 
 function DoorList({
   dataCases,
-  records,
   book,
   category,
   includeB,
@@ -472,7 +371,6 @@ function DoorList({
   queueHref,
 }: {
   dataCases: TrainingCase[]
-  records: Array<{ caseId: string }>
   book: string
   category: string
   includeB: boolean
@@ -480,7 +378,6 @@ function DoorList({
   onStart: (item: TrainingCase) => void
   queueHref: (cases: TrainingCase[], includeB: boolean) => string
 }) {
-  const practiced = new Set(records.map((record) => record.caseId))
   const groups = new Map<string, TrainingCase[]>()
   for (const item of dataCases) {
     const key = category ? `${item.source_book}|${item.source_chapter}` : item.source_chapter
@@ -497,7 +394,6 @@ function DoorList({
       ) : null}
       {entries.map(([key, items]) => {
         const [entryBook, entryChapter] = key.includes('|') ? key.split('|') : [book, key]
-        const count = items.filter((item) => practiced.has(item.case_id)).length
         return (
           <div
             key={key}
@@ -513,7 +409,7 @@ function DoorList({
                   {category ? `${entryBook} · ${entryChapter}` : entryChapter}
                 </span>
                 <span className="mt-0.5 block text-[10px] text-ink-faint">
-                  {items.length} 案 · 已练 {count}
+                  {items.length} 案
                 </span>
               </span>
               <IconChevronRight className="h-4 w-4 shrink-0 text-ink-faint" />
@@ -522,12 +418,12 @@ function DoorList({
               <button
                 type="button"
                 onClick={() => {
-                  const first = items.find((item) => item.trainable !== false) ?? items[0]
+                  const first = items[0]
                   if (first) onStart(first)
                 }}
                 className="min-h-8 flex-1 rounded-full border border-paper-line bg-paper text-[10px] text-ink-soft"
               >
-                顺序练
+                顺序读
               </button>
               <Link
                 to={queueHref(items, includeB)}
@@ -575,7 +471,7 @@ function CaseList({
   onFilter: (key: string, value: string) => void
   onToggleB: (next: boolean) => void
   onToggleLowInfo: (next: boolean) => void
-  onOpen: (item: TrainingCase, mode: 'read' | 'train') => void
+  onOpen: (item: TrainingCase) => void
   queueHref: (cases: TrainingCase[]) => string
 }) {
   return (
@@ -630,15 +526,15 @@ function CaseList({
       <div className="mt-3 flex gap-2">
         <button
           type="button"
-          disabled={cases.filter((item) => item.trainable !== false).length === 0}
+          disabled={cases.length === 0}
           onClick={() => {
-            const first = cases.find((item) => item.trainable !== false)
-            if (first) onOpen(first, 'train')
+            const first = cases[0]
+            if (first) onOpen(first)
           }}
           className="inline-flex min-h-9 flex-1 items-center justify-center gap-1 rounded-full bg-cinnabar px-3 text-[11px] font-medium text-paper-light disabled:opacity-40"
         >
           <IconScroll className="h-3.5 w-3.5" />
-          顺序练
+          顺序读
         </button>
         <Link
           to={queueHref(cases)}
@@ -655,50 +551,30 @@ function CaseList({
         {cases.length === 0 ? (
           <TrainingEmpty title="没有匹配的医案" detail="可以再放宽一个筛选条件。" />
         ) : null}
-        {cases.map((item, index) => {
-          const trainable = item.trainable !== false
-          return (
-            <div
-              key={item.case_id}
-              className="flex items-stretch gap-2 rounded-2xl border border-paper-line/80 bg-paper-light p-2 shadow-card"
-            >
-              <button
-                type="button"
-                onClick={() => onOpen(item, 'read')}
-                className="flex min-w-0 flex-1 items-center gap-3 rounded-xl px-1.5 py-1 text-left"
-              >
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-paper-deep/70 font-serif text-[11px] text-ink-soft">
-                  {String(index + 1).padStart(2, '0')}
-                </span>
-                <span className="min-w-0 flex-1">
-                  <span className="line-clamp-1 block font-serif text-[14px] leading-snug text-ink">
-                    {firstSentence(item.chief_complaint)}
-                  </span>
-                  <span className="mt-1 flex flex-wrap items-center gap-1.5 text-[9px] text-ink-faint">
-                    <span>{item.source_book}</span>
-                    {!trainable ? (
-                      <span className="rounded-full bg-amber-soft px-1.5 py-0.5 text-amber">不可训练</span>
-                    ) : null}
-                    {item.case_type === 'virtual' ? (
-                      <span className="rounded-full bg-paper-deep/60 px-1.5 py-0.5">虚拟</span>
-                    ) : null}
-                  </span>
-                </span>
-              </button>
-              {trainable ? (
-                <button
-                  type="button"
-                  onClick={() => onOpen(item, 'train')}
-                  className="shrink-0 self-center rounded-full bg-cinnabar px-2.5 py-1.5 text-[9px] text-paper-light"
-                >
-                  训练
-                </button>
-              ) : (
-                <span className="shrink-0 self-center px-1 text-[8px] text-ink-faint">仅阅读</span>
-              )}
-            </div>
-          )
-        })}
+        {cases.map((item, index) => (
+          <button
+            key={item.case_id}
+            type="button"
+            onClick={() => onOpen(item)}
+            className="flex w-full items-center gap-3 rounded-2xl border border-paper-line/80 bg-paper-light px-3.5 py-3 text-left shadow-card"
+          >
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-paper-deep/70 font-serif text-[11px] text-ink-soft">
+              {String(index + 1).padStart(2, '0')}
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className="line-clamp-1 block font-serif text-[14px] leading-snug text-ink">
+                {firstSentence(item.chief_complaint)}
+              </span>
+              <span className="mt-1 flex flex-wrap items-center gap-1.5 text-[9px] text-ink-faint">
+                <span>{item.source_book}</span>
+                {item.case_type === 'virtual' ? (
+                  <span className="rounded-full bg-paper-deep/60 px-1.5 py-0.5">虚拟</span>
+                ) : null}
+              </span>
+            </span>
+            <IconChevronRight className="h-3.5 w-3.5 shrink-0 text-ink-faint" />
+          </button>
+        ))}
       </div>
       {book || chapter ? (
         <p className="mt-3 text-center text-[9px] text-ink-faint">

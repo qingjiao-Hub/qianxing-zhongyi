@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { AppShell } from '../components/AppShell'
-import { IconChevronLeft, IconSearch, IconSparkle } from '../components/Icons'
+import { IconChevronLeft, IconSearch } from '../components/Icons'
 import { useTrainingData } from '../hooks/useTrainingData'
 import { loadCaseDetail } from '../lib/caseData'
 import { findHits, highlightParts } from '../lib/caseBrowse'
@@ -234,16 +234,6 @@ export function CaseBrowseDetailPage() {
             ) : null,
           )}
         </div>
-
-        {caseItem.trainable !== false ? (
-          <Link
-            to={`/train/case/${encodeURIComponent(caseItem.case_id)}`}
-            className="mt-4 flex items-center justify-center gap-1.5 rounded-full bg-cinnabar px-4 py-2.5 text-[11px] font-medium text-paper-light"
-          >
-            <IconSparkle className="h-3.5 w-3.5" />
-            进入训练
-          </Link>
-        ) : null}
       </main>
     </AppShell>
   )
