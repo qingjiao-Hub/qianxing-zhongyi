@@ -160,6 +160,13 @@ for (const row of parseCsv(readFileSync(join(ROOT, 'formula_claims_extra.csv'), 
     formulaByName.get(exact) ??
     formulaByName.get(normalized) ??
     formulaByName.get(base)
+  const rowIngredients = clean(row.ingredients)
+    ? clean(row.ingredients).split(/\s+/).filter(Boolean)
+    : []
+  // 已有方名但组成缺失时，用补采行的组成补齐；不覆盖已有组成。
+  if (known && known.ingredients.length === 0 && rowIngredients.length > 0) {
+    known.ingredients = rowIngredients
+  }
   // 新方只接收明确的加减/合方/自拟；纯“存疑”且原本不存在的不铺进列表。
   if (!known && clean(row.relation_type) === '存疑') continue
   const name = known?.name ?? normalized ?? exact ?? base
@@ -169,7 +176,7 @@ for (const row of parseCsv(readFileSync(join(ROOT, 'formula_claims_extra.csv'), 
     formula = {
       id: name,
       name,
-      ingredients: clean(row.ingredients) ? clean(row.ingredients).split(/\s+/).filter(Boolean) : [],
+      ingredients: rowIngredients,
       claims: [],
     }
     formulaData.formulas.push(formula)

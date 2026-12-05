@@ -15,6 +15,7 @@ import {
   IconBooks,
   IconInfo,
   IconKeyboard,
+  IconScroll,
   IconSparkle,
 } from '../components/Icons'
 
@@ -180,6 +181,24 @@ export function StudyPage() {
             </span>
           </span>
           <IconArrowRight className="h-4 w-4 shrink-0 text-cinnabar" />
+        </Link>
+
+        <Link
+          to="/study/prescriptions"
+          className="mt-3 flex items-center justify-between gap-3 rounded-2xl border border-amber/25 bg-amber-soft/45 px-4 py-3.5 text-left shadow-card transition active:scale-[0.995]"
+        >
+          <span className="flex min-w-0 items-center gap-3">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-amber text-paper-light">
+              <IconScroll className="h-4 w-4" />
+            </span>
+            <span className="min-w-0">
+              <span className="block font-serif text-[15px] font-semibold text-ink">跟师方研习</span>
+              <span className="mt-0.5 block truncate text-[10px] text-ink-faint">
+                填方药与症状：本经药条、近似成方、AI 病机复盘
+              </span>
+            </span>
+          </span>
+          <IconArrowRight className="h-4 w-4 shrink-0 text-amber" />
         </Link>
 
         <Link

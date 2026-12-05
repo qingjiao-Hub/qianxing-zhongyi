@@ -39,6 +39,18 @@ describe('药名归一与逐味对照', () => {
     expect(result.details[0].ratioChecked).toBe(false)
   })
 
+  it('比例校验以第一味共有药为基准，差异不摊到别的药上', () => {
+    const result = compareHerbs('桂枝 9\n芍药 9\n甘草 6', [
+      '桂枝三两',
+      '芍药三两',
+      '甘草三两',
+    ])
+    expect(result.ratioReference).toBe('桂枝')
+    expect(result.ratioConsistent).toBe(false)
+    const off = result.details.filter((detail) => detail.ratioOk === false)
+    expect(off.map((detail) => detail.expected)).toEqual(['甘草'])
+  })
+
   it('解析「药名 + 克数」每味一行', () => {
     const parsed = parseUserFormula('桂枝 9\n白芍 9g\n甘草 6克')
     expect(parsed.map((item) => item.name)).toEqual(['桂枝', '芍药', '甘草'])

@@ -14,6 +14,9 @@ const HerbListPage = lazy(() => import('./pages/HerbListPage').then((m) => ({ de
 const HerbDetailPage = lazy(() => import('./pages/HerbDetailPage').then((m) => ({ default: m.HerbDetailPage })))
 const FormulaListPage = lazy(() => import('./pages/FormulaListPage').then((m) => ({ default: m.FormulaListPage })))
 const FormulaDetailPage = lazy(() => import('./pages/FormulaDetailPage').then((m) => ({ default: m.FormulaDetailPage })))
+const PrescriptionListPage = lazy(() => import('./pages/PrescriptionListPage').then((m) => ({ default: m.PrescriptionListPage })))
+const PrescriptionEditorPage = lazy(() => import('./pages/PrescriptionEditorPage').then((m) => ({ default: m.PrescriptionEditorPage })))
+const PrescriptionDetailPage = lazy(() => import('./pages/PrescriptionDetailPage').then((m) => ({ default: m.PrescriptionDetailPage })))
 const TrainPage = lazy(() => import('./pages/TrainPage').then((m) => ({ default: m.TrainPage })))
 const TrainCasePage = lazy(() => import('./pages/TrainCasePage').then((m) => ({ default: m.TrainCasePage })))
 const TrainStatsPage = lazy(() => import('./pages/TrainStatsPage').then((m) => ({ default: m.TrainStatsPage })))
@@ -80,6 +83,10 @@ function BookScopedApp() {
             <Route path="/study/herbs/:herbName" element={<HerbDetailPage />} />
             <Route path="/study/formulas" element={<FormulaListPage />} />
             <Route path="/study/formulas/:formulaName" element={<FormulaDetailPage />} />
+            <Route path="/study/prescriptions" element={<PrescriptionListPage />} />
+            <Route path="/study/prescriptions/new" element={<PrescriptionEditorPage />} />
+            <Route path="/study/prescriptions/:id" element={<PrescriptionDetailPage />} />
+            <Route path="/study/prescriptions/:id/edit" element={<PrescriptionEditorPage />} />
             <Route path="/masters" element={<MastersPage />} />
             <Route path="/tutor" element={<TutorPage />} />
             <Route path="/challenge" element={<ChallengePage />} />

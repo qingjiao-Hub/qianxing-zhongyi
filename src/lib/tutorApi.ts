@@ -8,6 +8,8 @@ interface StreamTutorOptions {
   systemPrompt: string
   context?: string
   temperature?: number
+  /** 输出上限，缺省由服务端按 1800 处理 */
+  maxTokens?: number
   stream?: boolean
   signal?: AbortSignal
   onDelta?: (delta: string) => void
@@ -28,6 +30,7 @@ export async function streamTutorChat({
   systemPrompt,
   context,
   temperature,
+  maxTokens,
   stream,
   signal,
   onDelta,
@@ -35,7 +38,7 @@ export async function streamTutorChat({
   const response = await fetch('/api/chat', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ messages, systemPrompt, context, temperature, stream }),
+    body: JSON.stringify({ messages, systemPrompt, context, temperature, maxTokens, stream }),
     signal,
   })
 

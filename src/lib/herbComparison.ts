@@ -23,6 +23,8 @@ export interface HerbComparison {
   missing: string[]
   extra: string[]
   ratioConsistent: boolean | null
+  /** 比例校验的基准药（第一味可比较的共有药） */
+  ratioReference: string | null
   details: HerbDetail[]
   expected: HerbAmount[]
   user: HerbAmount[]
@@ -84,6 +86,13 @@ export function normalizeHerbName(raw: string): string {
     地黄: '地黄',
     生姜: '生姜',
     干姜: '干姜',
+    枇杷叶: '枇杷',
+    杷叶: '枇杷',
+    蜜杷叶: '枇杷',
+    淡豆豉: '香豉',
+    豆豉: '香豉',
+    僵蚕: '白僵蚕',
+    地龙: '蚯蚓',
   }
   return aliases[value] ?? value
 }
@@ -132,9 +141,13 @@ function uniqueNames(items: HerbAmount[]): string[] {
   return [...new Set(items.map((item) => item.name).filter(Boolean))]
 }
 
-export function compareHerbs(userText: string, formulaIngredients: string[]): HerbComparison {
-  const expected = parseFormulaIngredients(formulaIngredients)
-  const user = parseUserFormula(userText)
+/**
+ * 逐味对照的核心计算。
+ *
+ * 抽出来供「跟师方研习」复用：用户输入先由 prescriptionParse 拆成 HerbAmount，
+ * 不必再走 parseUserFormula 的纯数字文本格式。
+ */
+export function compareHerbAmounts(user: HerbAmount[], expected: HerbAmount[]): HerbComparison {
   const expectedNames = uniqueNames(expected)
   const userNames = uniqueNames(user)
   const userMap = new Map(user.map((item) => [item.name, item]))
@@ -149,29 +162,38 @@ export function compareHerbs(userText: string, formulaIngredients: string[]): He
     const userItem = userMap.get(name)!
     return !expectedItem.ancient && expectedItem.amount !== null && userItem.amount !== null && !userItem.ancient
   })
-  const expectedBase = Math.min(
-    ...expected
-      .filter((item) => !item.ancient && item.amount !== null && item.amount > 0)
-      .map((item) => item.amount as number),
-  )
-  const userBase = Math.min(
-    ...user
-      .filter((item) => !item.ancient && item.amount !== null && item.amount > 0)
-      .map((item) => item.amount as number),
-  )
+  // 以第一味可比较的共有药为基准。用「最小量」当基准时，
+  // 原方与用户方的最小量若不是同一味药，差异会被算到别的药头上。
+  const referenceName =
+    ratioEligible.find((name) => {
+      const expectedItem = expectedMap.get(name)!
+      const userItem = userMap.get(name)!
+      return (
+        expectedItem.amount !== null &&
+        expectedItem.amount > 0 &&
+        userItem.amount !== null &&
+        userItem.amount > 0
+      )
+    }) ?? null
+  const expectedBase = referenceName
+    ? (expectedMap.get(referenceName)!.amount as number)
+    : null
+  const userBase = referenceName ? (userMap.get(referenceName)!.amount as number) : null
 
   const details: HerbDetail[] = expectedNames.map((name) => {
     const expectedItem = expectedMap.get(name)!
     const userItem = userMap.get(name)
     const expectedRatio =
-      !expectedItem.ancient && expectedItem.amount !== null && Number.isFinite(expectedBase)
+      !expectedItem.ancient && expectedItem.amount !== null && expectedBase !== null
         ? expectedItem.amount / expectedBase
         : null
     const userRatio =
-      userItem && !userItem.ancient && userItem.amount !== null && Number.isFinite(userBase)
+      userItem && !userItem.ancient && userItem.amount !== null && userBase !== null
         ? userItem.amount / userBase
         : null
-    const checked = Boolean(userItem && ratioEligible.includes(name))
+    const checked = Boolean(
+      userItem && ratioEligible.includes(name) && expectedBase !== null && userBase !== null,
+    )
     const ratioOk =
       checked && expectedRatio !== null && userRatio !== null
         ? Math.abs(expectedRatio - userRatio) <= Math.max(0.01, expectedRatio * 0.1)
@@ -195,12 +217,20 @@ export function compareHerbs(userText: string, formulaIngredients: string[]): He
     missing,
     extra,
     ratioConsistent:
-      ratioEligible.length === 0 ? null : ratioEligible.every((name) => {
-        const detail = details.find((item) => item.expected === name)
-        return detail?.ratioOk === true
-      }),
+      ratioEligible.length === 0
+        ? null
+        : ratioEligible.every((name) => {
+            const detail = details.find((item) => item.expected === name)
+            return detail?.ratioOk === true
+          }),
+    ratioReference: referenceName,
     details,
     expected,
     user,
   }
+}
+
+/** 经典入口：文本方药 vs 原方组成文本。 */
+export function compareHerbs(userText: string, formulaIngredients: string[]): HerbComparison {
+  return compareHerbAmounts(parseUserFormula(userText), parseFormulaIngredients(formulaIngredients))
 }

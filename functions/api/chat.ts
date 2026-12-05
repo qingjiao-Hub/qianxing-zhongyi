@@ -12,6 +12,7 @@ interface ChatRequestBody {
   systemPrompt?: unknown
   context?: unknown
   temperature?: unknown
+  maxTokens?: unknown
   stream?: unknown
 }
 
@@ -91,6 +92,10 @@ export async function onRequestPost(context: {
       ? Math.min(1, Math.max(0, body.temperature))
       : 0.4
   const wantStream = body.stream !== false
+  const maxTokens =
+    typeof body.maxTokens === 'number' && Number.isFinite(body.maxTokens)
+      ? Math.min(8000, Math.max(512, Math.round(body.maxTokens)))
+      : 1800
 
   const finalSystemPrompt = ragContext
     ? `${systemPrompt}\n\n【检索上下文】\n以下是系统提供的上下文片段（已按来源标注）：${ragContext}。引用时保留其【本地检索】或【网络检索】标记；没有原文支撑的内容可用【通行认识】回答，但必须明确标注，不得冒充【经典】。`
@@ -107,7 +112,7 @@ export async function onRequestPost(context: {
       model: 'deepseek-chat',
       messages: [{ role: 'system', content: finalSystemPrompt }, ...messages],
       temperature,
-      max_tokens: 1800,
+      max_tokens: maxTokens,
       stream: wantStream,
     }),
   })
