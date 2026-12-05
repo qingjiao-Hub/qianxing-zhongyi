@@ -1,4 +1,4 @@
-import { Link, useParams } from 'react-router-dom'
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import { AppShell } from '../components/AppShell'
 import { IconChevronLeft } from '../components/Icons'
 import {
@@ -46,15 +46,19 @@ function SourceRow({ source, herbName }: { source: HerbSource; herbName: string 
 
 export function HerbDetailPage() {
   const { herbName = '' } = useParams()
+  const navigate = useNavigate()
+  const location = useLocation()
   const herb = findHerb(herbName)
+  const goBack = () => {
+    if (location.key !== 'default') navigate(-1)
+    else navigate('/study/herbs')
+  }
 
   if (!herb) {
     return (
       <AppShell showNav={false}>
         <p className="m-10 text-center text-[11px] text-ink">没有找到这味药</p>
-        <Link to="/study/herbs" className="block text-center text-[11px] text-cinnabar">
-          返回药物列表
-        </Link>
+        <button type="button" onClick={goBack} className="block w-full text-center text-[11px] text-cinnabar">返回药物列表</button>
       </AppShell>
     )
   }
@@ -63,13 +67,14 @@ export function HerbDetailPage() {
     <AppShell showNav={false}>
       <header className="shrink-0 border-b border-paper-line/60 px-4 pb-3 pt-4">
         <div className="flex items-center gap-2">
-          <Link
-            to="/study/herbs"
+          <button
+            type="button"
+            onClick={goBack}
             className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-paper-line/80 bg-paper-light text-ink-soft"
             aria-label="返回药物列表"
           >
             <IconChevronLeft className="h-4 w-4" />
-          </Link>
+          </button>
           <div className="min-w-0 flex-1">
             <p className="text-[9px] tracking-[0.22em] text-ink-faint">HERB ACTIONS</p>
             <h1 className="mt-0.5 font-serif text-[20px] font-semibold text-ink">{herb.name}</h1>

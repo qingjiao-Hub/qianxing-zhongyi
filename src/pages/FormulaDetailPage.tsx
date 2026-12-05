@@ -1,4 +1,4 @@
-import { Link, useParams } from 'react-router-dom'
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import { AppShell } from '../components/AppShell'
 import { IconChevronLeft } from '../components/Icons'
 import {
@@ -46,15 +46,19 @@ function SourceRow({ source }: { source: FormulaSource }) {
 
 export function FormulaDetailPage() {
   const { formulaName = '' } = useParams()
+  const navigate = useNavigate()
+  const location = useLocation()
   const formula = findFormula(formulaName)
+  const goBack = () => {
+    if (location.key !== 'default') navigate(-1)
+    else navigate('/study/formulas')
+  }
 
   if (!formula) {
     return (
       <AppShell showNav={false}>
         <p className="m-10 text-center text-[11px] text-ink">没有找到这首方剂</p>
-        <Link to="/study/formulas" className="block text-center text-[11px] text-cinnabar">
-          返回方剂列表
-        </Link>
+        <button type="button" onClick={goBack} className="block w-full text-center text-[11px] text-cinnabar">返回方剂列表</button>
       </AppShell>
     )
   }
@@ -63,13 +67,14 @@ export function FormulaDetailPage() {
     <AppShell showNav={false}>
       <header className="shrink-0 border-b border-paper-line/60 px-4 pb-3 pt-4">
         <div className="flex items-center gap-2">
-          <Link
-            to="/study/formulas"
+          <button
+            type="button"
+            onClick={goBack}
             className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-paper-line/80 bg-paper-light text-ink-soft"
             aria-label="返回方剂列表"
           >
             <IconChevronLeft className="h-4 w-4" />
-          </Link>
+          </button>
           <div className="min-w-0 flex-1">
             <p className="text-[9px] tracking-[0.22em] text-ink-faint">FORMULA ACTIONS</p>
             <h1 className="mt-0.5 font-serif text-[20px] font-semibold text-ink">{formula.name}</h1>
