@@ -222,6 +222,23 @@ export function TrainPage() {
       <main className="flex-1 px-5 pb-8">
         <TrainingDataFallbackNotice data={data} />
         <TrainingSkippedNotice data={data} />
+        <Link
+          to="/cases/browse"
+          className="mt-2 flex items-center gap-3 rounded-2xl border border-jade/25 bg-jade-soft/30 px-3.5 py-3 shadow-card"
+        >
+          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-jade-soft text-jade">
+            <IconBook className="h-4 w-4" />
+          </span>
+          <span className="min-w-0 flex-1">
+            <span className="block font-serif text-[14px] font-semibold text-ink">
+              医案原文库 · {data?.cases.length ?? 0} 条
+            </span>
+            <span className="mt-0.5 block text-[9px] text-ink-faint">
+              按书卷章节浏览，全文查找任意字词
+            </span>
+          </span>
+          <span className="text-[10px] text-jade">进入</span>
+        </Link>
         {!showingList ? (
           <>
             <div className="mt-3 flex items-center justify-between gap-3">

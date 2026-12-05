@@ -9,6 +9,11 @@ import { GlobalAiAssistant } from './components/GlobalAiAssistant'
 import { BooksPage } from './pages/BooksPage'
 import { CaseDetailPage } from './pages/CaseDetailPage'
 import { CasesPage } from './pages/CasesPage'
+import { CaseBrowsePage } from './pages/CaseBrowsePage'
+import { CaseBookPage } from './pages/CaseBookPage'
+import { CaseChapterPage } from './pages/CaseChapterPage'
+import { CaseBrowseDetailPage } from './pages/CaseBrowseDetailPage'
+import { CaseSearchPage } from './pages/CaseSearchPage'
 import { ChallengePage } from './pages/ChallengePage'
 import { ClassicReaderPage } from './pages/ClassicReaderPage'
 import { HomePage } from './pages/HomePage'
@@ -61,6 +66,11 @@ function BookScopedApp() {
             <Route path="/masters" element={<MastersPage />} />
             <Route path="/tutor" element={<TutorPage />} />
             <Route path="/challenge" element={<ChallengePage />} />
+            <Route path="/cases/browse" element={<CaseBrowsePage />} />
+            <Route path="/cases/browse/case/:caseId" element={<CaseBrowseDetailPage />} />
+            <Route path="/cases/browse/:book/:chapter" element={<CaseChapterPage />} />
+            <Route path="/cases/browse/:book" element={<CaseBookPage />} />
+            <Route path="/cases/search" element={<CaseSearchPage />} />
             <Route path="/cases" element={<CasesPage />} />
             <Route path="/cases/:caseId" element={<CaseDetailPage />} />
             <Route path="/train" element={<TrainPage />} />
