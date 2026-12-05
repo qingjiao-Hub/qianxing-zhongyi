@@ -2,10 +2,10 @@
   "version": 1,
   "generated_at": "2026-12-04",
   "totals": {
-    "books": 69,
-    "authors": 26,
-    "segments": 64241,
-    "bytes": 42808713
+    "books": 96,
+    "authors": 48,
+    "segments": 255449,
+    "bytes": 80263009
   },
   "books": [
     {
@@ -20,6 +20,19 @@
       ],
       "segments": 177,
       "bytes": 119509
+    },
+    {
+      "id": "ORIGINAL-HUANGDI",
+      "title": "黄帝内经",
+      "author": "佚名",
+      "dynasty": "先秦",
+      "source": "本地原典白文",
+      "file": "ORIGINAL-HUANGDI.json",
+      "files": [
+        "ORIGINAL-HUANGDI.json"
+      ],
+      "segments": 376,
+      "bytes": 604865
     },
     {
       "id": "SHSRC0041",
@@ -74,6 +87,36 @@
       "bytes": 822413
     },
     {
+      "id": "TCM-074",
+      "title": "景岳全书",
+      "author": "张介宾",
+      "dynasty": "明",
+      "source": "TCM-Ancient-Books 电子文本",
+      "file": "TCM-074-01-景岳全书.json",
+      "files": [
+        "TCM-074-01-景岳全书.json",
+        "TCM-074-02-论治火共五条.json",
+        "TCM-074-03-论证.json",
+        "TCM-074-04-痘疮下论列方六十八.json",
+        "TCM-074-05-和阵.json"
+      ],
+      "segments": 31841,
+      "bytes": 6797053
+    },
+    {
+      "id": "TCM-079",
+      "title": "温疫论",
+      "author": "吴又可",
+      "dynasty": "明",
+      "source": "TCM-Ancient-Books 电子文本",
+      "file": "TCM-079.json",
+      "files": [
+        "TCM-079.json"
+      ],
+      "segments": 1272,
+      "bytes": 260590
+    },
+    {
       "id": "TCM-005",
       "title": "医学衷中参西录",
       "author": "张锡纯",
@@ -86,6 +129,19 @@
       ],
       "segments": 4354,
       "bytes": 2429314
+    },
+    {
+      "id": "ORIGINAL-SHANGHAN",
+      "title": "伤寒论",
+      "author": "张仲景",
+      "dynasty": "汉",
+      "source": "本地原典白文",
+      "file": "ORIGINAL-SHANGHAN.json",
+      "files": [
+        "ORIGINAL-SHANGHAN.json"
+      ],
+      "segments": 398,
+      "bytes": 121002
     },
     {
       "id": "TCM-036",
@@ -244,6 +300,38 @@
       "bytes": 158180
     },
     {
+      "id": "TCM-065",
+      "title": "医宗金鉴",
+      "author": "吴谦等",
+      "dynasty": "清",
+      "source": "TCM-Ancient-Books 电子文本",
+      "file": "TCM-065-01-医宗金鉴.json",
+      "files": [
+        "TCM-065-01-医宗金鉴.json",
+        "TCM-065-02-桂枝加桂汤方.json",
+        "TCM-065-03-大黄牡丹汤方.json",
+        "TCM-065-04-发黄.json",
+        "TCM-065-05-见点证治.json",
+        "TCM-065-06-青腿牙疳.json",
+        "TCM-065-07-胯骨.json"
+      ],
+      "segments": 47389,
+      "bytes": 8503173
+    },
+    {
+      "id": "TCM-067",
+      "title": "医林改错",
+      "author": "王清任",
+      "dynasty": "清",
+      "source": "TCM-Ancient-Books 电子文本",
+      "file": "TCM-067.json",
+      "files": [
+        "TCM-067.json"
+      ],
+      "segments": 860,
+      "bytes": 188038
+    },
+    {
       "id": "TCM-024",
       "title": "医法圆通",
       "author": "郑钦安",
@@ -322,6 +410,19 @@
       "bytes": 36876
     },
     {
+      "id": "TCM-078",
+      "title": "温热经纬",
+      "author": "王孟英",
+      "dynasty": "清",
+      "source": "TCM-Ancient-Books 电子文本",
+      "file": "TCM-078.json",
+      "files": [
+        "TCM-078.json"
+      ],
+      "segments": 3436,
+      "bytes": 813840
+    },
+    {
       "id": "TCM-010",
       "title": "温热论",
       "author": "叶天士",
@@ -374,6 +475,20 @@
       "bytes": 1161201
     },
     {
+      "id": "TCM-081",
+      "title": "通俗伤寒论",
+      "author": "俞根初",
+      "dynasty": "清",
+      "source": "TCM-Ancient-Books 电子文本",
+      "file": "TCM-081-01-重订通俗伤寒论.json",
+      "files": [
+        "TCM-081-01-重订通俗伤寒论.json",
+        "TCM-081-02-第二十一节脱脚伤寒.json"
+      ],
+      "segments": 8886,
+      "bytes": 2293033
+    },
+    {
       "id": "TCM-020",
       "title": "金匮悬解",
       "author": "黄元御",
@@ -411,6 +526,19 @@
       ],
       "segments": 174,
       "bytes": 412589
+    },
+    {
+      "id": "TCM-082",
+      "title": "随息居重订霍乱论",
+      "author": "王孟英",
+      "dynasty": "清",
+      "source": "TCM-Ancient-Books 电子文本",
+      "file": "TCM-082.json",
+      "files": [
+        "TCM-082.json"
+      ],
+      "segments": 1987,
+      "bytes": 351604
     },
     {
       "id": "TCM-023",
@@ -506,6 +634,87 @@
       "bytes": 1126437
     },
     {
+      "id": "TCM-062",
+      "title": "丹溪心法",
+      "author": "朱震亨",
+      "dynasty": "元",
+      "source": "TCM-Ancient-Books 电子文本",
+      "file": "TCM-062.json",
+      "files": [
+        "TCM-062.json"
+      ],
+      "segments": 6148,
+      "bytes": 1138400
+    },
+    {
+      "id": "TCM-071",
+      "title": "妇人大全良方",
+      "author": "陈自明",
+      "dynasty": "宋",
+      "source": "TCM-Ancient-Books 电子文本",
+      "file": "TCM-071-01-妇人大全良方.json",
+      "files": [
+        "TCM-071-01-妇人大全良方.json",
+        "TCM-071-02-独圣汤.json"
+      ],
+      "segments": 7993,
+      "bytes": 1685090
+    },
+    {
+      "id": "TCM-073",
+      "title": "小儿药证直诀",
+      "author": "钱乙",
+      "dynasty": "宋",
+      "source": "TCM-Ancient-Books 电子文本",
+      "file": "TCM-073.json",
+      "files": [
+        "TCM-073.json"
+      ],
+      "segments": 1136,
+      "bytes": 215543
+    },
+    {
+      "id": "TCM-060",
+      "title": "万病回春",
+      "author": "龚廷贤",
+      "dynasty": "明",
+      "source": "TCM-Ancient-Books 电子文本",
+      "file": "TCM-060-01-万病回春.json",
+      "files": [
+        "TCM-060-01-万病回春.json",
+        "TCM-060-02-小儿杂病.json"
+      ],
+      "segments": 9197,
+      "bytes": 1677074
+    },
+    {
+      "id": "TCM-072",
+      "title": "寿世保元",
+      "author": "龚廷贤",
+      "dynasty": "明",
+      "source": "TCM-Ancient-Books 电子文本",
+      "file": "TCM-072-01-寿世保元.json",
+      "files": [
+        "TCM-072-01-寿世保元.json",
+        "TCM-072-02-九虫形状.json"
+      ],
+      "segments": 15022,
+      "bytes": 2554737
+    },
+    {
+      "id": "ORIGINAL-JINGUI",
+      "title": "金匮要略",
+      "author": "张仲景",
+      "dynasty": "汉",
+      "source": "本地原典白文",
+      "file": "ORIGINAL-JINGUI.json",
+      "files": [
+        "ORIGINAL-JINGUI.json"
+      ],
+      "segments": 520,
+      "bytes": 221838
+    },
+    {
       "id": "TCM-026",
       "title": "临证指南医案",
       "author": "叶天士",
@@ -517,6 +726,19 @@
       ],
       "segments": 467,
       "bytes": 970937
+    },
+    {
+      "id": "TCM-063",
+      "title": "傅青主女科",
+      "author": "傅山",
+      "dynasty": "清",
+      "source": "TCM-Ancient-Books 电子文本",
+      "file": "TCM-063.json",
+      "files": [
+        "TCM-063.json"
+      ],
+      "segments": 193,
+      "bytes": 149197
     },
     {
       "id": "TCM-034",
@@ -532,6 +754,32 @@
       "bytes": 238109
     },
     {
+      "id": "TCM-064",
+      "title": "医学心悟",
+      "author": "程国彭",
+      "dynasty": "清",
+      "source": "TCM-Ancient-Books 电子文本",
+      "file": "TCM-064.json",
+      "files": [
+        "TCM-064.json"
+      ],
+      "segments": 4210,
+      "bytes": 829131
+    },
+    {
+      "id": "TCM-069",
+      "title": "外科证治全生集",
+      "author": "王洪绪",
+      "dynasty": "清",
+      "source": "TCM-Ancient-Books 电子文本",
+      "file": "TCM-069.json",
+      "files": [
+        "TCM-069.json"
+      ],
+      "segments": 1818,
+      "bytes": 315861
+    },
+    {
       "id": "TCM-044",
       "title": "洄溪医案",
       "author": "徐灵胎",
@@ -542,7 +790,7 @@
         "TCM-044.json"
       ],
       "segments": 160,
-      "bytes": 98896
+      "bytes": 102714
     },
     {
       "id": "TCM-045",
@@ -652,6 +900,58 @@
       "bytes": 1823782
     },
     {
+      "id": "TCM-061",
+      "title": "三因极一病证方论",
+      "author": "陈言",
+      "dynasty": "宋",
+      "source": "TCM-Ancient-Books 电子文本",
+      "file": "TCM-061.json",
+      "files": [
+        "TCM-061.json"
+      ],
+      "segments": 5841,
+      "bytes": 1132031
+    },
+    {
+      "id": "TCM-070",
+      "title": "太平惠民和剂局方",
+      "author": "太平惠民和剂局",
+      "dynasty": "宋",
+      "source": "TCM-Ancient-Books 电子文本",
+      "file": "TCM-070.json",
+      "files": [
+        "TCM-070.json"
+      ],
+      "segments": 6188,
+      "bytes": 1136263
+    },
+    {
+      "id": "TCM-077",
+      "title": "济生方",
+      "author": "严用和",
+      "dynasty": "宋",
+      "source": "TCM-Ancient-Books 电子文本",
+      "file": "TCM-077.json",
+      "files": [
+        "TCM-077.json"
+      ],
+      "segments": 3314,
+      "bytes": 558921
+    },
+    {
+      "id": "TCM-066",
+      "title": "医方考",
+      "author": "吴昆",
+      "dynasty": "明",
+      "source": "TCM-Ancient-Books 电子文本",
+      "file": "TCM-066.json",
+      "files": [
+        "TCM-066.json"
+      ],
+      "segments": 5056,
+      "bytes": 1007254
+    },
+    {
       "id": "TCM-013",
       "title": "本草纲目",
       "author": "李时珍",
@@ -667,6 +967,46 @@
       ],
       "segments": 3419,
       "bytes": 5814117
+    },
+    {
+      "id": "TCM-080",
+      "title": "证治准绳·类方",
+      "author": "王肯堂",
+      "dynasty": "明",
+      "source": "TCM-Ancient-Books 电子文本",
+      "file": "TCM-080-01-证治准绳类方.json",
+      "files": [
+        "TCM-080-01-证治准绳类方.json",
+        "TCM-080-02-悸.json"
+      ],
+      "segments": 15246,
+      "bytes": 2605459
+    },
+    {
+      "id": "TCM-068",
+      "title": "名医别录",
+      "author": "陶弘景",
+      "dynasty": "梁",
+      "source": "TCM-Ancient-Books 电子文本",
+      "file": "TCM-068.json",
+      "files": [
+        "TCM-068.json"
+      ],
+      "segments": 2074,
+      "bytes": 339741
+    },
+    {
+      "id": "ORIGINAL-SHENNONG",
+      "title": "神农本草经",
+      "author": "佚名",
+      "dynasty": "汉",
+      "source": "本地原典白文",
+      "file": "ORIGINAL-SHENNONG.json",
+      "files": [
+        "ORIGINAL-SHENNONG.json"
+      ],
+      "segments": 355,
+      "bytes": 91943
     },
     {
       "id": "TCM-058",
@@ -707,6 +1047,32 @@
       ],
       "segments": 3359,
       "bytes": 1938146
+    },
+    {
+      "id": "TCM-075",
+      "title": "本草从新",
+      "author": "吴仪洛",
+      "dynasty": "清",
+      "source": "TCM-Ancient-Books 电子文本",
+      "file": "TCM-075.json",
+      "files": [
+        "TCM-075.json"
+      ],
+      "segments": 6093,
+      "bytes": 1062033
+    },
+    {
+      "id": "TCM-076",
+      "title": "本草备要",
+      "author": "汪昂",
+      "dynasty": "清",
+      "source": "TCM-Ancient-Books 电子文本",
+      "file": "TCM-076.json",
+      "files": [
+        "TCM-076.json"
+      ],
+      "segments": 4359,
+      "bytes": 796764
     },
     {
       "id": "TCM-046",
@@ -935,6 +1301,34 @@
       ]
     },
     {
+      "id": "张介宾",
+      "name": "张介宾",
+      "dynasty": "明",
+      "group": "other",
+      "tags": [
+        "杂病",
+        "方论"
+      ],
+      "characters": 1055015,
+      "books": [
+        "TCM-074"
+      ]
+    },
+    {
+      "id": "吴谦等",
+      "name": "吴谦等",
+      "dynasty": "清",
+      "group": "other",
+      "tags": [
+        "方论",
+        "普及"
+      ],
+      "characters": 1044187,
+      "books": [
+        "TCM-065"
+      ]
+    },
+    {
       "id": "weizhixiu",
       "name": "魏之琇",
       "dynasty": "清",
@@ -999,6 +1393,21 @@
         "TCM-045",
         "TCM-007",
         "TCM-046"
+      ]
+    },
+    {
+      "id": "龚廷贤",
+      "name": "龚廷贤",
+      "dynasty": "明",
+      "group": "other",
+      "tags": [
+        "杂病",
+        "普及"
+      ],
+      "characters": 671359,
+      "books": [
+        "TCM-060",
+        "TCM-072"
       ]
     },
     {
@@ -1095,6 +1504,50 @@
       ]
     },
     {
+      "id": "王肯堂",
+      "name": "王肯堂",
+      "dynasty": "明",
+      "group": "other",
+      "tags": [
+        "杂病",
+        "方论"
+      ],
+      "characters": 435110,
+      "books": [
+        "TCM-080"
+      ]
+    },
+    {
+      "id": "俞根初",
+      "name": "俞根初",
+      "dynasty": "清",
+      "group": "other",
+      "tags": [
+        "温病",
+        "方论"
+      ],
+      "characters": 351780,
+      "books": [
+        "TCM-081"
+      ]
+    },
+    {
+      "id": "wangang",
+      "name": "汪昂",
+      "dynasty": "清",
+      "group": "general",
+      "tags": [
+        "方论",
+        "普及"
+      ],
+      "characters": 338338,
+      "books": [
+        "TCM-058",
+        "TCM-076",
+        "TCM-002"
+      ]
+    },
+    {
       "id": "yetianshi",
       "name": "叶天士",
       "dynasty": "清",
@@ -1123,6 +1576,20 @@
       ]
     },
     {
+      "id": "陈自明",
+      "name": "陈自明",
+      "dynasty": "宋",
+      "group": "other",
+      "tags": [
+        "方论",
+        "杂病"
+      ],
+      "characters": 224652,
+      "books": [
+        "TCM-071"
+      ]
+    },
+    {
       "id": "zhengqinan",
       "name": "郑钦安",
       "dynasty": "清",
@@ -1139,21 +1606,6 @@
       ]
     },
     {
-      "id": "wangang",
-      "name": "汪昂",
-      "dynasty": "清",
-      "group": "general",
-      "tags": [
-        "方论",
-        "普及"
-      ],
-      "characters": 204171,
-      "books": [
-        "TCM-058",
-        "TCM-002"
-      ]
-    },
-    {
       "id": "chaoyuanfang",
       "name": "巢元方",
       "dynasty": "隋",
@@ -1164,6 +1616,61 @@
       "characters": 200885,
       "books": [
         "TCM-048"
+      ]
+    },
+    {
+      "id": "佚名",
+      "name": "佚名",
+      "dynasty": "先秦",
+      "group": "other",
+      "tags": [
+        "本草"
+      ],
+      "characters": 197321,
+      "books": [
+        "ORIGINAL-HUANGDI",
+        "ORIGINAL-SHENNONG"
+      ]
+    },
+    {
+      "id": "王孟英",
+      "name": "王孟英",
+      "dynasty": "清",
+      "group": "other",
+      "tags": [
+        "温病"
+      ],
+      "characters": 191229,
+      "books": [
+        "TCM-078",
+        "TCM-082"
+      ]
+    },
+    {
+      "id": "陈言",
+      "name": "陈言",
+      "dynasty": "宋",
+      "group": "other",
+      "tags": [
+        "方论",
+        "杂病"
+      ],
+      "characters": 181185,
+      "books": [
+        "TCM-061"
+      ]
+    },
+    {
+      "id": "吴仪洛",
+      "name": "吴仪洛",
+      "dynasty": "清",
+      "group": "other",
+      "tags": [
+        "本草"
+      ],
+      "characters": 170452,
+      "books": [
+        "TCM-075"
       ]
     },
     {
@@ -1181,6 +1688,20 @@
       ]
     },
     {
+      "id": "太平惠民和剂局",
+      "name": "太平惠民和剂局",
+      "dynasty": "宋",
+      "group": "other",
+      "tags": [
+        "方论",
+        "普及"
+      ],
+      "characters": 162792,
+      "books": [
+        "TCM-070"
+      ]
+    },
+    {
       "id": "chengwuji",
       "name": "成无己",
       "dynasty": "金",
@@ -1193,6 +1714,20 @@
       "books": [
         "TCM-056",
         "SHSRC0055"
+      ]
+    },
+    {
+      "id": "朱震亨",
+      "name": "朱震亨",
+      "dynasty": "元",
+      "group": "other",
+      "tags": [
+        "杂病",
+        "方论"
+      ],
+      "characters": 153404,
+      "books": [
+        "TCM-062"
       ]
     },
     {
@@ -1228,6 +1763,19 @@
       ]
     },
     {
+      "id": "吴昆",
+      "name": "吴昆",
+      "dynasty": "明",
+      "group": "other",
+      "tags": [
+        "方论"
+      ],
+      "characters": 144275,
+      "books": [
+        "TCM-066"
+      ]
+    },
+    {
       "id": "huangfumi",
       "name": "皇甫谧",
       "dynasty": "晋",
@@ -1238,6 +1786,20 @@
       "characters": 135583,
       "books": [
         "TCM-004"
+      ]
+    },
+    {
+      "id": "程国彭",
+      "name": "程国彭",
+      "dynasty": "清",
+      "group": "other",
+      "tags": [
+        "杂病",
+        "普及"
+      ],
+      "characters": 135025,
+      "books": [
+        "TCM-064"
       ]
     },
     {
@@ -1295,6 +1857,85 @@
       ]
     },
     {
+      "id": "严用和",
+      "name": "严用和",
+      "dynasty": "宋",
+      "group": "other",
+      "tags": [
+        "方论"
+      ],
+      "characters": 75928,
+      "books": [
+        "TCM-077"
+      ]
+    },
+    {
+      "id": "张仲景",
+      "name": "张仲景",
+      "dynasty": "汉",
+      "group": "other",
+      "tags": [
+        "经方注家"
+      ],
+      "characters": 55343,
+      "books": [
+        "ORIGINAL-SHANGHAN",
+        "ORIGINAL-JINGUI"
+      ]
+    },
+    {
+      "id": "陶弘景",
+      "name": "陶弘景",
+      "dynasty": "梁",
+      "group": "other",
+      "tags": [
+        "本草"
+      ],
+      "characters": 51965,
+      "books": [
+        "TCM-068"
+      ]
+    },
+    {
+      "id": "王洪绪",
+      "name": "王洪绪",
+      "dynasty": "清",
+      "group": "other",
+      "tags": [
+        "方论"
+      ],
+      "characters": 46377,
+      "books": [
+        "TCM-069"
+      ]
+    },
+    {
+      "id": "傅山",
+      "name": "傅山",
+      "dynasty": "清",
+      "group": "other",
+      "tags": [
+        "杂病"
+      ],
+      "characters": 41153,
+      "books": [
+        "TCM-063"
+      ]
+    },
+    {
+      "id": "吴又可",
+      "name": "吴又可",
+      "dynasty": "明",
+      "group": "other",
+      "tags": [
+        "温病"
+      ],
+      "characters": 40049,
+      "books": [
+        "TCM-079"
+      ]
+    },
+    {
       "id": "wanghaogu",
       "name": "王好古",
       "dynasty": "元",
@@ -1305,6 +1946,34 @@
       "characters": 31906,
       "books": [
         "TCM-053"
+      ]
+    },
+    {
+      "id": "钱乙",
+      "name": "钱乙",
+      "dynasty": "宋",
+      "group": "other",
+      "tags": [
+        "普及",
+        "方论"
+      ],
+      "characters": 30887,
+      "books": [
+        "TCM-073"
+      ]
+    },
+    {
+      "id": "王清任",
+      "name": "王清任",
+      "dynasty": "清",
+      "group": "other",
+      "tags": [
+        "杂病",
+        "方论"
+      ],
+      "characters": 25977,
+      "books": [
+        "TCM-067"
       ]
     }
   ]
