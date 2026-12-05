@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { Link, useLocation, useParams, useSearchParams } from 'react-router-dom'
 import { AppShell } from '../components/AppShell'
 import { TrainingDataFallbackNotice } from '../components/TrainingUI'
 import { IconChevronLeft } from '../components/Icons'
@@ -54,6 +54,8 @@ function OriginalCase({ item }: { item: TrainingCase }) {
 export function TrainCasePage() {
   const { caseId = '' } = useParams()
   const { data, error } = useTrainingData()
+  const location = useLocation()
+  const [params] = useSearchParams()
   const baseItem = useMemo(
     () => (data?.cases ?? []).find((candidate) => candidate.case_id === caseId),
     [data, caseId],
@@ -62,6 +64,16 @@ export function TrainCasePage() {
   const [detailLoading, setDetailLoading] = useState(false)
   const [detailError, setDetailError] = useState('')
   const item = detailItem?.case_id === caseId ? detailItem : baseItem
+  const state = (location.state ?? {}) as { queue?: unknown; index?: number }
+  const queryQueue = (params.get('queue') ?? '').split(',').filter(Boolean)
+  const stateQueue = Array.isArray(state.queue)
+    ? state.queue.filter((value): value is string => typeof value === 'string')
+    : []
+  const queue = stateQueue.length > 0 ? stateQueue : queryQueue
+  const queueIndex = queue.indexOf(caseId)
+  const currentIndex = queueIndex >= 0 ? queueIndex : state.index ?? 0
+  const previousId = currentIndex > 0 ? queue[currentIndex - 1] : null
+  const nextId = currentIndex >= 0 && currentIndex < queue.length - 1 ? queue[currentIndex + 1] : null
 
   useEffect(() => {
     setDetailItem(null)
@@ -164,9 +176,34 @@ export function TrainCasePage() {
               </p>
             ) : null}
             <OriginalCase item={item} />
+            {queue.length > 1 ? (
+              <p className="text-center text-[9px] text-ink-faint">
+                第 {currentIndex + 1}/{queue.length} 案
+              </p>
+            ) : null}
+            <div className="flex gap-2">
+              {previousId ? (
+                <Link
+                  to={`/train/case/${encodeURIComponent(previousId)}?mode=read`}
+                  state={{ queue, index: currentIndex - 1 }}
+                  className="flex flex-1 items-center justify-center rounded-full border border-paper-line bg-paper px-3 py-2 text-[10px] text-ink-soft"
+                >
+                  上一案
+                </Link>
+              ) : null}
+              {nextId ? (
+                <Link
+                  to={`/train/case/${encodeURIComponent(nextId)}?mode=read`}
+                  state={{ queue, index: currentIndex + 1 }}
+                  className="flex flex-1 items-center justify-center rounded-full bg-cinnabar px-3 py-2 text-[10px] font-medium text-paper-light"
+                >
+                  下一案
+                </Link>
+              ) : null}
+            </div>
             <Link
               to="/train"
-              className="flex w-full items-center justify-center rounded-full bg-cinnabar px-4 py-2.5 text-[11px] font-medium text-paper-light"
+              className="flex w-full items-center justify-center rounded-full border border-paper-line bg-paper-light px-4 py-2 text-[10px] text-ink-soft"
             >
               返回医案列表
             </Link>

@@ -115,8 +115,18 @@ export function TrainPage() {
 
   const toggleB = (next: boolean) => go({ b: next ? '1' : '0' })
   const toggleLowInfo = (next: boolean) => go({ low: next ? '1' : '0' })
-  const openCase = (item: TrainingCase) => {
-    navigate(caseHref(item, 'read', includeB, includeLowInfo))
+  const openCase = (item: TrainingCase, queue?: TrainingCase[], index?: number) => {
+    const target = caseHref(item, 'read', includeB, includeLowInfo)
+    if (!queue || queue.length === 0) {
+      navigate(target)
+      return
+    }
+    navigate(target, {
+      state: {
+        queue: queue.map((entry) => entry.case_id),
+        index: index ?? 0,
+      },
+    })
   }
   const backTo = book || category || view === 'list' ? '/train' : null
 
@@ -333,7 +343,7 @@ export function TrainPage() {
                 view: null,
               })
             }
-            onStart={(item) => openCase(item)}
+            onStart={(item, queue) => openCase(item, queue, 0)}
             queueHref={(items, includeBValue) => queueLink(items, includeBValue, includeLowInfo)}
           />
         ) : (
@@ -352,7 +362,7 @@ export function TrainPage() {
             onFilter={(key, value) => go({ [key]: value || null, view: null })}
             onToggleB={toggleB}
             onToggleLowInfo={toggleLowInfo}
-            onOpen={(item) => openCase(item)}
+            onOpen={(item, queue, index) => openCase(item, queue, index)}
             queueHref={(items) => queueLink(items, includeB, includeLowInfo)}
           />
         )}
@@ -375,7 +385,7 @@ function DoorList({
   category: string
   includeB: boolean
   onOpen: (book: string, category: string, chapter: string) => void
-  onStart: (item: TrainingCase) => void
+  onStart: (item: TrainingCase, queue: TrainingCase[]) => void
   queueHref: (cases: TrainingCase[], includeB: boolean) => string
 }) {
   const groups = new Map<string, TrainingCase[]>()
@@ -419,7 +429,7 @@ function DoorList({
                 type="button"
                 onClick={() => {
                   const first = items[0]
-                  if (first) onStart(first)
+                  if (first) onStart(first, items)
                 }}
                 className="min-h-8 flex-1 rounded-full border border-paper-line bg-paper text-[10px] text-ink-soft"
               >
@@ -471,7 +481,7 @@ function CaseList({
   onFilter: (key: string, value: string) => void
   onToggleB: (next: boolean) => void
   onToggleLowInfo: (next: boolean) => void
-  onOpen: (item: TrainingCase) => void
+  onOpen: (item: TrainingCase, queue?: TrainingCase[], index?: number) => void
   queueHref: (cases: TrainingCase[]) => string
 }) {
   return (
@@ -529,7 +539,7 @@ function CaseList({
           disabled={cases.length === 0}
           onClick={() => {
             const first = cases[0]
-            if (first) onOpen(first)
+            if (first) onOpen(first, cases, 0)
           }}
           className="inline-flex min-h-9 flex-1 items-center justify-center gap-1 rounded-full bg-cinnabar px-3 text-[11px] font-medium text-paper-light disabled:opacity-40"
         >
@@ -555,7 +565,7 @@ function CaseList({
           <button
             key={item.case_id}
             type="button"
-            onClick={() => onOpen(item)}
+            onClick={() => onOpen(item, cases, index)}
             className="flex w-full items-center gap-3 rounded-2xl border border-paper-line/80 bg-paper-light px-3.5 py-3 text-left shadow-card"
           >
             <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-paper-deep/70 font-serif text-[11px] text-ink-soft">
