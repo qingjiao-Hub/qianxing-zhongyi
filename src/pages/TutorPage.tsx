@@ -117,7 +117,8 @@ function WebSearchSources({ results }: { results: WebSearchResult[] }) {
 
 export function TutorPage() {
   const { currentBook } = useBooks()
-  const [perspective, setPerspective] = useState<TutorPerspective>('integrated')
+  const [perspective, setPerspective] = useState<TutorPerspective>('free')
+  const [useLocalKnowledge, setUseLocalKnowledge] = useState(false)
   const [messages, setMessages] = useState<ChatMessage[]>([])
   const [input, setInput] = useState('')
   const [thinking, setThinking] = useState(false)
@@ -185,20 +186,21 @@ export function TutorPage() {
 
     let context = ''
     let classicHits: ClassicHit[] = []
-    try {
-      // 方剂、本草、典籍索引并行加载，任一失败都不影响其它来源，也不阻断对话。
-      const [formulas, herbs, classicIndex] = await Promise.all([
-        loadFormulas().catch(() => []),
-        loadHerbs().catch(() => []),
-        loadClassicIndex().catch(() => null),
-      ])
-      const formulaContext = formulas.length > 0 ? retrieveFormulaContext(content, formulas, herbs).context : ''
-      if (classicIndex) classicHits = searchClassics(content, classicIndex)
-      const classicContext = buildClassicContext(classicHits)
-      // functions/api/chat.ts 的 context 上限是 12000，这里留出余量。
-      context = [formulaContext, classicContext].filter(Boolean).join('\n\n').slice(0, 10000)
-    } catch {
-      // 方剂/本草/典籍库不可用时仍允许普通对话，不阻断 AI 导师。
+    if (useLocalKnowledge) {
+      try {
+        // 只有用户主动打开「参考本地典籍」时才检索，普通聊天不被知识库绑架。
+        const [formulas, herbs, classicIndex] = await Promise.all([
+          loadFormulas().catch(() => []),
+          loadHerbs().catch(() => []),
+          loadClassicIndex().catch(() => null),
+        ])
+        const formulaContext = formulas.length > 0 ? retrieveFormulaContext(content, formulas, herbs).context : ''
+        if (classicIndex) classicHits = searchClassics(content, classicIndex)
+        const classicContext = buildClassicContext(classicHits)
+        context = [formulaContext, classicContext].filter(Boolean).join('\n\n').slice(0, 10000)
+      } catch {
+        // 本地资料不可用时仍允许自由对话。
+      }
     }
     if (controller.signal.aborted) return
 
@@ -375,7 +377,7 @@ export function TutorPage() {
             <div className="min-w-0 flex-1 text-center">
               <p className="font-serif text-[17px] font-semibold tracking-wide text-ink">AI 导师</p>
               <p className="mt-0.5 truncate text-[9px] text-ink-faint">
-                《{currentBook.title}》 · 经典辨证陪练
+                《{currentBook.title}》 · 自由对话 · 可角色扮演
               </p>
             </div>
             <IconSparkle className="h-4 w-4 shrink-0 text-cinnabar" />
@@ -383,7 +385,7 @@ export function TutorPage() {
           <div className="mt-2 flex items-center justify-between gap-2 rounded-xl border border-paper-line/70 bg-paper-light px-3 py-2">
             <span className="flex items-center gap-1.5 text-[10px] text-ink-faint">
               <IconInfo className="h-3.5 w-3.5" />
-              当前视角
+              角色 / 视角
             </span>
             <select
               value={perspective}
@@ -398,6 +400,18 @@ export function TutorPage() {
               ))}
             </select>
           </div>
+          <button
+            type="button"
+            onClick={() => setUseLocalKnowledge((value) => !value)}
+            aria-pressed={useLocalKnowledge}
+            className={
+              useLocalKnowledge
+                ? 'mt-1.5 w-full rounded-xl border border-jade/30 bg-jade-soft/45 px-3 py-1.5 text-left text-[9px] text-jade'
+                : 'mt-1.5 w-full rounded-xl border border-paper-line/70 bg-paper-light px-3 py-1.5 text-left text-[9px] text-ink-faint'
+            }
+          >
+            参考本地典籍：{useLocalKnowledge ? '开 · 会检索方剂/本草/典籍' : '关 · 普通自由对话'}
+          </button>
         </header>
 
         <main className="min-h-0 flex-1 overflow-y-auto px-4 py-4">
@@ -406,9 +420,9 @@ export function TutorPage() {
               <span className="flex h-14 w-14 items-center justify-center rounded-full bg-cinnabar-soft text-cinnabar">
                 <IconSparkle className="h-7 w-7" />
               </span>
-              <h1 className="mt-4 font-serif text-xl font-semibold text-ink">向经典提问</h1>
+              <h1 className="mt-4 font-serif text-xl font-semibold text-ink">向 AI 导师提问</h1>
               <p className="mt-2 max-w-[270px] text-[11px] leading-relaxed text-ink-faint">
-                以《黄帝内经》《伤寒论》《神农本草经》《四圣心源》为根，兼看历代医家如何争鸣。
+                自由对话，也可以让我扮演任何角色。需要时再打开本地典籍或联网检索，不会被固定模板打断。
               </p>
               <div className="mt-5 grid w-full max-w-[310px] gap-2">
                 {QUICK_QUESTIONS.map((question) => (
