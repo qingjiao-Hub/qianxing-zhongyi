@@ -7,8 +7,8 @@ import {
 } from './formulaClaims'
 
 describe('方剂作用索引', () => {
-  it('索引包含 113 首方剂，能找到桂枝汤', () => {
-    expect(FORMULA_CLAIMS.totals.formulas).toBe(113)
+  it('索引包含扩充后的方剂，能找到桂枝汤', () => {
+    expect(FORMULA_CLAIMS.totals.formulas).toBeGreaterThan(113)
     const formula = findFormula('桂枝汤')
     expect(formula).not.toBeNull()
     expect(formula!.ingredients.length).toBeGreaterThan(0)
@@ -41,5 +41,17 @@ describe('方剂作用索引', () => {
       .find((entry) => entry.variant?.includes(formula.name))!
     expect(source.formula).toBe(formula.name)
     expect(source.variant).toBeTruthy()
+  })
+
+  it('补采的典籍方剂来源可回跳原文', () => {
+    const formula = FORMULA_CLAIMS.formulas.find((entry) =>
+      entry.claims.some((claim) =>
+        claim.sources.some((source) => source.type === 'classic' && source.sourceId),
+      ),
+    )!
+    const source = formula.claims
+      .flatMap((claim) => claim.sources)
+      .find((entry) => entry.type === 'classic' && entry.sourceId)!
+    expect(formulaSourceLink(source)).toContain('/classics/')
   })
 })

@@ -175,7 +175,7 @@ export function StudyPage() {
             <span className="min-w-0">
               <span className="block font-serif text-[15px] font-semibold text-ink">方剂作用</span>
               <span className="mt-0.5 block truncate text-[10px] text-ink-faint">
-                113 首 · 能治什么、加减方归入原方、原文在哪
+                搜方名、症状与加减方，来源可回溯原文
               </span>
             </span>
           </span>

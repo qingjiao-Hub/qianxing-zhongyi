@@ -1,12 +1,14 @@
 import raw from '../../formula-claims.json'
 
-export type FormulaSourceType = 'formula' | 'case'
+export type FormulaSourceType = 'formula' | 'case' | 'classic' | 'book'
 
 export interface FormulaSource {
   type: FormulaSourceType
   book: string
   author?: string
   caseId?: string
+  sourceId?: string
+  sectionId?: string
   formula?: string
   variant?: string
   quote?: string
@@ -63,9 +65,16 @@ export function formulaSourceLink(source: FormulaSource): string | null {
   if (source.type === 'case' && source.caseId) {
     return `/train/case/${encodeURIComponent(source.caseId)}`
   }
+  if (source.type === 'classic' && source.sourceId && source.sectionId) {
+    const query = source.formula ? `?q=${encodeURIComponent(source.formula)}` : ''
+    return `/classics/${encodeURIComponent(source.sourceId)}/${source.sectionId}${query}`
+  }
   return null
 }
 
 export function formulaSourceLabel(source: FormulaSource): string {
-  return source.type === 'case' ? '医案' : '方剂'
+  if (source.type === 'case') return '医案'
+  if (source.type === 'classic') return '典籍'
+  if (source.type === 'book') return '本草'
+  return '方剂'
 }
