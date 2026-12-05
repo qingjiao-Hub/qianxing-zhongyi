@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { AppShell } from '../components/AppShell'
 import { ClassicsCatalog } from '../components/ClassicsCatalog'
-import { IconChevronLeft } from '../components/Icons'
+import { IconChevronLeft, IconSearch } from '../components/Icons'
 
 export function ClassicsPage() {
   return (
@@ -19,6 +19,13 @@ export function ClassicsPage() {
             <p className="text-[9px] tracking-[0.24em] text-ink-faint">CLASSICS</p>
             <h1 className="mt-0.5 font-serif text-[18px] font-semibold text-ink">医家典籍</h1>
           </div>
+          <Link
+            to="/classics/search"
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-paper-line/80 bg-paper-light text-ink-soft"
+            aria-label="典籍全文查找"
+          >
+            <IconSearch className="h-4 w-4" />
+          </Link>
         </div>
       </header>
       <main className="flex-1 px-4 pb-8 pt-3">

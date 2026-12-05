@@ -1,8 +1,9 @@
-import { useEffect, useMemo, useState } from 'react'
-import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { AppShell } from '../components/AppShell'
 import { ClassicsAttribution } from '../components/ClassicsAttribution'
 import { IconChevronLeft } from '../components/Icons'
+import { findHits, highlightParts } from '../lib/caseBrowse'
 import {
   dynastyForBook,
   findClassicSection,
@@ -23,11 +24,15 @@ export function ClassicSectionPage() {
   const { sourceId = '', sectionId = '' } = useParams()
   const location = useLocation()
   const navigate = useNavigate()
+  const [params] = useSearchParams()
   const [book, setBook] = useState<ClassicBookMeta | null>(null)
   const [paragraphs, setParagraphs] = useState<ClassicParagraph[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
+  const [currentHit, setCurrentHit] = useState(0)
+  const markRefs = useRef<Array<HTMLElement | null>>([])
   const state = (location.state ?? {}) as ReaderState
+  const query = params.get('q') ?? ''
 
   useEffect(() => {
     const controller = new AbortController()
@@ -59,6 +64,21 @@ export function ClassicSectionPage() {
   const currentIndex = current?.index ?? -1
   const previous = currentIndex > 0 ? flat[currentIndex - 1] : null
   const next = currentIndex >= 0 && currentIndex < flat.length - 1 ? flat[currentIndex + 1] : null
+  const paragraphHits = useMemo(
+    () => (current?.section.paragraphs ?? []).map((paragraph) => findHits(paragraph, query)),
+    [current, query],
+  )
+  const totalHits = paragraphHits.reduce((sum, hits) => sum + hits.length, 0)
+
+  useEffect(() => {
+    setCurrentHit(0)
+  }, [sectionId, query])
+
+  useEffect(() => {
+    if (totalHits === 0) return
+    const node = markRefs.current[Math.min(currentHit, totalHits - 1)]
+    node?.scrollIntoView({ block: 'center', behavior: 'smooth' })
+  }, [currentHit, totalHits])
 
   const back = () => {
     if (state.from) {
@@ -113,6 +133,7 @@ export function ClassicSectionPage() {
 
   const section = current.section
   const characters = section.paragraphs.reduce((sum, paragraph) => sum + paragraph.length, 0)
+  let hitIndex = 0
 
   return (
     <AppShell showNav={false}>
@@ -139,6 +160,35 @@ export function ClassicSectionPage() {
         <p className="mt-2 text-[9px] text-ink-faint">
           {section.paragraphs.length} 段 · 约 {characters.toLocaleString('zh-CN')} 字
         </p>
+        {totalHits > 0 ? (
+          <div className="mt-2 flex items-center justify-between rounded-xl bg-amber-soft/55 px-3 py-1.5 text-[10px] text-amber">
+            <span>
+              第 {Math.min(currentHit + 1, totalHits)}/{totalHits} 处
+            </span>
+            {totalHits > 1 ? (
+              <span className="flex gap-1">
+                <button
+                  type="button"
+                  aria-label="上一处命中"
+                  disabled={currentHit <= 0}
+                  onClick={() => setCurrentHit((value) => Math.max(0, value - 1))}
+                  className="rounded-full bg-paper-light px-2 py-0.5 disabled:opacity-35"
+                >
+                  ↑
+                </button>
+                <button
+                  type="button"
+                  aria-label="下一处命中"
+                  disabled={currentHit >= totalHits - 1}
+                  onClick={() => setCurrentHit((value) => Math.min(totalHits - 1, value + 1))}
+                  className="rounded-full bg-paper-light px-2 py-0.5 disabled:opacity-35"
+                >
+                  ↓
+                </button>
+              </span>
+            ) : null}
+          </div>
+        ) : null}
       </header>
 
       <main className="flex-1 px-5 pb-10 pt-4">
@@ -149,7 +199,26 @@ export function ClassicSectionPage() {
               className="whitespace-pre-wrap"
               style={{ textIndent: '2em' }}
             >
-              {paragraph}
+              {highlightParts(paragraph, query).map((part, partIndex) => {
+                if (!part.mark) return <span key={`text-${partIndex}`}>{part.text}</span>
+                const index = hitIndex
+                hitIndex += 1
+                return (
+                  <mark
+                    key={`mark-${index}`}
+                    ref={(node) => {
+                      markRefs.current[index] = node
+                    }}
+                    className={
+                      index === currentHit
+                        ? 'rounded-sm bg-amber px-0.5 text-ink'
+                        : 'rounded-sm bg-amber-soft px-0.5 text-ink'
+                    }
+                  >
+                    {part.text}
+                  </mark>
+                )
+              })}
             </p>
           ))}
         </article>

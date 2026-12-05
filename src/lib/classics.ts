@@ -235,16 +235,60 @@ export async function fetchClassicBook(
   return (await response.json()) as ClassicParagraph[]
 }
 
+const classicBookCache = new Map<string, { book: ClassicBookMeta; paragraphs: ClassicParagraph[] }>()
+let lastLoadedClassicSourceId = ''
+
+export function getCachedClassicBook(
+  sourceId: string,
+): { book: ClassicBookMeta; paragraphs: ClassicParagraph[] } | null {
+  checkLastLoaded()
+  const direct = classicBookCache.get(sourceId)
+  if (direct) return direct
+  for (const entry of classicBookCache.values()) {
+    if (entry.book.source_id === sourceId || entry.book.id === sourceId) return entry
+  }
+  return null
+}
+
+export function getLastLoadedClassicSourceId(): string {
+  checkLastLoaded()
+  return lastLoadedClassicSourceId
+}
+
+function checkLastLoaded(): void {
+  if (lastLoadedClassicSourceId) return
+  try {
+    lastLoadedClassicSourceId = sessionStorage.getItem('shanghan.classics.last.v1') ?? ''
+  } catch {
+    lastLoadedClassicSourceId = ''
+  }
+}
+
+function rememberLoaded(book: ClassicBookMeta): void {
+  lastLoadedClassicSourceId = book.source_id
+  try {
+    sessionStorage.setItem('shanghan.classics.last.v1', book.source_id)
+  } catch {
+    // ignore
+  }
+}
+
 /** 加载一本典籍：manifest 里的 source_id 与路由里的书 id 可能不同，沿用 citation 对照表。 */
 export async function loadClassicBook(
   sourceId: string,
   signal?: AbortSignal,
+  manifest?: ClassicsManifest,
 ): Promise<{ book: ClassicBookMeta; paragraphs: ClassicParagraph[] }> {
-  const manifest = await fetchClassicsManifest(signal)
+  const cached = getCachedClassicBook(sourceId)
+  if (cached) {
+    rememberLoaded(cached.book)
+    return cached
+  }
+  const currentManifest = manifest ?? (await fetchClassicsManifest(signal))
   const candidates = classicSourceIdsFor(sourceId)
   let book: ClassicBookMeta | undefined
   for (const candidate of candidates) {
-    book = manifest.books.find(
+    book = currentManifest.books.find(
       (entry) => entry.source_id === candidate || entry.id === candidate,
     )
     if (book) break
@@ -252,7 +296,11 @@ export async function loadClassicBook(
   if (!book) throw new Error('没有找到这本典籍')
   const files = book.files && book.files.length > 0 ? book.files : [book.file]
   const chunks = await Promise.all(files.map((file) => fetchClassicBook(file, signal)))
-  return { book, paragraphs: chunks.flat() }
+  const result = { book, paragraphs: chunks.flat() }
+  classicBookCache.set(sourceId, result)
+  classicBookCache.set(book.source_id, result)
+  rememberLoaded(book)
+  return result
 }
 
 export function classicSectionId(volumeTitle: string, sectionTitle: string): string {

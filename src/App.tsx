@@ -18,6 +18,7 @@ import { ChallengePage } from './pages/ChallengePage'
 import { ClassicsPage } from './pages/ClassicsPage'
 import { ClassicDirectoryPage } from './pages/ClassicDirectoryPage'
 import { ClassicSectionPage } from './pages/ClassicSectionPage'
+import { ClassicSearchPage } from './pages/ClassicSearchPage'
 import { HomePage } from './pages/HomePage'
 import { LibraryPage } from './pages/LibraryPage'
 import { ReadPage } from './pages/ReadPage'
@@ -60,6 +61,7 @@ function BookScopedApp() {
             <Route path="/" element={<HomePage />} />
             <Route path="/books" element={<BooksPage />} />
             <Route path="/classics" element={<ClassicsPage />} />
+            <Route path="/classics/search" element={<ClassicSearchPage />} />
             <Route path="/classics/:sourceId/:sectionId" element={<ClassicSectionPage />} />
             <Route path="/classics/:sourceId" element={<ClassicDirectoryPage />} />
             <Route path="/recite" element={<ReciteRoute />} />

@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import { AppShell } from '../components/AppShell'
 import { ClassicsAttribution } from '../components/ClassicsAttribution'
-import { IconChevronLeft, IconChevronRight } from '../components/Icons'
+import { IconChevronLeft, IconChevronRight, IconSearch } from '../components/Icons'
 import {
   dynastyForBook,
   formatCharacters,
@@ -138,6 +138,13 @@ export function ClassicDirectoryPage() {
               {book.author} · {dynastyForBook(book)}
             </p>
           </div>
+          <Link
+            to="/classics/search"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-paper-line/80 bg-paper-light text-ink-soft"
+            aria-label="典籍全文查找"
+          >
+            <IconSearch className="h-4 w-4" />
+          </Link>
         </div>
         <p className="mt-2 text-[9px] text-ink-faint">
           {volumes.length} 卷 · {sectionCount} 节 · {book.paragraphs.toLocaleString('zh-CN')} 段 · {formatCharacters(book.characters)}
