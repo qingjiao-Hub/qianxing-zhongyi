@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { lazy, Suspense, useEffect } from 'react'
 import { HashRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { BooksProvider, useBooks } from './context/BooksContext'
 import { StudyProvider } from './context/StudyContext'
@@ -6,37 +6,39 @@ import { MottoProvider } from './context/MottoContext'
 import { PinyinProvider } from './context/PinyinContext'
 import { MottoGate } from './components/MottoDialog'
 import { GlobalAiAssistant } from './components/GlobalAiAssistant'
-import { BooksPage } from './pages/BooksPage'
-import { CaseDetailPage } from './pages/CaseDetailPage'
-import { CasesPage } from './pages/CasesPage'
-import { CaseBrowsePage } from './pages/CaseBrowsePage'
-import { CaseBookPage } from './pages/CaseBookPage'
-import { CaseChapterPage } from './pages/CaseChapterPage'
-import { CaseBrowseDetailPage } from './pages/CaseBrowseDetailPage'
-import { CaseSearchPage } from './pages/CaseSearchPage'
-import { ChallengePage } from './pages/ChallengePage'
-import { ClassicsPage } from './pages/ClassicsPage'
-import { ClassicDirectoryPage } from './pages/ClassicDirectoryPage'
-import { ClassicSectionPage } from './pages/ClassicSectionPage'
-import { ClassicSearchPage } from './pages/ClassicSearchPage'
-import { HomePage } from './pages/HomePage'
-import { LibraryPage } from './pages/LibraryPage'
-import { ReadPage } from './pages/ReadPage'
-import { RecitePage } from './pages/RecitePage'
-import { SettingsPage } from './pages/SettingsPage'
-import { StatsPage } from './pages/StatsPage'
-import { StudyPage } from './pages/StudyPage'
-import { HerbListPage } from './pages/HerbListPage'
-import { HerbDetailPage } from './pages/HerbDetailPage'
-import { MastersPage } from './pages/MastersPage'
-import { TutorPage } from './pages/TutorPage'
-import { TrainPage } from './pages/TrainPage'
-import { TrainCasePage } from './pages/TrainCasePage'
-import { TrainStatsPage } from './pages/TrainStatsPage'
-import { TrainRecordsPage } from './pages/TrainRecordsPage'
-import { SearchPage } from './pages/SearchPage'
-import { TrainPairPage } from './pages/TrainPairPage'
-import { OnePatternPage, OneSymptomPage } from './pages/DrillPages'
+
+const HomePage = lazy(() => import('./pages/HomePage').then((m) => ({ default: m.HomePage })))
+const BooksPage = lazy(() => import('./pages/BooksPage').then((m) => ({ default: m.BooksPage })))
+const StudyPage = lazy(() => import('./pages/StudyPage').then((m) => ({ default: m.StudyPage })))
+const HerbListPage = lazy(() => import('./pages/HerbListPage').then((m) => ({ default: m.HerbListPage })))
+const HerbDetailPage = lazy(() => import('./pages/HerbDetailPage').then((m) => ({ default: m.HerbDetailPage })))
+const TrainPage = lazy(() => import('./pages/TrainPage').then((m) => ({ default: m.TrainPage })))
+const TrainCasePage = lazy(() => import('./pages/TrainCasePage').then((m) => ({ default: m.TrainCasePage })))
+const TrainStatsPage = lazy(() => import('./pages/TrainStatsPage').then((m) => ({ default: m.TrainStatsPage })))
+const TrainRecordsPage = lazy(() => import('./pages/TrainRecordsPage').then((m) => ({ default: m.TrainRecordsPage })))
+const TrainPairPage = lazy(() => import('./pages/TrainPairPage').then((m) => ({ default: m.TrainPairPage })))
+const CasesPage = lazy(() => import('./pages/CasesPage').then((m) => ({ default: m.CasesPage })))
+const CaseDetailPage = lazy(() => import('./pages/CaseDetailPage').then((m) => ({ default: m.CaseDetailPage })))
+const CaseBrowsePage = lazy(() => import('./pages/CaseBrowsePage').then((m) => ({ default: m.CaseBrowsePage })))
+const CaseBookPage = lazy(() => import('./pages/CaseBookPage').then((m) => ({ default: m.CaseBookPage })))
+const CaseChapterPage = lazy(() => import('./pages/CaseChapterPage').then((m) => ({ default: m.CaseChapterPage })))
+const CaseBrowseDetailPage = lazy(() => import('./pages/CaseBrowseDetailPage').then((m) => ({ default: m.CaseBrowseDetailPage })))
+const CaseSearchPage = lazy(() => import('./pages/CaseSearchPage').then((m) => ({ default: m.CaseSearchPage })))
+const ClassicsPage = lazy(() => import('./pages/ClassicsPage').then((m) => ({ default: m.ClassicsPage })))
+const ClassicDirectoryPage = lazy(() => import('./pages/ClassicDirectoryPage').then((m) => ({ default: m.ClassicDirectoryPage })))
+const ClassicSectionPage = lazy(() => import('./pages/ClassicSectionPage').then((m) => ({ default: m.ClassicSectionPage })))
+const ClassicSearchPage = lazy(() => import('./pages/ClassicSearchPage').then((m) => ({ default: m.ClassicSearchPage })))
+const ChallengePage = lazy(() => import('./pages/ChallengePage').then((m) => ({ default: m.ChallengePage })))
+const LibraryPage = lazy(() => import('./pages/LibraryPage').then((m) => ({ default: m.LibraryPage })))
+const ReadPage = lazy(() => import('./pages/ReadPage').then((m) => ({ default: m.ReadPage })))
+const RecitePage = lazy(() => import('./pages/RecitePage').then((m) => ({ default: m.RecitePage })))
+const SettingsPage = lazy(() => import('./pages/SettingsPage').then((m) => ({ default: m.SettingsPage })))
+const StatsPage = lazy(() => import('./pages/StatsPage').then((m) => ({ default: m.StatsPage })))
+const MastersPage = lazy(() => import('./pages/MastersPage').then((m) => ({ default: m.MastersPage })))
+const TutorPage = lazy(() => import('./pages/TutorPage').then((m) => ({ default: m.TutorPage })))
+const SearchPage = lazy(() => import('./pages/SearchPage').then((m) => ({ default: m.SearchPage })))
+const OneSymptomPage = lazy(() => import('./pages/DrillPages').then((m) => ({ default: m.OneSymptomPage })))
+const OnePatternPage = lazy(() => import('./pages/DrillPages').then((m) => ({ default: m.OnePatternPage })))
 
 function ScrollToTop() {
   const { pathname } = useLocation()
@@ -59,6 +61,7 @@ function BookScopedApp() {
       <MottoProvider>
         <PinyinProvider>
           <ScrollToTop />
+          <Suspense fallback={<div className="flex flex-1 items-center justify-center py-20 text-[11px] text-ink-faint">正在载入…</div>}>
           <Routes>
             <Route path="/" element={<HomePage />} />
             <Route path="/books" element={<BooksPage />} />
@@ -94,6 +97,7 @@ function BookScopedApp() {
             <Route path="/settings" element={<SettingsPage />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
+          </Suspense>
           <MottoGate />
           <GlobalAiAssistant />
         </PinyinProvider>

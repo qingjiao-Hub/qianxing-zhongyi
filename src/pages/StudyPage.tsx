@@ -5,7 +5,6 @@ import { useStudy } from '../context/StudyContext'
 import { findCurrentChapterIndex } from '../lib/chapterPlan'
 import { saveChallengeSession } from '../lib/challengeStorage'
 import { loadMasters } from '../lib/masters'
-import { HERB_CLAIMS } from '../lib/herbClaims'
 import { AppShell } from '../components/AppShell'
 import { ChallengeConfigDialog, type ChallengeOptions } from '../components/ChallengeConfigDialog'
 import { SettingsButton } from '../components/SettingsButton'
@@ -159,8 +158,7 @@ export function StudyPage() {
             <span className="min-w-0">
               <span className="block font-serif text-[15px] font-semibold text-ink">药物作用</span>
               <span className="mt-0.5 block truncate text-[10px] text-ink-faint">
-                {HERB_CLAIMS.totals.herbs} 味 · {HERB_CLAIMS.totals.claims} 条主治 · 看谁说的、原文在哪
-              </span>
+                按药查主治，回溯医家、书名与原文              </span>
             </span>
           </span>
           <IconArrowRight className="h-4 w-4 shrink-0 text-jade" />
