@@ -29,6 +29,10 @@ export function ClassicDirectoryPage() {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
   const [expanded, setExpanded] = useState('')
+  const [sectionLimits, setSectionLimits] = useState<Record<string, number>>({})
+  const [volumeLimit, setVolumeLimit] = useState(60)
+  const SECTION_PAGE = 80
+  const VOLUME_PAGE = 60
 
   const sourcePath = location.pathname + location.search
   const volumes = useMemo(() => groupClassicVolumes(paragraphs), [paragraphs])
@@ -55,16 +59,23 @@ export function ClassicDirectoryPage() {
   }, [sourceId])
 
   useEffect(() => {
+    setSectionLimits({})
+    setVolumeLimit(60)
+  }, [sourceId])
+
+  useEffect(() => {
     if (volumes.length === 0) return
     const state = (location.state ?? {}) as DirectoryState
     const saved = takeClassicDirectory(sourcePath)
     const target =
       state.expandedVolume ??
       saved?.expandedVolume ??
-      volumes[0].id
-    setExpanded(
-      volumes.some((volume) => volume.id === target) ? target : volumes[0].id,
-    )
+      ''
+    const targetIndex = volumes.findIndex((volume) => volume.id === target)
+    setExpanded(targetIndex >= 0 ? target : '')
+    if (targetIndex >= 0) {
+      setVolumeLimit((current) => Math.max(current, targetIndex + 1, VOLUME_PAGE))
+    }
     const y = state.scrollY ?? saved?.scrollY
     if (typeof y === 'number') {
       requestAnimationFrame(() => window.scrollTo(0, y))
@@ -153,8 +164,10 @@ export function ClassicDirectoryPage() {
 
       <main className="flex-1 px-4 pb-8 pt-3">
         <div className="space-y-2">
-          {volumes.map((volume) => {
+          {volumes.slice(0, volumeLimit).map((volume) => {
             const open = volume.id === expanded
+            const limit = sectionLimits[volume.id] ?? SECTION_PAGE
+            const shownSections = volume.sections.slice(0, limit)
             return (
               <section
                 key={volume.id}
@@ -178,7 +191,7 @@ export function ClassicDirectoryPage() {
                 </button>
                 {open ? (
                   <div className="border-t border-paper-line/60 px-2 pb-2">
-                    {volume.sections.map((section) => (
+                    {shownSections.map((section) => (
                       <button
                         key={section.id}
                         type="button"
@@ -193,12 +206,43 @@ export function ClassicDirectoryPage() {
                         </span>
                       </button>
                     ))}
+                    {volume.sections.length > limit ? (
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setSectionLimits((current) => ({
+                            ...current,
+                            [volume.id]: limit + SECTION_PAGE,
+                          }))
+                        }
+                        className="mt-1 w-full rounded-full border border-paper-line bg-paper px-3 py-2 text-[10px] text-ink-soft"
+                      >
+                        加载更多（已显示 {limit}/{volume.sections.length} 节）
+                      </button>
+                    ) : null}
+                    {volume.sections.length > SECTION_PAGE ? (
+                      <Link
+                        to="/classics/search"
+                        className="mt-1 block rounded-full px-3 py-1.5 text-center text-[9px] text-ink-faint"
+                      >
+                        篇幅较大？用全文查找直接定位
+                      </Link>
+                    ) : null}
                   </div>
                 ) : null}
               </section>
             )
           })}
         </div>
+        {volumes.length > volumeLimit ? (
+          <button
+            type="button"
+            onClick={() => setVolumeLimit((current) => current + VOLUME_PAGE)}
+            className="mt-2 w-full rounded-full border border-paper-line bg-paper px-3 py-2 text-[10px] text-ink-soft"
+          >
+            加载更多卷（已显示 {volumeLimit}/{volumes.length} 卷）
+          </button>
+        ) : null}
         <ClassicsAttribution />
       </main>
     </AppShell>

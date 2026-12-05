@@ -233,6 +233,7 @@ interface RawManifestBook {
   id?: unknown
   title?: unknown
   file?: unknown
+  files?: unknown
 }
 
 interface RawManifest {
@@ -257,16 +258,22 @@ async function fetchJson<T>(url: string): Promise<T | null> {
   }
 }
 
-function toManifestBooks(manifest: RawManifest | null): Array<{ id: string; title: string; file: string }> {
+function toManifestBooks(
+  manifest: RawManifest | null,
+): Array<{ id: string; title: string; file: string; files: string[] }> {
   if (!manifest || !Array.isArray(manifest.books)) return []
-  const books: Array<{ id: string; title: string; file: string }> = []
+  const books: Array<{ id: string; title: string; file: string; files: string[] }> = []
   for (const entry of manifest.books as RawManifestBook[]) {
     if (!entry || typeof entry.id !== 'string' || !entry.id.trim()) continue
     if (typeof entry.file !== 'string' || !entry.file.trim()) continue
+    const files = Array.isArray(entry.files)
+      ? entry.files.filter((file): file is string => typeof file === 'string' && file.trim() !== '')
+      : []
     books.push({
       id: entry.id.trim(),
       title: typeof entry.title === 'string' && entry.title.trim() ? entry.title.trim() : entry.id.trim(),
       file: entry.file.trim(),
+      files: files.length > 0 ? files : [entry.file.trim()],
     })
   }
   return books
@@ -304,20 +311,29 @@ function loadIndexManifest(): Promise<RawManifest | null> {
 async function loadBookFile(
   id: string,
   title: string,
-  file: string,
+  files: string[],
 ): Promise<ClassicBookIndex | null> {
   const cached = bookPromises.get(id)
   if (cached) return cached
 
-  const promise = fetchJson<RawBook>(`${INDEX_BASE}/${encodeURIComponent(file)}`).then((raw) => {
-    if (!raw) return null
-    const segments = Array.isArray(raw.segments)
-      ? raw.segments.map(normalizeSegment).filter((item): item is ClassicSegment => Boolean(item))
-      : []
+  const promise = Promise.all(
+    files.map((file) => fetchJson<RawBook>(`${INDEX_BASE}/${encodeURIComponent(file)}`)),
+  ).then((parts) => {
+    const segments: ClassicSegment[] = []
+    let resolvedTitle = title
+    for (const raw of parts) {
+      if (!raw) continue
+      if (typeof raw.title === 'string' && raw.title.trim()) resolvedTitle = raw.title.trim()
+      if (!Array.isArray(raw.segments)) continue
+      for (const item of raw.segments) {
+        const segment = normalizeSegment(item)
+        if (segment) segments.push(segment)
+      }
+    }
     if (segments.length === 0) return null
     return {
-      id: typeof raw.id === 'string' && raw.id.trim() ? raw.id.trim() : id,
-      title: typeof raw.title === 'string' && raw.title.trim() ? raw.title.trim() : title,
+      id,
+      title: resolvedTitle,
       segments,
     }
   })
@@ -341,7 +357,7 @@ export async function loadClassicBookIndex(bookId: string): Promise<ClassicBookI
   const manifest = await loadIndexManifest()
   const meta = toManifestBooks(manifest).find((item) => item.id === key)
   if (!meta) return null
-  return loadBookFile(meta.id, meta.title, meta.file)
+  return loadBookFile(meta.id, meta.title, meta.files)
 }
 
 /**
@@ -354,7 +370,7 @@ export function loadClassicIndex(): Promise<ClassicIndex | null> {
       const manifest = await loadIndexManifest()
       const metas = toManifestBooks(manifest)
       if (metas.length === 0) return null
-      const loaded = await Promise.all(metas.map((meta) => loadBookFile(meta.id, meta.title, meta.file)))
+      const loaded = await Promise.all(metas.map((meta) => loadBookFile(meta.id, meta.title, meta.files)))
       const books = loaded.filter((book): book is ClassicBookIndex => Boolean(book))
       if (books.length === 0) return null
       return {

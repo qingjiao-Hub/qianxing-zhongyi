@@ -139,6 +139,7 @@ for (const row of parseCsv(readFileSync(join(ROOT, 'herb_claims_extra.csv'), 'ut
   }))
 }
 herbData.herbs.sort((a, b) => b.claims.length - a.claims.length || a.name.localeCompare(b.name, 'zh-CN'))
+herbData.generated_at = new Date().toISOString()
 herbData.totals = {
   ...herbData.totals,
   herbs: herbData.herbs.length,
@@ -199,6 +200,7 @@ for (const row of parseCsv(readFileSync(join(ROOT, 'formula_claims_extra.csv'), 
   }))
 }
 formulaData.formulas.sort((a, b) => b.claims.length - a.claims.length || a.name.localeCompare(b.name, 'zh-CN'))
+formulaData.generated_at = new Date().toISOString()
 formulaData.totals = {
   ...formulaData.totals,
   formulas: formulaData.formulas.length,

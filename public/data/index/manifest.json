@@ -5,7 +5,7 @@
     "books": 96,
     "authors": 48,
     "segments": 255449,
-    "bytes": 80263009
+    "bytes": 80254220
   },
   "books": [
     {
@@ -58,7 +58,7 @@
         "TCM-057.json"
       ],
       "segments": 291,
-      "bytes": 707469
+      "bytes": 707468
     },
     {
       "id": "SHSRC0036",
@@ -316,7 +316,7 @@
         "TCM-065-07-胯骨.json"
       ],
       "segments": 47389,
-      "bytes": 8503173
+      "bytes": 8494407
     },
     {
       "id": "TCM-067",
@@ -803,7 +803,7 @@
         "TCM-045.json"
       ],
       "segments": 329,
-      "bytes": 593246
+      "bytes": 593245
     },
     {
       "id": "TCM-052",
@@ -857,7 +857,7 @@
         "TCM-028.json"
       ],
       "segments": 304,
-      "bytes": 180840
+      "bytes": 180839
     },
     {
       "id": "TCM-039",
@@ -883,7 +883,7 @@
         "TCM-038.json"
       ],
       "segments": 2154,
-      "bytes": 1369314
+      "bytes": 1369313
     },
     {
       "id": "TCM-012",
@@ -897,7 +897,7 @@
         "TCM-012-02-卷二十三痔漏方.json"
       ],
       "segments": 2007,
-      "bytes": 1823782
+      "bytes": 1823770
     },
     {
       "id": "TCM-061",
@@ -966,7 +966,7 @@
         "TCM-013-05-人部第五十二卷.json"
       ],
       "segments": 3419,
-      "bytes": 5814117
+      "bytes": 5814112
     },
     {
       "id": "TCM-080",
@@ -1215,7 +1215,7 @@
         "TCM-003.json"
       ],
       "segments": 33,
-      "bytes": 39025
+      "bytes": 39023
     },
     {
       "id": "TCM-041",

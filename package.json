@@ -17,8 +17,10 @@
     "validate:data": "node scripts/validate-data.mjs",
     "validate:books": "node scripts/validate-books.mjs",
     "validate:original-links": "node scripts/validate-original-links.mjs",
+    "validate:index": "node scripts/validate-classic-index.mjs && node scripts/validate-authors-index.mjs",
     "build:original-links": "node scripts/build-original-links.mjs",
-    "validate": "node scripts/validate-data.mjs && node scripts/validate-books.mjs && node scripts/validate-original-links.mjs"
+    "normalize:index": "node scripts/normalize-classic-index.mjs",
+    "validate": "node scripts/validate-data.mjs && node scripts/validate-books.mjs && node scripts/validate-original-links.mjs && node scripts/validate-classic-index.mjs && node scripts/validate-authors-index.mjs"
   },
   "dependencies": {
     "dexie": "^4.4.7",
