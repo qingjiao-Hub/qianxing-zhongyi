@@ -1,8 +1,35 @@
-import type { ReactNode } from 'react'
+import { useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { IconChevronLeft, IconSparkle } from './Icons'
 import { cn } from '../lib/cn'
 import type { TrainingData } from '../lib/training'
+
+export function TrainingSkippedNotice({ data }: { data: TrainingData | null }) {
+  const [open, setOpen] = useState(false)
+  if (!data || data.skipped.length === 0) return null
+  return (
+    <div className="mt-2 rounded-xl border border-amber/30 bg-amber-soft/60 px-3 py-2 text-[10px] text-amber">
+      <button
+        type="button"
+        onClick={() => setOpen((value) => !value)}
+        className="flex w-full items-center justify-between gap-2 text-left"
+        aria-expanded={open}
+      >
+        <span>有 {data.skipped.length} 条医案数据异常，已跳过</span>
+        <span>{open ? '收起' : '查看'}</span>
+      </button>
+      {open ? (
+        <ul className="mt-2 space-y-1 border-t border-amber/20 pt-2 text-[9px] leading-relaxed">
+          {data.skipped.slice(0, 10).map((item) => (
+            <li key={`${item.caseId}-${item.reason}`}>
+              {item.caseId}：{item.reason}
+            </li>
+          ))}
+        </ul>
+      ) : null}
+    </div>
+  )
+}
 
 export function TrainingDataFallbackNotice({ data }: { data: TrainingData | null }) {
   if (!data || data.source !== 'fallback') return null

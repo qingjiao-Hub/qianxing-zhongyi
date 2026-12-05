@@ -67,6 +67,7 @@ export interface TrainingData {
   categoryMap: Record<string, string> | null
   lexicon: FormulaLexicon | null
   source: 'v2' | 'fallback'
+  skipped: SkippedCase[]
   fallbackReason?: string
 }
 
@@ -106,63 +107,92 @@ function asDiagnoses(value: unknown, caseId: string): FourDiagnoses {
   }
 }
 
-/** 只接受正式题库字段；缺字段直接报错，不用默认值糊过去。 */
-export function normalizeV2Cases(input: unknown): { cases: TrainingCase[]; missing: string[] } {
+export interface SkippedCase {
+  caseId: string
+  reason: string
+}
+
+export interface NormalizeV2Result {
+  cases: TrainingCase[]
+  skipped: SkippedCase[]
+  missing: string[]
+}
+
+/** 逐条解析：单条坏数据只跳过，只有整批没有任何可用医案时才失败。 */
+export function normalizeV2Cases(input: unknown): NormalizeV2Result {
   if (!Array.isArray(input)) throw new Error('medical-cases-v2.json 不是数组')
   const missing: string[] = []
+  const skipped: SkippedCase[] = []
   const cases: TrainingCase[] = []
   for (const raw of input) {
     const record = raw as Record<string, unknown>
-    const caseId = typeof record.case_id === 'string' ? record.case_id : '(未知)'
-    for (const field of REQUIRED_FIELDS) {
-      if (record[field] === undefined || record[field] === null) {
-        missing.push(`${caseId}:${field}`)
+    const caseId = typeof record.case_id === 'string' && record.case_id.trim()
+      ? record.case_id.trim()
+      : '(未知)'
+    const localMissing = REQUIRED_FIELDS.filter(
+      (field) => record[field] === undefined || record[field] === null,
+    )
+    if (localMissing.length > 0) {
+      for (const field of localMissing) missing.push(`${caseId}:${field}`)
+      skipped.push({ caseId, reason: `缺少字段：${localMissing.join('、')}` })
+      continue
+    }
+    try {
+      const confidence = String(record.confidence).toUpperCase()
+      if (confidence !== 'A' && confidence !== 'B') {
+        throw new Error(`confidence 不是 A/B：${String(record.confidence)}`)
       }
+      const clauses = Array.isArray(record.clause_refs)
+        ? record.clause_refs.filter((item) => typeof item === 'string')
+        : []
+      const symptoms = typeof record.symptoms_text === 'string' ? record.symptoms_text : ''
+      const pulse = typeof record.pulse === 'string' ? record.pulse : ''
+      cases.push({
+        case_id: caseId,
+        source_book: asText(record.source_book, 'source_book', caseId),
+        source_volume: asText(record.source_volume, 'source_volume', caseId),
+        source_chapter: asText(record.source_chapter, 'source_chapter', caseId),
+        category_l1: asText(record.category_l1, 'category_l1', caseId),
+        source_locator: asText(record.source_locator, 'source_locator', caseId),
+        six_channel: asText(record.six_channel, 'six_channel', caseId),
+        six_channel_verified: record.six_channel_verified === true,
+        chief_complaint: asText(record.chief_complaint, 'chief_complaint', caseId),
+        four_diagnoses: asDiagnoses(record.four_diagnoses, caseId),
+        pattern: asText(record.pattern, 'pattern', caseId),
+        formula:
+          typeof record.formula === 'string'
+            ? record.formula.trim()
+            : typeof record.formula_primary === 'string'
+              ? record.formula_primary.trim()
+              : '',
+        formula_primary:
+          typeof record.formula_primary === 'string' ? record.formula_primary.trim() : '',
+        original_text: asText(record.original_text, 'original_text', caseId),
+        clause_refs: clauses,
+        confidence,
+        symptoms_text: symptoms,
+        pulse,
+        low_info: Boolean(record.low_info) || symptoms.trim().length < 8,
+        outcome: typeof record.outcome === 'string' ? record.outcome : '',
+        pitfall: typeof record.pitfall === 'string' ? record.pitfall : '',
+        physician: typeof record.physician === 'string' ? record.physician : '',
+        dynasty: typeof record.dynasty === 'string' ? record.dynasty : '',
+      })
+    } catch (reason) {
+      skipped.push({
+        caseId,
+        reason: reason instanceof Error ? reason.message : '字段解析失败',
+      })
     }
-    if (missing.some((item) => item.startsWith(`${caseId}:`))) continue
-    const confidence = String(record.confidence).toUpperCase()
-    if (confidence !== 'A' && confidence !== 'B') {
-      throw new Error(`医案 ${caseId} 的 confidence 不是 A/B`)
-    }
-    const clauses = Array.isArray(record.clause_refs) ? record.clause_refs.filter((item) => typeof item === 'string') : []
-    const symptoms = typeof record.symptoms_text === 'string' ? record.symptoms_text : ''
-    const pulse = typeof record.pulse === 'string' ? record.pulse : ''
-    cases.push({
-      case_id: caseId,
-      source_book: asText(record.source_book, 'source_book', caseId),
-      source_volume: asText(record.source_volume, 'source_volume', caseId),
-      source_chapter: asText(record.source_chapter, 'source_chapter', caseId),
-      category_l1: asText(record.category_l1, 'category_l1', caseId),
-      source_locator: asText(record.source_locator, 'source_locator', caseId),
-      six_channel: asText(record.six_channel, 'six_channel', caseId),
-      six_channel_verified: record.six_channel_verified === true,
-      chief_complaint: asText(record.chief_complaint, 'chief_complaint', caseId),
-      four_diagnoses: asDiagnoses(record.four_diagnoses, caseId),
-      pattern: asText(record.pattern, 'pattern', caseId),
-      formula:
-        typeof record.formula === 'string'
-          ? record.formula.trim()
-          : typeof record.formula_primary === 'string'
-            ? record.formula_primary.trim()
-            : '',
-      formula_primary:
-        typeof record.formula_primary === 'string' ? record.formula_primary.trim() : '',
-      original_text: asText(record.original_text, 'original_text', caseId),
-      clause_refs: clauses,
-      confidence,
-      symptoms_text: symptoms,
-      pulse,
-      low_info: Boolean(record.low_info) || symptoms.trim().length < 8,
-      outcome: typeof record.outcome === 'string' ? record.outcome : '',
-      pitfall: typeof record.pitfall === 'string' ? record.pitfall : '',
-      physician: typeof record.physician === 'string' ? record.physician : '',
-      dynasty: typeof record.dynasty === 'string' ? record.dynasty : '',
-    })
   }
-  if (missing.length > 0) {
-    throw new Error(`医案字段缺失：${missing.slice(0, 5).join('、')}`)
+  if (cases.length === 0) {
+    throw new Error(
+      `医案主数据没有可用记录（共 ${input.length} 条，异常 ${skipped.length} 条）：${
+        skipped.slice(0, 3).map((item) => `${item.caseId} ${item.reason}`).join('；') || '空数组'
+      }`,
+    )
   }
-  return { cases, missing }
+  return { cases, skipped, missing }
 }
 
 /** classic-cases.json 只有 10 条旧样本；作为 v2 不存在时的降级数据。 */
@@ -300,7 +330,14 @@ export async function loadTrainingData(
     let fallbackReason = ''
     try {
       const raw = await fetchJson(fetcher, dataUrl('medical-cases-v2.json'), noStore)
-      return { cases: normalizeV2Cases(raw).cases, categoryMap, lexicon, source: 'v2' as const }
+      const normalized = normalizeV2Cases(raw)
+      return {
+        cases: normalized.cases,
+        categoryMap,
+        lexicon,
+        source: 'v2' as const,
+        skipped: normalized.skipped,
+      }
     } catch (reason) {
       fallbackReason = reason instanceof Error ? reason.message : '医案主数据加载失败'
     }
@@ -310,6 +347,7 @@ export async function loadTrainingData(
       categoryMap,
       lexicon,
       source: 'fallback' as const,
+      skipped: [],
       fallbackReason,
     }
   })()

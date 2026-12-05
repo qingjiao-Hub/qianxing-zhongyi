@@ -75,6 +75,36 @@ describe('训练题库与筛选', () => {
     expect(cases.some((item) => item.formula_primary === '')).toBe(true)
   })
 
+  it('单条坏数据只跳过，不中断整批', () => {
+    const input = Array.from({ length: 100 }, (_, index) =>
+      rawCase({ case_id: `bulk-${index}` }),
+    )
+    for (const index of [7, 42, 88]) {
+      input[index] = { ...input[index], chief_complaint: '' }
+    }
+    const result = normalizeV2Cases(input)
+    expect(result.cases).toHaveLength(97)
+    expect(result.skipped).toHaveLength(3)
+    expect(result.skipped.map((item) => item.caseId)).toEqual(['bulk-7', 'bulk-42', 'bulk-88'])
+    expect(result.skipped[0].reason).toContain('chief_complaint')
+  })
+
+  it('全部合格时 skipped 为空', () => {
+    const input = Array.from({ length: 100 }, (_, index) =>
+      rawCase({ case_id: `ok-${index}` }),
+    )
+    const result = normalizeV2Cases(input)
+    expect(result.cases).toHaveLength(100)
+    expect(result.skipped).toEqual([])
+  })
+
+  it('0 条合格时才抛错', () => {
+    const input = Array.from({ length: 3 }, (_, index) =>
+      rawCase({ case_id: `bad-${index}`, chief_complaint: '' }),
+    )
+    expect(() => normalizeV2Cases(input)).toThrow(/没有可用记录/)
+  })
+
   it('classic-cases 降级映射保留旧字段', () => {
     const cases = normalizeFallbackCases(
       [

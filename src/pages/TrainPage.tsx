@@ -18,6 +18,7 @@ import {
   TrainingEmpty,
   TrainingHeader,
   TrainingLoading,
+  TrainingSkippedNotice,
   UnverifiedBadge,
 } from '../components/TrainingUI'
 import { useTrainingData } from '../hooks/useTrainingData'
@@ -215,6 +216,7 @@ export function TrainPage() {
 
       <main className="flex-1 px-5 pb-8">
         <TrainingDataFallbackNotice data={data} />
+        <TrainingSkippedNotice data={data} />
         {!showingList ? (
           <>
             <div className="mt-3 flex items-center justify-between gap-3">
