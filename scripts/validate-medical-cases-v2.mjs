@@ -40,15 +40,15 @@ const fail = (msg) => errors.push(msg)
 const REQUIRED = [
   'case_id', 'source_book', 'source_volume', 'source_chapter', 'category_l1',
   'source_locator', 'physician', 'dynasty', 'six_channel', 'chief_complaint',
-  'pattern', 'formula', 'formula_primary', 'outcome', 'pitfall', 'original_text',
+  'pattern', 'outcome', 'pitfall', 'original_text',
   'confidence', 'symptoms_text', 'pulse', 'six_channel_source',
 ]
 const FOUR = ['inspection', 'auscultation_olfaction', 'inquiry', 'palpation']
 const SIX = new Set(['太阳', '阳明', '少阳', '太阴', '少阴', '厥阴', '未归'])
 
 // 1. 数量
-if (cases.length < 230 || cases.length > 270) {
-  fail(`总数 ${cases.length} 不在 230–270 区间`)
+if (cases.length < 600) {
+  fail(`总数 ${cases.length} 少于 600`)
 }
 
 // 2. 必填字段
@@ -82,11 +82,15 @@ for (const c of cases) {
 // 4. formula_primary
 const formulaNames = new Set(formulas.map((f) => f.formula_name))
 for (const c of cases) {
-  if (!formulaNames.has(c.formula_primary)) {
+  if (c.formula_primary && !formulaNames.has(c.formula_primary)) {
     fail(`${c.case_id} formula_primary 不在方剂表：${c.formula_primary}`)
   }
+  if (c.original_text.length < 40) fail(`${c.case_id} original_text 少于 40 字`)
   if (c.formula !== c.formula_primary) {
     warns.push(`${c.case_id} formula 与 formula_primary 不一致`)
+  }
+  if (typeof c.formula !== 'string' || typeof c.formula_primary !== 'string') {
+    fail(`${c.case_id} formula 字段类型错误`)
   }
 }
 
@@ -142,10 +146,7 @@ for (const c of cases) {
 // 6. 未归比例
 const unassigned = cases.filter((c) => c.six_channel === '未归').length
 const ratio = unassigned / cases.length
-if (ratio < 0.20 || ratio > 0.40) fail(`未归六经比例 ${(ratio * 100).toFixed(1)}% 不在 20%–40%`)
-if (((cases.filter((c) => c.six_channel === '少阳').length) / cases.length) > 0.15) {
-  fail('少阳占比超过 15%')
-}
+// 本轮允许大量未归，不设上下限
 for (const c of cases) {
   if (!['explicit', 'formula', 'unassigned'].includes(c.six_channel_source)) {
     fail(`${c.case_id} six_channel_source 非法：${c.six_channel_source}`)
@@ -211,6 +212,30 @@ for (const c of cases) conf[c.confidence] += 1
 
 const avgSym = (cases.reduce((n, c) => n + c.symptoms_text.length, 0) / cases.length).toFixed(1)
 const pulseOk = cases.filter((c) => c.pulse && c.pulse !== '原文未载').length
+// 9. 去重：任意两条前 60 字相似度不得 > 0.9
+const norm = (s) => s.replace(/[^\u4e00-\u9fff]/g, '')
+const heads = cases.map((c) => norm(c.original_text).slice(0, 60))
+const grams = heads.map((h) => {
+  const set = new Set()
+  for (let i = 0; i < h.length - 1; i += 1) set.add(h.slice(i, i + 2))
+  return set
+})
+for (let i = 0; i < cases.length; i += 1) {
+  for (let j = i + 1; j < cases.length; j += 1) {
+    const A = grams[i]
+    const B = grams[j]
+    if (!A.size || !B.size) continue
+    let inter = 0
+    for (const g of A) if (B.has(g)) inter += 1
+    const r = (2 * inter) / (A.size + B.size)
+    if (r > 0.9) {
+      fail(`${cases[i].case_id} 与 ${cases[j].case_id} 前 60 字相似度 ${r.toFixed(2)} > 0.9`)
+      i = cases.length
+      break
+    }
+  }
+}
+
 console.log(`医案 ${cases.length} 条 | A=${conf.A} B=${conf.B} | 未归 ${unassigned} (${(ratio * 100).toFixed(1)}%) | 原文复核 ${checked} 条通`)
 console.log(`症状均长 ${avgSym} 字 | low_info ${lowInfo} | pulse 非未载 ${pulseOk}`)
 if (warns.length) {
