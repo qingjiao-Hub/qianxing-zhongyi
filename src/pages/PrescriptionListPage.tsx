@@ -7,8 +7,13 @@ import {
   IconFile,
   IconInfo,
   IconPencil,
+  IconTrash,
 } from '../components/Icons'
-import { loadPrescriptionRecords, type PrescriptionRecord } from '../lib/prescriptionStorage'
+import {
+  deletePrescriptionRecord,
+  loadPrescriptionRecords,
+  type PrescriptionRecord,
+} from '../lib/prescriptionStorage'
 import { parsePrescription } from '../lib/prescriptionParse'
 
 function formatTime(timestamp: number): string {
@@ -23,6 +28,18 @@ export function PrescriptionListPage() {
   useEffect(() => {
     setRecords(loadPrescriptionRecords())
   }, [])
+
+  const remove = (record: PrescriptionRecord) => {
+    if (
+      !window.confirm(
+        `删除「${record.name || '未命名处方'}」和它的 AI 复盘？此操作不可恢复。`,
+      )
+    ) {
+      return
+    }
+    deletePrescriptionRecord(record.id)
+    setRecords(loadPrescriptionRecords())
+  }
 
   return (
     <AppShell showNav={false}>
@@ -86,7 +103,7 @@ export function PrescriptionListPage() {
             <IconFile className="mx-auto h-6 w-6 text-ink-faint" />
             <p className="mt-2 text-[11px] text-ink-faint">还没有保存的处方。</p>
             <p className="mt-1 text-[10px] text-ink-faint">
-              新建一条，把症状和方药分开填，方便以后回看加减变化。
+              新建一条，整段粘贴病案即可，方名不用填。
             </p>
           </div>
         ) : (
@@ -94,35 +111,50 @@ export function PrescriptionListPage() {
             {records.map((record) => {
               const herbCount = parsePrescription(record.herbText).length
               return (
-                <Link
+                <div
                   key={record.id}
-                  to={`/study/prescriptions/${encodeURIComponent(record.id)}`}
-                  className="block rounded-2xl border border-paper-line/80 bg-paper-light px-4 py-3 shadow-card active:scale-[0.995]"
+                  className="rounded-2xl border border-paper-line/80 bg-paper-light shadow-card"
                 >
-                  <div className="flex items-start justify-between gap-2">
-                    <p className="min-w-0 truncate font-serif text-[14px] font-semibold text-ink">
-                      {record.name || '未命名处方'}
+                  <Link
+                    to={`/study/prescriptions/${encodeURIComponent(record.id)}`}
+                    className="block px-4 pt-3 pb-2 active:scale-[0.995]"
+                  >
+                    <div className="flex items-start justify-between gap-2">
+                      <p className="min-w-0 truncate font-serif text-[14px] font-semibold text-ink">
+                        {record.name || '未命名处方'}
+                      </p>
+                      {record.aiAnswer ? (
+                        <span className="shrink-0 rounded-full bg-jade-soft px-2 py-0.5 text-[9px] text-jade">
+                          已复盘
+                        </span>
+                      ) : (
+                        <span className="shrink-0 rounded-full bg-paper-deep/60 px-2 py-0.5 text-[9px] text-ink-faint">
+                          仅本地
+                        </span>
+                      )}
+                    </div>
+                    <p className="mt-1 line-clamp-1 text-[10px] text-ink-soft">
+                      {herbCount} 味 · {record.herbText.replace(/\s+/g, ' ').slice(0, 60)}
                     </p>
-                    {record.aiAnswer ? (
-                      <span className="shrink-0 rounded-full bg-jade-soft px-2 py-0.5 text-[9px] text-jade">
-                        已复盘
-                      </span>
-                    ) : (
-                      <span className="shrink-0 rounded-full bg-paper-deep/60 px-2 py-0.5 text-[9px] text-ink-faint">
-                        仅本地
-                      </span>
-                    )}
+                    {record.symptomText ? (
+                      <p className="mt-1 line-clamp-1 text-[10px] text-ink-faint">
+                        症状：{record.symptomText.replace(/\s+/g, ' ')}
+                      </p>
+                    ) : null}
+                  </Link>
+                  <div className="flex items-center justify-between border-t border-paper-line/50 px-4 py-1.5">
+                    <span className="text-[9px] text-ink-faint">{formatTime(record.updatedAt)}</span>
+                    <button
+                      type="button"
+                      onClick={() => remove(record)}
+                      className="flex items-center gap-1 rounded-full px-2 py-1 text-[9px] text-cinnabar"
+                      aria-label={`删除 ${record.name || '未命名处方'}`}
+                    >
+                      <IconTrash className="h-3 w-3" />
+                      删除
+                    </button>
                   </div>
-                  <p className="mt-1 line-clamp-1 text-[10px] text-ink-soft">
-                    {herbCount} 味 · {record.herbText.replace(/\s+/g, ' ').slice(0, 60)}
-                  </p>
-                  {record.symptomText ? (
-                    <p className="mt-1 line-clamp-1 text-[10px] text-ink-faint">
-                      症状：{record.symptomText.replace(/\s+/g, ' ')}
-                    </p>
-                  ) : null}
-                  <p className="mt-1.5 text-[9px] text-ink-faint">{formatTime(record.updatedAt)}</p>
-                </Link>
+                </div>
               )
             })}
           </div>
