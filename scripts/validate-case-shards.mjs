@@ -1,7 +1,5 @@
 #!/usr/bin/env node
-/**
- * 医案分片校验：index / shards / fulltext。
- */
+/** 医案分片校验：index / shards / fulltext。 */
 
 import { readFileSync, readdirSync, statSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
@@ -18,9 +16,21 @@ const src = JSON.parse(readFileSync(SRC, 'utf-8'))
 
 const fails = []
 const fail = (m) => fails.push(m)
+const DIGITS = /^[0-9]+$/
 
 if (index.cases.length !== src.length) fail(`index ${index.cases.length} ≠ 原文件 ${src.length}`)
 if (fulltext.cases.length !== src.length) fail(`fulltext ${fulltext.cases.length} ≠ ${src.length}`)
+
+// 结构：无 dicts，字符串字段为真实值
+if ('dicts' in index) fail('index.json 不允许出现 dicts 字段')
+for (const c of index.cases) {
+  if ('dicts' in c) fail(`${c.id} 含 dicts 字段`)
+  for (const f of ['book', 'vol', 'cat', 'chan', 'class']) {
+    const v = c[f]
+    if (typeof v !== 'string') fail(`${c.id} ${f} 不是字符串`)
+    else if (DIGITS.test(v)) fail(`${c.id} ${f} 是数字码：${v}`)
+  }
+}
 
 const shardFiles = readdirSync(SH).filter((f) => f.endsWith('.json'))
 const shards = new Map()
@@ -33,8 +43,13 @@ for (const f of shardFiles) {
   shards.set(d.id, d)
 }
 
+const idxBooks = new Set(index.cases.map((c) => c.book))
+const shardBooks = new Set([...shards.values()].map((s) => s.book))
+for (const b of idxBooks) if (!shardBooks.has(b)) fail(`index 书名 ${b} 不在分片中`)
+for (const b of shardBooks) if (!idxBooks.has(b)) fail(`分片书名 ${b} 不在 index 中`)
+
 const idxSize = statSync(join(DIR, 'index.json')).size
-if (idxSize > 320 * 1024) fail(`index.json 超过 320 KB（${(idxSize / 1024).toFixed(1)} KB）`)
+if (idxSize > 800 * 1024) fail(`index.json 超过 800 KB（${(idxSize / 1024).toFixed(1)} KB）`)
 
 let sum = 0
 const shardIds = new Set()
@@ -49,11 +64,10 @@ for (const c of index.cases) {
   if (!shardIds.has(c.id)) fail(`${c.id} 不在任何分片中`)
 }
 
-const sizes = [...shards.values()].map((s) => s.cases.length)
 console.log(
   `cases ${src.length} | shards ${shards.size} | index ${(idxSize / 1024).toFixed(1)} KB | fulltext ${(statSync(join(DIR, 'fulltext.json')).size / 1024).toFixed(0)} KB`,
 )
-console.log(`每片平均 ${(sum / shards.size).toFixed(1)} 条`)
+console.log(`书名 ${idxBooks.size} 个 | 每片平均 ${(sum / shards.size).toFixed(1)} 条`)
 if (fails.length) {
   console.error(`校验失败 ${fails.length} 项`)
   for (const f of fails.slice(0, 20)) console.error('  ✗', f)
