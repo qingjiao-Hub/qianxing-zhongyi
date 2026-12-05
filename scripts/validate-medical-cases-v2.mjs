@@ -42,7 +42,7 @@ const REQUIRED = [
   'source_locator', 'physician', 'dynasty', 'six_channel',
   'pattern', 'outcome', 'pitfall', 'original_text',
   'confidence', 'symptoms_text', 'pulse', 'six_channel_source',
-  'case_type',
+  'case_type', 'first_visit_text', 'formula_source',
 ]
 // 与 src/lib/training.ts 的 REQUIRED_FIELDS 保持一致；formula_primary 允许为空。
 const FRONTEND_REQUIRED = [
@@ -89,7 +89,7 @@ for (const c of cases) {
   if (!['real', 'virtual', 'uncertain'].includes(c.case_type)) {
     fail(`${c.case_id} case_type 非法：${c.case_type}`)
   }
-  for (const flag of ['outcome_missing', 'formula_missing', 'multi_patient']) {
+  for (const flag of ['outcome_missing', 'formula_missing', 'multi_patient', 'multi_visit']) {
     if (typeof c[flag] !== 'boolean') fail(`${c.case_id} ${flag} 必须是布尔值`)
   }
 }
@@ -108,11 +108,21 @@ for (const c of cases) {
     fail(`${c.case_id} formula_primary 不在方剂表：${c.formula_primary}`)
   }
   if (c.original_text.length < 20) fail(`${c.case_id} original_text 少于 20 字`)
-  if (c.formula !== c.formula_primary) {
+  if (c.formula_primary && c.formula !== c.formula_primary) {
     warns.push(`${c.case_id} formula 与 formula_primary 不一致`)
   }
   if (typeof c.formula !== 'string' || typeof c.formula_primary !== 'string') {
     fail(`${c.case_id} formula 字段类型错误`)
+  }
+  if (!['library', 'external', 'none'].includes(c.formula_source)) {
+    fail(`${c.case_id} formula_source 非法：${c.formula_source}`)
+  }
+  if (!Array.isArray(c.later_visits)) fail(`${c.case_id} later_visits 非数组`)
+  if (c.multi_visit && !(c.first_visit_text.length < c.original_text.length)) {
+    fail(`${c.case_id} multi_visit=true 但 first_visit_text 未短于原文`)
+  }
+  if (!c.multi_visit && c.first_visit_text !== c.original_text) {
+    fail(`${c.case_id} multi_visit=false 但 first_visit_text 与原文不一致`)
   }
 }
 
@@ -326,6 +336,9 @@ console.log(
   `主诉截断 ${trunc}/${cases.length} (${((trunc / cases.length) * 100).toFixed(1)}%) | 噪声 ${noisy} (${((noisy / cases.length) * 100).toFixed(1)}%) | 空主诉 ${emptyComplaint} | 杂病 ${mix} (${((mix / cases.length) * 100).toFixed(1)}%)`,
 )
 console.log(`category_l2 非空 ${withL2}/${cases.length} | 偏方标记 ${cases.filter((c) => c.formula_only).length}`)
+console.log(
+  `多诊 ${cases.filter((c) => c.multi_visit).length} | 方源 ${JSON.stringify(cases.reduce((m, c) => ((m[c.formula_source] = (m[c.formula_source] ?? 0) + 1), m), {}))}`,
+)
 if (warns.length) {
   console.log(`提示 ${warns.length} 条：`)
   for (const w of warns.slice(0, 5)) console.log('  -', w)
