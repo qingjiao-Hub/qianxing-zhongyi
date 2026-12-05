@@ -138,7 +138,7 @@ export function TrainPage() {
   if (!data && !error) {
     return (
       <AppShell>
-        <TrainingHeader title="训练" eyebrow="TRAIN" right={<Link to="/train/stats" className="text-[10px] text-ink-faint">交叉表</Link>} />
+        <TrainingHeader title="医案学习" eyebrow="CASE STUDY" right={<Link to="/train/stats" className="text-[10px] text-ink-faint">交叉表</Link>} />
         <TrainingLoading />
       </AppShell>
     )
@@ -147,7 +147,7 @@ export function TrainPage() {
   if (error) {
     return (
       <AppShell>
-        <TrainingHeader title="训练" eyebrow="TRAIN" />
+        <TrainingHeader title="医案学习" eyebrow="CASE STUDY" />
         <main className="px-5">
           <div className="mt-4 rounded-2xl border border-cinnabar/25 bg-cinnabar-soft/40 px-4 py-3">
             <p className="text-[11px] leading-relaxed text-ink-soft">
@@ -186,13 +186,13 @@ export function TrainPage() {
       ? category
       : view === 'list'
         ? '筛选结果'
-        : '训练'
+        : '医案学习'
 
   return (
     <AppShell>
       <TrainingHeader
         title={title}
-        eyebrow="TRAIN"
+        eyebrow="CASE STUDY"
         subtitle={
           isCaseList
             ? '先自己辨证，再看原案与 AI 点评'
@@ -381,7 +381,7 @@ export function TrainPage() {
                 className="flex items-center gap-2 rounded-2xl border border-paper-line/80 bg-paper-light px-3 py-3 text-[11px] text-ink-soft shadow-card"
               >
                 <IconList className="h-4 w-4 text-jade" />
-                训练记录
+                医案学习记录
               </Link>
             </div>
           </>

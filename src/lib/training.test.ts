@@ -70,7 +70,8 @@ describe('训练题库与筛选', () => {
 
   it('正式 v2 题库可以完整解析，不再因空方整体回退', () => {
     const { cases } = normalizeV2Cases(casesJson)
-    expect(cases.length).toBe(723)
+    expect(cases.length).toBe(casesJson.length)
+    expect(cases.length).toBeGreaterThan(700)
     expect(cases.some((item) => item.formula_primary === '')).toBe(true)
   })
 

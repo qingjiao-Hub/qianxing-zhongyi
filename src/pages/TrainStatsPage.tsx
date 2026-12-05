@@ -21,12 +21,12 @@ export function TrainStatsPage() {
           <Link
             to="/train"
             className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-paper-line/80 bg-paper-light text-ink-soft"
-            aria-label="返回训练"
+            aria-label="返回医案学习"
           >
             <IconChevronLeft className="h-4 w-4" />
           </Link>
           <div className="min-w-0 flex-1">
-            <p className="text-[9px] tracking-[0.3em] text-ink-faint">TRAIN · STATS</p>
+            <p className="text-[9px] tracking-[0.3em] text-ink-faint">CASE · STATS</p>
             <h1 className="mt-0.5 font-serif text-[22px] font-semibold tracking-wide text-ink">
               交叉表
             </h1>

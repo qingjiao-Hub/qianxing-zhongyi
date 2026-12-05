@@ -75,14 +75,14 @@ export function TrainRecordsPage() {
           <Link
             to="/train"
             className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-paper-line/80 bg-paper-light text-ink-soft"
-            aria-label="返回训练"
+            aria-label="返回医案学习"
           >
             <IconChevronLeft className="h-4 w-4" />
           </Link>
           <div className="min-w-0 flex-1">
-            <p className="text-[9px] tracking-[0.3em] text-ink-faint">TRAIN · RECORDS</p>
+            <p className="text-[9px] tracking-[0.3em] text-ink-faint">CASE · RECORDS</p>
             <h1 className="mt-0.5 font-serif text-[22px] font-semibold tracking-wide text-ink">
-              训练记录
+              医案学习记录
             </h1>
           </div>
           <Link to="/train/stats" className="text-[10px] text-ink-faint">交叉表</Link>
@@ -168,8 +168,8 @@ export function TrainRecordsPage() {
           {records.length === 0 ? (
             <div className="mt-10 rounded-2xl border border-paper-line/80 bg-paper-light px-5 py-8 text-center">
               <IconSparkle className="mx-auto h-5 w-5 text-ink-faint" />
-              <p className="mt-2 font-serif text-[15px] text-ink">还没有训练记录</p>
-              <Link to="/train" className="mt-2 inline-block text-[11px] text-cinnabar">去训练</Link>
+              <p className="mt-2 font-serif text-[15px] text-ink">还没有医案学习记录</p>
+              <Link to="/train" className="mt-2 inline-block text-[11px] text-cinnabar">去医案学习</Link>
             </div>
           ) : null}
           {records.map((record) => {

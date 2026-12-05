@@ -191,7 +191,7 @@ export function TrainCasePage() {
     return (
       <AppShell showNav={false}>
         <p className="m-10 text-center text-[11px] text-ink">没有找到这则医案</p>
-        <Link to="/train" className="block text-center text-[11px] text-cinnabar">返回训练</Link>
+        <Link to="/train" className="block text-center text-[11px] text-cinnabar">返回医案学习</Link>
       </AppShell>
     )
   }

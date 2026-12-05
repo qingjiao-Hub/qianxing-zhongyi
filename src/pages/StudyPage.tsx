@@ -156,9 +156,9 @@ export function StudyPage() {
               <IconBooks className="h-4 w-4" />
             </span>
             <span className="min-w-0">
-              <span className="block font-serif text-[15px] font-semibold text-ink">训练</span>
+              <span className="block font-serif text-[15px] font-semibold text-ink">医案学习</span>
               <span className="mt-0.5 block truncate text-[10px] text-ink-faint">
-                按书读或按病练，六步走完症状、辨证、原案与 AI 点评
+                阅读历代医案，或只看症状，自己诊断处方
               </span>
             </span>
           </span>

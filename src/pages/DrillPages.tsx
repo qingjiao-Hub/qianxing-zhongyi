@@ -45,7 +45,7 @@ function DrillHeader({
         <Link
           to="/train"
           className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-paper-line/80 bg-paper-light text-ink-soft"
-          aria-label="返回训练"
+          aria-label="返回医案学习"
         >
           <IconChevronLeft className="h-4 w-4" />
         </Link>

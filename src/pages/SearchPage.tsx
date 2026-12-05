@@ -442,7 +442,7 @@ export function SearchPage() {
           <p className="rounded-2xl border border-cinnabar/25 bg-cinnabar-soft/40 px-4 py-3 text-[11px] text-ink-soft">
             数据加载失败，请返回后重试。
           </p>
-          <Link to="/train" className="mt-3 inline-block text-[11px] text-cinnabar">返回训练</Link>
+          <Link to="/train" className="mt-3 inline-block text-[11px] text-cinnabar">返回医案学习</Link>
         </div>
       </AppShell>
     )
@@ -455,7 +455,7 @@ export function SearchPage() {
           <Link
             to="/train"
             className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-paper-line/80 bg-paper-light text-ink-soft"
-            aria-label="返回训练"
+            aria-label="返回医案学习"
           >
             <IconChevronLeft className="h-4 w-4" />
           </Link>
@@ -518,7 +518,7 @@ export function SearchPage() {
               <h2 className="text-[10px] tracking-[0.18em] text-ink-faint">常用方剂</h2>
               <p className="mt-1 text-[9px] text-ink-faint">按训练使用频次排序</p>
               {recommendation.length === 0 ? (
-                <p className="mt-2 text-[11px] text-ink-faint">还没有训练记录，先搜一个方名吧。</p>
+                <p className="mt-2 text-[11px] text-ink-faint">还没有医案学习记录，先搜一个方名吧。</p>
               ) : (
                 <div className="mt-2 grid grid-cols-2 gap-2">
                   {recommendation.map((name) => (

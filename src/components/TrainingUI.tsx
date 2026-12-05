@@ -130,7 +130,7 @@ export function TrainingLoading() {
   return (
     <div className="mt-16 flex flex-col items-center gap-2 text-ink-faint">
       <span className="h-6 w-6 animate-spin rounded-full border-2 border-paper-line border-t-cinnabar" />
-      <p className="text-[10px]">正在载入训练题库…</p>
+      <p className="text-[10px]">正在载入医案…</p>
     </div>
   )
 }
