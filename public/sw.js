@@ -1,4 +1,4 @@
-const CACHE_NAME = 'shanghan-v5'
+const CACHE_NAME = 'shanghan-v6'
 const APP_SHELL = [
   './',
   './index.html',

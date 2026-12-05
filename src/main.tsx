@@ -11,18 +11,17 @@ const rootElement = document.getElementById('root')!
 const hint = document.querySelector<HTMLElement>('.boot-loader__hint')
 
 async function boot() {
-  try {
-    await preloadApp((done, total) => {
-      if (hint) hint.textContent = `正在预载资源 ${done}/${total}…`
-    })
-  } catch {
-    // 单个页面预载失败不阻塞进入；正式页面仍会按需加载。
-  }
+  // 先让页面可交互，再把页面 chunk 和检索数据放到后台预载。
+  // 学习页已常驻主包，进入学习不再等待路由 chunk。
   createRoot(rootElement).render(
     <StrictMode>
       <App />
     </StrictMode>,
   )
+  window.setTimeout(() => {
+    void preloadApp()
+  }, 50)
+  if (hint) hint.textContent = '正在载入…'
 }
 
 void boot()
