@@ -26,6 +26,8 @@ export interface FourDiagnoses {
   palpation: string
 }
 
+export type FormulaSource = 'library' | 'external' | 'none'
+
 export interface TrainingCase {
   case_id: string
   source_book: string
@@ -40,6 +42,10 @@ export interface TrainingCase {
   pattern: string
   formula: string
   formula_primary: string
+  first_visit_text?: string
+  later_visits?: string[]
+  multi_visit?: boolean
+  formula_source?: FormulaSource
   original_text: string
   clause_refs: string[]
   confidence: 'A' | 'B'
@@ -167,6 +173,20 @@ export function normalizeV2Cases(input: unknown): NormalizeV2Result {
               : '',
         formula_primary:
           typeof record.formula_primary === 'string' ? record.formula_primary.trim() : '',
+        first_visit_text:
+          typeof record.first_visit_text === 'string' && record.first_visit_text.trim()
+            ? record.first_visit_text.trim()
+            : undefined,
+        later_visits: Array.isArray(record.later_visits)
+          ? record.later_visits.filter((item): item is string => typeof item === 'string')
+          : undefined,
+        multi_visit: record.multi_visit === true,
+        formula_source:
+          record.formula_source === 'library' ||
+          record.formula_source === 'external' ||
+          record.formula_source === 'none'
+            ? record.formula_source
+            : undefined,
         original_text: asText(record.original_text, 'original_text', caseId),
         clause_refs: clauses,
         confidence,

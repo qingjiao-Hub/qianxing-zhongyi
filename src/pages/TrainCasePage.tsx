@@ -5,8 +5,14 @@ import { MarkdownText } from '../components/MarkdownText'
 import { TrainingDataFallbackNotice } from '../components/TrainingUI'
 import { IconArrowRight, IconBook, IconChevronLeft, IconSparkle } from '../components/Icons'
 import { useTrainingData } from '../hooks/useTrainingData'
-import { buildCaseMentorPrompt, caseSymptoms, CASE_MENTOR_SYSTEM_PROMPT, hasPrimaryFormula } from '../lib/caseTraining'
-import { stepOneView, type FormulaLexicon } from '../lib/training'
+import {
+  buildCaseMentorPrompt,
+  caseSymptoms,
+  CASE_MENTOR_SYSTEM_PROMPT,
+  effectiveFormulaSource,
+  hasPrimaryFormula,
+} from '../lib/caseTraining'
+import { blindTrainingText, stepOneView, type FormulaLexicon } from '../lib/training'
 import { streamTutorChat } from '../lib/tutorApi'
 import type { TrainingCase } from '../lib/training'
 
@@ -41,8 +47,50 @@ function SymptomsCard({
   const chief = safe?.chief ?? symptoms.chief
   const symptomText = safe?.symptoms ?? symptoms.symptoms
   const pulse = safe?.pulse ?? symptoms.pulse
+  const fourText =
+    blind && symptoms.multiVisit
+      ? '本案含多次诊次，四诊原文从略，只保留初诊经过。'
+      : symptoms.four
+  const pulseText = blind && symptoms.multiVisit ? '原文从略' : pulse
+  const visitText = blind
+    ? blindTrainingText(symptoms.visitText, lexicon).replaceAll(item.pattern, '〔略〕')
+    : symptoms.visitText
+  const [showLater, setShowLater] = useState(false)
+
+  useEffect(() => {
+    setShowLater(false)
+  }, [item.case_id])
+
   return (
     <section className="rounded-2xl border border-paper-line/80 bg-paper-light px-4 py-4 shadow-card">
+      {blind && symptoms.multiVisit ? (
+        <div className="mb-3 rounded-xl border border-amber/25 bg-amber-soft/55 px-3 py-2">
+          <p className="text-[10px] leading-relaxed text-amber">
+            本案原文含多次诊次，此处只给初诊
+          </p>
+          {symptoms.laterVisits.length > 0 ? (
+            <button
+              type="button"
+              onClick={() => setShowLater((value) => !value)}
+              className="mt-1 text-[9px] text-cinnabar"
+            >
+              {showLater ? '收起后续诊次' : '查看后续诊次'}
+            </button>
+          ) : null}
+          {showLater ? (
+            <div className="mt-2 space-y-1.5 border-t border-amber/20 pt-2 text-[10px] leading-relaxed text-ink-soft">
+              {symptoms.laterVisits.map((text, index) => (
+                <p key={`${item.case_id}-later-${index}`}>
+                  <span className="font-medium text-ink">
+                    {['二诊', '三诊', '四诊', '五诊'][index] ?? `第${index + 2}诊`}：
+                  </span>
+                  {blind ? blindTrainingText(text, lexicon) : text}
+                </p>
+              ))}
+            </div>
+          ) : null}
+        </div>
+      ) : null}
       <div className="flex items-start justify-between gap-3">
         <div>
           <p className="text-[9px] tracking-[0.22em] text-ink-faint">病人来诊</p>
@@ -51,7 +99,13 @@ function SymptomsCard({
         <CaseMeta item={item} />
       </div>
       <div className="mt-3 whitespace-pre-wrap rounded-xl bg-paper px-3 py-2.5 text-[11px] leading-relaxed text-ink-soft">
-        {symptoms.four}
+        {fourText}
+      </div>
+      <div className="mt-2 rounded-xl bg-paper px-3 py-2">
+        <p className="text-[9px] text-cinnabar">初诊经过</p>
+        <p className="mt-1 text-[11px] leading-relaxed text-ink-soft">
+          {visitText || '原文未载'}
+        </p>
       </div>
       <div className="mt-2 grid gap-2 sm:grid-cols-2">
         <div className="rounded-xl bg-paper px-3 py-2">
@@ -63,7 +117,7 @@ function SymptomsCard({
         <div className="rounded-xl bg-paper px-3 py-2">
           <p className="text-[9px] text-cinnabar">脉象</p>
           <p className="mt-1 text-[11px] leading-relaxed text-ink-soft">
-            {pulse || '原文未载'}
+            {pulseText || '原文未载'}
           </p>
         </div>
       </div>
@@ -98,6 +152,14 @@ function OriginalCase({ item }: { item: TrainingCase }) {
         <p className="mt-1 font-serif text-[12px] leading-[1.9] text-ink-soft">
           {item.original_text || item.symptoms_text}
         </p>
+        {(item.later_visits ?? []).map((text, index) => (
+          <div key={`${item.case_id}-read-later-${index}`} className="mt-3 border-t border-paper-line/50 pt-2">
+            <p className="text-[10px] font-medium text-cinnabar">
+              {['二诊', '三诊', '四诊', '五诊'][index] ?? `第${index + 2}诊`}
+            </p>
+            <p className="mt-1 font-serif text-[12px] leading-[1.9] text-ink-soft">{text}</p>
+          </div>
+        ))}
       </div>
       {item.pitfall ? (
         <p className="mt-2 rounded-xl bg-amber-soft/50 px-3 py-2 text-[10px] leading-relaxed text-amber">
@@ -152,7 +214,7 @@ export function TrainCasePage() {
     let text = ''
     try {
       await streamTutorChat({
-        messages: [{ role: 'user', content: buildCaseMentorPrompt(item, answer, hasPrimaryFormula(item)) }],
+        messages: [{ role: 'user', content: buildCaseMentorPrompt(item, answer, effectiveFormulaSource(item)) }],
         systemPrompt: CASE_MENTOR_SYSTEM_PROMPT,
         signal: controller.signal,
         onDelta: (delta) => {

@@ -1,24 +1,56 @@
 import { describe, expect, it } from 'vitest'
-import { buildCaseMentorPrompt, hasPrimaryFormula } from './caseTraining'
+import {
+  buildCaseMentorPrompt,
+  caseSymptoms,
+  effectiveFormulaSource,
+  hasPrimaryFormula,
+} from './caseTraining'
 import { normalizeV2Cases } from './training'
 import casesJson from '../../public/data/medical-cases-v2.json'
 
 const cases = normalizeV2Cases(casesJson).cases
-const noFormula = cases.find((item) => !item.formula_primary)!
+const noFormula = cases.find(
+  (item) => item.formula_source === 'none' || !item.formula_primary,
+)!
+const external = cases.find((item) => item.formula_source === 'external')!
+const library = cases.find((item) => item.formula_source === 'library')!
 
 describe('医案导师点评', () => {
-  it('无主方的医案跳过方药评价', () => {
+  it('无方医案不评价方药维度', () => {
     expect(noFormula).toBeTruthy()
-    expect(hasPrimaryFormula(noFormula)).toBe(false)
-    const prompt = buildCaseMentorPrompt(noFormula, '诊断：里虚；思路：先温中。', false)
-    expect(prompt).toContain('原案未出方')
-    expect(prompt).toContain('不得批评学生「方剂/剂量」缺失')
-    expect(prompt).toContain('只评价「治法方向是否与原案一致」')
+    const prompt = buildCaseMentorPrompt(noFormula, '诊断：里虚；思路：先温中。', 'none')
+    expect(prompt).toContain('formula_source=none')
+    expect(prompt).toContain('不要评价方药、剂量')
   })
 
-  it('有主方的医案正常评价处方', () => {
-    const withFormula = cases.find((item) => item.formula_primary)!
-    expect(hasPrimaryFormula(withFormula)).toBe(true)
-    expect(buildCaseMentorPrompt(withFormula, '桂枝汤', true)).toContain('按原有逻辑评价')
+  it('库外方不做逐味比对，也不因方名不同判错', () => {
+    const prompt = buildCaseMentorPrompt(external, '我用了升陷汤', 'external')
+    expect(prompt).toContain('formula_source=external')
+    expect(prompt).toContain('不与本地113首方逐味比对')
+    expect(prompt).toContain('不得判为错误')
+  })
+
+  it('库内方按原逻辑评价', () => {
+    const prompt = buildCaseMentorPrompt(library, '桂枝汤', 'library')
+    expect(prompt).toContain('formula_source=library')
+    expect(prompt).toContain('可以逐味指出')
+  })
+
+  it('first_visit_text 缺失时回退 original_text', () => {
+    const item = { ...library, first_visit_text: undefined }
+    expect(caseSymptoms(item).visitText).toBe(item.original_text)
+    expect(effectiveFormulaSource(item)).toBe('library')
+    expect(hasPrimaryFormula(library)).toBe(true)
+  })
+
+  it('多诊标记与后续诊次原样保留给 UI', () => {
+    const item = {
+      ...library,
+      multi_visit: true,
+      later_visits: ['二诊内容', '三诊内容'],
+    }
+    const view = caseSymptoms(item)
+    expect(view.multiVisit).toBe(true)
+    expect(view.laterVisits).toEqual(['二诊内容', '三诊内容'])
   })
 })
