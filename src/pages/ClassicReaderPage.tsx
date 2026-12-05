@@ -21,7 +21,7 @@ import { classicSourceIdsFor } from '../lib/citationTargets'
 import { cn } from '../lib/cn'
 import { AppShell } from '../components/AppShell'
 import { ClassicsAttribution } from '../components/ClassicsAttribution'
-import { IconAlert, IconChevronLeft, IconChevronRight, IconList } from '../components/Icons'
+import { IconAlert, IconChevronLeft, IconChevronRight, IconList, IconSparkle } from '../components/Icons'
 
 const ANCHOR_TARGET_ID = 'classic-anchor-target'
 const ANCHOR_TARGET_CLASS = 'rounded-lg bg-amber-soft/60 px-1.5 ring-1 ring-amber/30'
@@ -323,7 +323,26 @@ export function ClassicReaderPage() {
               {book.author} · {dynastyForBook(book)}
             </p>
           </div>
-          <span className="h-10 w-10" />
+          <button
+            type="button"
+            onClick={() => {
+              const selection = window.getSelection()?.toString().trim()
+              window.dispatchEvent(
+                new CustomEvent('dsh-open-ai', {
+                  detail: {
+                    bookTitle: book.book_name,
+                    author: book.author,
+                    volume: volume?.title,
+                    selection: selection || undefined,
+                  },
+                }),
+              )
+            }}
+            aria-label="问 AI 关于这一页"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-cinnabar/25 bg-cinnabar-soft/45 text-cinnabar"
+          >
+            <IconSparkle className="h-4 w-4" />
+          </button>
         </div>
       </header>
 

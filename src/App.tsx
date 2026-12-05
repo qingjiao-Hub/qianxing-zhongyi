@@ -5,6 +5,7 @@ import { StudyProvider } from './context/StudyContext'
 import { MottoProvider } from './context/MottoContext'
 import { PinyinProvider } from './context/PinyinContext'
 import { MottoGate } from './components/MottoDialog'
+import { GlobalAiAssistant } from './components/GlobalAiAssistant'
 import { BooksPage } from './pages/BooksPage'
 import { CaseDetailPage } from './pages/CaseDetailPage'
 import { CasesPage } from './pages/CasesPage'
@@ -74,6 +75,7 @@ function BookScopedApp() {
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
           <MottoGate />
+          <GlobalAiAssistant />
         </PinyinProvider>
       </MottoProvider>
     </StudyProvider>
