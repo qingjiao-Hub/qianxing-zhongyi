@@ -1,25 +1,32 @@
 import { useMemo, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { AppShell } from '../components/AppShell'
-import { IconChevronLeft, IconInfo } from '../components/Icons'
+import { IconChevronLeft, IconInfo, IconSparkle } from '../components/Icons'
 import { PrescriptionAnalysisView } from '../components/PrescriptionAnalysisView'
 import { analyzePrescriptionLocal } from '../lib/prescriptionAnalysis'
+import {
+  autoPrescriptionName,
+  splitCaseText,
+} from '../lib/prescriptionIntake'
 import {
   getPrescriptionRecord,
   savePrescriptionRecord,
 } from '../lib/prescriptionStorage'
 
 /**
- * 新建 / 编辑处方。本地分析边打字边算，AI 只放在详情页，避免误触联网。
+ * 新建 / 编辑处方。
+ * 主入口是「整段病案粘贴」，方名不用填：本地会自己找最相近成方。
+ * 本地分析边打字边算，AI 只放在详情页，避免误触联网。
  */
 export function PrescriptionEditorPage() {
   const { id } = useParams<{ id: string }>()
   const navigate = useNavigate()
   const existing = useMemo(() => (id ? getPrescriptionRecord(id) : null), [id])
 
-  const [name, setName] = useState(existing?.name ?? '')
+  const [caseText, setCaseText] = useState('')
   const [herbText, setHerbText] = useState(existing?.herbText ?? '')
   const [symptomText, setSymptomText] = useState(existing?.symptomText ?? '')
+  const [intakeHint, setIntakeHint] = useState('')
 
   const analysis = useMemo(
     () => (herbText.trim() ? analyzePrescriptionLocal(herbText, 3) : null),
@@ -42,10 +49,32 @@ export function PrescriptionEditorPage() {
     )
   }
 
+  const applyIntake = (raw: string) => {
+    const intake = splitCaseText(raw)
+    if (!raw.trim()) {
+      setIntakeHint('先把病案整段粘进来。')
+      return
+    }
+    setHerbText(intake.herbText)
+    setSymptomText(intake.symptomText)
+    setIntakeHint(
+      intake.herbCount > 0
+        ? `已拆出 ${intake.herbCount} 味药、${intake.symptomCount} 段症状；方名不用填，下面会自己找底方。`
+        : '没拆出药味。可以在下面手动填方药，或检查药名/剂量写法。',
+    )
+  }
+
+  const splitCase = () => applyIntake(caseText)
+
   const save = () => {
     if (!herbText.trim()) return
     const record = savePrescriptionRecord(
-      { name, herbText, symptomText },
+      {
+        // 不知道方名就自动按前几味药 + 日期命名，不需要用户先知道方。
+        name: existing?.name || autoPrescriptionName(herbText),
+        herbText,
+        symptomText,
+      },
       existing?.id,
     )
     navigate(`/study/prescriptions/${encodeURIComponent(record.id)}`)
@@ -83,20 +112,50 @@ export function PrescriptionEditorPage() {
           </div>
         </div>
 
-        <label className="mt-3 block">
-          <span className="text-[10px] font-medium tracking-[0.16em] text-ink-faint">处方名（可选）</span>
-          <input
-            value={name}
-            onChange={(event) => setName(event.target.value)}
-            placeholder="例如：桂枝汤加减 · 恶风汗出"
-            className="mt-1 w-full rounded-xl border border-paper-line/80 bg-paper-light px-3 py-2 text-[12px] text-ink outline-none focus:border-cinnabar/50"
+        <div className="mt-3 rounded-2xl border border-jade/25 bg-jade-soft/30 px-3 py-3">
+          <div className="flex items-start justify-between gap-2">
+            <div>
+              <p className="font-serif text-[14px] font-semibold text-ink">整段粘贴病案</p>
+              <p className="mt-0.5 text-[9px] text-ink-faint">
+                方名不用填。症状、舌脉、方药一起粘，自动拆开。
+              </p>
+            </div>
+            <span className="shrink-0 rounded-full bg-jade/10 px-2 py-0.5 text-[9px] text-jade">
+              不用先知道方
+            </span>
+          </div>
+          <textarea
+            value={caseText}
+            onChange={(event) => setCaseText(event.target.value)}
+            onPaste={(event) => {
+              const pasted = event.clipboardData.getData('text')
+              if (!pasted.trim()) return
+              // 等默认粘贴写入后再拆，少点一次按钮。
+              window.setTimeout(() => applyIntake(pasted), 0)
+            }}
+            rows={7}
+            placeholder={
+              '不自主眨眼、清嗓子；舌微红，苔白腻，无华。\n处方：射干6g、郁金6g、蜜炙枇杷叶9g、淡豆豉6g、小通草4g……'
+            }
+            className="mt-2 w-full resize-y rounded-xl border border-paper-line/80 bg-paper-light px-3 py-2 text-[12px] leading-relaxed text-ink outline-none focus:border-jade/50"
           />
-        </label>
+          <button
+            type="button"
+            onClick={splitCase}
+            className="mt-2 flex w-full items-center justify-center gap-1.5 rounded-full bg-jade px-4 py-2 text-[11px] font-medium text-paper-light shadow-seal"
+          >
+            <IconSparkle className="h-3.5 w-3.5" />
+            自动拆出方药与症状
+          </button>
+          {intakeHint ? (
+            <p className="mt-1.5 text-[9px] leading-relaxed text-ink-soft">{intakeHint}</p>
+          ) : null}
+        </div>
 
         <label className="mt-3 block">
           <span className="flex items-baseline justify-between">
             <span className="text-[10px] font-medium tracking-[0.16em] text-ink-faint">
-              方药（每味一行，或逗号分隔）
+              方药（自动拆出后可修改）
             </span>
             <span className="text-[9px] text-ink-faint">{herbText.trim().length} 字</span>
           </span>

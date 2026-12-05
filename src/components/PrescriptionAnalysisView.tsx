@@ -216,6 +216,28 @@ export function PrescriptionAnalysisView({ analysis }: { analysis: PrescriptionA
 
   return (
     <div className="space-y-3">
+      {analysis.primary && !analysis.primary.isWeak ? (
+        <section className="rounded-2xl border border-jade/25 bg-jade-soft/35 px-3 py-2.5">
+          <p className="text-[9px] tracking-[0.18em] text-ink-faint">判断底方</p>
+          <div className="mt-1 flex items-baseline justify-between gap-2">
+            <Link
+              to={`/study/formulas/${encodeURIComponent(analysis.primary.formula.id)}`}
+              className="font-serif text-[17px] font-semibold text-ink"
+            >
+              {analysis.primary.formula.name}
+            </Link>
+            <span className="shrink-0 text-[9px] text-ink-faint">
+              原方 {analysis.primary.matched.length}/{analysis.primary.comparison.expectedCount} 味
+            </span>
+          </div>
+          <p className="mt-1 text-[10px] leading-relaxed text-ink-soft">
+            {analysis.primary.added.length === 0 && analysis.primary.omitted.length === 0
+              ? '组成与原方一致。'
+              : `加：${analysis.primary.added.join('、') || '无'}；减：${analysis.primary.omitted.join('、') || '无'}。`}
+          </p>
+        </section>
+      ) : null}
+
       <div className="grid grid-cols-3 gap-2">
         {[
           { label: '药味', value: analysis.herbCount },

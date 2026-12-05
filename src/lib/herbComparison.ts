@@ -89,6 +89,7 @@ export function normalizeHerbName(raw: string): string {
     枇杷叶: '枇杷',
     杷叶: '枇杷',
     蜜杷叶: '枇杷',
+    蜜枇杷叶: '枇杷',
     淡豆豉: '香豉',
     豆豉: '香豉',
     僵蚕: '白僵蚕',
