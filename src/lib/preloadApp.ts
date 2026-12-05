@@ -5,7 +5,6 @@
 const pageImports: Array<() => Promise<unknown>> = [
   () => import('../pages/HomePage'),
   () => import('../pages/BooksPage'),
-  () => import('../pages/StudyPage'),
   () => import('../pages/HerbListPage'),
   () => import('../pages/HerbDetailPage'),
   () => import('../pages/FormulaListPage'),
@@ -50,7 +49,10 @@ export async function preloadApp(
   await Promise.allSettled(
     pageImports.map(async (load) => {
       try {
-        await load()
+        await Promise.race([
+          load(),
+          new Promise((resolve) => window.setTimeout(resolve, 8000)),
+        ])
       } finally {
         done += 1
         onProgress?.(done, pageImports.length)
