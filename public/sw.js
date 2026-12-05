@@ -1,4 +1,4 @@
-const CACHE_NAME = 'shanghan-v3'
+const CACHE_NAME = 'shanghan-v4'
 const APP_SHELL = [
   './',
   './index.html',
@@ -38,7 +38,7 @@ self.addEventListener('fetch', (event) => {
 
   if (request.mode === 'navigate') {
     event.respondWith(
-      fetch(request)
+      fetch(request, { cache: 'no-store' })
         .then((response) => {
           const copy = response.clone()
           caches.open(CACHE_NAME).then((cache) => cache.put('./index.html', copy))
@@ -63,7 +63,7 @@ self.addEventListener('fetch', (event) => {
     url.pathname.includes('/data/') || url.pathname.endsWith('.json')
   if (isDataRequest) {
     event.respondWith(
-      fetch(request)
+      fetch(request, { cache: 'no-store' })
         .then((response) => {
           if (response.ok) {
             const copy = response.clone()
