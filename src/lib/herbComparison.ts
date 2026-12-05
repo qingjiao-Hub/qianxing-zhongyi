@@ -204,10 +204,3 @@ export function compareHerbs(userText: string, formulaIngredients: string[]): He
     user,
   }
 }
-
-export function formulaScore(comparison: HerbComparison): number {
-  const herbPart =
-    comparison.expectedCount > 0 ? (comparison.matchedCount / comparison.expectedCount) * 2 : 0
-  const ratioPart = comparison.ratioConsistent === false ? 0 : 1
-  return Math.round((herbPart + ratioPart) * 10) / 10
-}

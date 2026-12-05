@@ -1,6 +1,7 @@
 import { SYMPTOM_SYNONYMS } from '../utils/ragMatcher'
 import type { FormulaRecord } from '../utils/ragMatcher'
 import type { TrainingCase } from './training'
+import { toSimplified } from './t2s'
 
 export const SEARCH_HISTORY_KEY = 'shanghan.search.history.v1'
 
@@ -21,7 +22,7 @@ const FORMULA_ALIASES: Record<string, string> = {
 }
 
 export function normalizeSearch(text: string): string {
-  let value = text
+  let value = toSimplified(text)
     .toLowerCase()
     .replace(/[，。！？、；：,.!?;:\s"'“”‘’（）()《》]/g, '')
   for (const word of Object.keys(SYMPTOM_SYNONYMS).sort((a, b) => b.length - a.length)) {
@@ -46,7 +47,7 @@ export function canSearchClassics(query: string): boolean {
 }
 
 export function matchFormula(query: string, formulas: FormulaRecord[]): FormulaRecord | null {
-  const value = query.trim()
+  const value = toSimplified(query.trim())
   if (!value) return null
   const exact =
     formulas.find((formula) => formula.formula_name === value) ??
@@ -84,9 +85,10 @@ export function casesForFormula(
   cases: TrainingCase[],
   includeB: boolean,
 ): TrainingCase[] {
+  const wanted = toSimplified(formulaName)
   return cases.filter(
     (item) =>
-      (includeB || item.confidence === 'A') && item.formula_primary === formulaName,
+      (includeB || item.confidence === 'A') && toSimplified(item.formula_primary) === wanted,
   )
 }
 

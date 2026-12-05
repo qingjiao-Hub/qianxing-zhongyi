@@ -1,4 +1,5 @@
 import { loadMasters, masterIndexUrl, type Master, type MasterWork } from './masters'
+import { toSimplified } from './t2s'
 
 export interface MasterSearchHit {
   bookTitle: string
@@ -36,7 +37,9 @@ export interface LoadAuthorIndexOptions {
 }
 
 function normalize(value: string): string {
-  return value.toLowerCase().replace(/[\s\u3000，。、；：！？,.;:!?"'“”‘’（）()《》〈〉·—…【】\[\]-]/g, '')
+  return toSimplified(value)
+    .toLowerCase()
+    .replace(/[\s\u3000，。、；：！？,.;:!?"'“”‘’（）()《》〈〉·—…【】\[\]-]/g, '')
 }
 
 function parseBookIndex(payload: unknown, work: MasterWork): IndexedSegment[] {

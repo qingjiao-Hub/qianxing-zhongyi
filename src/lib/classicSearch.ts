@@ -1,4 +1,5 @@
 import type { ClassicVolume } from './classics'
+import { toSimplified } from './t2s'
 
 export interface ClassicSegment {
   anchor: string
@@ -73,7 +74,7 @@ const STOPWORDS = [
 ]
 
 function normalize(text: string): string {
-  let value = text
+  let value = toSimplified(text)
     .toLowerCase()
     .replace(/[^\p{Script=Han}a-z0-9]+/gu, '')
   for (const word of STOPWORDS) value = value.split(word).join('')

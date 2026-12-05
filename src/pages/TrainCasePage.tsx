@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { AppShell } from '../components/AppShell'
+import { TrainingFeedbackCard } from '../components/TrainingFeedbackCard'
 import {
   IconArrowRight,
   IconCheck,
@@ -18,7 +19,7 @@ import {
   stepOneView,
   validateAnswers,
 } from '../lib/training'
-import { compareHerbs, formulaScore, parseUserFormula, type HerbComparison } from '../lib/herbComparison'
+import { compareHerbs, parseUserFormula, type HerbComparison } from '../lib/herbComparison'
 import {
   getCachedCritique,
   requestFollowUp,
@@ -26,12 +27,11 @@ import {
   type TrainingCritique,
 } from '../lib/trainingAi'
 import {
-  emptyScore,
   saveTrainingRecord,
   type TrainingAnswers,
   type TrainingRecord,
-  type TrainingScore,
 } from '../lib/trainingRecords'
+import { emptyFeedback } from '../lib/trainingFeedback'
 import { loadFormulas } from '../utils/ragMatcher'
 import { cn } from '../lib/cn'
 
@@ -42,46 +42,13 @@ function stepLabel(step: number): string {
   return ['症状', '自己辨证', '看原案', 'AI 点评', '追问', '记录'][step - 1] ?? ''
 }
 
-function ScoreBars({ score, positionScored }: { score: TrainingScore; positionScored: boolean }) {
-  return (
-    <div className="space-y-2">
-      {DIMENSIONS.map((dimension) => {
-        const max = dimension === '方药' ? 3 : dimension === '思路' ? 1 : 2
-        const notCounted = dimension === '位置' && !positionScored
-        return (
-          <div key={dimension} className={cn('flex items-center gap-2', notCounted && 'opacity-55')}>
-            <span className="w-14 text-[10px] text-ink-faint">
-              {dimension}{notCounted ? '（不计分）' : ''}
-            </span>
-            <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-paper-deep">
-              <span
-                className={cn('block h-full rounded-full', notCounted ? 'bg-ink-faint/40' : 'bg-cinnabar')}
-                style={{ width: `${Math.min(100, (score[dimension] / max) * 100)}%` }}
-              />
-            </span>
-            <span className="w-7 text-right text-[10px] tabular-nums text-ink-soft">
-              {score[dimension]}/{max}
-            </span>
-          </div>
-        )
-      })}
-      <p className="text-right text-[11px] font-semibold text-cinnabar">
-        总分 {score.total}/{positionScored ? 10 : 8}
-      </p>
-      {!positionScored ? (
-        <p className="text-right text-[9px] text-ink-faint">病位暂不计分：六经标签正在重建</p>
-      ) : null}
-    </div>
-  )
-}
-
 function ComparisonCard({ comparison }: { comparison: HerbComparison }) {
   return (
     <section className="rounded-2xl border border-paper-line/80 bg-paper-light px-4 py-4 shadow-card">
       <div className="flex items-center justify-between gap-2">
         <h2 className="font-serif text-[15px] font-semibold text-ink">逐味对照</h2>
         <span className="rounded-full bg-cinnabar-soft px-2 py-1 text-[10px] text-cinnabar">
-          药味齐 {comparison.matchedCount}/{comparison.expectedCount} · 建议 {formulaScore(comparison)}/3
+          药味齐 {comparison.matchedCount}/{comparison.expectedCount}
         </span>
       </div>
       <div className="mt-3 grid gap-1.5 text-[11px]">
@@ -124,7 +91,6 @@ export function TrainCasePage() {
     () => (data?.cases ?? []).find((candidate) => candidate.case_id === caseId),
     [data, caseId],
   )
-  const positionScored = item?.six_channel_verified === true
 
   const [step, setStep] = useState(1)
   const [answers, setAnswers] = useState<TrainingAnswers>(EMPTY_ANSWERS)
@@ -137,6 +103,7 @@ export function TrainCasePage() {
   const [comparison, setComparison] = useState<HerbComparison | null>(null)
   const [comparisonError, setComparisonError] = useState('')
   const [critique, setCritique] = useState<TrainingCritique | null>(null)
+  const [formulaNames, setFormulaNames] = useState<string[]>([])
   const [critiqueLoading, setCritiqueLoading] = useState(false)
   const [critiqueError, setCritiqueError] = useState('')
   const [followAnswer, setFollowAnswer] = useState('')
@@ -146,6 +113,7 @@ export function TrainCasePage() {
   const [saved, setSaved] = useState(false)
   const savedRef = useRef(false)
   const abortRef = useRef<AbortController | null>(null)
+  const startedAtRef = useRef(Date.now())
 
   useEffect(() => {
     setStep(1)
@@ -158,13 +126,9 @@ export function TrainCasePage() {
     setValidationError('')
     setComparison(null)
     setComparisonError('')
-    const cached = item ? getCachedCritique(item.case_id) : null
-    setCritique(
-      cached && (cached.positionScored ?? false) === (item?.six_channel_verified === true)
-        ? cached
-        : null,
-    )
+    setCritique(item ? getCachedCritique(item.case_id) : null)
     setCritiqueError('')
+    startedAtRef.current = Date.now()
     setFollowAnswer('')
     setFollowReply('')
     setFollowError('')
@@ -180,6 +144,7 @@ export function TrainCasePage() {
     let active = true
     loadFormulas()
       .then((formulas) => {
+        if (active) setFormulaNames(formulas.map((formula) => formula.formula_name))
         const formula =
           formulas.find((candidate) => candidate.formula_name === item.formula_primary) ??
           formulas.find((candidate) => candidate.formula_name.startsWith(item.formula_primary))
@@ -285,6 +250,7 @@ export function TrainCasePage() {
         unsure,
         force,
         signal: controller.signal,
+        formulaNames,
       })
       setCritique(next)
     } catch (reason) {
@@ -308,7 +274,7 @@ export function TrainCasePage() {
     try {
       const reply = await requestFollowUp({
         item,
-        question: critique.question,
+        question: critique.feedback.next[0]?.quote ?? '',
         answer: followAnswer,
         signal: controller.signal,
       })
@@ -324,18 +290,18 @@ export function TrainCasePage() {
   const finishRecord = (reply = followReply) => {
     if (savedRef.current) return
     savedRef.current = true
-    const score = critique?.scores ?? emptyScore()
     const record: TrainingRecord = {
       caseId: item.case_id,
       at: new Date().toISOString(),
-      score,
-      reasons: critique?.reasons ?? {},
+      feedback: critique?.feedback ?? emptyFeedback(),
+      feedbackRaw: critique?.raw ?? '',
       answers,
       reply,
       unsure,
       openBook,
       hintUsed,
       completed: !skipped && Boolean(validateAnswers(answers)),
+      durationMs: Date.now() - startedAtRef.current,
     }
     saveTrainingRecord(record)
     reloadRecords()
@@ -450,7 +416,7 @@ export function TrainCasePage() {
               <div className="mt-3 space-y-3">
                 <div>
                   <p className="text-[11px] font-medium text-ink">
-                    病位（六经单选{positionScored ? '' : '，待校验，暂不计分'}）
+                    病位（六经单选）
                   </p>
                   <div className="mt-1.5 flex flex-wrap gap-1.5">
                     {['太阳', '阳明', '少阳', '太阴', '少阴', '厥阴', '未归', '不确定'].map((option) => (
@@ -610,34 +576,21 @@ export function TrainCasePage() {
               />
             </label>
             {critique ? (
-              <section className="rounded-2xl border border-jade/20 bg-jade-soft/35 px-4 py-4 shadow-card">
-                <div className="flex items-center justify-between gap-2">
-                  <h2 className="font-serif text-[15px] font-semibold text-ink">AI 点评</h2>
-                  <span className="text-[10px] text-ink-faint">已缓存</span>
-                </div>
-                <div className="mt-3"><ScoreBars score={critique.scores} positionScored={positionScored} /></div>
-                <div className="mt-3 space-y-1.5">
-                  {DIMENSIONS.map((dimension) => (
-                    <p key={dimension} className="text-[10px] leading-relaxed text-ink-soft">
-                      <span className="text-cinnabar">{dimension}：</span>
-                      {critique.reasons[dimension]}
-                    </p>
-                  ))}
-                </div>
-                <p className="mt-2 text-[10px] text-amber">最弱项：{critique.weakest}</p>
+              <div>
+                <TrainingFeedbackCard feedback={critique.feedback} />
                 <button
                   type="button"
                   onClick={() => void runCritique(true)}
                   disabled={critiqueLoading}
-                  className="mt-3 min-h-9 rounded-full border border-paper-line bg-paper px-3 text-[10px] text-ink-soft disabled:opacity-40"
+                  className="mt-2 min-h-9 rounded-full border border-paper-line bg-paper px-3 text-[10px] text-ink-soft disabled:opacity-40"
                 >
                   重新点评
                 </button>
-              </section>
+              </div>
             ) : (
               <div className="rounded-2xl border border-paper-line/80 bg-paper-light px-4 py-4 shadow-card">
                 <p className="text-[11px] leading-relaxed text-ink-soft">
-                  先由代码逐味核对药名、缺失与比例，再交给模型按五维档位点评。点击后才会请求，不会自动发送。
+                  先由代码逐味核对药名、缺失与比例，再交给模型做双轴结构化点评。点击后才会请求，不会自动发送。
                 </p>
                 {critiqueError ? <p className="mt-2 text-[10px] text-cinnabar">{critiqueError}</p> : null}
                 <button
@@ -678,7 +631,9 @@ export function TrainCasePage() {
           <section className="space-y-3">
             <div className="rounded-2xl border border-jade/20 bg-jade-soft/35 px-4 py-4 shadow-card">
               <h2 className="font-serif text-[15px] font-semibold text-ink">追问</h2>
-              <p className="mt-2 text-[13px] leading-relaxed text-ink">{critique?.question ?? '暂无追问'}</p>
+              <p className="mt-2 text-[13px] leading-relaxed text-ink">
+                {critique?.feedback.next[0]?.quote ?? '暂无追问'}
+              </p>
               <textarea
                 value={followAnswer}
                 onChange={(event) => setFollowAnswer(event.target.value.slice(0, 300))}

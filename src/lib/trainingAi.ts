@@ -1,17 +1,14 @@
-import { formulaScore, type HerbComparison } from './herbComparison'
+import type { HerbComparison } from './herbComparison'
 import { streamTutorChat, type TutorChatMessage } from './tutorApi'
 import type { TrainingCase } from './training'
-import type { TrainingAnswers, TrainingScore } from './trainingRecords'
+import type { TrainingAnswers } from './trainingRecords'
+import { parseFeedback, type TrainingFeedback } from './trainingFeedback'
 
 export const TRAIN_AI_CACHE_PREFIX = 'shanghan.train.ai.v1.'
 
 export interface TrainingCritique {
-  scores: TrainingScore
-  reasons: Record<string, string>
-  weakest: string
-  question: string
+  feedback: TrainingFeedback
   raw: string
-  positionScored?: boolean
 }
 
 export interface TrainingCritiqueInput {
@@ -21,19 +18,23 @@ export interface TrainingCritiqueInput {
   unsure?: string
   force?: boolean
   signal?: AbortSignal
+  formulaNames?: string[]
 }
 
-export function trainingSystemPrompt(positionScored: boolean): string {
-  return `你是一位严格的中医经典训练点评官，只评价用户的辨证答案，不替用户重写完整病案。
-必须只输出一个 JSON 对象，不要 Markdown 代码块，不要额外文字：
-{"scores":{"位置":0,"病性":0,"病机":0,"方药":0,"思路":0},"reasons":{"位置":"...","病性":"...","病机":"...","方药":"...","思路":"..."},"weakest":"${positionScored ? '位置|病性|病机|方药|思路' : '病性|病机|方药|思路'}", "question":"针对最弱项只问一个问题"}
-评分档位：病性0-2，病机0-2，方药0-3（药味齐2分+比例1分），思路0-1，${positionScored ? '位置0-2，总分10。' : '总分8。六经标签正在重建，位置仅供讨论，scores.位置固定为0，不计入总分，weakest 不得选择位置。'}
-严格按档位，宁可低分，不许模糊给分。每个理由必须引用用户原句，不能编造古籍原文。
-代码已经给出逐味方药对照，方药分数必须以对照结果为主要依据；比例不确定时只按存在性给分。
-只问一个问题，问句必须针对最弱项，不能泛泛而谈。`
-}
-
-export const TRAIN_AI_SYSTEM_PROMPT = trainingSystemPrompt(false)
+export const TRAIN_AI_SYSTEM_PROMPT = `你是一位严格的中医经典训练点评官，只评价用户的辨证答案，不替用户重写完整病案。
+不要输出 JSON、Markdown 或分数。只输出固定标记的纯文本，每行一条：
+[KEEP|病机] 学生原句 ||| 为什么这句成立、值得保留
+[PROBLEM|依据不足|方剂] 学生原句 ||| 错在哪
+[PROBLEM|概念混|鉴别] 学生原句 ||| 混了哪两个概念
+[PROBLEM|推理跳|主证] 学生原句 ||| 缺了哪一步
+[SHALLOW|剂量] 学生原句 ||| 方向对，差哪一层
+[MISSED|主证] 漏掉的关键信息 ||| 为什么关键
+[NEXT] 下次怎么想的入手点（必须是问句）
+维度只能取：病机 / 主证 / 鉴别 / 方剂 / 剂量。
+性质只能取：依据不足 / 概念混 / 推理跳。
+分类标准：依据不足 = 结论没错但无原文/症状支撑，或引错依据；概念混 = 把两个不同中医概念混为一谈（如表虚当阳虚）；推理跳 = 结论凭空出现，中间缺一环；不到位 = 方向对，但只说到表层，没到能定方的精度。
+规则：KEEP 至少 1 条；NEXT 至少 1 条；PROBLEM / SHALLOW / MISSED 必须给维度；每类最多 3 条；全文不超过 320 字。
+引用必须是学生原句，不得改写；不得编造古籍原文；NEXT 不得出现方名与证型名。`
 
 function formatCase(item: TrainingCase): string {
   const four = [
@@ -68,14 +69,13 @@ function formatComparison(comparison: HerbComparison): string {
     `缺失：${comparison.missing.join('、') || '无'}`,
     `多余：${comparison.extra.join('、') || '无'}`,
     `比例：${comparison.ratioConsistent === null ? '古法量仅比存在性' : comparison.ratioConsistent ? '一致' : '不一致'}`,
-    `代码建议方药分：${formulaScore(comparison)}/3`,
     details,
   ].join('\n')
 }
 
 export function buildCritiquePrompt(input: TrainingCritiqueInput): string {
   return [
-    '请严格按系统提示评分，只返回 JSON。',
+    '请严格按系统提示输出固定标记的纯文本点评，不要 JSON，不要分数。',
     '【原案】',
     formatCase(input.item),
     '【用户五段】',
@@ -92,76 +92,13 @@ export function buildCritiquePrompt(input: TrainingCritiqueInput): string {
     .join('\n')
 }
 
-function clamp(value: number, min: number, max: number): number {
-  return Math.max(min, Math.min(max, value))
-}
-
 export function parseCritiqueResponse(
   raw: string,
-  comparison: HerbComparison,
-  positionScored = false,
+  options: { formulaNames?: string[]; studentText?: string } = {},
 ): TrainingCritique {
-  const cleaned = raw.replace(/```(?:json)?/gi, '').replace(/```/g, '').trim()
-  const start = cleaned.indexOf('{')
-  const end = cleaned.lastIndexOf('}')
-  if (start < 0 || end <= start) throw new Error('AI 没有返回可解析的 JSON 点评。')
-  let parsed: unknown
-  try {
-    parsed = JSON.parse(cleaned.slice(start, end + 1))
-  } catch {
-    throw new Error('AI 点评不是有效的 JSON。')
-  }
-  const data = parsed as {
-    scores?: Partial<Record<keyof TrainingScore, unknown>>
-    reasons?: Record<string, unknown>
-    weakest?: unknown
-    question?: unknown
-  }
-  const score = data.scores
-  const reasons = data.reasons
-  if (!score || !reasons) throw new Error('AI 点评缺少 scores 或 reasons。')
-  const dimensions: Array<[keyof TrainingScore, number]> = [
-    ['位置', 2],
-    ['病性', 2],
-    ['病机', 2],
-    ['方药', 3],
-    ['思路', 1],
-  ]
-  const scores = { 位置: 0, 病性: 0, 病机: 0, 方药: 0, 思路: 0, total: 0 }
-  for (const [key, max] of dimensions) {
-    const value = Number(score[key])
-    if (!Number.isFinite(value)) throw new Error(`AI 点评缺少「${key}」分数。`)
-    scores[key] = clamp(Math.round(value * 10) / 10, 0, max)
-    if (typeof reasons[key] !== 'string' || !reasons[key].trim()) {
-      throw new Error(`AI 点评缺少「${key}」理由。`)
-    }
-  }
-  // 位置是否计分跟随医案数据里的 six_channel_verified。
-  if (!positionScored) scores.位置 = 0
-  scores.方药 = formulaScore(comparison)
-  scores.total =
-    Math.round(
-      (scores.位置 + scores.病性 + scores.病机 + scores.方药 + scores.思路) * 10,
-    ) / 10
-  const weakest = typeof data.weakest === 'string' ? data.weakest : ''
-  const weakestOptions = positionScored
-    ? ['位置', '病性', '病机', '方药', '思路']
-    : ['病性', '病机', '方药', '思路']
-  if (!weakestOptions.includes(weakest)) {
-    throw new Error('AI 点评没有指出有效的最弱项。')
-  }
-  if (typeof data.question !== 'string' || !data.question.trim()) {
-    throw new Error('AI 点评没有给出追问。')
-  }
   return {
-    scores,
-    reasons: Object.fromEntries(
-      dimensions.map(([key]) => [key, String(reasons[key]).trim()]),
-    ),
-    weakest,
-    question: data.question.trim(),
+    feedback: parseFeedback(raw, options),
     raw,
-    positionScored,
   }
 }
 
@@ -177,7 +114,7 @@ export function getCachedCritique(
     const raw = storage.getItem(cacheKey(caseId))
     if (!raw) return null
     const value = JSON.parse(raw) as TrainingCritique
-    return value && value.scores && value.reasons ? value : null
+    return value && value.feedback && value.raw ? value : null
   } catch {
     return null
   }
@@ -199,18 +136,20 @@ export async function requestTrainingCritique(
   input: TrainingCritiqueInput,
   stream: typeof streamTutorChat = streamTutorChat,
 ): Promise<TrainingCritique> {
-  const positionScored = input.item.six_channel_verified === true
   if (!input.force) {
     const cached = getCachedCritique(input.item.case_id)
-    if (cached && (cached.positionScored ?? false) === positionScored) return cached
+    if (cached) return cached
   }
   const messages: TutorChatMessage[] = [{ role: 'user', content: buildCritiquePrompt(input) }]
   const raw = await stream({
     messages,
-    systemPrompt: trainingSystemPrompt(positionScored),
+    systemPrompt: TRAIN_AI_SYSTEM_PROMPT,
     signal: input.signal,
   })
-  const critique = parseCritiqueResponse(raw, input.comparison, positionScored)
+  const critique = parseCritiqueResponse(raw, {
+    formulaNames: input.formulaNames,
+    studentText: Object.values(input.answers).filter(Boolean).join('\n'),
+  })
   saveCachedCritique(input.item.case_id, critique)
   return critique
 }
@@ -231,7 +170,7 @@ export async function requestFollowUp(
         content: [
           '只回答一句话，不要展开。',
           `原案：${formatCase(input.item)}`,
-          `针对最弱项的问题：${input.question}`,
+          `针对点评的追问：${input.question}`,
           `用户回答：${input.answer}`,
           '请定性为「对」「半对」或「偏了」，再用一句话说明为什么。',
         ].join('\n'),

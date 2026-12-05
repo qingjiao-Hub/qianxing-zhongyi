@@ -1,93 +1,23 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { AppShell } from '../components/AppShell'
+import { TrainingFeedbackCard } from '../components/TrainingFeedbackCard'
 import { IconChevronLeft, IconInfo, IconSparkle } from '../components/Icons'
 import { useTrainingData } from '../hooks/useTrainingData'
-import { TRAINING_CHANNELS, firstSentence, isSixChannelVerified, type TrainingCase } from '../lib/training'
+import { firstSentence, type TrainingCase } from '../lib/training'
 import type { TrainingRecord } from '../lib/trainingRecords'
 import { loadDrillRecords } from '../lib/drillRecords'
-import { cn } from '../lib/cn'
 
 const DIMENSIONS = ['位置', '病性', '病机', '方药', '思路'] as const
 
-function dayKey(value: string): string {
-  return value.slice(0, 10)
+function formatDuration(ms?: number): string {
+  if (!ms || ms <= 0) return '—'
+  const minutes = Math.floor(ms / 60000)
+  const seconds = Math.round((ms % 60000) / 1000)
+  return minutes > 0 ? `${minutes} 分 ${seconds} 秒` : `${seconds} 秒`
 }
 
-function average(values: number[]): number {
-  return values.length > 0 ? values.reduce((sum, value) => sum + value, 0) / values.length : 0
-}
-
-function weekKey(value: string): string {
-  const date = new Date(value)
-  const offset = (date.getDay() + 6) % 7
-  date.setDate(date.getDate() - offset)
-  return date.toISOString().slice(0, 10)
-}
-
-function Trend({ records }: { records: TrainingRecord[] }) {
-  const [mode, setMode] = useState<'day' | 'week'>('day')
-  const points = useMemo(() => {
-    const grouped = new Map<string, number[]>()
-    for (const record of records) {
-      const key = mode === 'day' ? dayKey(record.at) : weekKey(record.at)
-      const list = grouped.get(key) ?? []
-      list.push(record.score.total)
-      grouped.set(key, list)
-    }
-    return [...grouped.entries()]
-      .sort(([a], [b]) => a.localeCompare(b))
-      .slice(-14)
-      .map(([date, scores]) => ({ date, value: average(scores), count: scores.length }))
-  }, [mode, records])
-  if (points.length === 0) return null
-  const max = 10
-  return (
-    <section className="mt-3 rounded-2xl border border-paper-line/80 bg-paper-light px-4 py-4 shadow-card">
-      <div className="flex items-center justify-between gap-3">
-        <h2 className="font-serif text-[15px] font-semibold text-ink">分数趋势</h2>
-        <div className="flex gap-1 rounded-full bg-paper p-0.5">
-          {(['day', 'week'] as const).map((value) => (
-            <button
-              key={value}
-              type="button"
-              onClick={() => setMode(value)}
-              className={cn(
-                'rounded-full px-2 py-1 text-[9px]',
-                mode === value ? 'bg-cinnabar text-paper-light' : 'text-ink-faint',
-              )}
-            >
-              {value === 'day' ? '按天' : '按周'}
-            </button>
-          ))}
-        </div>
-      </div>
-      <div className="mt-4 flex h-24 items-end gap-1.5">
-        {points.map((point) => (
-          <div key={point.date} className="flex min-w-0 flex-1 flex-col items-center gap-1">
-            <span className="text-[8px] tabular-nums text-ink-faint">{point.value.toFixed(1)}</span>
-            <span
-              className="w-full rounded-t bg-cinnabar/65"
-              style={{ height: `${Math.max(4, (point.value / max) * 72)}px` }}
-              title={`${point.date} · ${point.count} 次`}
-            />
-            <span className="truncate text-[7px] text-ink-faint">{point.date.slice(5)}</span>
-          </div>
-        ))}
-      </div>
-    </section>
-  )
-}
-
-function RecordDetail({
-  record,
-  item,
-  positionScored,
-}: {
-  record: TrainingRecord
-  item?: TrainingCase
-  positionScored: boolean
-}) {
+function RecordDetail({ record, item }: { record: TrainingRecord; item?: TrainingCase }) {
   return (
     <div className="mt-3 space-y-3 border-t border-paper-line/60 pt-3 text-[11px]">
       <div className="rounded-xl bg-paper px-3 py-2">
@@ -101,23 +31,16 @@ function RecordDetail({
           ))}
         </div>
       </div>
-      <div className="grid gap-2 sm:grid-cols-2">
-        {DIMENSIONS.map((dimension) => (
-          <div key={dimension} className="rounded-xl bg-paper px-3 py-2">
-            <p className="flex items-center justify-between text-[9px] text-ink-faint">
-              <span>{dimension}{dimension === '位置' && !positionScored ? '（不计分）' : ''}</span>
-              <span className="font-medium text-ink-soft">{record.score[dimension]}</span>
-            </p>
-            <p className="mt-1 leading-relaxed text-ink-soft">{record.reasons[dimension] || '无'}</p>
-          </div>
-        ))}
-      </div>
-      {!positionScored ? (
-        <p className="text-[9px] text-ink-faint">病位暂不计分：六经标签正在重建</p>
-      ) : null}
+      <TrainingFeedbackCard feedback={record.feedback} />
       <div className="rounded-xl bg-paper px-3 py-2 leading-relaxed text-ink-soft">
         <p className="text-[9px] text-ink-faint">追问回答</p>
         <p className="mt-1">{record.reply || '未完成追问'}</p>
+      </div>
+      <div className="flex flex-wrap gap-2 text-[9px] text-ink-faint">
+        <span>{record.completed ? '已完成' : '未完成'}</span>
+        <span>{record.openBook ? '开卷' : '未开卷'}</span>
+        <span>{record.hintUsed ? '用了提示' : '未用提示'}</span>
+        <span>耗时 {formatDuration(record.durationMs)}</span>
       </div>
       {record.unsure ? <p className="text-[10px] text-ink-faint">最不确定：{record.unsure}</p> : null}
       {item ? (
@@ -137,19 +60,12 @@ export function TrainRecordsPage() {
   const [expanded, setExpanded] = useState<string | null>(null)
   const [drillExpanded, setDrillExpanded] = useState<string | null>(null)
   const drillRecords = loadDrillRecords()
-  const sixChannelVerified = data ? isSixChannelVerified(data.cases) : false
   const caseById = useMemo(
     () => new Map((data?.cases ?? []).map((item) => [item.case_id, item])),
     [data],
   )
   const openBook = records.filter((record) => record.openBook).length
   const completed = records.filter((record) => record.completed).length
-  const channelStats = TRAINING_CHANNELS.map((channel) => {
-    const scores = records
-      .filter((record) => caseById.get(record.caseId)?.six_channel === channel)
-      .map((record) => record.score.total)
-    return { channel, count: scores.length, average: average(scores) }
-  }).filter((entry) => entry.count > 0)
 
   return (
     <AppShell>
@@ -198,29 +114,9 @@ export function TrainRecordsPage() {
           </div>
         </div>
 
-        <Trend records={records} />
-
-        {channelStats.length > 0 ? (
-          <section className="mt-3 rounded-2xl border border-paper-line/80 bg-paper-light px-4 py-4 shadow-card">
-            <h2 className="font-serif text-[15px] font-semibold text-ink">
-              各六经平均分 {sixChannelVerified ? null : <span className="text-[9px] font-normal text-ink-faint">待校验</span>}
-            </h2>
-            {!sixChannelVerified ? (
-              <p className="mt-1 text-[9px] text-ink-faint">按待校验标签分组，仅供参考</p>
-            ) : null}
-            <div className="mt-2 flex flex-wrap gap-2">
-              {channelStats.map((entry) => (
-                <span key={entry.channel} className="rounded-full bg-paper-deep/60 px-2.5 py-1 text-[10px] text-ink-soft">
-                  {entry.channel} {entry.average.toFixed(1)} · {entry.count} 次
-                </span>
-              ))}
-            </div>
-          </section>
-        ) : null}
-
         <div className="mt-3 flex gap-2 rounded-xl bg-paper-deep/55 px-3 py-2 text-[10px] text-ink-faint">
           <IconInfo className="mt-0.5 h-3.5 w-3.5 shrink-0" />
-          记录保存在本机；开卷、提示和未完成均单独标记。
+          记录保存在本机；开卷、提示、耗时与是否完成均单独标记。
         </div>
 
         {drillRecords.length > 0 ? (
@@ -302,12 +198,12 @@ export function TrainRecordsPage() {
                       {!record.completed ? <span className="text-cinnabar">未完成</span> : null}
                     </span>
                   </span>
-                  <span className="shrink-0 text-right">
-                    <span className="font-serif text-[20px] text-ink">{record.score.total}</span>
-                    <span className="block text-[9px] text-ink-faint">/ {sixChannelVerified ? 10 : 8}</span>
+                  <span className="shrink-0 text-right text-[9px] text-ink-faint">
+                    <span className="block">详情</span>
+                    <span className="mt-0.5 block">{formatDuration(record.durationMs)}</span>
                   </span>
                 </button>
-                {expandedRow ? <RecordDetail record={record} item={item} positionScored={sixChannelVerified} /> : null}
+                {expandedRow ? <RecordDetail record={record} item={item} /> : null}
               </article>
             )
           })}

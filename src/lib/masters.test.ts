@@ -182,6 +182,12 @@ describe('单家视角检索', () => {
     expect(hits.every((hit) => hit.anchor.startsWith('keqin-shanghan#'))).toBe(true)
   })
 
+  it('繁体查询也按简体索引命中', async () => {
+    const hits = await searchByAuthor('keqin', '桂枝湯', 10, { fetcher: fakeFetch as typeof fetch })
+    expect(hits).toHaveLength(1)
+    expect(hits[0].bookTitle).toBe('伤寒来苏集')
+  })
+
   it('未命中返回空数组并给出未论及文案', async () => {
     const hits = await searchByAuthor('keqin', '不存在的方', 10, { fetcher: fakeFetch as typeof fetch })
     expect(hits).toEqual([])

@@ -1,6 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { compareHerbs } from './herbComparison'
-import { isSixChannelVerified, type TrainingCase } from './training'
 import {
   TRAIN_AI_CACHE_PREFIX,
   getCachedCritique,
@@ -9,6 +8,7 @@ import {
   saveCachedCritique,
   type TrainingCritique,
 } from './trainingAi'
+import type { TrainingCase } from './training'
 
 class MemoryStorage {
   data = new Map<string, string>()
@@ -38,38 +38,36 @@ const item: TrainingCase = {
   pattern: '营卫不和',
   formula: '桂枝汤',
   formula_primary: '桂枝汤',
-  original_text: '太阳中风，头痛发热，汗出恶风。',
-  clause_refs: ['shanghan#12'],
+  original_text: '太阳病，头痛发热，汗出恶风，桂枝汤主之。',
+  clause_refs: ['shanghan#13'],
   confidence: 'A',
   symptoms_text: '头痛发热汗出恶风',
   pulse: '脉浮缓',
   low_info: false,
 }
 
-const comparison = compareHerbs('桂枝 9', ['桂枝三两'])
+const comparison = compareHerbs('桂枝 9 白芍 9 甘草 6 生姜 9 大枣 4', [
+  '桂枝三两',
+  '芍药三两',
+  '甘草二两',
+  '生姜三两',
+  '大枣十二枚',
+])
 
-function validCritique(): TrainingCritique {
-  return {
-    scores: {
-      位置: 0,
-      病性: 2,
-      病机: 2,
-      方药: 3,
-      思路: 1,
-      total: 8,
-    },
-    reasons: {
-      位置: '你写了太阳',
-      病性: '你引用发热',
-      病机: '营卫不和',
-      方药: '药味齐',
-      思路: '先解表',
-    },
-    weakest: '病性',
-    question: '你为什么把病性定为寒？',
-    raw: '{}',
-  }
-}
+const feedback = [
+  '[KEEP|病机] 营卫不和 ||| 你抓住了汗出恶风这一层，营卫失和的链条成立。',
+  '[PROBLEM|推理跳|方剂] 桂枝 9 白芍 9 ||| 从营卫不和直接跳到方药，缺少“为何不用麻黄”的一步。',
+  '[SHALLOW|剂量] 甘草 6 ||| 方向对，但还没有说明甘草在方中的调和位置。',
+  '[MISSED|主证] 脉浮缓 ||| 这是区别桂枝汤与麻黄汤的关键脉象。',
+  '[NEXT] 你会先用哪一个症状把表虚与表实分开？',
+].join('\n')
+
+const validCritique = (): TrainingCritique => ({
+  feedback: parseCritiqueResponse(feedback, {
+    formulaNames: ['桂枝汤', '麻黄汤'],
+  }).feedback,
+  raw: feedback,
+})
 
 let storage: MemoryStorage
 
@@ -82,91 +80,44 @@ afterEach(() => {
   vi.unstubAllGlobals()
 })
 
-describe('训练 AI 点评', () => {
-  it('病位不计分时总分为8', () => {
-    const parsed = parseCritiqueResponse(
-      JSON.stringify({
-        scores: { 位置: 2, 病性: 2, 病机: 2, 方药: 1, 思路: 1 },
-        reasons: {
-          位置: '你写了太阳',
-          病性: '你引用发热',
-          病机: '营卫不和',
-          方药: '药味齐',
-          思路: '先解表',
-        },
-        weakest: '病性',
-        question: '你为什么把病性定为寒？',
-      }),
-      comparison,
-    )
-    expect(parsed.scores.位置).toBe(0)
-    expect(parsed.scores.方药).toBe(3)
-    expect(parsed.scores.total).toBe(8)
-    expect(parsed.weakest).toBe('病性')
-  })
-
-  it('六经已校验时病位计分，总分为10', () => {
-    const parsed = parseCritiqueResponse(
-      JSON.stringify({
-        scores: { 位置: 2, 病性: 2, 病机: 2, 方药: 3, 思路: 1 },
-        reasons: {
-          位置: '六经归属明确',
-          病性: '你引用了原文症状',
-          病机: '病机方向正确',
-          方药: '药味与比例正确',
-          思路: '思路完整',
-        },
-        weakest: '位置',
-        question: '你依据哪一句定六经？',
-      }),
-      comparison,
-      true,
-    )
-    expect(parsed.scores.位置).toBe(2)
-    expect(parsed.scores.total).toBe(10)
-    expect(parsed.positionScored).toBe(true)
-  })
-
-  it('六经校验标记跟随数据，缺失时视为未校验', () => {
-    expect(isSixChannelVerified([{ ...item, six_channel_verified: true }])).toBe(true)
-    expect(isSixChannelVerified([item])).toBe(false)
-  })
-
-  it('病位即使拿满分也不进入八分总分', () => {
-    const parsed = parseCritiqueResponse(
-      JSON.stringify({
-        scores: { 位置: 2, 病性: 2, 病机: 2, 方药: 3, 思路: 1 },
-        reasons: {
-          位置: '六经归属有讨论空间',
-          病性: '你引用了原文症状',
-          病机: '病机方向正确',
-          方药: '药味与比例正确',
-          思路: '思路完整',
-        },
-        weakest: '思路',
-        question: '你的思路依据是哪一句原文？',
-      }),
-      comparison,
-    )
-    expect(parsed.scores.位置).toBe(0)
-    expect(parsed.scores.total).toBe(8)
+describe('训练 AI 双轴点评', () => {
+  it('解析纯文本双轴反馈，不再生成分数', () => {
+    const critique = parseCritiqueResponse(feedback)
+    expect(critique.feedback.valid).toBe(true)
+    expect(critique.feedback.keep).toHaveLength(1)
+    expect(critique.feedback.problems[0].nature).toBe('推理跳')
+    expect(critique.feedback.shallow[0].dimension).toBe('剂量')
+    expect(critique.feedback.missed[0].quote).toBe('脉浮缓')
+    expect(critique.feedback.next[0].quote).toContain('？')
+    expect('scores' in critique).toBe(false)
   })
 
   it('缓存命中时不重复请求', async () => {
     const cached = validCritique()
     saveCachedCritique(item.case_id, cached, storage)
-    expect(getCachedCritique(item.case_id, storage)?.scores.total).toBe(8)
+    expect(getCachedCritique(item.case_id, storage)?.feedback.keep).toHaveLength(1)
     let calls = 0
     const stream = (async () => {
       calls += 1
-      return JSON.stringify(cached)
+      return feedback
     }) as unknown as typeof import('./tutorApi').streamTutorChat
     const result = await requestTrainingCritique(
-      { item, answers: { 位置: '太阳', 病性: '发热', 病机: '营卫不和', 方药: '桂枝 9', 思路: '解表' }, comparison },
+      {
+        item,
+        answers: { 位置: '太阳', 病性: '发热', 病机: '营卫不和', 方药: '桂枝 9', 思路: '解表' },
+        comparison,
+        formulaNames: ['桂枝汤', '麻黄汤'],
+      },
       stream,
     )
-    expect(result).toEqual(cached)
+    expect(result.feedback.keep).toHaveLength(1)
     expect(calls).toBe(0)
     expect(storage.getItem(`${TRAIN_AI_CACHE_PREFIX}${item.case_id}`)).not.toBeNull()
+  })
+
+  it('非法输出落回 KEEP 原文，不抛错', () => {
+    const critique = parseCritiqueResponse('只有一段没有标记的文字，但也要能保留。')
+    expect(critique.feedback.valid).toBe(false)
+    expect(critique.feedback.keep[0].why).toContain('没有标记')
   })
 })

@@ -1,13 +1,6 @@
-export const TRAIN_RECORDS_KEY = 'shanghan.train.records.v1'
+import { emptyFeedback, type TrainingFeedback } from './trainingFeedback'
 
-export interface TrainingScore {
-  位置: number
-  病性: number
-  病机: number
-  方药: number
-  思路: number
-  total: number
-}
+export const TRAIN_RECORDS_KEY = 'shanghan.train.records.v1'
 
 export type TrainingAnswers = {
   位置: string
@@ -20,14 +13,15 @@ export type TrainingAnswers = {
 export interface TrainingRecord {
   caseId: string
   at: string
-  score: TrainingScore
-  reasons: Record<string, string>
+  feedback: TrainingFeedback
+  feedbackRaw: string
   answers: TrainingAnswers
   reply: string
   unsure: string
   openBook: boolean
   hintUsed: boolean
   completed: boolean
+  durationMs?: number
 }
 
 type StorageLike = Pick<Storage, 'getItem' | 'setItem'>
@@ -38,14 +32,30 @@ export function loadTrainingRecords(storage: StorageLike = window.localStorage):
     if (!raw) return []
     const parsed = JSON.parse(raw)
     if (!Array.isArray(parsed)) return []
-    return parsed.filter(
-      (record): record is TrainingRecord =>
-        Boolean(record) &&
-        typeof record.caseId === 'string' &&
-        typeof record.at === 'string' &&
-        record.score &&
-        typeof record.score.total === 'number',
-    )
+    return parsed
+      .filter(
+        (record): record is Record<string, unknown> =>
+          Boolean(record) &&
+          typeof record === 'object' &&
+          typeof (record as Record<string, unknown>).caseId === 'string' &&
+          typeof (record as Record<string, unknown>).at === 'string',
+      )
+      .map((record) => ({
+        caseId: String(record.caseId),
+        at: String(record.at),
+        feedback:
+          record.feedback && typeof record.feedback === 'object'
+            ? (record.feedback as TrainingFeedback)
+            : emptyFeedback(),
+        feedbackRaw: typeof record.feedbackRaw === 'string' ? record.feedbackRaw : '',
+        answers: (record.answers as TrainingAnswers) ?? { 位置: '', 病性: '', 病机: '', 方药: '', 思路: '' },
+        reply: typeof record.reply === 'string' ? record.reply : '',
+        unsure: typeof record.unsure === 'string' ? record.unsure : '',
+        openBook: Boolean(record.openBook),
+        hintUsed: Boolean(record.hintUsed),
+        completed: Boolean(record.completed),
+        durationMs: typeof record.durationMs === 'number' ? record.durationMs : undefined,
+      }))
   } catch {
     return []
   }
@@ -71,8 +81,4 @@ export function latestRecordFor(
   caseId: string,
 ): TrainingRecord | undefined {
   return records.find((record) => record.caseId === caseId)
-}
-
-export function emptyScore(): TrainingScore {
-  return { 位置: 0, 病性: 0, 病机: 0, 方药: 0, 思路: 0, total: 0 }
 }

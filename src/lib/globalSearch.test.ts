@@ -68,6 +68,7 @@ describe('全局搜索', () => {
   it('方名精确命中优先于症状匹配', () => {
     const formulas = [formula(), formula({ formula_id: 'f-2', formula_name: '麻黄汤', key_symptoms: ['无汗而喘'] })]
     expect(matchFormula('桂枝汤', formulas)?.formula_name).toBe('桂枝汤')
+    expect(matchFormula('桂枝湯', formulas)?.formula_name).toBe('桂枝汤')
     expect(matchFormula('麻黄', formulas)?.formula_name).toBe('麻黄汤')
   })
 
