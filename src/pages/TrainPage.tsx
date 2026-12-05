@@ -14,6 +14,7 @@ import {
 import {
   IncludeBSwitch,
   IncludeLowInfoSwitch,
+  TrainingDataFallbackNotice,
   TrainingEmpty,
   TrainingHeader,
   TrainingLoading,
@@ -213,6 +214,7 @@ export function TrainPage() {
       />
 
       <main className="flex-1 px-5 pb-8">
+        <TrainingDataFallbackNotice data={data} />
         {!showingList ? (
           <>
             <div className="mt-3 flex items-center justify-between gap-3">

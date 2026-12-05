@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { AppShell } from '../components/AppShell'
 import { TrainingFeedbackCard } from '../components/TrainingFeedbackCard'
+import { TrainingDataFallbackNotice } from '../components/TrainingUI'
 import { IconChevronLeft, IconInfo, IconSparkle } from '../components/Icons'
 import { useTrainingData } from '../hooks/useTrainingData'
 import { firstSentence, type TrainingCase } from '../lib/training'
@@ -89,6 +90,7 @@ export function TrainRecordsPage() {
       </header>
 
       <main className="flex-1 px-5 pb-8">
+        <TrainingDataFallbackNotice data={data} />
         {error ? (
           <p className="mt-4 rounded-2xl border border-cinnabar/25 bg-cinnabar-soft/40 px-4 py-3 text-[11px] text-ink-soft">
             {error}

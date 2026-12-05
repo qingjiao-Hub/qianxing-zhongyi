@@ -2,6 +2,17 @@ import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { IconChevronLeft, IconSparkle } from './Icons'
 import { cn } from '../lib/cn'
+import type { TrainingData } from '../lib/training'
+
+export function TrainingDataFallbackNotice({ data }: { data: TrainingData | null }) {
+  if (!data || data.source !== 'fallback') return null
+  return (
+    <div className="mt-2 rounded-xl border border-amber/30 bg-amber-soft/60 px-3 py-2 text-[10px] leading-relaxed text-amber">
+      医案主数据加载失败，当前为旧样本（{data.cases.length} 条）。错误：
+      {data.fallbackReason || '未知原因'}
+    </div>
+  )
+}
 
 export function UnverifiedBadge() {
   return (

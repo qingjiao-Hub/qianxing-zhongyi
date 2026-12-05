@@ -1,7 +1,7 @@
 import { Link, useSearchParams } from 'react-router-dom'
 import { AppShell } from '../components/AppShell'
 import { IconChevronLeft, IconInfo } from '../components/Icons'
-import { IncludeBSwitch } from '../components/TrainingUI'
+import { IncludeBSwitch, TrainingDataFallbackNotice } from '../components/TrainingUI'
 import { useTrainingData } from '../hooks/useTrainingData'
 import { buildCrossTable, isSixChannelVerified, visibleCases } from '../lib/training'
 
@@ -47,6 +47,7 @@ export function TrainStatsPage() {
       </header>
 
       <main className="flex-1 px-5 pb-8">
+        <TrainingDataFallbackNotice data={data} />
         {error ? (
           <p className="mt-4 rounded-2xl border border-cinnabar/25 bg-cinnabar-soft/40 px-4 py-3 text-[11px] text-ink-soft">
             {error}

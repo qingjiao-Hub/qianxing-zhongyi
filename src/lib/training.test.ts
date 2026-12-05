@@ -59,6 +59,21 @@ describe('训练题库与筛选', () => {
     expect(() => normalizeV2Cases([raw])).toThrow(/source_locator/)
   })
 
+  it('无主方的医案允许 formula/formula_primary 为空', () => {
+    const { cases } = normalizeV2Cases([
+      rawCase({ case_id: 'no-formula', formula: '', formula_primary: '' }),
+    ])
+    expect(cases).toHaveLength(1)
+    expect(cases[0].formula_primary).toBe('')
+    expect(cases[0].formula).toBe('')
+  })
+
+  it('正式 v2 题库可以完整解析，不再因空方整体回退', () => {
+    const { cases } = normalizeV2Cases(casesJson)
+    expect(cases.length).toBe(723)
+    expect(cases.some((item) => item.formula_primary === '')).toBe(true)
+  })
+
   it('classic-cases 降级映射保留旧字段', () => {
     const cases = normalizeFallbackCases(
       [
@@ -115,6 +130,7 @@ describe('训练题库与筛选', () => {
       return loadTrainingData(fetcher)
     })()
     expect(fetal.source).toBe('fallback')
+    expect(fetal.fallbackReason).toContain('HTTP 404')
     expect(fetal.categoryMap).toBeNull()
     expect(fetal.cases[0].original_text).toBe('原文')
   })

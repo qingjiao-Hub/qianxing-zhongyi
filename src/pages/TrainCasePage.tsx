@@ -2,9 +2,10 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { AppShell } from '../components/AppShell'
 import { MarkdownText } from '../components/MarkdownText'
+import { TrainingDataFallbackNotice } from '../components/TrainingUI'
 import { IconArrowRight, IconBook, IconChevronLeft, IconSparkle } from '../components/Icons'
 import { useTrainingData } from '../hooks/useTrainingData'
-import { buildCaseMentorPrompt, caseSymptoms, CASE_MENTOR_SYSTEM_PROMPT } from '../lib/caseTraining'
+import { buildCaseMentorPrompt, caseSymptoms, CASE_MENTOR_SYSTEM_PROMPT, hasPrimaryFormula } from '../lib/caseTraining'
 import { stepOneView, type FormulaLexicon } from '../lib/training'
 import { streamTutorChat } from '../lib/tutorApi'
 import type { TrainingCase } from '../lib/training'
@@ -82,7 +83,7 @@ function OriginalCase({ item }: { item: TrainingCase }) {
         <div>
           <dt className="text-[9px] text-ink-faint">处方用药</dt>
           <dd className="mt-0.5 text-[12px] leading-relaxed text-ink-soft">
-            {item.formula || item.formula_primary}
+            {hasPrimaryFormula(item) ? item.formula || item.formula_primary : '原案未出方'}
           </dd>
         </div>
         <div>
@@ -151,7 +152,7 @@ export function TrainCasePage() {
     let text = ''
     try {
       await streamTutorChat({
-        messages: [{ role: 'user', content: buildCaseMentorPrompt(item, answer) }],
+        messages: [{ role: 'user', content: buildCaseMentorPrompt(item, answer, hasPrimaryFormula(item)) }],
         systemPrompt: CASE_MENTOR_SYSTEM_PROMPT,
         signal: controller.signal,
         onDelta: (delta) => {
@@ -232,6 +233,7 @@ export function TrainCasePage() {
       </header>
 
       <main className="min-h-0 flex-1 overflow-y-auto px-4 pb-8 pt-3">
+        <TrainingDataFallbackNotice data={data} />
         <div className="space-y-3">
           <SymptomsCard item={item} lexicon={data.lexicon} blind={mode === 'train'} />
 

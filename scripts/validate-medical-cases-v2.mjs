@@ -43,6 +43,12 @@ const REQUIRED = [
   'pattern', 'outcome', 'pitfall', 'original_text',
   'confidence', 'symptoms_text', 'pulse', 'six_channel_source',
 ]
+// 与 src/lib/training.ts 的 REQUIRED_FIELDS 保持一致；formula_primary 允许为空。
+const FRONTEND_REQUIRED = [
+  'case_id', 'source_book', 'source_volume', 'source_chapter', 'category_l1',
+  'source_locator', 'six_channel', 'chief_complaint', 'four_diagnoses',
+  'pattern', 'original_text', 'confidence',
+]
 const FOUR = ['inspection', 'auscultation_olfaction', 'inquiry', 'palpation']
 const SIX = new Set(['太阳', '阳明', '少阳', '太阴', '少阴', '厥阴', '未归'])
 
@@ -56,6 +62,15 @@ for (const c of cases) {
   for (const key of REQUIRED) {
     if (typeof c[key] !== 'string' || !c[key].trim()) {
       fail(`${c.case_id ?? '?'} 字段 ${key} 为空`)
+    }
+  }
+  for (const key of FRONTEND_REQUIRED) {
+    if (key === 'four_diagnoses') {
+      if (!c.four_diagnoses || typeof c.four_diagnoses !== 'object') {
+        fail(`${c.case_id ?? '?'} 前端 REQUIRED_FIELDS 为空: four_diagnoses`)
+      }
+    } else if (typeof c[key] !== 'string' || !c[key].trim()) {
+      fail(`${c.case_id ?? '?'} 前端 REQUIRED_FIELDS 为空: ${key}`)
     }
   }
   const fd = c.four_diagnoses

@@ -33,7 +33,15 @@ export function caseSymptoms(item: TrainingCase): {
   }
 }
 
-export function buildCaseMentorPrompt(item: TrainingCase, answer: string): string {
+export function hasPrimaryFormula(item: TrainingCase): boolean {
+  return Boolean(item.formula_primary.trim())
+}
+
+export function buildCaseMentorPrompt(
+  item: TrainingCase,
+  answer: string,
+  originalHasFormula = hasPrimaryFormula(item),
+): string {
   return [
     '请以带教老师的身份评价徒弟对这则医案的诊断与处方。',
     '【医案】',
@@ -44,10 +52,12 @@ export function buildCaseMentorPrompt(item: TrainingCase, answer: string): strin
     `脉象：${item.pulse}`,
     '【原案答案，仅供你评价，不要直接替徒弟重写】',
     `辨证：${item.pattern}`,
-    `用方：${item.formula || item.formula_primary}`,
+    `用方：${originalHasFormula ? item.formula || item.formula_primary : '原案未出方'}`,
     `结局：${item.outcome || '原文未载'}`,
     '【徒弟的诊断与处方】',
     answer || '（未填写）',
-    '请指出：哪些判断有依据，哪些地方依据不足或推理跳跃，处方用药是否对得上，下一次应该从哪一步入手。',
+    originalHasFormula
+      ? '本案原案有方。请按原有逻辑评价辨证、处方用药与思路；可以指出方药/剂量是否与病机相符。'
+      : '本案原案未出方（originalHasFormula=false）。不得批评学生「方剂/剂量」缺失；如果学生写了处方，只评价「治法方向是否与原案一致」，不要与原案方名或具体药物逐味比对；重点评价诊断、病机、治法与思路。',
   ].join('\n')
 }

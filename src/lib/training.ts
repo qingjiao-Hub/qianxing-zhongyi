@@ -67,6 +67,7 @@ export interface TrainingData {
   categoryMap: Record<string, string> | null
   lexicon: FormulaLexicon | null
   source: 'v2' | 'fallback'
+  fallbackReason?: string
 }
 
 const REQUIRED_FIELDS: Array<keyof TrainingCase> = [
@@ -80,7 +81,6 @@ const REQUIRED_FIELDS: Array<keyof TrainingCase> = [
   'chief_complaint',
   'four_diagnoses',
   'pattern',
-  'formula_primary',
   'original_text',
   'confidence',
 ]
@@ -139,8 +139,14 @@ export function normalizeV2Cases(input: unknown): { cases: TrainingCase[]; missi
       chief_complaint: asText(record.chief_complaint, 'chief_complaint', caseId),
       four_diagnoses: asDiagnoses(record.four_diagnoses, caseId),
       pattern: asText(record.pattern, 'pattern', caseId),
-      formula: typeof record.formula === 'string' ? record.formula : asText(record.formula_primary, 'formula_primary', caseId),
-      formula_primary: asText(record.formula_primary, 'formula_primary', caseId),
+      formula:
+        typeof record.formula === 'string'
+          ? record.formula.trim()
+          : typeof record.formula_primary === 'string'
+            ? record.formula_primary.trim()
+            : '',
+      formula_primary:
+        typeof record.formula_primary === 'string' ? record.formula_primary.trim() : '',
       original_text: asText(record.original_text, 'original_text', caseId),
       clause_refs: clauses,
       confidence,
@@ -291,17 +297,20 @@ export async function loadTrainingData(
       lexicon = null
     }
 
+    let fallbackReason = ''
     try {
       const raw = await fetchJson(fetcher, dataUrl('medical-cases-v2.json'), noStore)
       return { cases: normalizeV2Cases(raw).cases, categoryMap, lexicon, source: 'v2' as const }
-    } catch {
-      const raw = await fetchJson(fetcher, dataUrl('classic-cases.json'), noStore)
-      return {
-        cases: normalizeFallbackCases(raw, categoryMap),
-        categoryMap,
-        lexicon,
-        source: 'fallback' as const,
-      }
+    } catch (reason) {
+      fallbackReason = reason instanceof Error ? reason.message : '医案主数据加载失败'
+    }
+    const raw = await fetchJson(fetcher, dataUrl('classic-cases.json'), noStore)
+    return {
+      cases: normalizeFallbackCases(raw, categoryMap),
+      categoryMap,
+      lexicon,
+      source: 'fallback' as const,
+      fallbackReason,
     }
   })()
   try {
