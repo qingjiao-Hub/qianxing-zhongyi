@@ -32,7 +32,6 @@ import {
   visibleCases,
   type TrainingCase,
 } from '../lib/training'
-import { loadTrainingRecords } from '../lib/trainingRecords'
 import { buildFormulaPairs } from '../lib/pairTraining'
 import { buildPatternDrills, buildSymptomDrills } from '../lib/drills'
 import { loadFormulas } from '../utils/ragMatcher'
@@ -53,9 +52,18 @@ function queueLink(cases: TrainingCase[], includeB: boolean, includeLowInfo = fa
   if (!first) return '/train'
   const params = new URLSearchParams()
   params.set('queue', selected.map((item) => item.case_id).join(','))
+  params.set('mode', 'train')
   if (includeB) params.set('b', '1')
   if (includeLowInfo) params.set('low', '1')
   return `/train/case/${encodeURIComponent(first.case_id)}?${params.toString()}`
+}
+
+function caseHref(item: TrainingCase, mode: 'read' | 'train', includeB: boolean, includeLowInfo: boolean): string {
+  const params = new URLSearchParams()
+  params.set('mode', mode)
+  if (includeB) params.set('b', '1')
+  if (includeLowInfo) params.set('low', '1')
+  return `/train/case/${encodeURIComponent(item.case_id)}?${params.toString()}`
 }
 
 function ScopeNote({ count, includeB }: { count: number; includeB: boolean }) {
@@ -73,8 +81,8 @@ export function TrainPage() {
   const [pairCount, setPairCount] = useState(0)
   const [symptomCount, setSymptomCount] = useState(0)
   const [patternCount, setPatternCount] = useState(0)
-  const includeB = params.get('b') === '1'
-  const includeLowInfo = params.get('low') === '1'
+  const includeB = params.get('b') !== '0'
+  const includeLowInfo = params.get('low') !== '0'
   const view = params.get('view') ?? ''
   const book = params.get('book') ?? ''
   const category = params.get('category') ?? ''
@@ -122,8 +130,8 @@ export function TrainPage() {
     setParams(queryWith(params, updates))
   }
 
-  const toggleB = (next: boolean) => go({ b: next ? '1' : null })
-  const toggleLowInfo = (next: boolean) => go({ low: next ? '1' : null })
+  const toggleB = (next: boolean) => go({ b: next ? '1' : '0' })
+  const toggleLowInfo = (next: boolean) => go({ low: next ? '1' : '0' })
   const backTo = book || category || view === 'list' ? '/train' : null
 
   if (!data && !error) {
@@ -214,9 +222,7 @@ export function TrainPage() {
                 onClick={() => {
                   const item = randomCases(visible, 1)[0]
                   if (item) {
-                    navigate(
-                      `/train/case/${encodeURIComponent(item.case_id)}${includeB ? '?b=1' : ''}${includeB && includeLowInfo ? '&low=1' : includeLowInfo ? '?low=1' : ''}`,
-                    )
+                    navigate(caseHref(item, 'train', includeB, includeLowInfo))
                   }
                 }}
                 className="inline-flex min-h-9 items-center gap-1.5 rounded-full bg-cinnabar px-3.5 text-[11px] font-medium text-paper-light shadow-seal"
@@ -228,6 +234,13 @@ export function TrainPage() {
             <div className="mt-2">
               <IncludeLowInfoSwitch checked={includeLowInfo} onChange={toggleLowInfo} />
             </div>
+            <Link
+              to={`/train?view=list${includeB ? '&b=1' : '&b=0'}${includeLowInfo ? '&low=1' : '&low=0'}`}
+              className="mt-2 flex items-center justify-between rounded-xl border border-cinnabar/20 bg-cinnabar-soft/30 px-3 py-2 text-[10px] text-cinnabar"
+            >
+              <span>查看全部医案 · 阅读或训练</span>
+              <span>{visible.length} 案</span>
+            </Link>
 
             <section className="mt-4 rounded-2xl border border-paper-line/80 bg-paper-light px-4 py-4 shadow-card">
               <div className="flex items-center gap-2">
@@ -386,7 +399,7 @@ export function TrainPage() {
               })
             }
             onStart={(item) =>
-              navigate(`/train/case/${encodeURIComponent(item.case_id)}${includeB ? '?b=1' : ''}`)
+              navigate(caseHref(item, 'train', includeB, includeLowInfo))
             }
             queueHref={(items, includeBValue) => queueLink(items, includeBValue, includeLowInfo)}
           />
@@ -406,7 +419,9 @@ export function TrainPage() {
             onFilter={(key, value) => go({ [key]: value || null, view: null })}
             onToggleB={toggleB}
             onToggleLowInfo={toggleLowInfo}
-            onOpen={(item) => navigate(`/train/case/${encodeURIComponent(item.case_id)}${includeB ? '?b=1' : ''}`)}
+            onOpen={(item, mode) =>
+              navigate(caseHref(item, mode, includeB, includeLowInfo))
+            }
             queueHref={(items) => queueLink(items, includeB, includeLowInfo)}
           />
         )}
@@ -526,10 +541,9 @@ function CaseList({
   onFilter: (key: string, value: string) => void
   onToggleB: (next: boolean) => void
   onToggleLowInfo: (next: boolean) => void
-  onOpen: (item: TrainingCase) => void
+  onOpen: (item: TrainingCase, mode: 'read' | 'train') => void
   queueHref: (cases: TrainingCase[]) => string
 }) {
-  const practiced = new Set(loadTrainingRecords().map((record) => record.caseId))
   return (
     <>
       <div className="mt-3 rounded-2xl border border-paper-line/80 bg-paper-light px-3.5 py-3 shadow-card">
@@ -583,7 +597,7 @@ function CaseList({
         <button
           type="button"
           disabled={cases.length === 0}
-          onClick={() => cases[0] && onOpen(cases[0])}
+          onClick={() => cases[0] && onOpen(cases[0], 'train')}
           className="inline-flex min-h-9 flex-1 items-center justify-center gap-1 rounded-full bg-cinnabar px-3 text-[11px] font-medium text-paper-light disabled:opacity-40"
         >
           <IconScroll className="h-3.5 w-3.5" />
@@ -605,32 +619,42 @@ function CaseList({
           <TrainingEmpty title="没有匹配的医案" detail="可以再放宽一个筛选条件。" />
         ) : null}
         {cases.map((item, index) => (
-          <button
+          <div
             key={item.case_id}
-            type="button"
-            onClick={() => onOpen(item)}
-            className="flex w-full items-start gap-3 rounded-2xl border border-paper-line/80 bg-paper-light px-3.5 py-3 text-left shadow-card transition active:scale-[0.995]"
+            className="flex items-stretch gap-2 rounded-2xl border border-paper-line/80 bg-paper-light p-2 shadow-card"
           >
-            <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-paper-deep/70 font-serif text-[11px] text-ink-soft">
-              {String(index + 1).padStart(2, '0')}
-            </span>
-            <span className="min-w-0 flex-1">
-              <span className="line-clamp-2 block font-serif text-[14px] leading-snug text-ink">
-                {firstSentence(item.chief_complaint)}
+            <button
+              type="button"
+              onClick={() => onOpen(item, 'read')}
+              className="flex min-w-0 flex-1 items-start gap-3 rounded-xl px-1.5 py-1 text-left transition active:scale-[0.995]"
+            >
+              <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-paper-deep/70 font-serif text-[11px] text-ink-soft">
+                {String(index + 1).padStart(2, '0')}
               </span>
-              <span className="mt-1 flex flex-wrap items-center gap-1.5 text-[9px] text-ink-faint">
-                <span className="rounded-full bg-paper-deep/60 px-1.5 py-0.5 text-ink-soft">
-                  {item.six_channel}
+              <span className="min-w-0 flex-1">
+                <span className="line-clamp-2 block font-serif text-[14px] leading-snug text-ink">
+                  {firstSentence(item.chief_complaint)}
                 </span>
-                <span>{item.source_book} · {item.source_chapter}</span>
-                {practiced.has(item.case_id) ? <span className="text-jade">已练</span> : null}
+                <span className="mt-1 flex flex-wrap items-center gap-1.5 text-[9px] text-ink-faint">
+                  <span className="rounded-full bg-paper-deep/60 px-1.5 py-0.5 text-ink-soft">
+                    {item.six_channel}
+                  </span>
+                  <span>{item.source_book} · {item.source_chapter}</span>
+                  {item.confidence === 'B' ? <UnverifiedBadge /> : null}
+                </span>
               </span>
-            </span>
-            <span className="flex shrink-0 flex-col items-end gap-1">
-              {item.confidence === 'B' ? <UnverifiedBadge /> : null}
-              <IconChevronRight className="h-3.5 w-3.5 text-ink-faint" />
-            </span>
-          </button>
+            </button>
+            <div className="flex shrink-0 flex-col justify-center gap-1">
+              <button
+                type="button"
+                onClick={() => onOpen(item, 'train')}
+                className="min-h-7 rounded-full bg-cinnabar px-2.5 text-[9px] text-paper-light"
+              >
+                训练
+              </button>
+              <span className="text-center text-[8px] text-ink-faint">点左侧阅读</span>
+            </div>
+          </div>
         ))}
       </div>
       {book || chapter ? (
