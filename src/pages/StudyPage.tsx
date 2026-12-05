@@ -165,6 +165,24 @@ export function StudyPage() {
         </Link>
 
         <Link
+          to="/study/formulas"
+          className="mt-3 flex items-center justify-between gap-3 rounded-2xl border border-cinnabar/20 bg-cinnabar-soft/35 px-4 py-3.5 text-left shadow-card transition active:scale-[0.995]"
+        >
+          <span className="flex min-w-0 items-center gap-3">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-cinnabar text-paper-light">
+              <IconBooks className="h-4 w-4" />
+            </span>
+            <span className="min-w-0">
+              <span className="block font-serif text-[15px] font-semibold text-ink">方剂作用</span>
+              <span className="mt-0.5 block truncate text-[10px] text-ink-faint">
+                113 首 · 能治什么、加减方归入原方、原文在哪
+              </span>
+            </span>
+          </span>
+          <IconArrowRight className="h-4 w-4 shrink-0 text-cinnabar" />
+        </Link>
+
+        <Link
           to="/train"
           className="mt-3 flex items-center justify-between gap-3 rounded-2xl border border-amber/25 bg-amber-soft/55 px-4 py-3.5 text-left shadow-card transition active:scale-[0.995]"
         >

@@ -1,0 +1,117 @@
+import { Link, useParams } from 'react-router-dom'
+import { AppShell } from '../components/AppShell'
+import { IconChevronLeft } from '../components/Icons'
+import {
+  findFormula,
+  formulaSourceLabel,
+  formulaSourceLink,
+  type FormulaSource,
+} from '../lib/formulaClaims'
+
+function SourceRow({ source }: { source: FormulaSource }) {
+  const link = formulaSourceLink(source)
+  const body = (
+    <>
+      <span className="rounded-full bg-paper-deep/60 px-1.5 py-0.5 text-[8px] text-ink-soft">
+        {formulaSourceLabel(source)}
+      </span>
+      <span className="min-w-0 flex-1">
+        <span className="block truncate text-[10px] text-ink-soft">
+          {source.book}
+          {source.author ? ` · ${source.author}` : ''}
+          {source.variant ? ` · ${source.variant}` : source.formula ? ` · ${source.formula}` : ''}
+        </span>
+        {source.quote ? (
+          <span className="mt-0.5 line-clamp-2 block font-serif text-[10px] leading-relaxed text-ink-faint">
+            {source.quote}
+          </span>
+        ) : null}
+      </span>
+      {link ? <span className="shrink-0 text-[9px] text-cinnabar">原文</span> : null}
+    </>
+  )
+  return link ? (
+    <Link
+      to={link}
+      className="flex items-start gap-2 rounded-xl border border-paper-line/60 bg-paper px-2.5 py-2"
+    >
+      {body}
+    </Link>
+  ) : (
+    <div className="flex items-start gap-2 rounded-xl border border-paper-line/60 bg-paper px-2.5 py-2">
+      {body}
+    </div>
+  )
+}
+
+export function FormulaDetailPage() {
+  const { formulaName = '' } = useParams()
+  const formula = findFormula(formulaName)
+
+  if (!formula) {
+    return (
+      <AppShell showNav={false}>
+        <p className="m-10 text-center text-[11px] text-ink">没有找到这首方剂</p>
+        <Link to="/study/formulas" className="block text-center text-[11px] text-cinnabar">
+          返回方剂列表
+        </Link>
+      </AppShell>
+    )
+  }
+
+  return (
+    <AppShell showNav={false}>
+      <header className="shrink-0 border-b border-paper-line/60 px-4 pb-3 pt-4">
+        <div className="flex items-center gap-2">
+          <Link
+            to="/study/formulas"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-paper-line/80 bg-paper-light text-ink-soft"
+            aria-label="返回方剂列表"
+          >
+            <IconChevronLeft className="h-4 w-4" />
+          </Link>
+          <div className="min-w-0 flex-1">
+            <p className="text-[9px] tracking-[0.22em] text-ink-faint">FORMULA ACTIONS</p>
+            <h1 className="mt-0.5 font-serif text-[20px] font-semibold text-ink">{formula.name}</h1>
+          </div>
+        </div>
+        <p className="mt-2 line-clamp-2 text-[10px] leading-relaxed text-ink-faint">
+          组成：{formula.ingredients.join(' · ') || '原方组成未载'}
+        </p>
+        <p className="mt-1 text-[10px] text-ink-faint">
+          {formula.claims.length} 条主治 · 加减方也归入本方
+        </p>
+      </header>
+
+      <main className="flex-1 px-4 pb-8 pt-3">
+        {formula.claims.length === 0 ? (
+          <p className="mt-10 text-center text-[11px] text-ink-faint">
+            这首方暂时没有可回溯的主治记录。
+          </p>
+        ) : (
+          <div className="space-y-2">
+            {formula.claims.map((claim, index) => (
+              <details
+                key={claim.target}
+                open={index < 3}
+                className="rounded-2xl border border-paper-line/80 bg-paper-light px-4 py-3 shadow-card"
+              >
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-2">
+                  <span className="font-serif text-[13px] font-medium text-ink">{claim.target}</span>
+                  <span className="shrink-0 rounded-full bg-amber-soft px-1.5 py-0.5 text-[9px] text-amber">
+                    {claim.sources.length} 个来源
+                  </span>
+                </summary>
+                <div className="mt-2 space-y-1.5 border-t border-paper-line/50 pt-2">
+                  {claim.sources.map((source, sourceIndex) => (
+                    <SourceRow key={`${claim.target}-${sourceIndex}-${source.book}`} source={source} />
+                  ))}
+                </div>
+              </details>
+            ))}
+          </div>
+        )}
+      </main>
+    </AppShell>
+  )
+}
