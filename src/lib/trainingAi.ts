@@ -1,4 +1,5 @@
 import type { HerbComparison } from './herbComparison'
+import { SOURCE_LAYER_RULES } from '../config/aiPrompt'
 import { streamTutorChat, type TutorChatMessage } from './tutorApi'
 import type { TrainingCase } from './training'
 import type { TrainingAnswers } from './trainingRecords'
@@ -34,7 +35,8 @@ export const TRAIN_AI_SYSTEM_PROMPT = `你是一位严格的中医经典训练�
 性质只能取：依据不足 / 概念混 / 推理跳。
 分类标准：依据不足 = 结论没错但无原文/症状支撑，或引错依据；概念混 = 把两个不同中医概念混为一谈（如表虚当阳虚）；推理跳 = 结论凭空出现，中间缺一环；不到位 = 方向对，但只说到表层，没到能定方的精度。
 规则：KEEP 至少 1 条；NEXT 至少 1 条；PROBLEM / SHALLOW / MISSED 必须给维度；每类最多 3 条；全文不超过 320 字。
-引用必须是学生原句，不得改写；不得编造古籍原文；NEXT 不得出现方名与证型名。`
+${SOURCE_LAYER_RULES}
+引用必须是学生原句，不得改写；NEXT 不得出现方名与证型名。`
 
 function formatCase(item: TrainingCase): string {
   const four = [
@@ -177,7 +179,7 @@ export async function requestFollowUp(
       },
     ],
     systemPrompt:
-      '你是严格的中医经典训练点评官。只输出一句话，先给「对/半对/偏了」，再说明一句理由。不要编造古籍原文，不要追问。',
+      '你是严格的中医经典训练点评官。只输出一句话，先给「对/半对/偏了」，再说明一句理由。来源层级按系统规则。',
     signal: input.signal,
   })
   return raw.trim()

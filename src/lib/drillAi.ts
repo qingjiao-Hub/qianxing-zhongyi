@@ -5,7 +5,7 @@ export const DRILL_AI_CACHE_PREFIX = 'shanghan.drill.ai.v1.'
 export const DRILL_AI_TIMEOUT_MS = 20_000
 export const DRILL_SYSTEM_PROMPT = `你是严格的中医经典训练判定官。禁止使用「有道理」「思路清晰」「也不错」等空泛肯定。
 判「成立」必须给出经典依据或完整医理链条；给不出就判「待考」，并说明缺什么。任何判定都必须带追问。
-总字数不超过220字，固定行结构不能合并、不能增删。不要编造古籍原文。`
+总字数不超过220字，固定行结构不能合并、不能增删。不确定时标明来源层级，不要把通行认识冒充经典原文。`
 
 function symptomPrompt(drill: SymptomDrill, answer: string): string {
   return [

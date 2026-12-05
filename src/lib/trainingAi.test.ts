@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { compareHerbs } from './herbComparison'
 import {
   TRAIN_AI_CACHE_PREFIX,
+  TRAIN_AI_SYSTEM_PROMPT,
   getCachedCritique,
   parseCritiqueResponse,
   requestTrainingCritique,
@@ -81,6 +82,13 @@ afterEach(() => {
 })
 
 describe('训练 AI 双轴点评', () => {
+  it('prompt 允许通行认识，但要求标注来源层级', () => {
+    expect(TRAIN_AI_SYSTEM_PROMPT).toContain('【通行认识】')
+    expect(TRAIN_AI_SYSTEM_PROMPT).toContain('允许在没有 ① 的情况下')
+    expect(TRAIN_AI_SYSTEM_PROMPT).not.toContain('严禁瞎编')
+    expect(TRAIN_AI_SYSTEM_PROMPT).not.toContain('绝不能编造')
+  })
+
   it('解析纯文本双轴反馈，不再生成分数', () => {
     const critique = parseCritiqueResponse(feedback)
     expect(critique.feedback.valid).toBe(true)

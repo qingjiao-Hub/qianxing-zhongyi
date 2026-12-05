@@ -15,7 +15,11 @@ describe('AI 导师 System Prompt', () => {
     expect(TCM_TUTOR_SYSTEM_PROMPT).toContain('### 【方义拆解】')
     expect(TCM_TUTOR_SYSTEM_PROMPT).toContain('君臣佐使')
     expect(TCM_TUTOR_SYSTEM_PROMPT).toContain('本草原文')
-    expect(TCM_TUTOR_SYSTEM_PROMPT).toContain('绝不能编造古籍原话')
+    expect(TCM_TUTOR_SYSTEM_PROMPT).toContain('【通行认识】')
+    expect(TCM_TUTOR_SYSTEM_PROMPT).toContain('【网络】')
+    expect(TCM_TUTOR_SYSTEM_PROMPT).toContain('允许在没有 ① 的情况下')
+    expect(TCM_TUTOR_SYSTEM_PROMPT).not.toContain('严禁瞎编')
+    expect(TCM_TUTOR_SYSTEM_PROMPT).not.toContain('绝不能编造')
   })
 
   it('三种视角生成不同的 System Prompt', () => {

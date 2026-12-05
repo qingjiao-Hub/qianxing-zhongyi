@@ -8,6 +8,13 @@ import {
 } from '../config/aiPrompt'
 import { streamTutorChat } from '../lib/tutorApi'
 import {
+  buildWebSearchContext,
+  fetchWebSearch,
+  getCachedWebSearch,
+  saveWebSearchCache,
+  type WebSearchResult,
+} from '../lib/websearch'
+import {
   buildClassicContext,
   loadClassicIndex,
   searchClassics,
@@ -28,8 +35,15 @@ interface ChatMessage {
   id: number
   role: 'user' | 'assistant'
   content: string
+  /** 本条回答对应的本次提问，用于联网检索。 */
+  question?: string
   /** 本条回答检索到的典籍原文，渲染在回答下方，可点击跳转阅读器。 */
   references?: ClassicHit[]
+  web?: {
+    results: WebSearchResult[]
+    answer: string
+    error?: string
+  }
 }
 
 const QUICK_QUESTIONS = ['解释本条', '历代医家争议', '系统论打比方']
@@ -83,6 +97,24 @@ function ClassicReferences({ hits }: { hits: ClassicHit[] }) {
   )
 }
 
+function WebSearchSources({ results }: { results: WebSearchResult[] }) {
+  return (
+    <div className="mt-2.5 rounded-xl border border-amber/25 bg-amber-soft/35 px-3 py-2">
+      <p className="text-[9px] font-medium text-amber">【网络检索 · 未经核对】</p>
+      <div className="mt-1.5 space-y-1">
+        {results.map((result) => (
+          <p key={result.url} className="text-[9px] leading-relaxed text-ink-faint">
+            · <a href={result.url} target="_blank" rel="noreferrer" className="underline underline-offset-2">
+              {result.title || result.url}
+            </a>
+            （来源：{result.url}）⚠ 非经典原文
+          </p>
+        ))}
+      </div>
+    </div>
+  )
+}
+
 export function TutorPage() {
   const { currentBook } = useBooks()
   const [perspective, setPerspective] = useState<TutorPerspective>('integrated')
@@ -90,8 +122,10 @@ export function TutorPage() {
   const [input, setInput] = useState('')
   const [thinking, setThinking] = useState(false)
   const [streamingId, setStreamingId] = useState<number | null>(null)
+  const [webLoadingId, setWebLoadingId] = useState<number | null>(null)
   const messageId = useRef(0)
   const abortRef = useRef<AbortController | null>(null)
+  const webAbortRef = useRef<AbortController | null>(null)
   const bottomRef = useRef<HTMLDivElement>(null)
   const textareaRef = useRef<HTMLTextAreaElement>(null)
   const [searchParams, setSearchParams] = useSearchParams()
@@ -120,6 +154,7 @@ export function TutorPage() {
   useEffect(
     () => () => {
       abortRef.current?.abort()
+      webAbortRef.current?.abort()
     },
     [],
   )
@@ -178,6 +213,7 @@ export function TutorPage() {
             id: assistantId,
             role: 'assistant',
             content: answer,
+            question: content,
             references: classicHits.length > 0 ? classicHits : undefined,
           },
         ])
@@ -214,6 +250,7 @@ export function TutorPage() {
               id: assistantId,
               role: 'assistant',
               content: `> 请求失败：${message}`,
+              question: content,
             },
           ])
         } else {
@@ -228,6 +265,82 @@ export function TutorPage() {
         setThinking(false)
         setStreamingId(null)
       })
+  }
+
+  const runWebSearch = async (message: ChatMessage) => {
+    const query = message.question?.trim()
+    if (!query || webLoadingId !== null) return
+    setWebLoadingId(message.id)
+    setMessages((previous) =>
+      previous.map((item) =>
+        item.id === message.id ? { ...item, web: { results: [], answer: '' } } : item,
+      ),
+    )
+    try {
+      let results = getCachedWebSearch(query)
+      if (!results) {
+        const response = await fetchWebSearch(query)
+        results = response.results
+        if (response.error || results.length === 0) {
+          if (!response.error) saveWebSearchCache(query, [])
+          setMessages((previous) =>
+            previous.map((item) =>
+              item.id === message.id
+                ? { ...item, web: { results: [], answer: '', error: '未检索到相关内容' } }
+                : item,
+            ),
+          )
+          return
+        }
+        saveWebSearchCache(query, results)
+      }
+      if (results.length === 0) {
+        setMessages((previous) =>
+          previous.map((item) =>
+            item.id === message.id
+              ? { ...item, web: { results: [], answer: '', error: '未检索到相关内容' } }
+              : item,
+          ),
+        )
+        return
+      }
+
+      setMessages((previous) =>
+        previous.map((item) =>
+          item.id === message.id
+            ? { ...item, web: { results: results ?? [], answer: '' } }
+            : item,
+        ),
+      )
+      const controller = new AbortController()
+      webAbortRef.current?.abort()
+      webAbortRef.current = controller
+      let answer = ''
+      await streamTutorChat({
+        messages: [{ role: 'user', content: query }],
+        systemPrompt: buildTutorSystemPrompt(perspective),
+        context: buildWebSearchContext(results),
+        signal: controller.signal,
+        onDelta: (delta) => {
+          answer += delta
+          setMessages((previous) =>
+            previous.map((item) =>
+              item.id === message.id ? { ...item, web: { results: results ?? [], answer } } : item,
+            ),
+          )
+        },
+      })
+    } catch {
+      setMessages((previous) =>
+        previous.map((item) =>
+          item.id === message.id
+            ? { ...item, web: { results: item.web?.results ?? [], answer: '', error: '未检索到相关内容' } }
+            : item,
+        ),
+      )
+    } finally {
+      setWebLoadingId(null)
+    }
   }
 
   // 从「医案还原」带着问题进入时，自动发起一次复盘提问，并把 q 从地址栏去掉。
@@ -332,6 +445,35 @@ export function TutorPage() {
                       <span className="ml-0.5 inline-block h-3.5 w-1 animate-pulse bg-cinnabar align-middle" />
                     ) : null}
                     <ClassicReferences hits={message.references ?? []} />
+                    {message.role === 'assistant' && message.content && streamingId !== message.id ? (
+                      <div className="mt-2.5 border-t border-paper-line/60 pt-2">
+                        {!message.web?.answer && !message.web?.error ? (
+                          <button
+                            type="button"
+                            onClick={() => void runWebSearch(message)}
+                            disabled={webLoadingId !== null}
+                            className="rounded-full border border-cinnabar/25 bg-cinnabar-soft/35 px-3 py-1.5 text-[10px] text-cinnabar disabled:opacity-50"
+                          >
+                            {webLoadingId === message.id ? '正在检索…' : '联网查一下'}
+                          </button>
+                        ) : null}
+                        {message.web?.error ? (
+                          <p className="text-[10px] text-ink-faint">未检索到相关内容</p>
+                        ) : null}
+                        {message.web?.answer ? (
+                          <>
+                            <p className="text-[9px] font-medium text-cinnabar">结合网络检索的回答</p>
+                            <div className="mt-1 text-[11px] leading-relaxed text-ink-soft">
+                              <MarkdownText text={message.web.answer} />
+                              {webLoadingId === message.id ? (
+                                <span className="ml-0.5 inline-block h-3 w-1 animate-pulse bg-cinnabar align-middle" />
+                              ) : null}
+                            </div>
+                            <WebSearchSources results={message.web.results} />
+                          </>
+                        ) : null}
+                      </div>
+                    ) : null}
                   </div>
                 </div>
               ),
