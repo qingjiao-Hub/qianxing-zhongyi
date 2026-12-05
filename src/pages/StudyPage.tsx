@@ -5,7 +5,6 @@ import { useStudy } from '../context/StudyContext'
 import { findCurrentChapterIndex } from '../lib/chapterPlan'
 import { saveChallengeSession } from '../lib/challengeStorage'
 import { loadMasters } from '../lib/masters'
-import { ORIGINAL_BOOK_IDS, originalBookMeta } from '../lib/originalLinks'
 import { AppShell } from '../components/AppShell'
 import { ChallengeConfigDialog, type ChallengeOptions } from '../components/ChallengeConfigDialog'
 import { SettingsButton } from '../components/SettingsButton'
@@ -53,20 +52,6 @@ export function StudyPage() {
   const eligible = currentBook.clauses.filter((clause) => {
     const mastery = progress.items[clause.id]?.mastery
     return mastery === 'familiar' || mastery === 'fuzzy'
-  })
-  // 四部原典入口：直接进典籍库对应原书目录。
-  const originals = ORIGINAL_BOOK_IDS.flatMap((id) => {
-    const meta = originalBookMeta(id)
-    if (!meta) return []
-    return [
-      {
-        id,
-        name: meta.name,
-        sections: meta.sections,
-        paragraphs: meta.paragraphs,
-        unit: meta.key === 'shennong' ? '品' : '篇',
-      },
-    ]
   })
 
   const startChallenge = (options: ChallengeOptions) => {
@@ -196,41 +181,6 @@ export function StudyPage() {
           </span>
           <IconArrowRight className="h-4 w-4 shrink-0 text-cinnabar" />
         </Link>
-
-        <section className="mt-3 rounded-2xl border border-paper-line/80 bg-paper-light px-4 py-3.5 shadow-card">
-          <div className="flex items-center justify-between gap-2">
-            <span className="flex items-center gap-3">
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-ink/80 text-paper-light">
-                <IconBook className="h-4 w-4" />
-              </span>
-              <span className="min-w-0">
-                <span className="block font-serif text-[15px] font-semibold text-ink">四部原典</span>
-                <span className="mt-0.5 block truncate text-[10px] text-ink-faint">
-                  白文原书 · 条文可反查药物与方剂
-                </span>
-              </span>
-            </span>
-            <Link to="/classics" className="shrink-0 text-[9px] text-cinnabar">
-              典籍库 ›
-            </Link>
-          </div>
-          <div className="mt-2 grid grid-cols-2 gap-1.5">
-            {originals.map((entry) => (
-              <Link
-                key={entry.id}
-                to={`/classics/${entry.id}`}
-                className="rounded-xl border border-paper-line/60 bg-paper px-2.5 py-2"
-              >
-                <span className="block truncate font-serif text-[12px] text-ink">
-                  {entry.name}
-                </span>
-                <span className="mt-0.5 block text-[9px] text-ink-faint">
-                  {entry.sections} {entry.unit} · {entry.paragraphs} 段
-                </span>
-              </Link>
-            ))}
-          </div>
-        </section>
 
         <Link
           to="/train"
