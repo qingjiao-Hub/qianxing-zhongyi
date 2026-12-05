@@ -6,9 +6,9 @@ import { MottoProvider } from './context/MottoContext'
 import { PinyinProvider } from './context/PinyinContext'
 import { MottoGate } from './components/MottoDialog'
 import { GlobalAiAssistant } from './components/GlobalAiAssistant'
+import { HomePage } from './pages/HomePage'
 import { StudyPage } from './pages/StudyPage'
 
-const HomePage = lazy(() => import('./pages/HomePage').then((m) => ({ default: m.HomePage })))
 const BooksPage = lazy(() => import('./pages/BooksPage').then((m) => ({ default: m.BooksPage })))
 const HerbListPage = lazy(() => import('./pages/HerbListPage').then((m) => ({ default: m.HerbListPage })))
 const HerbDetailPage = lazy(() => import('./pages/HerbDetailPage').then((m) => ({ default: m.HerbDetailPage })))

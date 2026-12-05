@@ -3,7 +3,6 @@
  * 首次打开会慢一些，但之后页面切换不再等 chunk 下载和 JSON 解析。
  */
 const pageImports: Array<() => Promise<unknown>> = [
-  () => import('../pages/HomePage'),
   () => import('../pages/BooksPage'),
   () => import('../pages/HerbListPage'),
   () => import('../pages/HerbDetailPage'),
