@@ -48,7 +48,10 @@ function queryWith(params: URLSearchParams, updates: Record<string, string | nul
 }
 
 function queueLink(cases: TrainingCase[], includeB: boolean, includeLowInfo = false): string {
-  const selected = randomCases(cases, 3)
+  const selected = randomCases(
+    cases.filter((item) => item.trainable !== false),
+    3,
+  )
   const first = selected[0]
   if (!first) return '/train'
   const params = new URLSearchParams()
@@ -226,7 +229,7 @@ export function TrainPage() {
               <button
                 type="button"
                 onClick={() => {
-                  const item = randomCases(visible, 1)[0]
+                  const item = randomCases(visible.filter((entry) => entry.trainable !== false), 1)[0]
                   if (item) {
                     openCase(item, 'train')
                   }
@@ -492,7 +495,10 @@ function DoorList({
             <div className="mt-2 flex gap-2">
               <button
                 type="button"
-                onClick={() => onStart(items[0])}
+                onClick={() => {
+                  const first = items.find((item) => item.trainable !== false) ?? items[0]
+                  if (first) onStart(first)
+                }}
                 className="min-h-8 flex-1 rounded-full border border-paper-line bg-paper text-[10px] text-ink-soft"
               >
                 顺序练
@@ -598,9 +604,10 @@ function CaseList({
       <div className="mt-3 flex gap-2">
         <button
           type="button"
-          disabled={cases.length === 0}
+          disabled={cases.filter((item) => item.trainable !== false).length === 0}
           onClick={() => {
-            if (cases[0]) onOpen(cases[0], 'train')
+            const first = cases.find((item) => item.trainable !== false)
+            if (first) onOpen(first, 'train')
           }}
           className="inline-flex min-h-9 flex-1 items-center justify-center gap-1 rounded-full bg-cinnabar px-3 text-[11px] font-medium text-paper-light disabled:opacity-40"
         >

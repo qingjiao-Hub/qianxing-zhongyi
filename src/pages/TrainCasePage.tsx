@@ -9,7 +9,6 @@ import {
   buildCaseMentorPrompt,
   CASE_MENTOR_SYSTEM_PROMPT,
   effectiveFormulaSource,
-  hasPrimaryFormula,
   trainingMaskedView,
 } from '../lib/caseTraining'
 import { streamTutorChat } from '../lib/tutorApi'
@@ -47,7 +46,7 @@ function OriginalCase({ item }: { item: TrainingCase }) {
         <div>
           <dt className="text-[9px] text-ink-faint">处方用药</dt>
           <dd className="mt-0.5 text-[12px] leading-relaxed text-ink-soft">
-            {hasPrimaryFormula(item) ? item.formula || item.formula_primary : '原案未出方'}
+            {item.formula || item.formula_primary || '原案未出方'}
           </dd>
         </div>
         <div>
