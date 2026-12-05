@@ -187,8 +187,9 @@ const noisy = cases.filter((c) => NOISE.some((w) => (c.chief_complaint ?? '').in
 if (noisy / cases.length >= 0.03) {
   fail(`主诉含议论标记 ${((noisy / cases.length) * 100).toFixed(1)}% ≥ 3%`)
 }
-const emptyComplaint = cases.filter((c) => !(c.chief_complaint ?? '').trim()).length
-if (emptyComplaint >= 100) fail(`空主诉 ${emptyComplaint} 条 ≥ 100`)
+const emptyIds = cases.filter((c) => !(c.chief_complaint ?? '').trim()).map((c) => c.case_id)
+const emptyComplaint = emptyIds.length
+if (emptyComplaint > 0) fail(`chief_complaint 为空 ${emptyComplaint} 条：${emptyIds.join(', ')}`)
 
 const withL2 = cases.filter((c) => (c.category_l2 ?? '').trim()).length
 if (withL2 / cases.length <= 0.95) {

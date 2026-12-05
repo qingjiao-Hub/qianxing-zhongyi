@@ -18584,7 +18584,7 @@
     "six_channel": "未归",
     "six_channel_source": "unassigned",
     "six_channel_note": "原文未分经，以温病论治",
-    "chief_complaint": "",
+    "chief_complaint": "霍乱，伤冷物",
     "four_diagnoses": {
       "inspection": "原文未载",
       "auscultation_olfaction": "原文未载",
@@ -18608,7 +18608,7 @@
     "multi_patient": false,
     "outcome_missing": true,
     "formula_missing": true,
-    "chief_complaint_missing": true,
+    "chief_complaint_missing": false,
     "formula_only": false,
     "category_l2": "霍乱"
   },
@@ -22780,7 +22780,7 @@
     "six_channel": "未归",
     "six_channel_source": "unassigned",
     "six_channel_note": "原文未分经，以痰饮论治",
-    "chief_complaint": "",
+    "chief_complaint": "食冷物不消，口中出败卵臭",
     "four_diagnoses": {
       "inspection": "一人脾气虚，好食冷物，不消，常觉口中出败卵臭，服草神丹即愈。",
       "auscultation_olfaction": "原文未载",
@@ -22804,7 +22804,7 @@
     "multi_patient": false,
     "outcome_missing": false,
     "formula_missing": true,
-    "chief_complaint_missing": true,
+    "chief_complaint_missing": false,
     "formula_only": false,
     "category_l2": "饮食伤"
   },
@@ -24914,7 +24914,7 @@
     "six_channel": "未归",
     "six_channel_source": "unassigned",
     "six_channel_note": "原文未分经，以杂病论治",
-    "chief_complaint": "",
+    "chief_complaint": "肠鸣食少，脐下结块耕动",
     "four_diagnoses": {
       "inspection": "原文未载",
       "auscultation_olfaction": "原文未载",
@@ -24938,7 +24938,7 @@
     "multi_patient": false,
     "outcome_missing": true,
     "formula_missing": true,
-    "chief_complaint_missing": true,
+    "chief_complaint_missing": false,
     "formula_only": false,
     "category_l2": "瘕"
   },
@@ -25717,7 +25717,7 @@
     "six_channel": "未归",
     "six_channel_source": "unassigned",
     "six_channel_note": "原文未分经，以杂病论治",
-    "chief_complaint": "",
+    "chief_complaint": "大忧大恼后脾虚，饮食不进，胸中作闷",
     "four_diagnoses": {
       "inspection": "原文未载",
       "auscultation_olfaction": "原文未载",
@@ -25745,7 +25745,7 @@
     "multi_patient": false,
     "outcome_missing": true,
     "formula_missing": false,
-    "chief_complaint_missing": true,
+    "chief_complaint_missing": false,
     "formula_only": false,
     "category_l2": "郁症"
   },
@@ -25761,7 +25761,7 @@
     "six_channel": "未归",
     "six_channel_source": "unassigned",
     "six_channel_note": "原文未分经，以杂病论治",
-    "chief_complaint": "",
+    "chief_complaint": "神思不乐，饮食渐少，日夜昏默",
     "four_diagnoses": {
       "inspection": "一人功名不遂，神思不乐，饮食渐少，日夜昏默，已半年矣，诸治不效。",
       "auscultation_olfaction": "原文未载",
@@ -25785,7 +25785,7 @@
     "multi_patient": false,
     "outcome_missing": true,
     "formula_missing": true,
-    "chief_complaint_missing": true,
+    "chief_complaint_missing": false,
     "formula_only": false,
     "category_l2": "郁症"
   },
@@ -26121,7 +26121,7 @@
     "six_channel": "未归",
     "six_channel_source": "unassigned",
     "six_channel_note": "原文未分经，以杂病论治",
-    "chief_complaint": "",
+    "chief_complaint": "身颤振，口出妄言",
     "four_diagnoses": {
       "inspection": "原文未载",
       "auscultation_olfaction": "原文未载",
@@ -26149,7 +26149,7 @@
     "multi_patient": false,
     "outcome_missing": false,
     "formula_missing": false,
-    "chief_complaint_missing": true,
+    "chief_complaint_missing": false,
     "formula_only": false,
     "category_l2": "郁症"
   },
@@ -85202,7 +85202,7 @@
     "multi_patient": false,
     "outcome_missing": false,
     "formula_missing": false,
-    "chief_complaint": "",
+    "chief_complaint": "热厥头痛，遇寒则甚，近暖处复作",
     "four_diagnoses": {
       "inspection": "原文未载",
       "auscultation_olfaction": "原文未载",
@@ -85222,7 +85222,7 @@
     "pulse": "原文未载",
     "low_info": false,
     "six_channel_verified": true,
-    "chief_complaint_missing": true,
+    "chief_complaint_missing": false,
     "formula_only": false,
     "category_l2": "头痛论"
   },
@@ -85242,7 +85242,7 @@
     "multi_patient": false,
     "outcome_missing": true,
     "formula_missing": false,
-    "chief_complaint": "",
+    "chief_complaint": "脱肛日久，下赤白脓痢，里急后重",
     "four_diagnoses": {
       "inspection": "癸卯冬白枢判家一老仆面尘脱色神气特弱病脱肛日久服药未验复下赤白脓痢作里急后重 白多 赤少不任其苦以求其治曰此非肉食膏粱必",
       "auscultation_olfaction": "原文未载",
@@ -85262,7 +85262,7 @@
     "pulse": "原文未载",
     "low_info": false,
     "six_channel_verified": true,
-    "chief_complaint_missing": true,
+    "chief_complaint_missing": false,
     "formula_only": false,
     "category_l2": "诃子皮散"
   },
