@@ -27,6 +27,17 @@ export interface FourDiagnoses {
 }
 
 export type FormulaSource = 'library' | 'external' | 'none'
+export type CaseType = 'real' | 'virtual' | 'uncertain'
+
+export const CASE_TYPE_LABELS: Record<CaseType, string> = {
+  real: '真实',
+  virtual: '虚拟',
+  uncertain: '存疑',
+}
+
+export function caseTypeLabel(item: TrainingCase): string {
+  return item.case_type ? CASE_TYPE_LABELS[item.case_type] : ''
+}
 
 export interface TrainingCase {
   case_id: string
@@ -46,6 +57,7 @@ export interface TrainingCase {
   later_visits?: string[]
   multi_visit?: boolean
   formula_source?: FormulaSource
+  case_type?: CaseType
   original_text: string
   clause_refs: string[]
   confidence: 'A' | 'B'
@@ -186,6 +198,12 @@ export function normalizeV2Cases(input: unknown): NormalizeV2Result {
           record.formula_source === 'external' ||
           record.formula_source === 'none'
             ? record.formula_source
+            : undefined,
+        case_type:
+          record.case_type === 'real' ||
+          record.case_type === 'virtual' ||
+          record.case_type === 'uncertain'
+            ? record.case_type
             : undefined,
         original_text: asText(record.original_text, 'original_text', caseId),
         clause_refs: clauses,
@@ -383,10 +401,13 @@ export function visibleCases(
   cases: TrainingCase[],
   includeB: boolean,
   includeLowInfo = false,
+  includeMulti = false,
 ): TrainingCase[] {
   return cases.filter(
     (item) =>
-      (includeB || item.confidence === 'A') && (includeLowInfo || !item.low_info),
+      (includeB || item.confidence === 'A') &&
+      (includeLowInfo || !item.low_info) &&
+      (includeMulti || item.multi_visit !== true),
   )
 }
 
@@ -397,6 +418,7 @@ export interface CaseFilter {
   channel?: string
   includeB: boolean
   includeLowInfo?: boolean
+  includeMulti?: boolean
 }
 
 export interface FilterResult {
@@ -405,7 +427,7 @@ export interface FilterResult {
 }
 
 export function filterTrainingCases(all: TrainingCase[], filter: CaseFilter): FilterResult {
-  const base = visibleCases(all, filter.includeB, filter.includeLowInfo ?? false)
+  const base = visibleCases(all, filter.includeB, filter.includeLowInfo ?? false, filter.includeMulti ?? false)
   const apply = (channel: string | undefined, category: string | undefined) =>
     base.filter((item) => {
       if (filter.book && item.source_book !== filter.book) return false

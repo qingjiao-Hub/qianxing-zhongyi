@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Link, useParams, useSearchParams } from 'react-router-dom'
+import { Link, Navigate, useParams, useSearchParams } from 'react-router-dom'
 import { AppShell } from '../components/AppShell'
 import { MarkdownText } from '../components/MarkdownText'
 import { TrainingDataFallbackNotice } from '../components/TrainingUI'
@@ -256,6 +256,10 @@ export function TrainCasePage() {
         <Link to="/train" className="block text-center text-[11px] text-cinnabar">返回医案学习</Link>
       </AppShell>
     )
+  }
+
+  if (item.multi_visit === true) {
+    return <Navigate to={`/train/research/${encodeURIComponent(item.case_id)}`} replace />
   }
 
   return (

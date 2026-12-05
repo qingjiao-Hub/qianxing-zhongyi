@@ -14,6 +14,7 @@ import {
 import {
   IncludeBSwitch,
   IncludeLowInfoSwitch,
+  IncludeMultiSwitch,
   TrainingDataFallbackNotice,
   TrainingEmpty,
   TrainingHeader,
@@ -25,6 +26,7 @@ import { useTrainingData } from '../hooks/useTrainingData'
 import {
   TRAINING_CHANNELS,
   TRAIN_CATEGORIES,
+  caseTypeLabel,
   filterTrainingCases,
   firstSentence,
   isSixChannelVerified,
@@ -49,7 +51,10 @@ function queryWith(params: URLSearchParams, updates: Record<string, string | nul
 }
 
 function queueLink(cases: TrainingCase[], includeB: boolean, includeLowInfo = false): string {
-  const selected = randomCases(cases, 3)
+  const selected = randomCases(
+    cases.filter((item) => item.multi_visit !== true),
+    3,
+  )
   const first = selected[0]
   if (!first) return '/train'
   const params = new URLSearchParams()
@@ -85,6 +90,7 @@ export function TrainPage() {
   const [patternCount, setPatternCount] = useState(0)
   const includeB = params.get('b') !== '0'
   const includeLowInfo = params.get('low') !== '0'
+  const includeMulti = params.get('multi') === '1'
   const view = params.get('view') ?? ''
   const book = params.get('book') ?? ''
   const category = params.get('category') ?? ''
@@ -106,8 +112,8 @@ export function TrainPage() {
   }, [data])
 
   const visible = useMemo(
-    () => (data ? visibleCases(data.cases, includeB, includeLowInfo) : []),
-    [data, includeB, includeLowInfo],
+    () => (data ? visibleCases(data.cases, includeB, includeLowInfo, includeMulti) : []),
+    [data, includeB, includeLowInfo, includeMulti],
   )
   const sixChannelVerified = data ? isSixChannelVerified(data.cases) : false
   const hasCategories = Boolean(data?.categoryMap)
@@ -134,6 +140,14 @@ export function TrainPage() {
 
   const toggleB = (next: boolean) => go({ b: next ? '1' : '0' })
   const toggleLowInfo = (next: boolean) => go({ low: next ? '1' : '0' })
+  const toggleMulti = (next: boolean) => go({ multi: next ? '1' : '0' })
+  const openCase = (item: TrainingCase, mode: 'read' | 'train') => {
+    if (item.multi_visit === true) {
+      navigate(`/train/research/${encodeURIComponent(item.case_id)}`)
+      return
+    }
+    navigate(caseHref(item, mode, includeB, includeLowInfo))
+  }
   const backTo = book || category || view === 'list' ? '/train' : null
 
   if (!data && !error) {
@@ -177,6 +191,7 @@ export function TrainPage() {
         channel,
         includeB,
         includeLowInfo,
+        includeMulti,
       })
     : { cases: [], relaxed: null }
   const isCaseList = showingList && Boolean(chapter || view === 'list')
@@ -226,7 +241,7 @@ export function TrainPage() {
                 onClick={() => {
                   const item = randomCases(visible, 1)[0]
                   if (item) {
-                    navigate(caseHref(item, 'train', includeB, includeLowInfo))
+                    openCase(item, 'train')
                   }
                 }}
                 className="inline-flex min-h-9 items-center gap-1.5 rounded-full bg-cinnabar px-3.5 text-[11px] font-medium text-paper-light shadow-seal"
@@ -235,11 +250,12 @@ export function TrainPage() {
                 随机一案
               </button>
             </div>
-            <div className="mt-2">
+            <div className="mt-2 flex flex-wrap gap-2">
               <IncludeLowInfoSwitch checked={includeLowInfo} onChange={toggleLowInfo} />
+              <IncludeMultiSwitch checked={includeMulti} onChange={toggleMulti} />
             </div>
             <Link
-              to={`/train?view=list${includeB ? '&b=1' : '&b=0'}${includeLowInfo ? '&low=1' : '&low=0'}`}
+              to={`/train?view=list${includeB ? '&b=1' : '&b=0'}${includeLowInfo ? '&low=1' : '&low=0'}${includeMulti ? '&multi=1' : ''}`}
               className="mt-2 flex items-center justify-between rounded-xl border border-cinnabar/20 bg-cinnabar-soft/30 px-3 py-2 text-[10px] text-cinnabar"
             >
               <span>查看全部医案 · 阅读或训练</span>
@@ -402,9 +418,7 @@ export function TrainPage() {
                 view: null,
               })
             }
-            onStart={(item) =>
-              navigate(caseHref(item, 'train', includeB, includeLowInfo))
-            }
+            onStart={(item) => openCase(item, 'train')}
             queueHref={(items, includeBValue) => queueLink(items, includeBValue, includeLowInfo)}
           />
         ) : (
@@ -414,6 +428,7 @@ export function TrainPage() {
             allCount={visible.length}
             includeB={includeB}
             includeLowInfo={includeLowInfo}
+            includeMulti={includeMulti}
             sixChannelVerified={sixChannelVerified}
             book={book}
             category={category}
@@ -423,9 +438,8 @@ export function TrainPage() {
             onFilter={(key, value) => go({ [key]: value || null, view: null })}
             onToggleB={toggleB}
             onToggleLowInfo={toggleLowInfo}
-            onOpen={(item, mode) =>
-              navigate(caseHref(item, mode, includeB, includeLowInfo))
-            }
+            onToggleMulti={toggleMulti}
+            onOpen={(item, mode) => openCase(item, mode)}
             queueHref={(items) => queueLink(items, includeB, includeLowInfo)}
           />
         )}
@@ -519,6 +533,7 @@ function CaseList({
   allCount,
   includeB,
   includeLowInfo,
+  includeMulti,
   sixChannelVerified,
   book,
   category,
@@ -528,6 +543,7 @@ function CaseList({
   onFilter,
   onToggleB,
   onToggleLowInfo,
+  onToggleMulti,
   onOpen,
   queueHref,
 }: {
@@ -536,6 +552,7 @@ function CaseList({
   allCount: number
   includeB: boolean
   includeLowInfo: boolean
+  includeMulti: boolean
   sixChannelVerified: boolean
   book: string
   category: string
@@ -545,6 +562,7 @@ function CaseList({
   onFilter: (key: string, value: string) => void
   onToggleB: (next: boolean) => void
   onToggleLowInfo: (next: boolean) => void
+  onToggleMulti: (next: boolean) => void
   onOpen: (item: TrainingCase, mode: 'read' | 'train') => void
   queueHref: (cases: TrainingCase[]) => string
 }) {
@@ -586,6 +604,7 @@ function CaseList({
           ) : null}
           <IncludeBSwitch checked={includeB} onChange={onToggleB} />
           <IncludeLowInfoSwitch checked={includeLowInfo} onChange={onToggleLowInfo} />
+          <IncludeMultiSwitch checked={includeMulti} onChange={onToggleMulti} />
         </div>
         {relaxed ? (
           <p className="mt-2 rounded-lg bg-amber-soft/50 px-2.5 py-1.5 text-[10px] text-amber">
@@ -594,14 +613,18 @@ function CaseList({
         ) : null}
         <p className="mt-2 text-[10px] text-ink-faint">
           {includeB ? '全部' : 'A 级'}口径 · {cases.length}/{allCount} 案
+          {includeMulti ? ' · 含多诊研读' : ''}
         </p>
       </div>
 
       <div className="mt-3 flex gap-2">
         <button
           type="button"
-          disabled={cases.length === 0}
-          onClick={() => cases[0] && onOpen(cases[0], 'train')}
+          disabled={cases.filter((item) => item.multi_visit !== true).length === 0}
+          onClick={() => {
+            const first = cases.find((item) => item.multi_visit !== true)
+            if (first) onOpen(first, 'train')
+          }}
           className="inline-flex min-h-9 flex-1 items-center justify-center gap-1 rounded-full bg-cinnabar px-3 text-[11px] font-medium text-paper-light disabled:opacity-40"
         >
           <IconScroll className="h-3.5 w-3.5" />
@@ -622,44 +645,83 @@ function CaseList({
         {cases.length === 0 ? (
           <TrainingEmpty title="没有匹配的医案" detail="可以再放宽一个筛选条件。" />
         ) : null}
-        {cases.map((item, index) => (
-          <div
-            key={item.case_id}
-            className="flex items-stretch gap-2 rounded-2xl border border-paper-line/80 bg-paper-light p-2 shadow-card"
-          >
-            <button
-              type="button"
-              onClick={() => onOpen(item, 'read')}
-              className="flex min-w-0 flex-1 items-start gap-3 rounded-xl px-1.5 py-1 text-left transition active:scale-[0.995]"
-            >
-              <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-paper-deep/70 font-serif text-[11px] text-ink-soft">
-                {String(index + 1).padStart(2, '0')}
-              </span>
-              <span className="min-w-0 flex-1">
-                <span className="line-clamp-2 block font-serif text-[14px] leading-snug text-ink">
-                  {firstSentence(item.chief_complaint)}
+        {cases.map((item, index) => {
+          const typeLabel = caseTypeLabel(item)
+          const isMulti = item.multi_visit === true
+          if (isMulti) {
+            return (
+              <button
+                key={item.case_id}
+                type="button"
+                onClick={() => onOpen(item, 'read')}
+                className="flex w-full items-start gap-3 rounded-2xl border border-jade/25 bg-jade-soft/25 px-3.5 py-3 text-left shadow-card"
+              >
+                <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-jade/15 font-serif text-[11px] text-jade">
+                  {String(index + 1).padStart(2, '0')}
                 </span>
-                <span className="mt-1 flex flex-wrap items-center gap-1.5 text-[9px] text-ink-faint">
-                  <span className="rounded-full bg-paper-deep/60 px-1.5 py-0.5 text-ink-soft">
-                    {item.six_channel}
+                <span className="min-w-0 flex-1">
+                  <span className="line-clamp-2 block font-serif text-[14px] leading-snug text-ink">
+                    {firstSentence(item.chief_complaint)}
                   </span>
-                  <span>{item.source_book} · {item.source_chapter}</span>
-                  {item.confidence === 'B' ? <UnverifiedBadge /> : null}
+                  <span className="mt-1 flex flex-wrap items-center gap-1.5 text-[9px] text-ink-faint">
+                    <span className="rounded-full bg-paper-deep/60 px-1.5 py-0.5 text-ink-soft">
+                      {item.six_channel}
+                    </span>
+                    <span>{item.source_book} · {item.source_chapter}</span>
+                    {typeLabel ? (
+                      <span className="rounded-full bg-paper-deep/60 px-1.5 py-0.5">{typeLabel}</span>
+                    ) : null}
+                    <span className="rounded-full bg-jade-soft px-1.5 py-0.5 text-jade">多诊</span>
+                  </span>
                 </span>
-              </span>
-            </button>
-            <div className="flex shrink-0 flex-col justify-center gap-1">
+                <span className="shrink-0 rounded-full border border-jade/30 bg-paper-light px-2 py-1 text-[9px] text-jade">
+                  研读
+                </span>
+              </button>
+            )
+          }
+          return (
+            <div
+              key={item.case_id}
+              className="flex items-stretch gap-2 rounded-2xl border border-paper-line/80 bg-paper-light p-2 shadow-card"
+            >
               <button
                 type="button"
-                onClick={() => onOpen(item, 'train')}
-                className="min-h-7 rounded-full bg-cinnabar px-2.5 text-[9px] text-paper-light"
+                onClick={() => onOpen(item, 'read')}
+                className="flex min-w-0 flex-1 items-start gap-3 rounded-xl px-1.5 py-1 text-left transition active:scale-[0.995]"
               >
-                训练
+                <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-paper-deep/70 font-serif text-[11px] text-ink-soft">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="line-clamp-2 block font-serif text-[14px] leading-snug text-ink">
+                    {firstSentence(item.chief_complaint)}
+                  </span>
+                  <span className="mt-1 flex flex-wrap items-center gap-1.5 text-[9px] text-ink-faint">
+                    <span className="rounded-full bg-paper-deep/60 px-1.5 py-0.5 text-ink-soft">
+                      {item.six_channel}
+                    </span>
+                    <span>{item.source_book} · {item.source_chapter}</span>
+                    {typeLabel ? (
+                      <span className="rounded-full bg-paper-deep/60 px-1.5 py-0.5">{typeLabel}</span>
+                    ) : null}
+                    {item.confidence === 'B' ? <UnverifiedBadge /> : null}
+                  </span>
+                </span>
               </button>
-              <span className="text-center text-[8px] text-ink-faint">点左侧阅读</span>
+              <div className="flex shrink-0 flex-col justify-center gap-1">
+                <button
+                  type="button"
+                  onClick={() => onOpen(item, 'train')}
+                  className="min-h-7 rounded-full bg-cinnabar px-2.5 text-[9px] text-paper-light"
+                >
+                  训练
+                </button>
+                <span className="text-center text-[8px] text-ink-faint">点左侧阅读</span>
+              </div>
             </div>
-          </div>
-        ))}
+          )
+        })}
       </div>
       {book || chapter ? (
         <p className="mt-3 text-center text-[9px] text-ink-faint">

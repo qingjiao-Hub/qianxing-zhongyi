@@ -22,6 +22,7 @@ import { MastersPage } from './pages/MastersPage'
 import { TutorPage } from './pages/TutorPage'
 import { TrainPage } from './pages/TrainPage'
 import { TrainCasePage } from './pages/TrainCasePage'
+import { TrainResearchPage } from './pages/TrainResearchPage'
 import { TrainStatsPage } from './pages/TrainStatsPage'
 import { TrainRecordsPage } from './pages/TrainRecordsPage'
 import { SearchPage } from './pages/SearchPage'
@@ -67,6 +68,7 @@ function BookScopedApp() {
             <Route path="/train/stats" element={<TrainStatsPage />} />
             <Route path="/train/records" element={<TrainRecordsPage />} />
             <Route path="/train/case/:caseId" element={<TrainCasePage />} />
+            <Route path="/train/research/:caseId" element={<TrainResearchPage />} />
             <Route path="/search" element={<SearchPage />} />
             <Route path="/train/pair" element={<TrainPairPage />} />
             <Route path="/train/one-symptom" element={<OneSymptomPage />} />
