@@ -1,10 +1,14 @@
 import { describe, expect, it } from 'vitest'
 import { analyzePrescriptionLocal } from './prescriptionAnalysis'
 import {
+  PRESCRIPTION_AI_CHUNKS,
   PRESCRIPTION_AI_ENABLED,
+  buildChunkSystemPrompt,
+  buildChunkUserMessage,
   buildPrescriptionContext,
   buildPrescriptionSystemPrompt,
   buildPrescriptionUserMessage,
+  normalizePrescriptionAnswer,
 } from './prescriptionAi'
 
 const analysis = analyzePrescriptionLocal(
@@ -44,5 +48,49 @@ describe('跟师方 AI 层提示词', () => {
     expect(message).toContain('辨错')
     expect(message).toContain('其他方')
     expect(message).toContain('剂量')
+  })
+
+  it('十二节拆成七段调用，每段只写指定章节', () => {
+    expect(PRESCRIPTION_AI_CHUNKS).toHaveLength(7)
+    const sections = PRESCRIPTION_AI_CHUNKS.map((chunk) => chunk.sections).join(' ')
+    expect(sections).toContain('一、二、三')
+    expect(sections).toContain('四')
+    expect(sections).toContain('五')
+    expect(sections).toContain('六')
+    expect(sections).toContain('七、八、九')
+    expect(sections).toContain('十')
+    expect(sections).toContain('十二')
+
+    const message = buildChunkUserMessage(
+      PRESCRIPTION_AI_CHUNKS[0],
+      '桂枝 9g',
+      '恶风',
+    )
+    expect(message).toContain('本次只写')
+    expect(message).toContain('桂枝 9g')
+    expect(message).toContain('恶风')
+
+    const prompt = buildChunkSystemPrompt(PRESCRIPTION_AI_CHUNKS[0])
+    expect(prompt).toContain('分批模式')
+    expect(prompt).toContain('只允许写')
+  })
+
+  it('提前出现的出处清单会被删掉，只保留最后一块', () => {
+    const answer = [
+      '## 一、病机推断',
+      '正文',
+      '## 十二、出处清单',
+      '- 提前的出处',
+      '## 十、学习总结',
+      '总结',
+      '## 十二、出处清单',
+      '- 最后的出处',
+    ].join('\n')
+    const normalized = normalizePrescriptionAnswer(answer)
+    expect(normalized).not.toContain('提前的出处')
+    expect(normalized).toContain('最后的出处')
+    expect(normalized.indexOf('## 十、')).toBeLessThan(
+      normalized.indexOf('## 十二、'),
+    )
   })
 })

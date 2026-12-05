@@ -114,7 +114,7 @@ export function PrescriptionAiPanel({ record, analysis, onSaved }: PrescriptionA
         </div>
       ) : loading ? (
         <p className="mt-2 animate-soft-pulse rounded-xl bg-paper-light/70 px-3 py-3 text-[10px] text-ink-soft">
-          老师正在看方，按十二节逐项写…
+          老师正在分批看方：十二节分七段写，约 2 分钟，请勿关闭页面…
         </p>
       ) : null}
 
