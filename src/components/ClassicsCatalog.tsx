@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import {
   authorsFor,
   categoryForBook,
@@ -13,12 +13,14 @@ import {
   type ClassicsManifest,
 } from '../lib/classics'
 import { ClassicsAttribution } from './ClassicsAttribution'
-import { IconArrowRight, IconChevronRight, IconInfo } from './Icons'
+import { IconArrowRight, IconChevronRight, IconInfo, IconSearch } from './Icons'
 
 type ViewMode = 'content' | 'author'
 
 export function ClassicsCatalog() {
+  const navigate = useNavigate()
   const [manifest, setManifest] = useState<ClassicsManifest | null>(null)
+  const [query, setQuery] = useState('')
   const [viewMode, setViewMode] = useState<ViewMode>('content')
   const [mainCategory, setMainCategory] = useState('全部')
   const [subCategory, setSubCategory] = useState('全部')
@@ -109,6 +111,33 @@ export function ClassicsCatalog() {
       <p className="mt-1 text-[10px] leading-relaxed text-ink-faint">
         当前已收录 {authors.length} 位医家，共 {books.length} 部著作。支持按医家流派与朝代流派双重筛选。
       </p>
+
+      <form
+        onSubmit={(event) => {
+          event.preventDefault()
+          if (!query.trim()) return
+          navigate(`/classics/search?q=${encodeURIComponent(query.trim())}`)
+        }}
+        className="mt-3 flex items-center gap-2"
+      >
+        <label className="flex min-h-10 flex-1 items-center gap-2 rounded-xl border border-paper-line/80 bg-paper-light px-3">
+          <IconSearch className="h-4 w-4 shrink-0 text-ink-faint" />
+          <input
+            type="search"
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+            placeholder="查找典籍正文，任意字词"
+            aria-label="查找典籍正文"
+            className="min-w-0 flex-1 bg-transparent py-2 text-[12px] text-ink outline-none"
+          />
+        </label>
+        <button
+          type="submit"
+          className="min-h-10 rounded-xl bg-ink px-3 text-[10px] text-paper-light"
+        >
+          查找
+        </button>
+      </form>
 
       <div className="mt-3 grid grid-cols-2 gap-2">
         <button

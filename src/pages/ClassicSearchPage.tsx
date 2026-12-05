@@ -165,6 +165,10 @@ export function ClassicSearchPage() {
           <p className="mt-10 text-center text-[11px] text-ink-faint">
             输入关键词，检索典籍正文。
           </p>
+        ) : !allMode && !loadedBook ? (
+          <p className="mt-10 text-center text-[11px] text-ink-faint">
+            点击上方「搜索全部 66 部」开始检索。
+          </p>
         ) : displayed.length === 0 ? (
           <div className="mt-10 text-center">
             <p className="font-serif text-[15px] text-ink">未找到「{q}」</p>
