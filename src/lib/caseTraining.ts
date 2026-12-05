@@ -26,6 +26,19 @@ function fourDiagnoses(item: TrainingCase): string {
     .join('；')
 }
 
+export function hasPrimaryFormula(item: TrainingCase): boolean {
+  return Boolean(item.formula_primary.trim())
+}
+
+/** 初诊拆分结果必须完整收句，且不能短到只剩半段，否则回退全文。 */
+export function isValidFirstVisitText(item: TrainingCase): boolean {
+  const first = item.first_visit_text?.trim() ?? ''
+  if (!first) return false
+  if (!/[。！？]$/.test(first)) return false
+  const originalLength = item.original_text.trim().length
+  return first.length >= originalLength * 0.4
+}
+
 export function caseSymptoms(item: TrainingCase): {
   chief: string
   four: string
@@ -35,19 +48,16 @@ export function caseSymptoms(item: TrainingCase): {
   multiVisit: boolean
   laterVisits: string[]
 } {
+  const firstVisitValid = isValidFirstVisitText(item)
   return {
     chief: item.chief_complaint,
     four: fourDiagnoses(item),
     symptoms: item.symptoms_text,
     pulse: item.pulse,
-    visitText: item.first_visit_text || item.original_text,
-    multiVisit: item.multi_visit === true,
-    laterVisits: item.later_visits ?? [],
+    visitText: firstVisitValid ? item.first_visit_text!.trim() : item.original_text,
+    multiVisit: firstVisitValid && item.multi_visit === true,
+    laterVisits: firstVisitValid ? (item.later_visits ?? []) : [],
   }
-}
-
-export function hasPrimaryFormula(item: TrainingCase): boolean {
-  return Boolean(item.formula_primary.trim())
 }
 
 export function buildCaseMentorPrompt(

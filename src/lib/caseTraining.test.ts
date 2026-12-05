@@ -4,6 +4,7 @@ import {
   caseSymptoms,
   effectiveFormulaSource,
   hasPrimaryFormula,
+  isValidFirstVisitText,
 } from './caseTraining'
 import { normalizeV2Cases } from './training'
 import casesJson from '../../public/data/medical-cases-v2.json'
@@ -46,11 +47,57 @@ describe('医案导师点评', () => {
   it('多诊标记与后续诊次原样保留给 UI', () => {
     const item = {
       ...library,
+      first_visit_text: '初诊完整。',
+      original_text: '初诊完整。后续诊次。',
       multi_visit: true,
       later_visits: ['二诊内容', '三诊内容'],
     }
     const view = caseSymptoms(item)
     expect(view.multiVisit).toBe(true)
     expect(view.laterVisits).toEqual(['二诊内容', '三诊内容'])
+  })
+
+  it('first_visit_text 以逗号结尾时回退全文并关闭多诊提示', () => {
+    const item = {
+      ...library,
+      first_visit_text: '只有半句，',
+      original_text: '完整原文。这里还有后续内容。',
+      later_visits: ['二诊内容'],
+      multi_visit: true,
+    }
+    const view = caseSymptoms(item)
+    expect(view.visitText).toBe(item.original_text)
+    expect(view.multiVisit).toBe(false)
+    expect(view.laterVisits).toEqual([])
+    expect(isValidFirstVisitText(item)).toBe(false)
+  })
+
+  it('first_visit_text 长度不足 40% 时回退全文', () => {
+    const item = {
+      ...library,
+      first_visit_text: '短。',
+      original_text: '这是一段足够长的完整初诊原文，包含足够多的症状描述。',
+      multi_visit: true,
+    }
+    const view = caseSymptoms(item)
+    expect(view.visitText).toBe(item.original_text)
+    expect(view.multiVisit).toBe(false)
+    expect(view.laterVisits).toEqual([])
+    expect(isValidFirstVisitText(item)).toBe(false)
+  })
+
+  it('first_visit_text 合格时显示初诊并保留多诊提示', () => {
+    const item = {
+      ...library,
+      first_visit_text: '这是合格的初诊文本。',
+      original_text: '这是合格的初诊文本。这是后续。',
+      later_visits: ['后续诊次内容'],
+      multi_visit: true,
+    }
+    const view = caseSymptoms(item)
+    expect(view.visitText).toBe(item.first_visit_text)
+    expect(view.multiVisit).toBe(true)
+    expect(view.laterVisits).toEqual(['后续诊次内容'])
+    expect(isValidFirstVisitText(item)).toBe(true)
   })
 })
