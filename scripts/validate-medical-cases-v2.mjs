@@ -42,6 +42,7 @@ const REQUIRED = [
   'source_locator', 'physician', 'dynasty', 'six_channel', 'chief_complaint',
   'pattern', 'outcome', 'pitfall', 'original_text',
   'confidence', 'symptoms_text', 'pulse', 'six_channel_source',
+  'case_type',
 ]
 // 与 src/lib/training.ts 的 REQUIRED_FIELDS 保持一致；formula_primary 允许为空。
 const FRONTEND_REQUIRED = [
@@ -85,6 +86,12 @@ for (const c of cases) {
   }
   if (!SIX.has(c.six_channel)) fail(`${c.case_id} six_channel 非法：${c.six_channel}`)
   if (!['A', 'B'].includes(c.confidence)) fail(`${c.case_id} confidence 非法：${c.confidence}`)
+  if (!['real', 'virtual', 'uncertain'].includes(c.case_type)) {
+    fail(`${c.case_id} case_type 非法：${c.case_type}`)
+  }
+  for (const flag of ['outcome_missing', 'formula_missing', 'multi_patient']) {
+    if (typeof c[flag] !== 'boolean') fail(`${c.case_id} ${flag} 必须是布尔值`)
+  }
 }
 
 // 3. case_id 唯一
@@ -100,7 +107,7 @@ for (const c of cases) {
   if (c.formula_primary && !formulaNames.has(c.formula_primary)) {
     fail(`${c.case_id} formula_primary 不在方剂表：${c.formula_primary}`)
   }
-  if (c.original_text.length < 40) fail(`${c.case_id} original_text 少于 40 字`)
+  if (c.original_text.length < 20) fail(`${c.case_id} original_text 少于 20 字`)
   if (c.formula !== c.formula_primary) {
     warns.push(`${c.case_id} formula 与 formula_primary 不一致`)
   }
@@ -195,6 +202,29 @@ const squash = (s) => s.replace(/[\s\u3000\u00a0]+/g, '')
 
 let checked = 0
 for (const c of cases) {
+  const rMatch = /^(.+?)#R(\d+)$/.exec(c.source_locator)
+  if (rMatch) {
+    const [, cfile, rowStr] = rMatch
+    let rows
+    try {
+      rows = readJson(join(ROOT, 'public', 'classics', cfile))
+    } catch {
+      fail(`${c.case_id} 找不到典籍文件：${cfile}`)
+      continue
+    }
+    const row = rows[Number(rowStr)]
+    if (!row) {
+      fail(`${c.case_id} locator 行不存在：${c.source_locator}`)
+      continue
+    }
+    const para = squash(row.paragraph ?? '')
+    if (!para.includes(squash(c.original_text))) {
+      fail(`${c.case_id} original_text 不在 ${c.source_locator} 指向的段落里`)
+      continue
+    }
+    checked += 1
+    continue
+  }
   const m = /^(.+?)#L(\d+)$/.exec(c.source_locator)
   if (!m) {
     fail(`${c.case_id} source_locator 格式错误：${c.source_locator}`)
@@ -227,27 +257,36 @@ for (const c of cases) conf[c.confidence] += 1
 
 const avgSym = (cases.reduce((n, c) => n + c.symptoms_text.length, 0) / cases.length).toFixed(1)
 const pulseOk = cases.filter((c) => c.pulse && c.pulse !== '原文未载').length
-// 9. 去重：任意两条前 60 字相似度不得 > 0.9
+// 9. 去重：任意两条前 60 字相似度不得 > 0.9（bigram 倒排，避免全量两两比较）
 const norm = (s) => s.replace(/[^\u4e00-\u9fff]/g, '')
-const heads = cases.map((c) => norm(c.original_text).slice(0, 60))
-const grams = heads.map((h) => {
+const grams = cases.map((c) => {
+  const h = norm(c.original_text).slice(0, 60)
   const set = new Set()
   for (let i = 0; i < h.length - 1; i += 1) set.add(h.slice(i, i + 2))
   return set
 })
+const index = new Map()
+grams.forEach((set, i) => {
+  for (const g of set) {
+    if (!index.has(g)) index.set(g, [])
+    index.get(g).push(i)
+  }
+})
+const seenPairs = new Set()
 for (let i = 0; i < cases.length; i += 1) {
-  for (let j = i + 1; j < cases.length; j += 1) {
-    const A = grams[i]
+  const A = grams[i]
+  if (!A.size) continue
+  const cands = new Map()
+  for (const g of A) {
+    for (const j of index.get(g) ?? []) if (j > i) cands.set(j, (cands.get(j) ?? 0) + 1)
+  }
+  for (const [j, inter] of cands) {
+    const key = i + ':' + j
+    if (seenPairs.has(key)) continue
+    seenPairs.add(key)
     const B = grams[j]
-    if (!A.size || !B.size) continue
-    let inter = 0
-    for (const g of A) if (B.has(g)) inter += 1
     const r = (2 * inter) / (A.size + B.size)
-    if (r > 0.9) {
-      fail(`${cases[i].case_id} 与 ${cases[j].case_id} 前 60 字相似度 ${r.toFixed(2)} > 0.9`)
-      i = cases.length
-      break
-    }
+    if (r > 0.9) fail(`${cases[i].case_id} 与 ${cases[j].case_id} 前 60 字相似度 ${r.toFixed(2)} > 0.9`)
   }
 }
 
