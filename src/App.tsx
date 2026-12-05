@@ -26,6 +26,8 @@ import { RecitePage } from './pages/RecitePage'
 import { SettingsPage } from './pages/SettingsPage'
 import { StatsPage } from './pages/StatsPage'
 import { StudyPage } from './pages/StudyPage'
+import { HerbListPage } from './pages/HerbListPage'
+import { HerbDetailPage } from './pages/HerbDetailPage'
 import { MastersPage } from './pages/MastersPage'
 import { TutorPage } from './pages/TutorPage'
 import { TrainPage } from './pages/TrainPage'
@@ -69,6 +71,8 @@ function BookScopedApp() {
             <Route path="/read" element={<ReadPage />} />
             <Route path="/stats" element={<StatsPage />} />
             <Route path="/study" element={<StudyPage />} />
+            <Route path="/study/herbs" element={<HerbListPage />} />
+            <Route path="/study/herbs/:herbName" element={<HerbDetailPage />} />
             <Route path="/masters" element={<MastersPage />} />
             <Route path="/tutor" element={<TutorPage />} />
             <Route path="/challenge" element={<ChallengePage />} />

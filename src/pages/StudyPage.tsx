@@ -5,6 +5,7 @@ import { useStudy } from '../context/StudyContext'
 import { findCurrentChapterIndex } from '../lib/chapterPlan'
 import { saveChallengeSession } from '../lib/challengeStorage'
 import { loadMasters } from '../lib/masters'
+import { HERB_CLAIMS } from '../lib/herbClaims'
 import { AppShell } from '../components/AppShell'
 import { ChallengeConfigDialog, type ChallengeOptions } from '../components/ChallengeConfigDialog'
 import { SettingsButton } from '../components/SettingsButton'
@@ -148,6 +149,24 @@ export function StudyPage() {
         </Link>
 
         <Link
+          to="/study/herbs"
+          className="mt-3 flex items-center justify-between gap-3 rounded-2xl border border-jade/20 bg-jade-soft/35 px-4 py-3.5 text-left shadow-card transition active:scale-[0.995]"
+        >
+          <span className="flex min-w-0 items-center gap-3">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-jade text-paper-light">
+              <IconBooks className="h-4 w-4" />
+            </span>
+            <span className="min-w-0">
+              <span className="block font-serif text-[15px] font-semibold text-ink">药物作用</span>
+              <span className="mt-0.5 block truncate text-[10px] text-ink-faint">
+                {HERB_CLAIMS.totals.herbs} 味 · {HERB_CLAIMS.totals.claims} 条主治 · 看谁说的、原文在哪
+              </span>
+            </span>
+          </span>
+          <IconArrowRight className="h-4 w-4 shrink-0 text-jade" />
+        </Link>
+
+        <Link
           to="/train"
           className="mt-3 flex items-center justify-between gap-3 rounded-2xl border border-amber/25 bg-amber-soft/55 px-4 py-3.5 text-left shadow-card transition active:scale-[0.995]"
         >
@@ -158,7 +177,7 @@ export function StudyPage() {
             <span className="min-w-0">
               <span className="block font-serif text-[15px] font-semibold text-ink">医案学习</span>
               <span className="mt-0.5 block truncate text-[10px] text-ink-faint">
-                阅读历代医案，或只看症状，自己诊断处方
+                阅读历代医案，逐条查看原案原文
               </span>
             </span>
           </span>
