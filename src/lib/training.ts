@@ -63,6 +63,7 @@ export interface TrainingCase {
   trainable?: boolean
   shard?: string
   case_class?: string
+  data_invalid?: boolean
   original_text: string
   clause_refs: string[]
   confidence: 'A' | 'B'
@@ -429,7 +430,9 @@ export function visibleCases(
 ): TrainingCase[] {
   return cases.filter(
     (item) =>
-      (includeB || item.confidence === 'A') && (includeLowInfo || !item.low_info),
+      item.data_invalid !== true &&
+      (includeB || item.confidence === 'A') &&
+      (includeLowInfo || !item.low_info),
   )
 }
 

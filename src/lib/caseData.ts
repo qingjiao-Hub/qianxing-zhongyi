@@ -75,24 +75,39 @@ async function fetchJson(fetcher: typeof fetch, url: string, noStore?: boolean):
   return response.json()
 }
 
+function safeIndexText(value: unknown, fallback: string): string {
+  if (typeof value !== 'string') return fallback
+  const text = value.trim()
+  if (!text || /^\d+$/.test(text)) return fallback
+  return text
+}
+
+function isNumericValue(value: unknown): boolean {
+  return (
+    typeof value === 'number' ||
+    (typeof value === 'string' && /^\d+$/.test(value.trim()))
+  )
+}
+
 export function indexEntryToCase(entry: CaseIndexEntry): TrainingCase {
+  const invalidBook = isNumericValue(entry.book)
   return {
-    case_id: entry.id,
-    source_book: entry.book,
-    source_volume: entry.vol,
-    source_chapter: entry.chap,
-    category_l1: entry.cat,
+    case_id: safeIndexText(entry.id, '(未知)'),
+    source_book: safeIndexText(entry.book, '未标书名'),
+    source_volume: safeIndexText(entry.vol, '未标卷'),
+    source_chapter: safeIndexText(entry.chap, '未标章节'),
+    category_l1: safeIndexText(entry.cat, ''),
     source_locator: '',
-    six_channel: entry.chan,
+    six_channel: safeIndexText(entry.chan, '未归'),
     six_channel_verified: false,
-    chief_complaint: entry.cc,
+    chief_complaint: safeIndexText(entry.cc, ''),
     four_diagnoses: EMPTY_DIAGNOSES,
     pattern: '',
     formula: '',
     formula_primary: '',
     original_text: '',
     clause_refs: [],
-    confidence: entry.conf,
+    confidence: entry.conf === 'B' ? 'B' : 'A',
     symptoms_text: '',
     pulse: '',
     low_info: false,
@@ -101,8 +116,38 @@ export function indexEntryToCase(entry: CaseIndexEntry): TrainingCase {
     physician: '',
     dynasty: '',
     trainable: entry.trainable !== false,
-    shard: entry.shard,
-    case_class: entry.class,
+    shard: safeIndexText(entry.shard, ''),
+    case_class: typeof entry.class === 'string' && !isNumericValue(entry.class)
+      ? entry.class
+      : undefined,
+    data_invalid: invalidBook,
+  }
+}
+
+export function indexEntryToCaseFromShard(
+  entry: CaseIndexEntry,
+  detail: CaseShardCase,
+): TrainingCase {
+  const base = indexEntryToCase(entry)
+  return {
+    ...base,
+    source_locator: safeIndexText(detail.source_locator, base.source_locator),
+    original_text: safeIndexText(detail.original_text, ''),
+    pattern: safeIndexText(detail.pattern, ''),
+    formula: safeIndexText(detail.formula, ''),
+    formula_primary: safeIndexText(detail.formula_primary, ''),
+    masked_text: typeof detail.masked_text === 'string' ? detail.masked_text : undefined,
+    clause_refs: Array.isArray(detail.clause_refs)
+      ? detail.clause_refs.filter((ref): ref is string => typeof ref === 'string')
+      : [],
+    outcome: safeIndexText(detail.outcome, ''),
+    pitfall: safeIndexText(detail.pitfall, ''),
+    physician: safeIndexText(detail.physician, ''),
+    dynasty: safeIndexText(detail.dynasty, ''),
+    case_class:
+      typeof detail.case_class === 'string' && !isNumericValue(detail.case_class)
+        ? detail.case_class
+        : base.case_class,
   }
 }
 
@@ -180,22 +225,7 @@ export async function loadCaseDetail(caseId: string): Promise<TrainingCase> {
   const shard = await loadCaseShard(entry.shard)
   const detail = shard.cases.find((item) => item.id === caseId)
   if (!detail) throw new Error('分片中缺少这条医案')
-  const base = indexEntryToCase(entry)
-  return {
-    ...base,
-    source_locator: detail.source_locator ?? base.source_locator,
-    original_text: detail.original_text ?? '',
-    pattern: detail.pattern ?? '',
-    formula: detail.formula ?? '',
-    formula_primary: detail.formula_primary ?? '',
-    masked_text: detail.masked_text,
-    clause_refs: Array.isArray(detail.clause_refs) ? detail.clause_refs : [],
-    outcome: detail.outcome ?? '',
-    pitfall: detail.pitfall ?? '',
-    physician: detail.physician ?? '',
-    dynasty: detail.dynasty ?? '',
-    case_class: detail.case_class ?? base.case_class,
-  }
+  return indexEntryToCaseFromShard(entry, detail)
 }
 
 export async function loadFullText(

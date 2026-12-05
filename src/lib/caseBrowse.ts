@@ -42,6 +42,7 @@ const RETURN_KEY = 'shanghan.caseBrowse.return.v1'
 export function listBooks(cases: TrainingCase[]): BookSummary[] {
   const map = new Map<string, { count: number; authors: Map<string, number> }>()
   for (const item of cases) {
+    if (item.data_invalid) continue
     const entry = map.get(item.source_book) ?? { count: 0, authors: new Map() }
     entry.count += 1
     if (item.physician?.trim()) {
@@ -97,6 +98,7 @@ function volumeRank(volume: string): number {
 export function groupBookVolumes(cases: TrainingCase[], book: string): VolumeSummary[] {
   const volumes = new Map<string, Map<string, TrainingCase[]>>()
   for (const item of cases) {
+    if (item.data_invalid) continue
     if (item.source_book !== book) continue
     const volume = item.source_volume.trim() || '未分卷'
     const chapter = item.source_chapter.trim() || '未分章'
@@ -130,6 +132,7 @@ export function chapterCases(
 ): TrainingCase[] {
   return cases.filter(
     (item) =>
+      !item.data_invalid &&
       item.source_book === book &&
       (item.source_chapter.trim() || '未分章') === chapter,
   )

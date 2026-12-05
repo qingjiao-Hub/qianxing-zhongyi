@@ -1,10 +1,12 @@
 import { beforeEach, describe, expect, it } from 'vitest'
 import {
+  indexEntryToCase,
   loadCaseIndex,
   loadCaseShard,
   loadFullText,
   resetCaseDataCache,
 } from './caseData'
+import { visibleCases } from './training'
 
 const index = {
   version: 1,
@@ -73,5 +75,18 @@ describe('医案索引与分片', () => {
     expect(await loadFullText(fetcher)).toHaveLength(1)
     await loadFullText(fetcher)
     expect(calls.filter((url) => url.includes('fulltext.json'))).toHaveLength(1)
+  })
+
+  it('正常字符串书名正常显示', () => {
+    const item = indexEntryToCase(index.cases[0] as never)
+    expect(item.source_book).toBe('书')
+    expect(item.data_invalid).toBe(false)
+  })
+
+  it('book 为数字时降级为未标书名，并从列表跳过', () => {
+    const item = indexEntryToCase({ ...index.cases[0], book: 123 } as never)
+    expect(item.source_book).toBe('未标书名')
+    expect(item.data_invalid).toBe(true)
+    expect(visibleCases([item], true, true)).toEqual([])
   })
 })

@@ -111,12 +111,16 @@ export function TrainPage() {
     () => (data ? visibleCases(data.cases, includeB, includeLowInfo) : []),
     [data, includeB, includeLowInfo],
   )
+  const invalidCount = useMemo(
+    () => (data ? data.cases.filter((item) => item.data_invalid === true).length : 0),
+    [data],
+  )
   const sixChannelVerified = data ? isSixChannelVerified(data.cases) : false
   const hasCategories = Boolean(data?.categoryMap)
   const books = useMemo(() => {
     if (!data) return []
     const practiced = new Set(records.map((record) => record.caseId))
-    return summarizeBooks(data.cases, records).map((entry) => {
+    return summarizeBooks(data.cases.filter((item) => item.data_invalid !== true), records).map((entry) => {
       const scoped = visible.filter((item) => item.source_book === entry.book)
       return {
         ...entry,
@@ -222,6 +226,11 @@ export function TrainPage() {
       <main className="flex-1 px-5 pb-8">
         <TrainingDataFallbackNotice data={data} />
         <TrainingSkippedNotice data={data} />
+        {invalidCount > 0 ? (
+          <p className="mt-2 rounded-xl border border-amber/30 bg-amber-soft/60 px-3 py-2 text-[10px] text-amber">
+            有 {invalidCount} 条数据异常，已跳过
+          </p>
+        ) : null}
         <Link
           to="/cases/browse"
           className="mt-2 flex items-center gap-3 rounded-2xl border border-jade/25 bg-jade-soft/30 px-3.5 py-3 shadow-card"
