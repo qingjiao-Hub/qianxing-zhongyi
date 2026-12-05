@@ -7,120 +7,30 @@ import { IconArrowRight, IconBook, IconChevronLeft, IconSparkle } from '../compo
 import { useTrainingData } from '../hooks/useTrainingData'
 import {
   buildCaseMentorPrompt,
-  caseSymptoms,
   CASE_MENTOR_SYSTEM_PROMPT,
   effectiveFormulaSource,
   hasPrimaryFormula,
+  trainingMaskedView,
 } from '../lib/caseTraining'
-import { blindTrainingText, stepOneView, type FormulaLexicon } from '../lib/training'
 import { streamTutorChat } from '../lib/tutorApi'
 import type { TrainingCase } from '../lib/training'
 
-function CaseMeta({ item }: { item: TrainingCase }) {
-  return (
-    <div className="flex flex-wrap items-center gap-1.5 text-[9px] text-ink-faint">
-      <span>{item.source_book} · {item.source_chapter}</span>
-      <span className="rounded-full bg-paper-deep/60 px-1.5 py-0.5 text-ink-soft">
-        {item.six_channel}
-      </span>
-      {item.confidence === 'B' ? (
-        <span className="rounded-full bg-amber-soft px-1.5 py-0.5 text-amber">B 级样本</span>
-      ) : null}
-      {item.low_info ? (
-        <span className="rounded-full bg-paper-deep/60 px-1.5 py-0.5">信息较少</span>
-      ) : null}
-    </div>
-  )
-}
-
-function SymptomsCard({
-  item,
-  lexicon,
-  blind,
-}: {
-  item: TrainingCase
-  lexicon: FormulaLexicon | null
-  blind: boolean
-}) {
-  const symptoms = caseSymptoms(item)
-  const safe = blind ? stepOneView(item, lexicon) : null
-  const chief = safe?.chief ?? symptoms.chief
-  const symptomText = safe?.symptoms ?? symptoms.symptoms
-  const pulse = safe?.pulse ?? symptoms.pulse
-  const fourText =
-    blind && symptoms.multiVisit
-      ? '本案含多次诊次，四诊原文从略，只保留初诊经过。'
-      : symptoms.four
-  const pulseText = blind && symptoms.multiVisit ? '原文从略' : pulse
-  const visitText = blind
-    ? blindTrainingText(symptoms.visitText, lexicon).replaceAll(item.pattern, '〔略〕')
-    : symptoms.visitText
-  const [showLater, setShowLater] = useState(false)
-
-  useEffect(() => {
-    setShowLater(false)
-  }, [item.case_id])
-
+function SymptomsCard({ item }: { item: TrainingCase }) {
+  const masked = trainingMaskedView(item)
   return (
     <section className="rounded-2xl border border-paper-line/80 bg-paper-light px-4 py-4 shadow-card">
-      {blind && symptoms.multiVisit ? (
-        <div className="mb-3 rounded-xl border border-amber/25 bg-amber-soft/55 px-3 py-2">
-          <p className="text-[10px] leading-relaxed text-amber">
-            本案原文含多次诊次，此处只给初诊
-          </p>
-          {symptoms.laterVisits.length > 0 ? (
-            <button
-              type="button"
-              onClick={() => setShowLater((value) => !value)}
-              className="mt-1 text-[9px] text-cinnabar"
-            >
-              {showLater ? '收起后续诊次' : '查看后续诊次'}
-            </button>
-          ) : null}
-          {showLater ? (
-            <div className="mt-2 space-y-1.5 border-t border-amber/20 pt-2 text-[10px] leading-relaxed text-ink-soft">
-              {symptoms.laterVisits.map((text, index) => (
-                <p key={`${item.case_id}-later-${index}`}>
-                  <span className="font-medium text-ink">
-                    {['二诊', '三诊', '四诊', '五诊'][index] ?? `第${index + 2}诊`}：
-                  </span>
-                  {blind ? blindTrainingText(text, lexicon) : text}
-                </p>
-              ))}
-            </div>
-          ) : null}
-        </div>
-      ) : null}
-      <div className="flex items-start justify-between gap-3">
-        <div>
-          <p className="text-[9px] tracking-[0.22em] text-ink-faint">病人来诊</p>
-          <h2 className="mt-1 font-serif text-[17px] leading-relaxed text-ink">{chief}</h2>
-        </div>
-        <CaseMeta item={item} />
-      </div>
-      <div className="mt-3 whitespace-pre-wrap rounded-xl bg-paper px-3 py-2.5 text-[11px] leading-relaxed text-ink-soft">
-        {fourText}
-      </div>
-      <div className="mt-2 rounded-xl bg-paper px-3 py-2">
-        <p className="text-[9px] text-cinnabar">初诊经过</p>
-        <p className="mt-1 text-[11px] leading-relaxed text-ink-soft">
-          {visitText || '原文未载'}
+      <p className="text-[9px] tracking-[0.18em] text-ink-faint">第 1 步 · 题面</p>
+      <h2 className="mt-1 font-serif text-[16px] font-semibold text-ink">
+        {item.source_book} · {item.category_l1 || item.source_chapter}
+      </h2>
+      {masked.masked ? null : (
+        <p className="mt-2 rounded-lg border border-amber/25 bg-amber-soft/55 px-2.5 py-1.5 text-[10px] text-amber">
+          本题未完成剥题，可能含答案，慎练
         </p>
-      </div>
-      <div className="mt-2 grid gap-2 sm:grid-cols-2">
-        <div className="rounded-xl bg-paper px-3 py-2">
-          <p className="text-[9px] text-cinnabar">症状描述</p>
-          <p className="mt-1 text-[11px] leading-relaxed text-ink-soft">
-            {symptomText || '原文未载'}
-          </p>
-        </div>
-        <div className="rounded-xl bg-paper px-3 py-2">
-          <p className="text-[9px] text-cinnabar">脉象</p>
-          <p className="mt-1 text-[11px] leading-relaxed text-ink-soft">
-            {pulseText || '原文未载'}
-          </p>
-        </div>
-      </div>
+      )}
+      <p className="mt-3 whitespace-pre-wrap font-serif text-[13px] leading-[1.9] text-ink-soft">
+        {masked.text}
+      </p>
     </section>
   )
 }
@@ -258,9 +168,11 @@ export function TrainCasePage() {
     )
   }
 
-  if (item.multi_visit === true) {
-    return <Navigate to={`/train/research/${encodeURIComponent(item.case_id)}`} replace />
+  if (item.trainable === false && mode === 'train') {
+    return <Navigate to={`/train/case/${encodeURIComponent(item.case_id)}?mode=read`} replace />
   }
+
+  const canTrain = item.trainable !== false
 
   return (
     <AppShell showNav={false}>
@@ -280,7 +192,7 @@ export function TrainCasePage() {
             </p>
           </div>
           <div className="flex shrink-0 rounded-full bg-paper-deep/60 p-0.5">
-            {(['read', 'train'] as const).map((value) => (
+            {canTrain ? (['read', 'train'] as const).map((value) => (
               <button
                 key={value}
                 type="button"
@@ -293,7 +205,9 @@ export function TrainCasePage() {
               >
                 {value === 'read' ? '阅读' : '训练'}
               </button>
-            ))}
+            )) : (
+              <span className="px-2.5 py-1 text-[9px] text-ink-faint">不可训练</span>
+            )}
           </div>
         </div>
       </header>
@@ -301,19 +215,26 @@ export function TrainCasePage() {
       <main className="min-h-0 flex-1 overflow-y-auto px-4 pb-8 pt-3">
         <TrainingDataFallbackNotice data={data} />
         <div className="space-y-3">
-          <SymptomsCard item={item} lexicon={data.lexicon} blind={mode === 'train'} />
+          {item.multi_visit ? (
+            <p className="rounded-xl border border-jade/20 bg-jade-soft/30 px-3 py-2 text-[10px] text-jade">
+              本案原文含多次诊次，阅读模式可看完整记录。
+            </p>
+          ) : null}
+          {mode === 'train' ? <SymptomsCard item={item} /> : null}
 
           {mode === 'read' ? (
             <>
               <OriginalCase item={item} />
-              <button
-                type="button"
-                onClick={() => switchMode('train')}
-                className="flex w-full items-center justify-center gap-1.5 rounded-full bg-cinnabar px-4 py-2.5 text-[11px] font-medium text-paper-light"
-              >
-                <IconSparkle className="h-3.5 w-3.5" />
-                训练这一案
-              </button>
+              {canTrain ? (
+                <button
+                  type="button"
+                  onClick={() => switchMode('train')}
+                  className="flex w-full items-center justify-center gap-1.5 rounded-full bg-cinnabar px-4 py-2.5 text-[11px] font-medium text-paper-light"
+                >
+                  <IconSparkle className="h-3.5 w-3.5" />
+                  训练这一案
+                </button>
+              ) : null}
             </>
           ) : !submitted ? (
             <section className="rounded-2xl border border-paper-line/80 bg-paper-light px-4 py-4 shadow-card">

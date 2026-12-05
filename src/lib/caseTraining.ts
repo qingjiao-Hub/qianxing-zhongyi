@@ -30,6 +30,20 @@ export function hasPrimaryFormula(item: TrainingCase): boolean {
   return Boolean(item.formula_primary.trim())
 }
 
+export function trainingMaskedView(item: TrainingCase): {
+  text: string
+  masked: boolean
+} {
+  const masked = item.masked_text?.trim() ?? ''
+  return masked
+    ? { text: masked, masked: true }
+    : { text: item.original_text, masked: false }
+}
+
+export function isTrainableCase(item: TrainingCase): boolean {
+  return item.trainable !== false
+}
+
 /** 初诊拆分结果必须完整收句，且不能短到只剩半段，否则回退全文。 */
 export function isValidFirstVisitText(item: TrainingCase): boolean {
   const first = item.first_visit_text?.trim() ?? ''

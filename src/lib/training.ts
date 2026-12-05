@@ -58,6 +58,8 @@ export interface TrainingCase {
   multi_visit?: boolean
   formula_source?: FormulaSource
   case_type?: CaseType
+  masked_text?: string
+  trainable?: boolean
   original_text: string
   clause_refs: string[]
   confidence: 'A' | 'B'
@@ -205,6 +207,11 @@ export function normalizeV2Cases(input: unknown): NormalizeV2Result {
           record.case_type === 'uncertain'
             ? record.case_type
             : undefined,
+        masked_text:
+          typeof record.masked_text === 'string' && record.masked_text.trim()
+            ? record.masked_text.trim()
+            : undefined,
+        trainable: record.trainable !== false,
         original_text: asText(record.original_text, 'original_text', caseId),
         clause_refs: clauses,
         confidence,
@@ -401,13 +408,10 @@ export function visibleCases(
   cases: TrainingCase[],
   includeB: boolean,
   includeLowInfo = false,
-  includeMulti = false,
 ): TrainingCase[] {
   return cases.filter(
     (item) =>
-      (includeB || item.confidence === 'A') &&
-      (includeLowInfo || !item.low_info) &&
-      (includeMulti || item.multi_visit !== true),
+      (includeB || item.confidence === 'A') && (includeLowInfo || !item.low_info),
   )
 }
 
@@ -418,7 +422,6 @@ export interface CaseFilter {
   channel?: string
   includeB: boolean
   includeLowInfo?: boolean
-  includeMulti?: boolean
 }
 
 export interface FilterResult {
@@ -427,7 +430,7 @@ export interface FilterResult {
 }
 
 export function filterTrainingCases(all: TrainingCase[], filter: CaseFilter): FilterResult {
-  const base = visibleCases(all, filter.includeB, filter.includeLowInfo ?? false, filter.includeMulti ?? false)
+  const base = visibleCases(all, filter.includeB, filter.includeLowInfo ?? false)
   const apply = (channel: string | undefined, category: string | undefined) =>
     base.filter((item) => {
       if (filter.book && item.source_book !== filter.book) return false

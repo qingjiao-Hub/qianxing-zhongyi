@@ -4,7 +4,9 @@ import {
   caseSymptoms,
   effectiveFormulaSource,
   hasPrimaryFormula,
+  isTrainableCase,
   isValidFirstVisitText,
+  trainingMaskedView,
 } from './caseTraining'
 import { normalizeV2Cases } from './training'
 import casesJson from '../../public/data/medical-cases-v2.json'
@@ -42,6 +44,22 @@ describe('医案导师点评', () => {
     expect(caseSymptoms(item).visitText).toBe(item.original_text)
     expect(effectiveFormulaSource(item)).toBe('library')
     expect(hasPrimaryFormula(library)).toBe(true)
+  })
+
+  it('有 masked_text 时题面用 masked_text', () => {
+    const item = { ...library, masked_text: '剥题后的题面。' }
+    expect(trainingMaskedView(item)).toEqual({ text: '剥题后的题面。', masked: true })
+  })
+
+  it('缺 masked_text 时回退原文并标记未剥题', () => {
+    const item = { ...library, masked_text: undefined }
+    expect(trainingMaskedView(item)).toEqual({ text: item.original_text, masked: false })
+  })
+
+  it('trainable=false 不可训练', () => {
+    expect(isTrainableCase({ ...library, trainable: false })).toBe(false)
+    expect(isTrainableCase({ ...library, trainable: true })).toBe(true)
+    expect(isTrainableCase(library)).toBe(true)
   })
 
   it('多诊标记与后续诊次原样保留给 UI', () => {

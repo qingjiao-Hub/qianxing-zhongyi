@@ -4,7 +4,6 @@ import { IconChevronLeft, IconInfo } from '../components/Icons'
 import { IncludeBSwitch, TrainingDataFallbackNotice } from '../components/TrainingUI'
 import { useTrainingData } from '../hooks/useTrainingData'
 import { buildCrossTable, isSixChannelVerified, visibleCases } from '../lib/training'
-import { loadResearchReadCount } from '../lib/research'
 
 export function TrainStatsPage() {
   const { data, error } = useTrainingData()
@@ -14,7 +13,6 @@ export function TrainStatsPage() {
   const allCases = data?.cases ?? []
   const sixChannelVerified = data ? isSixChannelVerified(data.cases) : false
   const table = data ? buildCrossTable(cases) : null
-  const researchCount = loadResearchReadCount()
 
   return (
     <AppShell>
@@ -77,10 +75,6 @@ export function TrainStatsPage() {
                   <span className="ml-1 text-[10px] font-sans text-ink-faint">案</span>
                 </p>
               </div>
-            </div>
-
-            <div className="mt-2 rounded-xl border border-jade/25 bg-jade-soft/35 px-3 py-2 text-[10px] text-jade">
-              已研读 {researchCount} 篇（多诊案）
             </div>
 
             <div className="mt-3 flex items-center gap-1.5 rounded-xl bg-paper-deep/55 px-3 py-2 text-[10px] text-ink-faint">

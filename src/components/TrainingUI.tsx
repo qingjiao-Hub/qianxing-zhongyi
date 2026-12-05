@@ -111,37 +111,6 @@ export function IncludeLowInfoSwitch({
   )
 }
 
-export function IncludeMultiSwitch({
-  checked,
-  onChange,
-}: {
-  checked: boolean
-  onChange: (next: boolean) => void
-}) {
-  return (
-    <button
-      type="button"
-      role="switch"
-      aria-checked={checked}
-      onClick={() => onChange(!checked)}
-      className={cn(
-        'inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[10px] transition',
-        checked
-          ? 'border-jade/40 bg-jade-soft text-jade'
-          : 'border-paper-line/80 bg-paper-light text-ink-faint',
-      )}
-    >
-      <span
-        className={cn(
-          'h-1.5 w-1.5 rounded-full',
-          checked ? 'bg-jade' : 'bg-ink-faint/40',
-        )}
-      />
-      含多诊案
-    </button>
-  )
-}
-
 export function TrainingHeader({
   title,
   eyebrow,
