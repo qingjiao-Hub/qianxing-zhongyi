@@ -1,5 +1,5 @@
-import { useState } from 'react'
-import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
+import { useEffect, useRef, useState } from 'react'
+import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { AppShell } from '../components/AppShell'
 import { IconChevronLeft } from '../components/Icons'
 import { OriginalTextBlock } from '../components/OriginalTextBlock'
@@ -9,6 +9,7 @@ import {
   sourceTypeLabel,
   type HerbSource,
 } from '../lib/herbClaims'
+import { findClaimMatch, limitToReveal } from '../lib/claimJump'
 import { originalRowsForHerb } from '../lib/originalLinks'
 
 function SourceRow({ source, herbName }: { source: HerbSource; herbName: string }) {
@@ -51,13 +52,38 @@ export function HerbDetailPage() {
   const { herbName = '' } = useParams()
   const navigate = useNavigate()
   const location = useLocation()
+  const [params] = useSearchParams()
+  const query = (params.get('q') ?? '').trim()
   const herb = findHerb(herbName)
+  const match = findClaimMatch(herb?.claims ?? [], query)
   const goBack = () => {
     if (location.key !== 'default') navigate(-1)
     else navigate('/study/herbs')
   }
-  const [visibleClaims, setVisibleClaims] = useState(30)
-  const [openClaims, setOpenClaims] = useState<Set<number>>(() => new Set([0, 1, 2]))
+  const [visibleClaims, setVisibleClaims] = useState(() =>
+    limitToReveal(match.index, 30, 30),
+  )
+  const [openClaims, setOpenClaims] = useState<Set<number>>(
+    () => new Set(match.index >= 0 ? [match.index] : [0, 1, 2]),
+  )
+  const matchRef = useRef<HTMLElement | null>(null)
+
+  // 从症状/病名搜索点进来时，直接落到命中的那条主治，不用自己翻。
+  useEffect(() => {
+    if (match.index < 0) return
+    setVisibleClaims((value) => Math.max(value, limitToReveal(match.index, 30, 30)))
+    setOpenClaims((current) => {
+      if (current.has(match.index)) return current
+      const next = new Set(current)
+      next.add(match.index)
+      return next
+    })
+    const timer = window.setTimeout(() => {
+      matchRef.current?.scrollIntoView({ block: 'center', behavior: 'smooth' })
+    }, 60)
+    return () => window.clearTimeout(timer)
+  }, [match.index, query, herbName])
+
   const toggleClaim = (index: number) => {
     setOpenClaims((current) => {
       const next = new Set(current)
@@ -113,8 +139,17 @@ export function HerbDetailPage() {
           <div className="space-y-2">
             {herb.claims.slice(0, visibleClaims).map((claim, index) => {
               const open = openClaims.has(index)
+              const isMatch = index === match.index
               return (
-                <section key={claim.target} className="rounded-2xl border border-paper-line/80 bg-paper-light px-4 py-3 shadow-card">
+                <section
+                  key={claim.target}
+                  ref={isMatch ? matchRef : undefined}
+                  className={`rounded-2xl border bg-paper-light px-4 py-3 shadow-card ${
+                    isMatch
+                      ? 'border-amber ring-2 ring-amber/40'
+                      : 'border-paper-line/80'
+                  }`}
+                >
                   <button
                     type="button"
                     onClick={() => toggleClaim(index)}

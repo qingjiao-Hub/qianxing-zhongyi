@@ -1,5 +1,6 @@
 import raw from '../../herb-claims.json'
 import { shanghanClauseLink, shennongHerbLink } from './originalLinks'
+import { mergeHerbEntries } from './herbMerge'
 
 export type HerbSourceType = 'classic' | 'book' | 'case' | 'formula'
 
@@ -42,7 +43,36 @@ interface HerbClaimsFile {
   herbs: HerbEntry[]
 }
 
-export const HERB_CLAIMS = raw as HerbClaimsFile
+const baseFile = raw as HerbClaimsFile
+
+/**
+ * 药名按 src/config/herb-synonyms.json 合并（浓朴/厚朴、卮子/栀子…）；
+ * 主治词条原样保留，症状与病机不做任何同义词合并。
+ */
+const mergeResult = mergeHerbEntries(baseFile.herbs)
+const mergedHerbs = mergeResult.herbs
+
+export const HERB_MERGE_STATS = {
+  rawHerbs: baseFile.herbs.length,
+  mergedHerbs: mergedHerbs.length,
+  mergedAliases: mergeResult.mergedNames,
+  droppedNames: mergeResult.droppedNames,
+}
+
+export const HERB_CLAIMS: HerbClaimsFile = {
+  ...baseFile,
+  herbs: mergedHerbs,
+  totals: {
+    ...baseFile.totals,
+    herbs: mergedHerbs.length,
+    herbsWithClaims: mergedHerbs.filter((herb) => herb.claims.length > 0).length,
+    claims: mergedHerbs.reduce((sum, herb) => sum + herb.claims.length, 0),
+    sources: mergedHerbs.reduce(
+      (sum, herb) => sum + herb.claims.reduce((count, claim) => count + claim.sources.length, 0),
+      0,
+    ),
+  },
+}
 
 export function findHerb(idOrName: string): HerbEntry | null {
   const value = decodeURIComponent(idOrName).trim()

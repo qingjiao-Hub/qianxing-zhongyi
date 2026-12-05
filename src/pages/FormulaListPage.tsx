@@ -1,13 +1,22 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { AppShell } from '../components/AppShell'
 import { IconChevronLeft, IconSearch } from '../components/Icons'
 import { FORMULA_CLAIMS, searchFormulas } from '../lib/formulaClaims'
 
 export function FormulaListPage() {
-  const [query, setQuery] = useState('')
+  // 搜索词放在 URL 里：点进方剂再返回，列表还停在原来的筛选结果上。
+  const [params, setParams] = useSearchParams()
+  const query = params.get('q') ?? ''
   const [limit, setLimit] = useState(50)
   const formulas = useMemo(() => searchFormulas(query), [query])
+
+  const updateQuery = (value: string) => {
+    const next = new URLSearchParams(params)
+    if (value.trim()) next.set('q', value)
+    else next.delete('q')
+    setParams(next, { replace: true })
+  }
 
   useEffect(() => {
     setLimit(50)
@@ -37,7 +46,7 @@ export function FormulaListPage() {
           <input
             type="search"
             value={query}
-            onChange={(event) => setQuery(event.target.value)}
+            onChange={(event) => updateQuery(event.target.value)}
             placeholder="搜方名、组成，或症状病名"
             aria-label="搜方剂"
             className="min-w-0 flex-1 bg-transparent py-2 text-[12px] text-ink outline-none"
@@ -51,7 +60,9 @@ export function FormulaListPage() {
           {formulas.slice(0, limit).map((formula) => (
             <Link
               key={formula.id}
-              to={`/study/formulas/${encodeURIComponent(formula.id)}`}
+              to={`/study/formulas/${encodeURIComponent(formula.id)}${
+                query.trim() ? `?q=${encodeURIComponent(query.trim())}` : ''
+              }`}
               className="block rounded-2xl border border-paper-line/80 bg-paper-light px-4 py-3 shadow-card"
             >
               <div className="flex items-start justify-between gap-2">

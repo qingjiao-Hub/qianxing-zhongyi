@@ -1,5 +1,5 @@
-import { useState } from 'react'
-import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
+import { useEffect, useRef, useState } from 'react'
+import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { AppShell } from '../components/AppShell'
 import { IconChevronLeft } from '../components/Icons'
 import { OriginalTextBlock } from '../components/OriginalTextBlock'
@@ -9,6 +9,7 @@ import {
   formulaSourceLink,
   type FormulaSource,
 } from '../lib/formulaClaims'
+import { findClaimMatch, limitToReveal } from '../lib/claimJump'
 import { originalRowsForFormula } from '../lib/originalLinks'
 
 function SourceRow({ source }: { source: FormulaSource }) {
@@ -51,13 +52,38 @@ export function FormulaDetailPage() {
   const { formulaName = '' } = useParams()
   const navigate = useNavigate()
   const location = useLocation()
+  const [params] = useSearchParams()
+  const query = (params.get('q') ?? '').trim()
   const formula = findFormula(formulaName)
+  const match = findClaimMatch(formula?.claims ?? [], query)
   const goBack = () => {
     if (location.key !== 'default') navigate(-1)
     else navigate('/study/formulas')
   }
-  const [visibleClaims, setVisibleClaims] = useState(25)
-  const [openClaims, setOpenClaims] = useState<Set<number>>(() => new Set([0, 1, 2]))
+  const [visibleClaims, setVisibleClaims] = useState(() =>
+    limitToReveal(match.index, 25, 25),
+  )
+  const [openClaims, setOpenClaims] = useState<Set<number>>(
+    () => new Set(match.index >= 0 ? [match.index] : [0, 1, 2]),
+  )
+  const matchRef = useRef<HTMLElement | null>(null)
+
+  // 从症状/病名搜索点进来时，直接落到命中的那条主治。
+  useEffect(() => {
+    if (match.index < 0) return
+    setVisibleClaims((value) => Math.max(value, limitToReveal(match.index, 25, 25)))
+    setOpenClaims((current) => {
+      if (current.has(match.index)) return current
+      const next = new Set(current)
+      next.add(match.index)
+      return next
+    })
+    const timer = window.setTimeout(() => {
+      matchRef.current?.scrollIntoView({ block: 'center', behavior: 'smooth' })
+    }, 60)
+    return () => window.clearTimeout(timer)
+  }, [match.index, query, formulaName])
+
   const toggleClaim = (index: number) => {
     setOpenClaims((current) => {
       const next = new Set(current)
@@ -111,8 +137,17 @@ export function FormulaDetailPage() {
           <div className="space-y-2">
             {formula.claims.slice(0, visibleClaims).map((claim, index) => {
               const open = openClaims.has(index)
+              const isMatch = index === match.index
               return (
-                <section key={claim.target} className="rounded-2xl border border-paper-line/80 bg-paper-light px-4 py-3 shadow-card">
+                <section
+                  key={claim.target}
+                  ref={isMatch ? matchRef : undefined}
+                  className={`rounded-2xl border bg-paper-light px-4 py-3 shadow-card ${
+                    isMatch
+                      ? 'border-amber ring-2 ring-amber/40'
+                      : 'border-paper-line/80'
+                  }`}
+                >
                   <button
                     type="button"
                     onClick={() => toggleClaim(index)}

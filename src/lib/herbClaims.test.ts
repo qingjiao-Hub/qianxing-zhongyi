@@ -3,6 +3,7 @@ import {
   findHerb,
   herbSourceLink,
   HERB_CLAIMS,
+  HERB_MERGE_STATS,
   searchHerbs,
 } from './herbClaims'
 
@@ -63,5 +64,33 @@ describe('药物作用索引', () => {
     const link = herbSourceLink(source, herb.name)
     expect(link).toContain('/classics/ORIGINAL-SHENNONG/')
     expect(link).toContain('p=')
+  })
+
+  it('同一味药的异名已合并成一页，并保留别名', () => {
+    expect(HERB_MERGE_STATS.mergedHerbs).toBeLessThan(HERB_MERGE_STATS.rawHerbs)
+    expect(HERB_CLAIMS.herbs).toHaveLength(HERB_MERGE_STATS.mergedHerbs)
+    expect(HERB_CLAIMS.totals.herbs).toBe(HERB_CLAIMS.herbs.length)
+
+    const 厚朴 = findHerb('厚朴')!
+    expect(厚朴.name).toBe('厚朴')
+    expect(厚朴.aliases).toContain('浓朴')
+    // 用本经写法也能打开同一页
+    expect(findHerb('浓朴')?.name).toBe('厚朴')
+
+    // 方剂组成里的残句不再单独成一味药
+    expect(findHerb('石膏如鸡子大')).toBeNull()
+    expect(findHerb('产后')).toBeNull()
+  })
+
+  it('症状词条不合并：发热与身热仍是两条', () => {
+    const herb = HERB_CLAIMS.herbs.find(
+      (entry) =>
+        entry.claims.some((claim) => claim.target === '发热') &&
+        entry.claims.some((claim) => claim.target === '身热'),
+    )
+    if (!herb) return
+    const targets = herb.claims.map((claim) => claim.target)
+    expect(targets).toContain('发热')
+    expect(targets).toContain('身热')
   })
 })

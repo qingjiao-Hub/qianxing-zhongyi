@@ -88,6 +88,34 @@ const herbs = read('public/data/herbs.json').herbs ?? []
 const huangdiLibrary = read('data/huangdi.json')
 const herbClaims = read('herb-claims.json')
 const formulaClaims = read('formula-claims.json')
+const herbSynonyms = read('src/config/herb-synonyms.json')
+
+/** 药名合并表：与 App 侧 src/lib/herbMerge.ts 使用同一份配置。 */
+const CANONICAL_HERB = new Map()
+const HERB_ALIASES_BY_CANONICAL = new Map()
+const DROPPED_HERBS = new Set()
+for (const group of herbSynonyms.groups ?? []) {
+  const name = clean(group.name)
+  if (!name) continue
+  CANONICAL_HERB.set(name, name)
+  const display = []
+  for (const alias of group.aliases ?? []) {
+    const value = clean(alias)
+    if (!value) continue
+    CANONICAL_HERB.set(value, name)
+    display.push(value)
+  }
+  for (const alias of group.merge ?? []) {
+    const value = clean(alias)
+    if (value) CANONICAL_HERB.set(value, name)
+  }
+  if (display.length > 0) HERB_ALIASES_BY_CANONICAL.set(name, display)
+}
+for (const entry of herbSynonyms.drop ?? []) {
+  const name = clean(entry.name)
+  if (name) DROPPED_HERBS.add(name)
+}
+const canonicalHerbName = (name) => CANONICAL_HERB.get(clean(name)) ?? clean(name)
 
 const paragraphText = (entry) => squeeze(entry?.paragraph)
 
@@ -294,18 +322,36 @@ for (const herb of herbs) {
   if (anchor) shennong[clean(herb.name)] = anchor
 }
 
-// 2. 药物作用里的药名：本名没有药条时，用异名/本草经原名兜一层；仍然没有就记为未定位。
+// 2. 药物作用里的药名：本名没有药条时，用异名/本草经原名/配置表兜一层；
+//    仍然没有就记为未定位（不臆造药条）。
 for (const herb of herbClaims.herbs ?? []) {
-  const name = clean(herb.name)
-  if (!name || shennong[name]) continue
+  const rawName = clean(herb.name)
+  if (!rawName || DROPPED_HERBS.has(rawName)) continue
+  const name = canonicalHerbName(rawName)
+  if (shennong[name]) continue
   const alias = (herb.aliases ?? []).map(clean).find((entry) => entry && shennong[entry])
   if (alias) {
     shennong[name] = { ...shennong[alias], k: alias }
     continue
   }
+  const configured = (HERB_ALIASES_BY_CANONICAL.get(name) ?? []).find((entry) => shennong[entry])
+  if (configured) {
+    shennong[name] = { ...shennong[configured], k: configured }
+    continue
+  }
   const anchor = relativeAnchor('shennong', bestHerbAnchor(herbBookByName.get(name) ?? { name }))
   if (anchor) shennong[name] = anchor
   else shennongMiss.push(name)
+}
+
+// 3. 索引统一用正名：古籍写法（浓朴、卮子…）并入正名，避免同一味药两个入口。
+for (const [name, anchor] of Object.entries(shennong)) {
+  const canonical = canonicalHerbName(name)
+  if (canonical === name) continue
+  if (!shennong[canonical]) {
+    shennong[canonical] = { ...anchor, k: anchor.k && anchor.k !== name ? anchor.k : name }
+  }
+  delete shennong[name]
 }
 
 /** 内经篇 → 背诵库条文，用于从典籍库跳回背诵库。 */
@@ -336,8 +382,9 @@ for (const herb of herbClaims.herbs ?? []) {
     for (const source of claim.sources ?? []) {
       if (source.book !== '神农本草经') continue
       shennongRows += 1
-      if (shennong[clean(herb.name)]) shennongRowHits += 1
-      else shennongRowMiss.set(clean(herb.name), (shennongRowMiss.get(clean(herb.name)) ?? 0) + 1)
+      const key = canonicalHerbName(herb.name)
+      if (shennong[key]) shennongRowHits += 1
+      else shennongRowMiss.set(key, (shennongRowMiss.get(key) ?? 0) + 1)
     }
   }
 }
