@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useLocation } from 'react-router-dom'
 import { buildTutorSystemPrompt } from '../config/aiPrompt'
+import { COMPLIANCE_NOTICE, checkMedicalRequest } from '../lib/compliance'
 import { streamTutorChat } from '../lib/tutorApi'
 import { MarkdownText } from './MarkdownText'
 import { IconArrowRight, IconSparkle, IconX } from './Icons'
@@ -69,6 +70,16 @@ export function GlobalAiAssistant() {
     const content = (raw ?? input).trim()
     if (!content || loading) return
     const user: AssistantMessage = { id: nextId.current++, role: 'user', content }
+    const guard = checkMedicalRequest(content)
+    if (guard.blocked) {
+      setMessages((previous) => [
+        ...previous,
+        user,
+        { id: nextId.current++, role: 'assistant', content: guard.message },
+      ])
+      setInput('')
+      return
+    }
     const history = [...messages, user]
       .filter((message) => message.content.trim())
       .map((message) => ({ role: message.role, content: message.content }))
@@ -283,6 +294,9 @@ export function GlobalAiAssistant() {
                   <IconArrowRight className="h-4 w-4 -rotate-45" />
                 </button>
               </div>
+              <p className="mt-1.5 text-center text-[9px] leading-relaxed text-ink-faint">
+                {COMPLIANCE_NOTICE}
+              </p>
             </div>
           </section>
         </div>

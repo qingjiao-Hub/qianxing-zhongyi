@@ -11,6 +11,7 @@ import {
   getTodayCompleted,
 } from '../lib/scheduler'
 import { getYesterdayItemIds } from '../lib/history'
+import { SITE_NAME } from '../lib/compliance'
 import { consumeImportSuccess } from '../lib/corpusStorage'
 import { formatMonthDay } from '../lib/date'
 import { AppShell } from '../components/AppShell'
@@ -191,7 +192,7 @@ export function HomePage() {
           <Seal char={currentBook.sealChar} size="md" />
           <div className="min-w-0">
             <p className="truncate text-[9px] tracking-[0.3em] text-ink-faint">
-              {currentBook.latinTitle}
+              {SITE_NAME}
             </p>
             <h1 className="mt-0.5 truncate font-serif text-[22px] font-semibold tracking-wide text-ink">
               {currentBook.title}背诵

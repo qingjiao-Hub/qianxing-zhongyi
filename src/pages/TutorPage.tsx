@@ -7,6 +7,7 @@ import {
   type TutorPerspective,
 } from '../config/aiPrompt'
 import { streamTutorChat } from '../lib/tutorApi'
+import { COMPLIANCE_NOTICE, checkMedicalRequest } from '../lib/compliance'
 import {
   buildWebSearchContext,
   fetchWebSearch,
@@ -163,6 +164,17 @@ export function TutorPage() {
   const send = async (raw?: string) => {
     const content = (raw ?? input).trim()
     if (!content || thinking) return
+
+    const guard = checkMedicalRequest(content)
+    if (guard.blocked) {
+      setMessages((previous) => [
+        ...previous,
+        { id: messageId.current++, role: 'user', content },
+        { id: messageId.current++, role: 'assistant', content: guard.message },
+      ])
+      setInput('')
+      return
+    }
 
     const userMessage: ChatMessage = {
       id: messageId.current++,
@@ -556,8 +568,8 @@ export function TutorPage() {
               <IconArrowRight className="h-4 w-4 -rotate-45" />
             </button>
           </div>
-          <p className="mt-1.5 text-center text-[9px] text-ink-faint">
-            回答由 DeepSeek 结合经典与本草原文生成，仅供学习参考，不构成医疗建议
+          <p className="mt-1.5 text-center text-[9px] leading-relaxed text-ink-faint">
+            {COMPLIANCE_NOTICE}
           </p>
         </div>
       </div>
