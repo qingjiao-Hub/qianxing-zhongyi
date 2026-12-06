@@ -11,11 +11,12 @@ export const SITE_NAME = '千星经典学习'
 
 /**
  * 备案审核期开关。
- * true  = 隐藏「跟师方研习 / 处方复盘」这类带病案、辨证、剂量复核色彩的模块，
- *         页面不显示入口，直接访问对应路由会被重定向回学习页。
- * false = 恢复全部功能（备案号下来之后再改回 false）。
+ * - 线上生产构建：始终为 true，隐藏「跟师方研习 / 处方复盘」这类带病案、辨证、剂量复核色彩的模块，
+ *   页面不显示入口，直接访问对应路由会被重定向回学习页。
+ * - 本地开发（pnpm dev）：自动为 false，功能完整可用，方便自己跟诊整理医案。
+ * 好处：不需要改代码，也就不可能「手滑把 false 推上线」。
  */
-export const REVIEW_MODE = true
+export const REVIEW_MODE = !import.meta.env.DEV
 
 /** 常驻免责声明文案。 */
 export const COMPLIANCE_NOTICE =
