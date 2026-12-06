@@ -8,6 +8,7 @@ import { MottoGate } from './components/MottoDialog'
 import { GlobalAiAssistant } from './components/GlobalAiAssistant'
 import { HomePage } from './pages/HomePage'
 import { StudyPage } from './pages/StudyPage'
+import { REVIEW_MODE } from './lib/compliance'
 
 const BooksPage = lazy(() => import('./pages/BooksPage').then((m) => ({ default: m.BooksPage })))
 const HerbListPage = lazy(() => import('./pages/HerbListPage').then((m) => ({ default: m.HerbListPage })))
@@ -83,10 +84,22 @@ function BookScopedApp() {
             <Route path="/study/herbs/:herbName" element={<HerbDetailPage />} />
             <Route path="/study/formulas" element={<FormulaListPage />} />
             <Route path="/study/formulas/:formulaName" element={<FormulaDetailPage />} />
-            <Route path="/study/prescriptions" element={<PrescriptionListPage />} />
-            <Route path="/study/prescriptions/new" element={<PrescriptionEditorPage />} />
-            <Route path="/study/prescriptions/:id" element={<PrescriptionDetailPage />} />
-            <Route path="/study/prescriptions/:id/edit" element={<PrescriptionEditorPage />} />
+            <Route
+              path="/study/prescriptions"
+              element={REVIEW_MODE ? <Navigate to="/study" replace /> : <PrescriptionListPage />}
+            />
+            <Route
+              path="/study/prescriptions/new"
+              element={REVIEW_MODE ? <Navigate to="/study" replace /> : <PrescriptionEditorPage />}
+            />
+            <Route
+              path="/study/prescriptions/:id"
+              element={REVIEW_MODE ? <Navigate to="/study" replace /> : <PrescriptionDetailPage />}
+            />
+            <Route
+              path="/study/prescriptions/:id/edit"
+              element={REVIEW_MODE ? <Navigate to="/study" replace /> : <PrescriptionEditorPage />}
+            />
             <Route path="/masters" element={<MastersPage />} />
             <Route path="/tutor" element={<TutorPage />} />
             <Route path="/challenge" element={<ChallengePage />} />
