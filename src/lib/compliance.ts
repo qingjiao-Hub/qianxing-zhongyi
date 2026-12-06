@@ -10,13 +10,16 @@
 export const SITE_NAME = '千星经典学习'
 
 /**
- * 备案审核期开关。
- * - 线上生产构建：始终为 true，隐藏「跟师方研习 / 处方复盘」这类带病案、辨证、剂量复核色彩的模块，
+ * 备案审核期开关（按构建环境自动判定，不需要改代码）：
+ * - 本地开发 `pnpm dev`：可见，方便自己跟诊整理医案。
+ * - 线上默认：隐藏「跟师方研习 / 处方复盘」这类带病案、辨证、剂量复核色彩的模块，
  *   页面不显示入口，直接访问对应路由会被重定向回学习页。
- * - 本地开发（pnpm dev）：自动为 false，功能完整可用，方便自己跟诊整理医案。
- * 好处：不需要改代码，也就不可能「手滑把 false 推上线」。
+ * - 只有「个人版」部署项目里配置了环境变量 VITE_MEDICAL_MODULES=on 时才显示。
+ *
+ * 这样备案站（www/app 正式域名）永远安全，个人版（平台默认域名）可以正常用。
  */
-export const REVIEW_MODE = !import.meta.env.DEV
+export const REVIEW_MODE =
+  !import.meta.env.DEV && import.meta.env.VITE_MEDICAL_MODULES !== 'on'
 
 /** 常驻免责声明文案。 */
 export const COMPLIANCE_NOTICE =
