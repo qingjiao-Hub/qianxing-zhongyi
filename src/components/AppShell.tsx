@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { BottomNav } from './BottomNav'
+import { SiteLegalFooter } from './SiteLegalFooter'
 
 export function AppShell({
   children,
@@ -23,6 +24,9 @@ export function AppShell({
           style={showNav ? { paddingBottom: 'calc(62px + env(safe-area-inset-bottom))' } : undefined}
         >
           {children}
+          <div className="mt-auto">
+            <SiteLegalFooter />
+          </div>
         </div>
         {showNav ? <BottomNav /> : null}
       </div>
