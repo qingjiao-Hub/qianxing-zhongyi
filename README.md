@@ -381,6 +381,7 @@ pnpm validate
 站点已通过 ICP 备案，服务名称「千星经典学习」，服务内容按「其他（非医疗）」申报。备案号集中在 `src/config/site.ts`：
 
 - `ICP_NUMBER`：黔ICP备2026024286号（审核通过日 2026-12-11）
+- `ICP_DOMAINS`：备案号只在 `qianxingtcm.cn` 及其子域展示；个人版 `qianxing-personal.cn` 走境外节点不备案，页脚不挂这个号
 - `POLICE_NUMBER` / `POLICE_CODE`：公安联网备案通过后填这里，留空则不显示
 
 页脚组件 `src/components/SiteLegalFooter.tsx` 挂在 `AppShell`，全站所有页面底部可见：ICP 号链接工信部备案系统，公安备案号链接全国互联网安全管理服务平台。

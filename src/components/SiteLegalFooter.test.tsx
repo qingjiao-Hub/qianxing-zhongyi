@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { SiteLegalFooter } from './SiteLegalFooter'
-import { policeLink } from '../config/site'
+import { isIcpHostAllowed, policeLink } from '../config/site'
 
 describe('全站页脚备案信息', () => {
   it('未配置备案号时不渲染空链接', () => {
@@ -37,5 +37,25 @@ describe('全站页脚备案信息', () => {
       'https://beian.mps.gov.cn/#/query/webSearch?code=11010502041234',
     )
     expect(policeLink('')).toBe('https://beian.mps.gov.cn/')
+  })
+
+  it('备案号只在已备案域名上展示', () => {
+    expect(isIcpHostAllowed('qianxingtcm.cn')).toBe(true)
+    expect(isIcpHostAllowed('www.qianxingtcm.cn')).toBe(true)
+    expect(isIcpHostAllowed('APP.QIANXINGTCM.CN')).toBe(true)
+    expect(isIcpHostAllowed('qianxing-personal.cn')).toBe(false)
+    expect(isIcpHostAllowed('localhost')).toBe(false)
+    // 非浏览器环境（SSR/测试）无法判断域名，按展示处理
+    expect(isIcpHostAllowed('')).toBe(true)
+
+    const html = renderToStaticMarkup(
+      <SiteLegalFooter icpNumber="黔ICP备2026024286号" icpDomains={['qianxingtcm.cn']} />,
+    )
+    expect(html).toContain('黔ICP备2026024286号')
+
+    const personal = renderToStaticMarkup(
+      <SiteLegalFooter icpNumber="黔ICP备2026024286号" icpDomains={[]} />,
+    )
+    expect(personal).toContain('黔ICP备2026024286号')
   })
 })

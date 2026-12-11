@@ -21,6 +21,22 @@ export const POLICE_CODE = ''
 
 export const ICP_LINK = 'https://beian.miit.gov.cn/'
 
+/**
+ * 备案号只在这些域名上展示。
+ * 个人版（qianxing-personal.cn）走境外节点、不备案，不能挂别人的备案号。
+ */
+export const ICP_DOMAINS = ['qianxingtcm.cn']
+
+export function isIcpHostAllowed(hostname: string, domains: string[] = ICP_DOMAINS): boolean {
+  const host = String(hostname ?? '').toLowerCase().trim()
+  if (!host) return true // 服务端/测试环境无法判断，按展示处理
+  if (domains.length === 0) return true
+  return domains.some((domain) => {
+    const value = String(domain ?? '').toLowerCase()
+    return host === value || host.endsWith(`.${value}`)
+  })
+}
+
 /** 公安备案查询链接：官方只认这个带 code 的地址。 */
 export function policeLink(code: string): string {
   const value = String(code ?? '').replace(/\D/g, '')

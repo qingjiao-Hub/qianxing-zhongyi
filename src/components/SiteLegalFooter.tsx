@@ -1,9 +1,11 @@
 import { SITE_NAME } from '../lib/compliance'
 import {
+  ICP_DOMAINS,
   ICP_LINK,
   ICP_NUMBER as CONFIGURED_ICP,
   POLICE_CODE as CONFIGURED_POLICE_CODE,
   POLICE_NUMBER as CONFIGURED_POLICE,
+  isIcpHostAllowed,
   policeLink,
 } from '../config/site'
 
@@ -14,18 +16,24 @@ interface SiteLegalFooterProps {
   policeNumber?: string
   /** 覆盖配置里的公安备案数字码 */
   policeCode?: string
+  /** 覆盖允许展示备案号的域名列表 */
+  icpDomains?: string[]
 }
 
 /**
  * 全站页脚：站点名 + 备案号。
  * 号码没配置时只显示站点名，不会出现空的备案占位。
+ * 备案号只在已备案域名上显示（个人版走境外节点，不挂别人的备案号）。
  */
 export function SiteLegalFooter({
   icpNumber = CONFIGURED_ICP,
   policeNumber = CONFIGURED_POLICE,
   policeCode = CONFIGURED_POLICE_CODE,
+  icpDomains = ICP_DOMAINS,
 }: SiteLegalFooterProps) {
-  const icp = String(icpNumber ?? '').trim()
+  const host = typeof window === 'undefined' ? '' : window.location.hostname
+  const configuredIcp = String(icpNumber ?? '').trim()
+  const icp = isIcpHostAllowed(host, icpDomains) ? configuredIcp : ''
   const police = String(policeNumber ?? '').trim()
   const entries = [
     icp
