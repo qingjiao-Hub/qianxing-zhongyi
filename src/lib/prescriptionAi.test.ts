@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { analyzePrescriptionLocal } from './prescriptionAnalysis'
 import {
   PRESCRIPTION_AI_CHUNKS,
+  PRESCRIPTION_AI_CONCURRENCY,
   PRESCRIPTION_AI_ENABLED,
   buildChunkSystemPrompt,
   buildChunkUserMessage,
@@ -50,16 +51,18 @@ describe('跟师方 AI 层提示词', () => {
     expect(message).toContain('剂量')
   })
 
-  it('十二节拆成七段调用，每段只写指定章节', () => {
-    expect(PRESCRIPTION_AI_CHUNKS).toHaveLength(7)
+  it('十二节拆成十段并发调用，每段只写指定章节且篇幅写足', () => {
+    expect(PRESCRIPTION_AI_CHUNKS).toHaveLength(10)
     const sections = PRESCRIPTION_AI_CHUNKS.map((chunk) => chunk.sections).join(' ')
-    expect(sections).toContain('一、二、三')
-    expect(sections).toContain('四')
-    expect(sections).toContain('五')
-    expect(sections).toContain('六')
-    expect(sections).toContain('七、八、九')
-    expect(sections).toContain('十')
-    expect(sections).toContain('十二')
+    for (const section of ['一、二', '三', '四', '五', '六', '七', '八', '九、十', '十一', '十二']) {
+      expect(sections).toContain(section)
+    }
+    // 每段容量接近单次上限，避免被压薄
+    for (const chunk of PRESCRIPTION_AI_CHUNKS) {
+      expect(chunk.maxChars).toBeGreaterThanOrEqual(800)
+      expect(chunk.maxChars).toBeLessThanOrEqual(1200)
+    }
+    expect(PRESCRIPTION_AI_CONCURRENCY).toBeGreaterThan(1)
 
     const message = buildChunkUserMessage(
       PRESCRIPTION_AI_CHUNKS[0],
@@ -73,6 +76,9 @@ describe('跟师方 AI 层提示词', () => {
     const prompt = buildChunkSystemPrompt(PRESCRIPTION_AI_CHUNKS[0])
     expect(prompt).toContain('分批模式')
     expect(prompt).toContain('只允许写')
+    // 不再是「宁可压缩」，这句曾让后几段明显变薄
+    expect(prompt).not.toContain('宁可压缩')
+    expect(prompt).toContain('写足')
   })
 
   it('提前出现的出处清单会被删掉，只保留最后一块', () => {

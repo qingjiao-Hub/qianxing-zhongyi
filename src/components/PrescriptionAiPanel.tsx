@@ -3,6 +3,7 @@ import { MarkdownText } from './MarkdownText'
 import { IconSparkle } from './Icons'
 import type { PrescriptionAnalysis } from '../lib/prescriptionAnalysis'
 import {
+  PRESCRIPTION_AI_CHUNKS,
   PRESCRIPTION_AI_DISABLED_MESSAGE,
   PRESCRIPTION_AI_ENABLED,
   analyzePrescriptionWithAi,
@@ -32,6 +33,7 @@ export function PrescriptionAiPanel({ record, analysis, onSaved }: PrescriptionA
   const [answer, setAnswer] = useState(record.aiAnswer)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
+  const [progress, setProgress] = useState({ done: 0, total: 0 })
   const abortRef = useRef<AbortController | null>(null)
 
   useEffect(() => {
@@ -50,6 +52,7 @@ export function PrescriptionAiPanel({ record, analysis, onSaved }: PrescriptionA
     setLoading(true)
     setError('')
     setAnswer('')
+    setProgress({ done: 0, total: PRESCRIPTION_AI_CHUNKS.length })
     const controller = new AbortController()
     abortRef.current = controller
     let streamed = ''
@@ -63,6 +66,7 @@ export function PrescriptionAiPanel({ record, analysis, onSaved }: PrescriptionA
           streamed += delta
           setAnswer(streamed)
         },
+        onProgress: (done, total) => setProgress({ done, total }),
       })
       if (controller.signal.aborted) return
       const text = full || streamed
@@ -114,7 +118,11 @@ export function PrescriptionAiPanel({ record, analysis, onSaved }: PrescriptionA
         </div>
       ) : loading ? (
         <p className="mt-2 animate-soft-pulse rounded-xl bg-paper-light/70 px-3 py-3 text-[10px] text-ink-soft">
-          老师正在分批看方：十二节分七段写，约 2 分钟，请勿关闭页面…
+          老师正在并排看方：
+          {progress.total > 0
+            ? `已完成 ${progress.done}/${progress.total} 段`
+            : '准备中'}
+          ，十二节分十段同时写，约 1 分钟，请勿关闭页面…
         </p>
       ) : null}
 

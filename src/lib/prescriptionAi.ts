@@ -197,59 +197,87 @@ ${herbText.trim() || '未填写'}
 export interface PrescriptionAiChunk {
   sections: string
   instruction: string
+  /** 本段正文上限（字），接近 1800 token 的实际容量 */
+  maxChars: number
 }
 
 /**
- * EdgeOne 的 /api/chat 单次输出大约只能到 1800 token（约 2200 字），
- * 再大会直接「Error return from script」。把十二节拆成六段、每段限 900 字，
- * 既绕开上限，又能保证每段写完。
+ * EdgeOne 的 /api/chat 单次输出大约只能到 1800 token（约 1100–1200 个汉字），
+ * 再大会直接「Error return from script」。所以把十二节拆成十段：
+ * 每段只负责一到两节，能用满单次额度，细节不会被挤掉；十段并发生成，总耗时反而更短。
  */
 export const PRESCRIPTION_AI_CHUNKS: PrescriptionAiChunk[] = [
   {
-    sections: '一、二、三',
+    sections: '一、二',
     instruction:
-      '只写第 一、二、三 节：病机推断、病位与影响、与相似病机/症状的鉴别。每节 200–300 字。',
+      '先写 ## 一、病机推断（300–450 字，写清从症状到病机的推理链），再写 ## 二、病位与影响（300–450 字，逐条对应症状）。',
+    maxChars: 1000,
+  },
+  {
+    sections: '三',
+    instruction:
+      '只写 ## 三、鉴别：列出最相近的 1–3 个病机或证型，逐个写相同点、不同点、学生方里哪些药支持或不支持。',
+    maxChars: 800,
   },
   {
     sections: '四',
     instruction:
-      '只写第 四 节：选方与出处。写清底方、出处、原方组成与比例、学生方与原方的差异。不要写方义、剂量或后面的节。',
+      '只写 ## 四、选方与出处：写清底方、出处（书名与条号）、原方组成与比例、学生方与原方的加减和剂量差异。不要展开方义。',
+    maxChars: 900,
   },
   {
     sections: '五',
     instruction:
-      '只写第 五 节：方义与君臣佐使。逐味归位，说明依据；不要重复第四节的原方组成。',
+      '只写 ## 五、方义与君臣佐使：逐味归位，每味都说明依据（药量、药性、在方中的位置），不要只贴标签，也不要重复第四节的原方组成。',
+    maxChars: 1000,
   },
   {
     sections: '六',
     instruction:
-      '只写第 六 节：逐味剂量。17 味药每味一行，写「用量—作用—与原方比例的关系」，不展开病机。',
+      '只写 ## 六、逐味剂量：每味药一行，写「用量—在方中的作用—与学生实际用量的关系」；对超常或偏小的剂量单独说明。',
+    maxChars: 1000,
   },
   {
-    sections: '七、八、九',
-    instruction:
-      '只写第 七、八、九 节：加减分析、替代方、辨证复核（对证与否、可能辨错、证据不足）。',
+    sections: '七',
+    instruction: '只写 ## 七、加减分析：逐条写为什么加、为什么减，还能不能换别的药，换的代价是什么。',
+    maxChars: 800,
   },
   {
-    sections: '十、十一（主诉至鉴别诊断）',
+    sections: '八',
     instruction:
-      '先写 ## 十、学习总结（200 字内）；再写 ## 十一、病案记录，只写到 ### 鉴别诊断 为止（主诉与现症、舌脉与诊断、方药、病机分析、辨证依据、鉴别诊断）。不要写后面的病案子节。',
+      '只写 ## 八、替代方：列出可考虑的替代方，各自适用条件与代价，最后给出你更倾向哪一个及理由。',
+    maxChars: 800,
+  },
+  {
+    sections: '九、十',
+    instruction:
+      '先写 ## 九、辨证复核（明确回答这个方对不对症，列出可能辨错处、证据不足之处、还需补充的四诊信息），再写 ## 十、学习总结（把症状→病机→治法→方药→剂量串成一条便于复用的线）。',
+    maxChars: 900,
+  },
+  {
+    sections: '十一（主诉至鉴别诊断）',
+    instruction:
+      '只写 ## 十一、病案记录的前半部分：依次写 ### 主诉与现症、### 舌脉与诊断、### 方药（逐味剂量）、### 病机分析、### 辨证依据、### 鉴别诊断（把第三节的鉴别完整收进来）。写到 ### 鉴别诊断 结束就停。',
+    maxChars: 1100,
   },
   {
     sections: '十一（方义至按语）、十二',
     instruction:
-      '不要重复 ## 十一 标题；从 ### 方义与君臣佐使 开始，依次写 ### 逐味剂量思路、### 加减思路、### 替代方与选择理由、### 辨证复核、### 思考、### 按语；最后写 ## 十二、出处清单。',
+      '不要写 ## 十一 标题；从 ### 方义与君臣佐使 开始，依次写 ### 逐味剂量思路、### 加减思路、### 替代方与选择理由、### 辨证复核、### 思考、### 按语；最后写 ## 十二、出处清单。',
+    maxChars: 1100,
   },
 ]
 
 export const PRESCRIPTION_AI_CHUNK_MAX_TOKENS = 1800
-const CHUNK_MAX_CHARS = 900
+
+/** 并发段数：太少仍慢，太多容易撞上游限流。 */
+export const PRESCRIPTION_AI_CONCURRENCY = 4
 
 export function buildChunkSystemPrompt(chunk: PrescriptionAiChunk): string {
   return `${buildPrescriptionSystemPrompt()}
 
-【分批模式】本次只允许写「${chunk.sections}」。其他节一律不写，不要重复已经生成过的内容；不得写任何未指定的 ## 标题，尤其不要提前写 ## 十二、出处清单（除非本次指定包含它）。违反会出现串节。
-【篇幅】本次正文控制在 ${CHUNK_MAX_CHARS} 字以内。宁可压缩，也必须写到本次指定的最后一个子标题；不要写到一半停住。`
+【分批模式】本次只允许写「${chunk.sections}」。请用完整篇幅把本节写透，不必为其他节节省字数；但不得写任何未指定的 ## 标题，尤其不要提前写 ## 十二、出处清单（除非本次指定包含它）。违反会出现串节。
+【篇幅】本节正文不超过 ${chunk.maxChars} 字。要写足、写到本次最后一个子标题结束；宁可展开说明，也不要提前收尾。`
 }
 
 export function buildChunkUserMessage(
@@ -266,7 +294,7 @@ ${symptomText.trim() || '未提供'}
 【方药】
 ${herbText.trim() || '未填写'}
 
-按系统提示的同一标准写，只写本次指定的节。正文控制在 ${CHUNK_MAX_CHARS} 字以内，必须把本次最后一个子标题写完。`
+按系统提示的同一标准写，只写本次指定的节。正文不超过 ${chunk.maxChars} 字，必须把本次最后一个子标题写完。`
 }
 
 export interface PrescriptionAiInput {
@@ -275,6 +303,8 @@ export interface PrescriptionAiInput {
   analysis: PrescriptionAnalysis
   signal?: AbortSignal
   onDelta?: (delta: string) => void
+  /** 每完成一段回调一次，用于显示进度 */
+  onProgress?: (done: number, total: number) => void
 }
 
 /**
@@ -308,48 +338,69 @@ export function normalizePrescriptionAnswer(answer: string): string {
     .trim()
 }
 
-/** 唯一联网调用：走现有 /api/chat 代理，分批返回复盘全文。 */
+/** 唯一联网调用：走现有 /api/chat 代理，分批并发生成复盘全文。 */
 export async function analyzePrescriptionWithAi({
   herbText,
   symptomText,
   analysis,
   signal,
   onDelta,
+  onProgress,
 }: PrescriptionAiInput): Promise<string> {
   if (!PRESCRIPTION_AI_ENABLED) {
     throw new Error(PRESCRIPTION_AI_DISABLED_MESSAGE)
   }
 
   const context = buildPrescriptionContext(analysis, symptomText)
-  const parts: string[] = []
+  const chunks = PRESCRIPTION_AI_CHUNKS
+  const parts = new Array<string>(chunks.length).fill('')
+  let cursor = 0
+  let done = 0
 
-  for (const chunk of PRESCRIPTION_AI_CHUNKS) {
-    if (signal?.aborted) break
-    try {
-      const answer = await streamTutorChat({
-        messages: [
-          {
-            role: 'user',
-            content: buildChunkUserMessage(chunk, herbText, symptomText),
-          },
-        ],
-        systemPrompt: buildChunkSystemPrompt(chunk),
-        context,
-        temperature: 0.3,
-        maxTokens: PRESCRIPTION_AI_CHUNK_MAX_TOKENS,
-        stream: false,
-        signal,
-        onDelta,
-      })
-      if (answer.trim()) parts.push(answer.trim())
-    } catch (reason: unknown) {
-      const message = reason instanceof Error ? reason.message : '请求失败'
-      parts.push(`> 本节生成失败（${chunk.sections}）：${message}`)
+  // 各段互不依赖（每段只写指定章节），并发执行把总耗时从「七段相加」压到「两三轮」。
+  const worker = async () => {
+    while (!signal?.aborted) {
+      const index = cursor
+      cursor += 1
+      if (index >= chunks.length) return
+      const chunk = chunks[index]
+      try {
+        const answer = await streamTutorChat({
+          messages: [
+            {
+              role: 'user',
+              content: buildChunkUserMessage(chunk, herbText, symptomText),
+            },
+          ],
+          systemPrompt: buildChunkSystemPrompt(chunk),
+          context,
+          temperature: 0.3,
+          maxTokens: PRESCRIPTION_AI_CHUNK_MAX_TOKENS,
+          stream: false,
+          signal,
+          onDelta,
+        })
+        if (answer.trim()) parts[index] = answer.trim()
+      } catch (reason: unknown) {
+        if (signal?.aborted) return
+        const message = reason instanceof Error ? reason.message : '请求失败'
+        parts[index] = `> 本节生成失败（${chunk.sections}）：${message}`
+      } finally {
+        done += 1
+        onProgress?.(done, chunks.length)
+      }
     }
   }
 
-  if (parts.length === 0) {
+  const workers = Array.from(
+    { length: Math.min(PRESCRIPTION_AI_CONCURRENCY, chunks.length) },
+    () => worker(),
+  )
+  await Promise.all(workers)
+
+  const filled = parts.filter((part) => part.trim().length > 0)
+  if (filled.length === 0) {
     throw new Error('AI 复盘没有返回内容，请稍后重试。')
   }
-  return normalizePrescriptionAnswer(parts.join('\n\n'))
+  return normalizePrescriptionAnswer(filled.join('\n\n'))
 }
