@@ -376,6 +376,17 @@ pnpm validate
 
 构建产物在 `dist/`，是纯静态文件。
 
+### 备案信息
+
+站点已通过 ICP 备案，服务名称「千星经典学习」，服务内容按「其他（非医疗）」申报。备案号集中在 `src/config/site.ts`：
+
+- `ICP_NUMBER`：黔ICP备2026024286号（审核通过日 2026-12-11）
+- `POLICE_NUMBER` / `POLICE_CODE`：公安联网备案通过后填这里，留空则不显示
+
+页脚组件 `src/components/SiteLegalFooter.tsx` 挂在 `AppShell`，全站所有页面底部可见：ICP 号链接工信部备案系统，公安备案号链接全国互联网安全管理服务平台。
+
+**合规红线**：备案口径是非医疗，因此正式域名上不得出现在线问诊、诊断、开方、用药指导功能。病案与处方复盘模块由 `src/lib/compliance.ts` 的 `REVIEW_MODE` 控制，只有配置 `VITE_MEDICAL_MODULES=on` 的个人版部署才显示。
+
 ### Vercel
 
 1. 把项目推到 GitHub / GitLab。

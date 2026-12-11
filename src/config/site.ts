@@ -8,7 +8,7 @@
  */
 
 /** ICP 备案号，例如：京ICP备2026012345号-1 */
-export const ICP_NUMBER = ''
+export const ICP_NUMBER = '黔ICP备2026024286号'
 
 /** 公安联网备案号，例如：京公网安备 11010502041234号 */
 export const POLICE_NUMBER = ''
