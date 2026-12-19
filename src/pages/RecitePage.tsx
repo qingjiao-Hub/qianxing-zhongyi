@@ -7,6 +7,7 @@ import { useMotto } from '../context/MottoContext'
 import { usePinyin } from '../context/PinyinContext'
 import { useBooks } from '../context/BooksContext'
 import { clozeSetsFor } from '../data/cloze'
+import { formulasForClause } from '../data/formulaOriginal'
 import { getClausePinyin } from '../lib/pinyin'
 import {
   buildNewSession,
@@ -145,6 +146,7 @@ export function RecitePage() {
   const [hints, setHints] = useState<HintState>(EMPTY_HINTS)
   const [revealed, setRevealed] = useState<Set<number>>(new Set())
   const [clozeSetIndex, setClozeSetIndex] = useState(0)
+  const [formulaOpen, setFormulaOpen] = useState(false)
   const [ratings, setRatings] = useState<Record<Rating, number>>({
     unfamiliar: 0,
     fuzzy: 0,
@@ -184,6 +186,10 @@ export function RecitePage() {
   const hasKeywords = clozeSets.length > 0
   const activeClozeSet = clozeSets[Math.min(clozeSetIndex, Math.max(0, clozeSets.length - 1))] ?? []
   const hasMultipleClozeSets = clozeSets.length > 1
+  const clauseFormulas = useMemo(
+    () => (clause ? formulasForClause(clause.number, clause.original) : []),
+    [clause],
+  )
   /** 用户自建提示优先于词库内建提要。 */
   const customNote = clause ? getNoteOverride(noteOverrides, clause.id) : undefined
   const effectiveNote = customNote ?? clause?.note ?? ''
@@ -234,6 +240,7 @@ export function RecitePage() {
     setTypedText('')
     setTypingSubmitted(false)
     setHasAudio(false)
+    setFormulaOpen(false)
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }, [index])
 
@@ -769,6 +776,54 @@ export function RecitePage() {
                 ) : null}
               </div>
             )}
+
+            {clauseFormulas.length > 0 ? (
+              <div className="mt-4 border-t border-paper-line/60 pt-3">
+                <button
+                  type="button"
+                  onClick={() => setFormulaOpen((open) => !open)}
+                  aria-expanded={formulaOpen}
+                  className="flex w-full items-center justify-between gap-2 rounded-xl border border-paper-line/70 bg-paper px-3 py-2 text-left transition hover:border-cinnabar/30"
+                >
+                  <span className="min-w-0">
+                    <span className="block text-[9px] tracking-[0.2em] text-ink-faint">
+                      方剂组成与用法
+                    </span>
+                    <span className="mt-0.5 block truncate font-serif text-[12px] text-ink-soft">
+                      {clauseFormulas.map((formula) => formula.name).join('、')}
+                    </span>
+                  </span>
+                  <span className="shrink-0 text-[10px] text-cinnabar">
+                    {formulaOpen ? '收起' : '查看'}
+                  </span>
+                </button>
+                {formulaOpen ? (
+                  <div className="mt-2 space-y-2">
+                    {clauseFormulas.map((formula) => (
+                      <div
+                        key={formula.name}
+                        className="rounded-xl border border-paper-line/70 bg-paper px-3 py-2.5"
+                      >
+                        <p className="font-serif text-[13px] font-semibold text-ink">
+                          {formula.name}
+                        </p>
+                        <p className="mt-1.5 text-[9px] tracking-[0.18em] text-ink-faint">组成</p>
+                        <p className="mt-0.5 font-serif text-[12px] leading-relaxed text-ink-soft">
+                          {formula.composition || '原方阙'}
+                        </p>
+                        <p className="mt-2 text-[9px] tracking-[0.18em] text-ink-faint">用法</p>
+                        <p className="mt-0.5 font-serif text-[12px] leading-relaxed text-ink-soft">
+                          {formula.usage}
+                        </p>
+                        <p className="mt-1.5 text-[9px] text-ink-faint">
+                          来源：《伤寒论》原文（{formula.source}）
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                ) : null}
+              </div>
+            ) : null}
           </section>
 
           {!typingOpen ? (
