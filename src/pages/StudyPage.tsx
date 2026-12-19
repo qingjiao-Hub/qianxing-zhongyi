@@ -236,7 +236,7 @@ export function StudyPage() {
             <span className="min-w-0">
               <span className="block font-serif text-[15px] font-semibold text-ink">医案学习</span>
               <span className="mt-0.5 block truncate text-[10px] text-ink-faint">
-                阅读原案原文，或先练习写下诊断再看答案
+                阅读历代医案，逐条查看原案原文
               </span>
             </span>
           </span>

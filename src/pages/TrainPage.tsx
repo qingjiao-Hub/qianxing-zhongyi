@@ -42,23 +42,19 @@ function queryWith(params: URLSearchParams, updates: Record<string, string | nul
   return next
 }
 
-type CaseMode = 'read' | 'train'
-type OpenCase = (item: TrainingCase, queue?: TrainingCase[], index?: number, mode?: CaseMode) => void
-
-function queueLink(cases: TrainingCase[], includeB: boolean, includeLowInfo = false, mode: CaseMode = 'read'): string {
-  const pool = mode === 'train' ? cases.filter((item) => item.trainable !== false) : cases
-  const selected = randomCases(pool, 3)
+function queueLink(cases: TrainingCase[], includeB: boolean, includeLowInfo = false): string {
+  const selected = randomCases(cases, 3)
   const first = selected[0]
   if (!first) return '/train'
   const params = new URLSearchParams()
   params.set('queue', selected.map((item) => item.case_id).join(','))
-  params.set('mode', mode)
+  params.set('mode', 'read')
   if (includeB) params.set('b', '1')
   if (includeLowInfo) params.set('low', '1')
   return `/train/case/${encodeURIComponent(first.case_id)}?${params.toString()}`
 }
 
-function caseHref(item: TrainingCase, mode: CaseMode, includeB: boolean, includeLowInfo: boolean): string {
+function caseHref(item: TrainingCase, mode: 'read' | 'train', includeB: boolean, includeLowInfo: boolean): string {
   const params = new URLSearchParams()
   params.set('mode', mode)
   if (includeB) params.set('b', '1')
@@ -85,7 +81,6 @@ export function TrainPage() {
   const category = params.get('category') ?? ''
   const chapter = params.get('chapter') ?? ''
   const channel = params.get('channel') ?? ''
-  const mode: CaseMode = params.get('mode') === 'train' ? 'train' : 'read'
 
   const visible = useMemo(
     () => (data ? visibleCases(data.cases, includeB, includeLowInfo) : []),
@@ -120,12 +115,8 @@ export function TrainPage() {
 
   const toggleB = (next: boolean) => go({ b: next ? '1' : '0' })
   const toggleLowInfo = (next: boolean) => go({ low: next ? '1' : '0' })
-  const setMode = (next: CaseMode) => go({ mode: next === 'train' ? 'train' : null })
-  const openCase = (item: TrainingCase, queue?: TrainingCase[], index?: number, overrideMode?: CaseMode) => {
-    const requested = overrideMode ?? mode
-    const targetMode: CaseMode =
-      requested === 'train' && item.trainable === false ? 'read' : requested
-    const target = caseHref(item, targetMode, includeB, includeLowInfo)
+  const openCase = (item: TrainingCase, queue?: TrainingCase[], index?: number) => {
+    const target = caseHref(item, 'read', includeB, includeLowInfo)
     if (!queue || queue.length === 0) {
       navigate(target)
       return
@@ -198,11 +189,13 @@ export function TrainPage() {
         title={title}
         eyebrow="CASE STUDY"
         subtitle={
-          mode === 'train'
-            ? '按书或按病，先练习再看原案答案'
-            : isCaseList
-              ? '按书或按病，逐条阅读原案原文'
-              : '按书读或按病读，逐条看原案原文'
+          category
+            ? '按病读，逐条阅读原案原文'
+            : book
+              ? '按书读，逐条阅读原案原文'
+              : isCaseList
+                ? '按书或按病，逐条阅读原案原文'
+                : '按书读或按病读，逐条看原案原文'
         }
         back={backTo}
         right={
@@ -218,31 +211,6 @@ export function TrainPage() {
       />
 
       <main className="flex-1 px-5 pb-8">
-        <div className="mt-3 flex items-center justify-between gap-2 rounded-2xl border border-paper-line/70 bg-paper-light px-3 py-2">
-          <div className="min-w-0">
-            <p className="text-[10px] text-ink-soft">医案学习方式</p>
-            <p className="mt-0.5 text-[9px] text-ink-faint">
-              {mode === 'train'
-                ? '练习：先看题面，写下自己的诊断与处方，提交后再对照原案答案'
-                : '阅读：直接看完整原案原文'}
-            </p>
-          </div>
-          <div className="flex shrink-0 rounded-full bg-paper-deep/60 p-0.5">
-            {(['read', 'train'] as const).map((value) => (
-              <button
-                key={value}
-                type="button"
-                onClick={() => setMode(value)}
-                className={cn(
-                  'rounded-full px-2.5 py-1 text-[9px]',
-                  mode === value ? 'bg-cinnabar text-paper-light' : 'text-ink-faint',
-                )}
-              >
-                {value === 'read' ? '阅读' : '练习'}
-              </button>
-            ))}
-          </div>
-        </div>
         <TrainingDataFallbackNotice data={data} />
         <TrainingSkippedNotice data={data} />
         {invalidCount > 0 ? (
@@ -292,7 +260,7 @@ export function TrainPage() {
               to={`/train?view=list${includeB ? '&b=1' : '&b=0'}${includeLowInfo ? '&low=1' : '&low=0'}`}
               className="mt-2 flex items-center justify-between rounded-xl border border-cinnabar/20 bg-cinnabar-soft/30 px-3 py-2 text-[10px] text-cinnabar"
             >
-              <span>{mode === 'train' ? '查看全部医案 · 练习' : '查看全部医案 · 阅读原文'}</span>
+              <span>查看全部医案 · 阅读原文</span>
               <span>{visible.length} 案</span>
             </Link>
 
@@ -371,7 +339,6 @@ export function TrainPage() {
             book={book}
             category={category}
             includeB={includeB}
-            mode={mode}
             onOpen={(nextBook, nextCategory, nextChapter) =>
               go({
                 book: nextBook || null,
@@ -381,7 +348,7 @@ export function TrainPage() {
               })
             }
             onStart={(item, queue) => openCase(item, queue, 0)}
-            queueHref={(items, includeBValue) => queueLink(items, includeBValue, includeLowInfo, mode)}
+            queueHref={(items, includeBValue) => queueLink(items, includeBValue, includeLowInfo)}
           />
         ) : (
           <CaseList
@@ -396,12 +363,11 @@ export function TrainPage() {
             chapter={chapter}
             channel={channel}
             hasCategories={hasCategories}
-            mode={mode}
             onFilter={(key, value) => go({ [key]: value || null, view: null })}
             onToggleB={toggleB}
             onToggleLowInfo={toggleLowInfo}
-            onOpen={openCase}
-            queueHref={(items) => queueLink(items, includeB, includeLowInfo, mode)}
+            onOpen={(item, queue, index) => openCase(item, queue, index)}
+            queueHref={(items) => queueLink(items, includeB, includeLowInfo)}
           />
         )}
       </main>
@@ -414,7 +380,6 @@ function DoorList({
   book,
   category,
   includeB,
-  mode,
   onOpen,
   onStart,
   queueHref,
@@ -423,7 +388,6 @@ function DoorList({
   book: string
   category: string
   includeB: boolean
-  mode: CaseMode
   onOpen: (book: string, category: string, chapter: string) => void
   onStart: (item: TrainingCase, queue: TrainingCase[]) => void
   queueHref: (cases: TrainingCase[], includeB: boolean) => string
@@ -473,13 +437,13 @@ function DoorList({
                 }}
                 className="min-h-8 flex-1 rounded-full border border-paper-line bg-paper text-[10px] text-ink-soft"
               >
-                {mode === 'train' ? '顺序练' : '顺序读'}
+                顺序读
               </button>
               <Link
                 to={queueHref(items, includeB)}
                 className="inline-flex min-h-8 flex-1 items-center justify-center rounded-full bg-cinnabar-soft text-[10px] text-cinnabar-deep"
               >
-                {mode === 'train' ? '随机练 3 案' : '随机读 3 案'}
+                随机抽 3 案
               </Link>
             </div>
           </div>
@@ -501,7 +465,6 @@ function CaseList({
   chapter,
   channel,
   hasCategories,
-  mode,
   onFilter,
   onToggleB,
   onToggleLowInfo,
@@ -519,11 +482,10 @@ function CaseList({
   chapter: string
   channel: string
   hasCategories: boolean
-  mode: CaseMode
   onFilter: (key: string, value: string) => void
   onToggleB: (next: boolean) => void
   onToggleLowInfo: (next: boolean) => void
-  onOpen: OpenCase
+  onOpen: (item: TrainingCase, queue?: TrainingCase[], index?: number) => void
   queueHref: (cases: TrainingCase[]) => string
 }) {
   return (
@@ -586,7 +548,7 @@ function CaseList({
           className="inline-flex min-h-9 flex-1 items-center justify-center gap-1 rounded-full bg-cinnabar px-3 text-[11px] font-medium text-paper-light disabled:opacity-40"
         >
           <IconScroll className="h-3.5 w-3.5" />
-          {mode === 'train' ? '顺序练' : '顺序读'}
+          顺序读
         </button>
         <Link
           to={queueHref(cases)}
@@ -595,7 +557,7 @@ function CaseList({
             cases.length === 0 && 'pointer-events-none opacity-40',
           )}
         >
-          {mode === 'train' ? '随机练 3 案' : '随机读 3 案'}
+          随机抽 3 案
         </Link>
       </div>
 
@@ -603,50 +565,30 @@ function CaseList({
         {cases.length === 0 ? (
           <TrainingEmpty title="没有匹配的医案" detail="可以再放宽一个筛选条件。" />
         ) : null}
-        {cases.map((item, index) => {
-          const trainable = item.trainable !== false
-          return (
-            <div
-              key={item.case_id}
-              className="flex items-stretch gap-2 rounded-2xl border border-paper-line/80 bg-paper-light p-2 shadow-card"
-            >
-              <button
-                type="button"
-                onClick={() => onOpen(item, cases, index)}
-                className="flex min-w-0 flex-1 items-center gap-3 rounded-xl px-1.5 py-1 text-left"
-              >
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-paper-deep/70 font-serif text-[11px] text-ink-soft">
-                  {String(index + 1).padStart(2, '0')}
-                </span>
-                <span className="min-w-0 flex-1">
-                  <span className="line-clamp-1 block font-serif text-[14px] leading-snug text-ink">
-                    {firstSentence(item.chief_complaint)}
-                  </span>
-                  <span className="mt-1 flex flex-wrap items-center gap-1.5 text-[9px] text-ink-faint">
-                    <span>{item.source_book}</span>
-                    {!trainable ? (
-                      <span className="rounded-full bg-amber-soft px-1.5 py-0.5 text-amber">不可练习</span>
-                    ) : null}
-                    {item.case_type === 'virtual' ? (
-                      <span className="rounded-full bg-paper-deep/60 px-1.5 py-0.5">虚拟</span>
-                    ) : null}
-                  </span>
-                </span>
-              </button>
-              {trainable ? (
-                <button
-                  type="button"
-                  onClick={() => onOpen(item, cases, index, mode === 'read' ? 'train' : 'read')}
-                  className="shrink-0 self-center rounded-full bg-cinnabar-soft px-2.5 py-1.5 text-[9px] text-cinnabar-deep"
-                >
-                  {mode === 'read' ? '练习' : '阅读'}
-                </button>
-              ) : (
-                <span className="shrink-0 self-center px-1 text-[8px] text-ink-faint">仅阅读</span>
-              )}
-            </div>
-          )
-        })}
+        {cases.map((item, index) => (
+          <button
+            key={item.case_id}
+            type="button"
+            onClick={() => onOpen(item, cases, index)}
+            className="flex w-full items-center gap-3 rounded-2xl border border-paper-line/80 bg-paper-light px-3.5 py-3 text-left shadow-card"
+          >
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-paper-deep/70 font-serif text-[11px] text-ink-soft">
+              {String(index + 1).padStart(2, '0')}
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className="line-clamp-1 block font-serif text-[14px] leading-snug text-ink">
+                {firstSentence(item.chief_complaint)}
+              </span>
+              <span className="mt-1 flex flex-wrap items-center gap-1.5 text-[9px] text-ink-faint">
+                <span>{item.source_book}</span>
+                {item.case_type === 'virtual' ? (
+                  <span className="rounded-full bg-paper-deep/60 px-1.5 py-0.5">虚拟</span>
+                ) : null}
+              </span>
+            </span>
+            <IconChevronRight className="h-3.5 w-3.5 shrink-0 text-ink-faint" />
+          </button>
+        ))}
       </div>
       {book || chapter ? (
         <p className="mt-3 text-center text-[9px] text-ink-faint">
