@@ -48,6 +48,9 @@ describe('checkMedicalRequest', () => {
     // 线上公开站未配置 VITE_MEDICAL_MODULES=on，REVIEW_MODE 为 true，AI_ENABLED 为 false。
     expect(AI_ENABLED).toBe(true)
     expect(AI_DISABLED_NOTICE).toContain('自行查阅')
+    expect(AI_DISABLED_NOTICE).toContain('公开学习网站')
+    expect(AI_DISABLED_NOTICE).toContain('不收集用户信息')
+    expect(AI_DISABLED_NOTICE).toContain('后续需要的人多了再考虑开放')
     expect(AI_DISABLED_NOTICE).not.toContain('诊断')
     expect(AI_DISABLED_NOTICE).not.toContain('治')
   })

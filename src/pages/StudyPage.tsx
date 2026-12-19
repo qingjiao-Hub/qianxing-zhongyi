@@ -144,7 +144,7 @@ export function StudyPage() {
               <span className="min-w-0">
                 <span className="block font-serif text-[15px] font-semibold text-ink">知识库检索</span>
                 <span className="mt-0.5 block truncate text-[10px] text-ink-faint">
-                  查条文、方剂、药物与典籍原文 · 本机检索，不联网
+                  查条文、方剂、药物与典籍原文 · 本机检索，不联网 · AI 暂未开放
                 </span>
               </span>
             </span>
