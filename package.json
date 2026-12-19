@@ -19,6 +19,7 @@
     "validate:original-links": "node scripts/validate-original-links.mjs",
     "validate:index": "node scripts/validate-classic-index.mjs && node scripts/validate-authors-index.mjs",
     "build:original-links": "node scripts/build-original-links.mjs",
+    "build:cloze-keywords": "node scripts/build-cloze-keywords.mjs",
     "normalize:index": "node scripts/normalize-classic-index.mjs",
     "validate": "node scripts/validate-data.mjs && node scripts/validate-books.mjs && node scripts/validate-original-links.mjs && node scripts/validate-classic-index.mjs && node scripts/validate-authors-index.mjs"
   },

@@ -6,6 +6,7 @@ import { useStudy } from '../context/StudyContext'
 import { useMotto } from '../context/MottoContext'
 import { usePinyin } from '../context/PinyinContext'
 import { useBooks } from '../context/BooksContext'
+import { clozeSetsFor } from '../data/cloze'
 import { getClausePinyin } from '../lib/pinyin'
 import {
   buildNewSession,
@@ -143,6 +144,7 @@ export function RecitePage() {
   })
   const [hints, setHints] = useState<HintState>(EMPTY_HINTS)
   const [revealed, setRevealed] = useState<Set<number>>(new Set())
+  const [clozeSetIndex, setClozeSetIndex] = useState(0)
   const [ratings, setRatings] = useState<Record<Rating, number>>({
     unfamiliar: 0,
     fuzzy: 0,
@@ -167,8 +169,21 @@ export function RecitePage() {
     [clause, userPinyinEntries],
   )
   const hasPinyin = clausePinyin.length > 0
-  /** 关键词为人工标注；古籍正文未标注时，「关键词挖空」无空可挖，按不可用处理。 */
-  const hasKeywords = (clause?.keywords.length ?? 0) > 0
+  /**
+   * 挖空关键词：内置伤寒论用 cloze-keywords.json 的两套（可切换）；
+   * 其他书或自定义词库回退到条文自带的 keywords（没有则按钮不可用）。
+   */
+  const clozeSets = useMemo(() => {
+    if (!clause) return []
+    if (!books.currentBook.isCustomCorpus) {
+      const sets = clozeSetsFor(clause.id)
+      if (sets && sets.length > 0) return sets
+    }
+    return (clause.keywords?.length ?? 0) > 0 ? [clause.keywords] : []
+  }, [books.currentBook.isCustomCorpus, clause])
+  const hasKeywords = clozeSets.length > 0
+  const activeClozeSet = clozeSets[Math.min(clozeSetIndex, Math.max(0, clozeSets.length - 1))] ?? []
+  const hasMultipleClozeSets = clozeSets.length > 1
   /** 用户自建提示优先于词库内建提要。 */
   const customNote = clause ? getNoteOverride(noteOverrides, clause.id) : undefined
   const effectiveNote = customNote ?? clause?.note ?? ''
@@ -253,11 +268,22 @@ export function RecitePage() {
 
   const toggleHint = (key: HintKey) => {
     setHints((previousHints) => ({ ...previousHints, [key]: !previousHints[key] }))
-    if (key === 'cloze') setRevealed(new Set())
+    if (key === 'cloze') {
+      setRevealed(new Set())
+      setClozeSetIndex(0)
+    }
   }
 
   const resetHints = () => {
     setHints(EMPTY_HINTS)
+    setRevealed(new Set())
+    setClozeSetIndex(0)
+  }
+
+  /** 换一组挖空：长条文配了两套，切换后清空已点开的关键词。 */
+  const switchClozeSet = () => {
+    if (clozeSets.length < 2) return
+    setClozeSetIndex((current) => (current + 1) % clozeSets.length)
     setRevealed(new Set())
   }
 
@@ -719,15 +745,27 @@ export function RecitePage() {
               <div className="min-h-[242px] pt-4">
                 <ClauseText
                   original={clause.original}
-                  keywords={clause.keywords}
+                  keywords={activeClozeSet}
                   mode={displayMode}
                   revealed={revealed}
                   onReveal={revealBlank}
                 />
                 {displayMode === 'cloze' ? (
-                  <p className="mt-4 text-[10px] text-ink-faint">
-                    点击虚线下划线显示关键词 · 已显示 {revealed.size} 处
-                  </p>
+                  <div className="mt-4 flex items-center justify-between gap-2">
+                    <p className="text-[10px] text-ink-faint">
+                      点击虚线下划线显示关键词 · 已显示 {revealed.size} 处
+                    </p>
+                    {hasMultipleClozeSets ? (
+                      <button
+                        type="button"
+                        onClick={switchClozeSet}
+                        className="shrink-0 rounded-full border border-paper-line bg-paper px-2.5 py-1 text-[10px] text-ink-soft"
+                      >
+                        换一组（
+                        {Math.min(clozeSetIndex, clozeSets.length - 1) + 1}/{clozeSets.length}）
+                      </button>
+                    ) : null}
+                  </div>
                 ) : null}
               </div>
             )}

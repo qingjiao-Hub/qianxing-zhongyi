@@ -54,6 +54,7 @@ export function HomePage() {
   const [importNotice, setImportNotice] = useState('')
   const [reviewPrompt, setReviewPrompt] = useState<string[] | null>(null)
   const [drawerOpen, setDrawerOpen] = useState(false)
+  const [methodOpen, setMethodOpen] = useState(false)
   const [startMode, setStartMode] = useState<StartMode>(
     () => loadStartPreference(currentBook.id).mode,
   )
@@ -515,16 +516,52 @@ export function HomePage() {
         </section>
 
         <section className="mt-5 px-5">
-          <div className="rounded-2xl border border-paper-line/70 bg-gradient-to-br from-paper-light to-[#f0e8d9] px-4 py-4">
-            <div className="flex items-start gap-3">
-              <Seal char="诵" size="sm" className="mt-0.5" />
-              <div>
-                <p className="font-serif text-[15px] font-semibold text-ink">背书法</p>
-                <p className="mt-1 text-[11px] leading-relaxed text-ink-faint">
-                  先完整默背一遍，卡住时只用首字或关键词提示；对照原文后再如实自评。第二天先复习，再学新条。
-                </p>
+          <div className="rounded-2xl border border-paper-line/70 bg-gradient-to-br from-paper-light to-[#f0e8d9]">
+            <button
+              type="button"
+              onClick={() => setMethodOpen((open) => !open)}
+              aria-expanded={methodOpen}
+              className="flex w-full items-start gap-3 px-4 py-4 text-left"
+            >
+              <Seal char="诵" size="sm" className="mt-0.5 shrink-0" />
+              <span className="min-w-0 flex-1">
+                <span className="flex items-center justify-between gap-2 font-serif text-[15px] font-semibold text-ink">
+                  背书法
+                  <span className="text-[10px] font-normal text-ink-faint">
+                    {methodOpen ? '收起' : '点击查看'}
+                  </span>
+                </span>
+                {!methodOpen ? (
+                  <span className="mt-1 block text-[11px] leading-relaxed text-ink-faint">
+                    滚雪球背法 · 复习提示顺序
+                  </span>
+                ) : null}
+              </span>
+            </button>
+            {methodOpen ? (
+              <div className="space-y-3 border-t border-paper-line/60 px-4 pb-4 pt-3 text-[11px] leading-relaxed text-ink-faint">
+                <div>
+                  <p className="font-medium text-ink-soft">背诵</p>
+                  <ol className="mt-1 list-decimal space-y-1 pl-4">
+                    <li>先完整默背一遍，卡住时只用首字或关键词提示，对照原文后再如实自评。</li>
+                    <li>
+                      滚雪球：先背当天要背的。背完第 1 条 → 背第 2 条 → 把第 1、2 条连起来背 → 背第 3 条 → 把第 1、2、3 条连起来背 → …… 直到把当天的背完。
+                    </li>
+                    <li>背完当天的，晚上把今天的和昨天的连在一起复习。</li>
+                  </ol>
+                </div>
+                <div>
+                  <p className="font-medium text-ink-soft">复习</p>
+                  <ol className="mt-1 list-decimal space-y-1 pl-4">
+                    <li>先看条文序号（比如第 2 条），看能不能想起来；</li>
+                    <li>想不起来 → 看「学习提示」，再想；</li>
+                    <li>还不行 → 点「首字提示」；</li>
+                    <li>还不行 → 看「关键词挖空」；</li>
+                    <li>还不行 → 看原文。</li>
+                  </ol>
+                </div>
               </div>
-            </div>
+            ) : null}
           </div>
         </section>
 
