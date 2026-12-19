@@ -335,7 +335,7 @@ export function TrainPage() {
           </>
         ) : !isCaseList ? (
           <DoorList
-            dataCases={visible}
+            dataCases={filtered.cases}
             book={book}
             category={category}
             includeB={includeB}
