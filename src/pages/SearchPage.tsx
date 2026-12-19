@@ -22,6 +22,7 @@ import {
   type FormulaRecord,
 } from '../utils/ragMatcher'
 import { citationHref } from '../lib/citationTargets'
+import { AI_DISABLED_NOTICE, AI_ENABLED } from '../lib/compliance'
 import {
   loadClassicIndex,
   searchClassics,
@@ -490,6 +491,11 @@ export function SearchPage() {
       </header>
 
       <main className="flex-1 px-4 pb-8">
+        {!AI_ENABLED ? (
+          <p className="mt-3 rounded-2xl border border-paper-line/70 bg-paper px-3 py-2 text-[10px] leading-relaxed text-ink-faint">
+            {AI_DISABLED_NOTICE}
+          </p>
+        ) : null}
         {!query ? (
           <div className="mt-4 space-y-4">
             <section>

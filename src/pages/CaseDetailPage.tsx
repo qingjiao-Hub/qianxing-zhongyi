@@ -10,6 +10,7 @@ import {
   IconSparkle,
   IconX,
 } from '../components/Icons'
+import { AI_DISABLED_NOTICE, AI_ENABLED } from '../lib/compliance'
 import { cn } from '../lib/cn'
 import {
   CASE_STEP_COUNT,
@@ -336,14 +337,21 @@ export function CaseDetailPage() {
                 </section>
 
                 <div className="grid gap-2">
-                  <button
-                    type="button"
-                    onClick={goTutor}
-                    className="flex items-center justify-center gap-1.5 rounded-xl border border-jade/25 bg-jade-soft/50 px-4 py-2.5 text-[12px] font-medium text-jade transition active:scale-[0.99]"
-                  >
-                    <IconSparkle className="h-3.5 w-3.5" />
-                    问 AI 导师：为什么是这一方
-                  </button>
+                  {AI_ENABLED ? (
+                    <button
+                      type="button"
+                      onClick={goTutor}
+                      className="flex items-center justify-center gap-1.5 rounded-xl border border-jade/25 bg-jade-soft/50 px-4 py-2.5 text-[12px] font-medium text-jade transition active:scale-[0.99]"
+                    >
+                      <IconSparkle className="h-3.5 w-3.5" />
+                      问 AI 导师：为什么是这一方
+                    </button>
+                  ) : (
+                    <div className="rounded-xl border border-jade/25 bg-jade-soft/40 px-4 py-2.5 text-[11px] leading-relaxed text-ink-soft">
+                      <p className="font-medium text-ink">先想一想：为什么是这一方？</p>
+                      <p className="mt-0.5 text-ink-faint">{AI_DISABLED_NOTICE}</p>
+                    </div>
+                  )}
                   <div className="grid grid-cols-2 gap-2">
                     <button
                       type="button"

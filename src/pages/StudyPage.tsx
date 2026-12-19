@@ -5,7 +5,7 @@ import { useStudy } from '../context/StudyContext'
 import { findCurrentChapterIndex } from '../lib/chapterPlan'
 import { saveChallengeSession } from '../lib/challengeStorage'
 import { loadMasters } from '../lib/masters'
-import { REVIEW_MODE } from '../lib/compliance'
+import { REVIEW_MODE, AI_ENABLED } from '../lib/compliance'
 import { AppShell } from '../components/AppShell'
 import { ChallengeConfigDialog, type ChallengeOptions } from '../components/ChallengeConfigDialog'
 import { SettingsButton } from '../components/SettingsButton'
@@ -17,6 +17,7 @@ import {
   IconInfo,
   IconKeyboard,
   IconScroll,
+  IconSearch,
   IconSparkle,
 } from '../components/Icons'
 
@@ -113,23 +114,43 @@ export function StudyPage() {
           <IconArrowRight className="h-4 w-4 shrink-0 text-cinnabar" />
         </button>
 
-        <Link
-          to="/tutor"
-          className="mt-3 flex items-center justify-between gap-3 rounded-2xl border border-jade/20 bg-jade-soft/45 px-4 py-3.5 text-left shadow-card transition active:scale-[0.995]"
-        >
-          <span className="flex min-w-0 items-center gap-3">
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-jade text-paper-light">
-              <IconSparkle className="h-4 w-4" />
-            </span>
-            <span className="min-w-0">
-              <span className="block font-serif text-[15px] font-semibold text-ink">AI 导师</span>
-              <span className="mt-0.5 block truncate text-[10px] text-ink-faint">
-                以经典为根，按一气周流与历代医家视角答疑
+        {AI_ENABLED ? (
+          <Link
+            to="/tutor"
+            className="mt-3 flex items-center justify-between gap-3 rounded-2xl border border-jade/20 bg-jade-soft/45 px-4 py-3.5 text-left shadow-card transition active:scale-[0.995]"
+          >
+            <span className="flex min-w-0 items-center gap-3">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-jade text-paper-light">
+                <IconSparkle className="h-4 w-4" />
+              </span>
+              <span className="min-w-0">
+                <span className="block font-serif text-[15px] font-semibold text-ink">AI 导师</span>
+                <span className="mt-0.5 block truncate text-[10px] text-ink-faint">
+                  以经典为根，按一气周流与历代医家视角答疑
+                </span>
               </span>
             </span>
-          </span>
-          <IconArrowRight className="h-4 w-4 shrink-0 text-jade" />
-        </Link>
+            <IconArrowRight className="h-4 w-4 shrink-0 text-jade" />
+          </Link>
+        ) : (
+          <Link
+            to="/search"
+            className="mt-3 flex items-center justify-between gap-3 rounded-2xl border border-jade/20 bg-jade-soft/45 px-4 py-3.5 text-left shadow-card transition active:scale-[0.995]"
+          >
+            <span className="flex min-w-0 items-center gap-3">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-jade text-paper-light">
+                <IconSearch className="h-4 w-4" />
+              </span>
+              <span className="min-w-0">
+                <span className="block font-serif text-[15px] font-semibold text-ink">知识库检索</span>
+                <span className="mt-0.5 block truncate text-[10px] text-ink-faint">
+                  查条文、方剂、药物与典籍原文 · 本机检索，不联网
+                </span>
+              </span>
+            </span>
+            <IconArrowRight className="h-4 w-4 shrink-0 text-jade" />
+          </Link>
+        )}
 
         <Link
           to="/masters"

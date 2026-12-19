@@ -12,6 +12,7 @@ import {
   type PatternDrill,
   type SymptomDrill,
 } from '../lib/drills'
+import { AI_DISABLED_NOTICE, AI_ENABLED } from '../lib/compliance'
 import { requestDrillJudgement } from '../lib/drillAi'
 import { saveDrillRecord } from '../lib/drillRecords'
 
@@ -112,6 +113,18 @@ export function OneSymptomPage() {
     setSubmitted(true)
     setJudgeError('')
     setJudgement('')
+    if (!AI_ENABLED) {
+      saveDrillRecord({
+        mode: 'one-symptom',
+        drillId: drill.id,
+        question: drill.symptom,
+        answer,
+        judgement: '',
+        viewedAnswer: true,
+        at: new Date().toISOString(),
+      })
+      return
+    }
     setLoading(true)
     abortRef.current?.abort()
     const controller = new AbortController()
@@ -172,6 +185,11 @@ export function OneSymptomPage() {
               placeholder="可写多种病机；也可以留空直接看经典答案。"
               className="w-full resize-none rounded-2xl border border-paper-line/80 bg-paper-light px-4 py-3 text-[12px] leading-relaxed text-ink outline-none focus:border-cinnabar/40"
             />
+            {!AI_ENABLED ? (
+              <p className="rounded-2xl border border-paper-line/70 bg-paper px-3 py-2 text-[10px] leading-relaxed text-ink-faint">
+                {AI_DISABLED_NOTICE}
+              </p>
+            ) : null}
             <div className="flex gap-2">
               <button
                 type="button"
@@ -179,9 +197,9 @@ export function OneSymptomPage() {
                 onClick={() => void submit(false)}
                 className="min-h-10 flex-1 rounded-full bg-cinnabar px-4 text-[11px] font-medium text-paper-light disabled:opacity-50"
               >
-                {loading ? '判定中…' : '提交'}
+                {loading ? '判定中…' : AI_ENABLED ? '提交' : '查看经典答案'}
               </button>
-              {submitted && (judgement || judgeError) ? (
+              {AI_ENABLED && submitted && (judgement || judgeError) ? (
                 <button
                   type="button"
                   disabled={loading}
@@ -217,7 +235,7 @@ export function OneSymptomPage() {
             ) : null}
 
             {submitted && judgeError ? <Unavailable>{judgeError}。经典答案仍可查看。</Unavailable> : null}
-            {submitted && (judgement || loading) ? <JudgementBlock raw={judgement} streaming={loading} /> : null}
+            {submitted && AI_ENABLED && (judgement || loading) ? <JudgementBlock raw={judgement} streaming={loading} /> : null}
             {submitted ? (
               <div className="flex gap-2">
                 <button
@@ -285,6 +303,18 @@ export function OnePatternPage() {
     setSubmitted(true)
     setJudgeError('')
     setJudgement('')
+    if (!AI_ENABLED) {
+      saveDrillRecord({
+        mode: 'one-pattern',
+        drillId: drill.id,
+        question: drill.formula.formula_name,
+        answer,
+        judgement: '',
+        viewedAnswer: true,
+        at: new Date().toISOString(),
+      })
+      return
+    }
     setLoading(true)
     abortRef.current?.abort()
     const controller = new AbortController()
@@ -352,6 +382,11 @@ export function OnePatternPage() {
               placeholder="写出你认为的共同病机。"
               className="w-full resize-none rounded-2xl border border-paper-line/80 bg-paper-light px-4 py-3 text-[12px] leading-relaxed text-ink outline-none focus:border-cinnabar/40"
             />
+            {!AI_ENABLED ? (
+              <p className="rounded-2xl border border-paper-line/70 bg-paper px-3 py-2 text-[10px] leading-relaxed text-ink-faint">
+                {AI_DISABLED_NOTICE}
+              </p>
+            ) : null}
             <div className="flex gap-2">
               <button
                 type="button"
@@ -359,9 +394,9 @@ export function OnePatternPage() {
                 onClick={() => void submit(false)}
                 className="min-h-10 flex-1 rounded-full bg-cinnabar px-4 text-[11px] font-medium text-paper-light disabled:opacity-50"
               >
-                {loading ? '判定中…' : '提交'}
+                {loading ? '判定中…' : AI_ENABLED ? '提交' : '查看答案'}
               </button>
-              {submitted && (judgement || judgeError) ? (
+              {AI_ENABLED && submitted && (judgement || judgeError) ? (
                 <button
                   type="button"
                   disabled={loading}
@@ -389,7 +424,7 @@ export function OnePatternPage() {
             ) : null}
 
             {submitted && judgeError ? <Unavailable>{judgeError}。标准答案仍可查看。</Unavailable> : null}
-            {submitted && (judgement || loading) ? <JudgementBlock raw={judgement} streaming={loading} /> : null}
+            {submitted && AI_ENABLED && (judgement || loading) ? <JudgementBlock raw={judgement} streaming={loading} /> : null}
             {submitted ? (
               <div className="flex gap-2">
                 <button

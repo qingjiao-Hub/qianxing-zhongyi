@@ -21,6 +21,28 @@ export const SITE_NAME = '千星经典学习'
 export const REVIEW_MODE =
   !import.meta.env.DEV && import.meta.env.VITE_MEDICAL_MODULES !== 'on'
 
+/**
+ * 公开站（备案站）关闭 AI：
+ * - 线上公开站（未配置 VITE_MEDICAL_MODULES=on）一律关闭，所有 AI 入口隐藏，/api 也不可用；
+ * - 个人版（配置 VITE_MEDICAL_MODULES=on）与本地开发保持开启。
+ */
+export const AI_ENABLED = !REVIEW_MODE
+
+/** 公开站关闭 AI 后的统一引导语：只做知识库检索、自行查阅原文/教材，不生成回答。 */
+export const AI_DISABLED_NOTICE =
+  '本站在线问答已关闭：先写下自己的理解，再自行查阅《伤寒论》原文、教材或权威资料对照；也可用本机知识库检索原文。'
+
+/**
+ * 服务端判断某个域名是否允许调用 AI 接口（与 functions/api/*.ts 里的逻辑保持一致）。
+ * 只有个人版域名与本地调试可以调用；公开站 www.qianxingtcm.cn 等其他域名一律拒绝。
+ */
+export function isAiHostAllowed(hostname: string): boolean {
+  const host = String(hostname ?? '').trim().toLowerCase()
+  if (!host) return false
+  if (host === 'localhost' || host === '127.0.0.1' || host === '::1' || host === '[::1]') return true
+  return host === 'qianxing-personal.cn' || host.endsWith('.qianxing-personal.cn')
+}
+
 /** 常驻免责声明文案。 */
 export const COMPLIANCE_NOTICE =
   '⚠️ 本工具仅供个人中医经典古籍学习与背诵使用，AI 生成内容仅作学术探讨，不构成任何医疗诊断及用药建议。如有身体不适，请前往正规医院就诊。'

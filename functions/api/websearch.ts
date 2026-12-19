@@ -1,5 +1,6 @@
 interface Env {
   TAVILY_API_KEY?: string
+  VITE_MEDICAL_MODULES?: string
 }
 
 interface WebSearchRequestBody {
@@ -14,6 +15,23 @@ interface TavilyResult {
 }
 
 const TAVILY_ENDPOINT = 'https://api.tavily.com/search'
+
+/**
+ * 公开站关闭 AI：只有个人版域名（及本地调试）允许调用。
+ * 与 src/lib/compliance.ts 里的 isAiHostAllowed 保持一致。
+ */
+const ALLOWED_AI_HOSTS = ['qianxing-personal.cn']
+function isAiRequestAllowed(request: Request, env: Env): boolean {
+  // 个人版项目配了 VITE_MEDICAL_MODULES=on 时也放行，避免换了域名就误伤个人版。
+  if (env.VITE_MEDICAL_MODULES === 'on') return true
+  try {
+    const host = new URL(request.url).hostname.toLowerCase()
+    if (host === 'localhost' || host === '127.0.0.1' || host === '::1' || host === '[::1]') return true
+    return ALLOWED_AI_HOSTS.some((domain) => host === domain || host.endsWith(`.${domain}`))
+  } catch {
+    return false
+  }
+}
 const TIMEOUT_MS = 8000
 const MAX_RESULTS = 5
 const MAX_CONTENT_CHARS = 400
@@ -51,6 +69,9 @@ export async function onRequestPost(context: {
   request: Request
   env: Env
 }): Promise<Response> {
+  if (!isAiRequestAllowed(context.request, context.env)) {
+    return json({ error: '公开站不提供 AI 问答与联网检索：请自行查阅《伤寒论》原文、教材或权威资料。' }, 403)
+  }
   const nodeEnv = (globalThis as { process?: { env?: Record<string, string | undefined> } }).process?.env
   const apiKey = context.env.TAVILY_API_KEY || nodeEnv?.TAVILY_API_KEY
   if (!apiKey) {

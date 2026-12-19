@@ -17,9 +17,13 @@ class MemoryStorage {
   }
 }
 
-function context(body: unknown, env: Record<string, string> = { TAVILY_API_KEY: 'test-key' }) {
+function context(
+  body: unknown,
+  env: Record<string, string> = { TAVILY_API_KEY: 'test-key' },
+  origin = 'https://qianxing-personal.cn',
+) {
   return {
-    request: new Request('https://example.com/api/websearch', {
+    request: new Request(`${origin}/api/websearch`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(body),
@@ -29,6 +33,22 @@ function context(body: unknown, env: Record<string, string> = { TAVILY_API_KEY: 
 }
 
 describe('联网检索接口', () => {
+  it('公开站域名直接返回 403，不读取 key 也不联网', async () => {
+    const response = await onRequestPost(
+      context({ query: '桂枝汤' }, {}, 'https://www.qianxingtcm.cn'),
+    )
+    expect(response.status).toBe(403)
+    expect((await response.json()) as { error: string }).toMatchObject({
+      error: expect.stringContaining('公开站不提供'),
+    })
+  })
+
+  it('个人版域名正常放行', async () => {
+    const response = await onRequestPost(context({ query: '桂枝汤' }, {}))
+    expect(response.status).toBe(500)
+    expect(await response.json()).toEqual({ error: '服务端未配置 TAVILY_API_KEY' })
+  })
+
   it('缺少 TAVILY_API_KEY 返回 500', async () => {
     const response = await onRequestPost(context({ query: '桂枝汤' }, {}))
     expect(response.status).toBe(500)

@@ -8,7 +8,7 @@ import { MottoGate } from './components/MottoDialog'
 import { GlobalAiAssistant } from './components/GlobalAiAssistant'
 import { HomePage } from './pages/HomePage'
 import { StudyPage } from './pages/StudyPage'
-import { REVIEW_MODE } from './lib/compliance'
+import { REVIEW_MODE, AI_ENABLED } from './lib/compliance'
 
 const BooksPage = lazy(() => import('./pages/BooksPage').then((m) => ({ default: m.BooksPage })))
 const HerbListPage = lazy(() => import('./pages/HerbListPage').then((m) => ({ default: m.HerbListPage })))
@@ -101,7 +101,10 @@ function BookScopedApp() {
               element={REVIEW_MODE ? <Navigate to="/study" replace /> : <PrescriptionEditorPage />}
             />
             <Route path="/masters" element={<MastersPage />} />
-            <Route path="/tutor" element={<TutorPage />} />
+            <Route
+              path="/tutor"
+              element={AI_ENABLED ? <TutorPage /> : <Navigate to="/study" replace />}
+            />
             <Route path="/challenge" element={<ChallengePage />} />
             <Route path="/cases/browse" element={<CaseBrowsePage />} />
             <Route path="/cases/browse/case/:caseId" element={<CaseBrowseDetailPage />} />
@@ -123,7 +126,7 @@ function BookScopedApp() {
           </Routes>
           </Suspense>
           <MottoGate />
-          <GlobalAiAssistant />
+          {AI_ENABLED ? <GlobalAiAssistant /> : null}
         </PinyinProvider>
       </MottoProvider>
     </StudyProvider>

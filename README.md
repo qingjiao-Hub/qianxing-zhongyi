@@ -391,6 +391,8 @@ pnpm validate
 
 **合规红线**：备案口径是非医疗，因此正式域名上不得出现在线问诊、诊断、开方、用药指导功能。病案与处方复盘模块由 `src/lib/compliance.ts` 的 `REVIEW_MODE` 控制，只有配置 `VITE_MEDICAL_MODULES=on` 的个人版部署才显示。
 
+**公开站关闭 AI**：`AI_ENABLED = !REVIEW_MODE`。线上公开站（未配置 `VITE_MEDICAL_MODULES=on`）不显示 AI 导师、全局 AI 助手、训练判定、医案 AI 入口，`/tutor` 重定向回学习页，学习页改为「知识库检索」入口（本机检索条文/方剂/药物/典籍原文，不联网）；服务端 `functions/api/chat.ts` 与 `functions/api/websearch.ts` 只允许 `qianxing-personal.cn` 及其子域、本地调试和 `VITE_MEDICAL_MODULES=on` 的项目调用，其余域名一律 403。个人版（`VITE_MEDICAL_MODULES=on`）行为保持不变。公开站部署时还应移除 `DEEPSEEK_API_KEY`、`TAVILY_API_KEY` 作为双保险。
+
 ### Vercel
 
 1. 把项目推到 GitHub / GitLab。
