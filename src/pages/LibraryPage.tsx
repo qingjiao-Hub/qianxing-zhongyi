@@ -6,7 +6,11 @@ import { useStudy } from '../context/StudyContext'
 import { useBooks } from '../context/BooksContext'
 import { getLearnedCount, getStatusKey } from '../lib/scheduler'
 import { relativeDueLabel } from '../lib/date'
-import { normalizeStartNumber, saveStartPreference } from '../lib/sessionStart'
+import {
+  loadStartPreference,
+  normalizeStartNumber,
+  saveStartPreference,
+} from '../lib/sessionStart'
 import { buildChapterPlan, findCurrentChapterIndex } from '../lib/chapterPlan'
 import {
   clearCustomQueue,
@@ -52,6 +56,8 @@ export function LibraryPage() {
   const now = new Date()
   const isChapterBook = currentBook.planUnit === 'chapter'
   const currentChapterIndex = findCurrentChapterIndex(chapters, progress) + 1
+  const direction = loadStartPreference(currentBook.id).direction
+  const orderParam = !isChapterBook && direction === 'desc' ? '&order=desc' : ''
 
   useEffect(() => {
     if (!consumeCustomQueueExited()) return
@@ -161,6 +167,7 @@ export function LibraryPage() {
   const startCustom = () => {
     const ids = clauses.filter((item) => selectedIds.has(item.id)).map((item) => item.id)
     if (ids.length === 0) return
+    if (!isChapterBook && direction === 'desc') ids.reverse()
     clearCustomQueue(currentBook.id)
     setSavedQueue(null)
     navigate(`/recite?mode=custom&ids=${ids.join(',')}`)
@@ -353,7 +360,7 @@ export function LibraryPage() {
                         }`
                       : `/recite?mode=new&count=${progress.settings.sessionSize}&start=${encodeURIComponent(
                           item.number,
-                        )}`
+                        )}${orderParam}`
                     const preferenceNumber = isChapterBook
                       ? chapterNumber
                       : normalizeStartNumber(item.number, TOTAL_CLAUSES)
@@ -380,6 +387,7 @@ export function LibraryPage() {
                             saveStartPreference(currentBook.id, {
                               mode: 'custom',
                               number: preferenceNumber,
+                              direction,
                             })
                           }}
                           className="group flex min-w-0 flex-1 items-start gap-3"

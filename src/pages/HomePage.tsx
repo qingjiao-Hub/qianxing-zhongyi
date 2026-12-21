@@ -30,10 +30,13 @@ import {
   loadStartPreference,
   normalizeStartNumber,
   saveStartPreference,
+  type ReciteDirection,
   type StartMode,
 } from '../lib/sessionStart'
+import { takeSessionWindow } from '../lib/sessionOrder'
 import { buildChapterPlan, findCurrentChapterIndex } from '../lib/chapterPlan'
 import { clearCustomQueue } from '../lib/customQueueStorage'
+import { cn } from '../lib/cn'
 import {
   IconArrowRight,
   IconCalendar,
@@ -60,6 +63,9 @@ export function HomePage() {
   )
   const [startNumber, setStartNumber] = useState(
     () => loadStartPreference(currentBook.id).number,
+  )
+  const [direction, setDirection] = useState<ReciteDirection>(
+    () => loadStartPreference(currentBook.id).direction,
   )
   const now = new Date()
 
@@ -96,9 +102,12 @@ export function HomePage() {
   const defaultStartIds = newIds.slice(0, size)
   const customStartIds =
     startMode === 'custom'
-      ? clauses
-          .slice(normalizedStart - 1, normalizedStart - 1 + size)
-          .map((item) => item.id)
+      ? takeSessionWindow(
+          itemIds,
+          normalizedStart,
+          size,
+          isChapterBook ? 'asc' : direction,
+        )
       : []
   const startIds = isChapterBook
     ? chapterPlan?.clauseIds ?? []
@@ -114,11 +123,14 @@ export function HomePage() {
   const startAvailable = isChapterBook
     ? chapterPlan?.count ?? 0
     : startMode === 'custom'
-      ? Math.max(0, TOTAL_CLAUSES - normalizedStart + 1)
+      ? direction === 'desc'
+        ? normalizedStart
+        : Math.max(0, TOTAL_CLAUSES - normalizedStart + 1)
       : newIds.length
   const rangeTitle =
     chapters.length === 1 ? chapters[0].title : `全部篇章（${chapters.length} 篇）`
   const heroScope = chapters.length === 1 ? chapters[0].shortTitle : `${chapters.length} 篇`
+  const directionParam = !isChapterBook && direction === 'desc' ? '&order=desc' : ''
 
   useEffect(() => {
     const info = consumeImportSuccess()
@@ -143,7 +155,8 @@ export function HomePage() {
       return
     }
     const startParam = startMode === 'custom' ? `&start=${normalizedStart}` : ''
-    navigate(`/recite?mode=new&count=${size}${startParam}`)
+    const orderParam = direction === 'desc' ? '&order=desc' : ''
+    navigate(`/recite?mode=new&count=${size}${startParam}${orderParam}`)
   }
 
   const handleStartChange = (mode: StartMode, nextNumber: number) => {
@@ -151,7 +164,29 @@ export function HomePage() {
     const normalized = normalizeStartNumber(nextNumber, total)
     setStartMode(mode)
     setStartNumber(normalized)
-    saveStartPreference(currentBook.id, { mode, number: normalized })
+    saveStartPreference(currentBook.id, { mode, number: normalized, direction })
+  }
+
+  const handleDirectionChange = (next: ReciteDirection) => {
+    if (next === direction) return
+    setDirection(next)
+    let nextMode = startMode
+    let nextNumber = normalizedStart
+    if (next === 'desc' && startMode === 'default') {
+      // 倒序需要起点：默认进度时自动切到「指定条号」，起点取当前默认起始条
+      nextMode = 'custom'
+      nextNumber = normalizeStartNumber(
+        defaultStartNumber ? Number(defaultStartNumber) : normalizedStart,
+        TOTAL_CLAUSES,
+      )
+      setStartMode(nextMode)
+      setStartNumber(nextNumber)
+    }
+    saveStartPreference(currentBook.id, {
+      mode: nextMode,
+      number: nextNumber,
+      direction: next,
+    })
   }
 
   const handleChapterPlan = (
@@ -168,6 +203,7 @@ export function HomePage() {
     const ordered = clauses
       .filter((item) => selected.has(item.id))
       .map((item) => item.id)
+    if (!isChapterBook && direction === 'desc') ordered.reverse()
     if (ordered.length === 0) return
     clearCustomQueue(currentBook.id)
     setDrawerOpen(false)
@@ -176,7 +212,7 @@ export function HomePage() {
 
   const handlePrimary = () => {
     if (startIds.length === 0) {
-      navigate(due > 0 ? '/recite?mode=review' : '/stats')
+      navigate(due > 0 ? `/recite?mode=review${directionParam}` : '/stats')
       return
     }
     if (yesterdayIds.length > 0) {
@@ -295,7 +331,7 @@ export function HomePage() {
               </button>
               {due > 0 && startIds.length > 0 ? (
                 <Link
-                  to="/recite?mode=review"
+                  to={`/recite?mode=review${directionParam}`}
                   className="inline-flex min-h-12 shrink-0 items-center justify-center rounded-full border border-paper-light/20 px-4 text-xs text-paper-light/80 transition hover:bg-paper-light/10"
                 >
                   复习 {due}
@@ -365,7 +401,7 @@ export function HomePage() {
         <section className="mt-3 px-5">
           {due > 0 ? (
             <Link
-              to="/recite?mode=review"
+              to={`/recite?mode=review${directionParam}`}
               className="group flex items-center justify-between gap-3 rounded-2xl border border-cinnabar/20 bg-[#f8ece8] px-4 py-3.5 transition active:scale-[0.995]"
             >
               <div className="flex min-w-0 items-center gap-3">
@@ -446,6 +482,36 @@ export function HomePage() {
               unit={isChapterBook ? '篇' : '条'}
               onChange={handleStartChange}
             />
+            {!isChapterBook ? (
+              <div className="mt-3 flex items-center justify-between gap-3 border-t border-paper-line/60 pt-3">
+                <div className="min-w-0">
+                  <p className="text-[11px] tracking-wide text-ink-faint">背诵方向</p>
+                  <p className="mt-1 text-[11px] leading-relaxed text-ink-soft">
+                    {direction === 'desc'
+                      ? startMode === 'custom'
+                        ? `倒序：从第 ${normalizedStart} 条往第 1 条背`
+                        : '倒序：按倒序背本次新条'
+                      : '正序：按条文顺序往后背'}
+                  </p>
+                </div>
+                <div className="flex shrink-0 rounded-full border border-paper-line/80 bg-paper-light p-1">
+                  {(['asc', 'desc'] as const).map((value) => (
+                    <button
+                      key={value}
+                      type="button"
+                      onClick={() => handleDirectionChange(value)}
+                      aria-pressed={direction === value}
+                      className={cn(
+                        'rounded-full px-2.5 py-1 text-[10px] transition',
+                        direction === value ? 'bg-ink text-paper-light' : 'text-ink-faint',
+                      )}
+                    >
+                      {value === 'asc' ? '正序' : '倒序'}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            ) : null}
             <div className="mt-3 flex items-center justify-between border-t border-paper-line/60 pt-3 text-[10px] text-ink-faint">
               <span>
                 {isChapterBook
@@ -453,8 +519,12 @@ export function HomePage() {
                     ? '从指定篇目开始，按篇规划'
                     : '从第一篇未学篇目开始，按篇推进'
                   : startMode === 'custom'
-                    ? '从指定条号开始，按顺序推进'
-                    : '从第一条未学条文开始，按顺序推进'}
+                    ? direction === 'desc'
+                      ? '从指定条号开始，按倒序推进'
+                      : '从指定条号开始，按顺序推进'
+                    : direction === 'desc'
+                      ? '从第一条未学条文开始，按倒序推进'
+                      : '从第一条未学条文开始，按顺序推进'}
               </span>
               <span className="tabular-nums">
                 {learned} / {TOTAL_CLAUSES}
@@ -608,7 +678,7 @@ export function HomePage() {
               type="button"
               onClick={() => {
                 setReviewPrompt(null)
-                navigate('/recite?mode=yesterday')
+                navigate(`/recite?mode=yesterday${directionParam}`)
               }}
               className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-cinnabar px-5 text-sm font-medium text-paper-light shadow-seal transition active:scale-[0.99]"
             >

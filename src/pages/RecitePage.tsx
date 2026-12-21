@@ -17,7 +17,12 @@ import {
 } from '../lib/scheduler'
 import { relativeDueLabel } from '../lib/date'
 import { normalizeSessionSize } from '../lib/storage'
-import { normalizeStartNumber } from '../lib/sessionStart'
+import { normalizeStartNumber, saveStartPreference } from '../lib/sessionStart'
+import {
+  orderForDirection,
+  parseReciteDirection,
+  takeSessionWindow,
+} from '../lib/sessionOrder'
 import { getYesterdayItemIds } from '../lib/history'
 import {
   clearCustomQueue,
@@ -111,6 +116,7 @@ export function RecitePage() {
               : 'new'
   const singleId = searchParams.get('id')
   const startParam = searchParams.get('start')
+  const order = parseReciteDirection(searchParams.get('order'))
   const count = parseSessionSize(searchParams.get('count'), progress.settings.sessionSize)
   const itemIds = useMemo(() => clauses.map((item) => item.id), [])
 
@@ -126,15 +132,19 @@ export function RecitePage() {
       return singleId && clauseById.has(singleId) ? [singleId] : []
     }
     if (mode === 'yesterday') {
-      return getYesterdayItemIds(progress, itemIds)
+      return orderForDirection(getYesterdayItemIds(progress, itemIds), order)
     }
     if (mode === 'new' && startParam !== null) {
-      const start = normalizeStartNumber(startParam, TOTAL_CLAUSES)
-      return itemIds.slice(start - 1, start - 1 + count)
+      return takeSessionWindow(
+        itemIds,
+        normalizeStartNumber(startParam, TOTAL_CLAUSES),
+        count,
+        order,
+      )
     }
     return mode === 'review'
-      ? buildReviewSession(new Date(), progress, itemIds)
-      : buildNewSession(progress, itemIds, count)
+      ? orderForDirection(buildReviewSession(new Date(), progress, itemIds), order)
+      : orderForDirection(buildNewSession(progress, itemIds, count), order)
   })
 
   const [index, setIndex] = useState(() => {
@@ -220,6 +230,7 @@ export function RecitePage() {
       : mode === 'yesterday'
         ? '昨日回顾'
         : clause?.chapterShortTitle ?? (chapters.length === 1 ? chapters[0].shortTitle : '全部篇章')
+  const orderSuffix = order === 'desc' ? '&order=desc' : ''
 
   const displayMode: TextMode = typingOpen
     ? 'hidden'
@@ -255,6 +266,40 @@ export function RecitePage() {
       clearCustomQueue(books.currentBook.id)
     }
   }, [books.currentBook.id, finished, mode])
+
+  /**
+   * 倒序新背完一组后，把首页的起始条号自动往下一条推进，
+   * 这样「99→1」可以按组连续背下去；背到第 1 条后恢复正序默认进度。
+   */
+  useEffect(() => {
+    if (!finished) return
+    if (mode !== 'new' || order !== 'desc' || startParam === null) return
+    if (books.currentBook.planUnit === 'chapter') return
+    const start = normalizeStartNumber(startParam, TOTAL_CLAUSES)
+    const nextStart = start - queue.length
+    if (nextStart >= 1) {
+      saveStartPreference(books.currentBook.id, {
+        mode: 'custom',
+        number: nextStart,
+        direction: 'desc',
+      })
+    } else {
+      saveStartPreference(books.currentBook.id, {
+        mode: 'default',
+        number: 1,
+        direction: 'asc',
+      })
+    }
+  }, [
+    books.currentBook.id,
+    books.currentBook.planUnit,
+    finished,
+    mode,
+    order,
+    queue.length,
+    startParam,
+    TOTAL_CLAUSES,
+  ])
 
   const handleCustomBack = (event: MouseEvent<HTMLAnchorElement>) => {
     if (mode !== 'custom' || finished || queue.length === 0) return
@@ -420,7 +465,7 @@ export function RecitePage() {
             <div className="mt-6 flex w-full max-w-[300px] flex-col gap-2.5">
               {mode === 'yesterday' ? (
                 <Link
-                  to={`/recite?mode=new&count=${progress.settings.sessionSize}`}
+                  to={`/recite?mode=new&count=${progress.settings.sessionSize}${orderSuffix}`}
                   className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-cinnabar px-5 text-sm font-medium text-paper-light shadow-seal"
                 >
                   去背今天的新内容
@@ -438,7 +483,7 @@ export function RecitePage() {
               ) : null}
               {mode === 'review' && remainingNew > 0 ? (
                 <Link
-                  to={`/recite?mode=new&count=${progress.settings.sessionSize}`}
+                  to={`/recite?mode=new&count=${progress.settings.sessionSize}${orderSuffix}`}
                   className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-cinnabar px-5 text-sm font-medium text-paper-light shadow-seal"
                 >
                   去背 {Math.min(progress.settings.sessionSize, remainingNew)} 条新条文
@@ -447,7 +492,7 @@ export function RecitePage() {
               ) : null}
               {mode === 'new' && dueNow > 0 ? (
                 <Link
-                  to="/recite?mode=review"
+                  to={`/recite?mode=review${orderSuffix}`}
                   className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-cinnabar px-5 text-sm font-medium text-paper-light shadow-seal"
                 >
                   去复习 {dueNow} 条
@@ -626,6 +671,7 @@ export function RecitePage() {
               {isChapterBook
                 ? `${modeLabel} · ${scopeLabel} · 第 ${index + 1} / 共 ${queue.length} 条`
                 : `第 ${index + 1} / 共 ${queue.length} 条`}
+              {order === 'desc' ? ' · 倒序' : ''}
             </p>
           </div>
           <button
